@@ -203,6 +203,8 @@ Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagra
 
 **正式切换。** 作者确认的已部署预览基线为 `9678d7ee8d6c84c7db61e274c23a7a06efb3bde1`。晋升检查验证 Markdown 与四个公开图片字节一致；正文源迁入 `docs/blog/`，原预览成为 noindex 跳转。
 
+**2026-11-29 线上验收。** [Pages 46272783886](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46272783886) 全量检查和部署通过，发布提交 `55e13a4f9c5fde5ba1890b353fea81121582a4ba`。正式地址与回顾资产均回读匹配候选字节。Chromium 1280×920 和 390×844 的深浅主题通过，验证页头分享入口左侧的「认知回顾」、按需加载、放大、原图和 Esc 后的焦点恢复。 同稿复核通过，原预览跳转正式地址；站点列表、RSS、sitemap 与 canonical 已核验。
+
 ## Handoff
 
 每张图最多一次初始生成、必要时一次定向修订。依次激活，逐图核对 Final Prompt 与实际提交文本。合格候选才规范化为站点契约 WebP（或准确 SVG）、实际写入资产并原位更新 draft；保留必要可编辑逻辑源，清理不再采用的公开资产。不得把临时 SVG、Prompt、生成候选或单图检查冒称最终图文完成。候选网页、深浅主题、桌面/移动、公开部署仍待实际检查与授权。
