@@ -106,7 +106,7 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 
 作者明确要求三图用生图模型替换，本轮在长会话作有界实际调用，未假称已隔离。共获得三个模型输出：首图一张合格候选，第二图两个全篇海报均拒绝；第三图未调用。首图规范化成功但本地 GitHub DNS 解析失败，连接器只能接收 UTF-8/base64 内容而不能直接接收本地文件；尝试合法的文件交接仍未取得可写入 GitHub 的原始字节通道。临时私有交接页已移至 Trash，不产生第二份工作稿。本轮不改正文、现有三张 WebP、预览 HTML、公共白名单或正式索引。仍沿用已获得的预览授权；下一次从独立视觉会话继续第二/三图并完成已选首图资产交接，无须重开正文大纲。不以生成次数或规范化冒充网站已经替换。
 
-**同稿正文调整（2026-11-29）：** 作者确认回归原工作委托问题的导语、第一章及第四章决策表局部调整。已同步 Image 02 alt，将“通过同一授权约束”修正为“按各自的授权范围”；三图阅读任务、资产字节、模型尝试状态不变，本轮不调用生图。实际新版候选的 HTML blob 为 `ad1d34f5bcad50df362c63469e45b1f515879918`，四视口检查 [46253048632](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253048632) 成功，待同 URL 部署核验。
+**同稿正文调整（2026-11-29）：** 作者确认回归原工作委托问题的导语、第一章及第四章决策表局部调整。已同步 Image 02 alt，将“通过同一授权约束”修正为“按各自的授权范围”；三图阅读任务、资产字节、模型尝试状态不变，本轮不调用生图。实际新版候选的 HTML blob 为 `ad1d34f5bcad50df362c63469e45b1f515879918`，四视口检查 [46253048632](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253048632) 成功；main 562555f，标准 Pages [46253324630](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253324630) 部署成功，独立线上访问尚未核验。
 
 ## Handoff
 
