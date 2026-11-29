@@ -11,7 +11,7 @@
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
 - Intended preview URL (not deployed): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: In progress；三张待生图，零次调用
+- Packet status: Paused（上一版正文对应的任务保留为历史候选；2026-11-29 作者提出角色与服务对象的新主线，待新大纲和正文确认后原位更新；当前禁止执行旧 Prompt，零次模型调用）
 - Session mode: 一个干净视觉生产会话，顺序一图一调用；当前写作会话仅准备任务与精确逻辑源
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、支撑蓝；克制的纸雕/哑光编辑插画。后图只继承配色、材质、光线与视觉气质，不继承其他图的内容或构图。
 - Deterministic figure retained: 第一章 `assets/images/blog/multi-agent-work-organization/numpy-scaling.svg`，真实数值图，3.66× 与 18.92× 同以原程序为基线的运行加速比中位数。保持精确比例及数值，不要求模型重绘数据。可在单独需要时探索装饰性风格，不能取代数据源。
@@ -20,13 +20,13 @@
 
 | Order | Image block ID | Current source asset | Intended final asset | Status |
 |---|---|---|---|---|
-| 1 | Image 01 | assets/images/blog/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Ready |
-| 2 | Image 02 | assets/images/blog/multi-agent-work-organization/account-motion.svg | assets/images/blog/multi-agent-work-organization/account-motion.webp | Ready / queued |
-| 3 | Image 03 | assets/images/blog/multi-agent-work-organization/work-organization-map.svg | assets/images/blog/multi-agent-work-organization/work-organization-map.webp | Ready / queued |
+| 1 | Image 01 | assets/images/blog/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Paused |
+| 2 | Image 02 | assets/images/blog/multi-agent-work-organization/account-motion.svg | assets/images/blog/multi-agent-work-organization/account-motion.webp | Paused |
+| 3 | Image 03 | assets/images/blog/multi-agent-work-organization/work-organization-map.svg | assets/images/blog/multi-agent-work-organization/work-organization-map.webp | Paused |
 
 ## Image 01 — opening-work-organization
 
-- Status: Ready
+- Status: Paused — do not generate before new outline and image brief are confirmed
 - Current source asset: `assets/images/blog/multi-agent-work-organization/opening-work-organization.svg`（临时概念图）
 - Intended final asset: `assets/images/blog/multi-agent-work-organization/opening-work-organization.webp`
 - Insertion position: 摘要后分隔线、无编号导语之前
@@ -52,7 +52,7 @@ Create one standalone 16:9 editorial illustration: an overhead worktable where s
 
 ## Image 02 — account-motion
 
-- Status: Ready / queued
+- Status: Paused — do not generate before new outline and image brief are confirmed
 - Current source asset: `assets/images/blog/multi-agent-work-organization/account-motion.svg`（已登记的可编辑精确逻辑源）
 - Intended final asset: `assets/images/blog/multi-agent-work-organization/account-motion.webp`（若生图文字或关系无法满足，采用精确 SVG 或合成精确文字层）
 - Insertion position: 第二章 Actively 账户职责改为销售动作后
@@ -78,7 +78,7 @@ Create one standalone before-and-after editorial relationship diagram, based str
 
 ## Image 03 — work-organization-map
 
-- Status: Ready / queued
+- Status: Paused — do not generate before new outline and image brief are confirmed
 - Current source asset: `assets/images/blog/multi-agent-work-organization/work-organization-map.svg`（本轮随 A/B/C 示例同步修订的精确逻辑源）
 - Intended final asset: `assets/images/blog/multi-agent-work-organization/work-organization-map.webp`（若精确标签或关系不合格，采用精确 SVG 或合成精确文字层）
 - Insertion position: 第五章三个组织视角讨论
