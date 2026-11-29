@@ -33,22 +33,13 @@ type: workflow
 3. 对照 CONVENTIONS.md CSS 变量列表 vs `assets/css/style.css` 中 `:root` 实际定义 → 有无新增变量未记录
 4. 运行 `node scripts/check-repository-policy.js` → GitHub/本地边界是否符合 `docs/repository-policy.md`
 
-**各工具 README.md**（逐一检查）：
-- `tools/ai-insights/README.md` — Tab 数量/功能描述 vs index.html 实际 Tab
-- `tools/radar/README.md`
-- `tools/trends/README.md`
-- `tools/esop-extractor/README.md`
-- `tools/stock/README.md`（6-Tab 描述是否仍准确）
-- `tools/service-agent/README.md`
-- `tools/agent-hub/README.md`
-- `tools/asci/README.md`
-- `tools/blog/README.md` — **额外检查**：posts 目录文件数 vs README 中列出的文章数量是否一致
-- `tools/dashboard/README.md`
-- `tools/product-collector/README.md`
-- 检查重点：功能描述、Tab 数量、API Key 配置方式是否过时
+**各工具 README.md**（逐一检查，按当前 Git tree 与公开白名单动态枚举）：
+- 以 `tools/*/index.html`、`scripts/public-dist-manifest.js`、首页入口及根 README 区分公开工具、博客、独立直链和 dev-only；不从历史手工清单推断当前覆盖。
+- 每个工具检查实际功能、Tab 数、数据来源、API Key/Mock 边界和维护说明；独立直链检查明确归属与公开范围，不能自动扩大或撤销。
+- Blog 文章数量以完整 `posts-meta.json` 和实际发布 HTML 核对；README 不要求维护固定文章数。旧规则不得覆盖 taxonomy 唯一真源与发布规范。
 
 **博客规范**（`tools/blog/`）：
-- WRITING_GUIDE.md 标签库 vs `tools/blog/data/posts-meta.json` 实际使用的 tags/topics → 有无标签漂移
+- 按 `tools/blog/data/blog-taxonomy.json`、当前 Writing Guide 与 `tools/blog/taxonomy-maintenance.md` 核对元数据和实际规则；复用已有标签巡检证据但不冒充全站月度检查
 - BLOG_DESIGN.md 设计描述 vs 实际 blog CSS → 有无重大 UI 变更未同步
 
 **Skill 定义**（`.agents/skills/` 下全部 skill）：
@@ -72,7 +63,7 @@ type: workflow
 
 ### Step 4 — 健康与检测覆盖复核、输出月度报告
 
-执行当前 `code-health-check` Skill 的全站健康、线上性能、公开边界、实际全量 CI 与回归检查；读取既有问题记录，复用旧 ID，明确已验证、待验收和阻塞。单独的 SEO/标签巡检或部分 CI 通过不得重置全站月度完成日期。报告固定输入 ref、覆盖范围、实际运行命令与结果、未执行部分。
+执行当前 `code-health-check` Skill 的全站健康、线上性能、公开边界、实际全量 CI 与回归检查；读取既有问题记录，复用旧 ID，明确已验证、待验收和阻塞。单独的 SEO/标签巡检或部分 CI 通过不得重置全站月度完成日期。报告固定输入 ref、覆盖范围、实际运行命令与结果、未执行部分；更新共享健康问题台账。对于仍未执行的必做检查，维护标记保持逾期；对已执行检查发现的非阻断性技术债可留在台账继续整改。
 
 写入 `docs/reviews/YYYY-MM-monthly-review.md`，结构：
 

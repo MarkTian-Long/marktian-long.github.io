@@ -83,3 +83,18 @@ test('homepage tool navigation keeps direct links and has no obsolete panel open
   assert.doesNotMatch(main, /function (openTool|switchTool)\(/);
   assert.doesNotMatch(main, /switchTool\(/);
 });
+
+test('static safety summary separates published code, repository-only code and workflow signals', () => {
+  const { summarizeFindings } = require('./check-static-client-secrets');
+  const signals = [
+    ...scanText('tools/demo/index.html', 'panel.innerHTML = reply;'),
+    ...scanText('tools/demo/gen_index.js', 'panel.innerHTML = reply;'),
+    ...scanText('tools/demo/index.html', '准确率'),
+    ...scanText('.github/workflows/deploy.yml', 'API_KEY: ${{ secrets.DEPLOY_ONLY_KEY }}'),
+  ];
+  assert.deepEqual(summarizeFindings(signals, ['tools/demo/index.html']), {
+    published: { 'high-risk-innerHTML': 1, 'high-risk-public-claim': 1 },
+    'repository-only': { 'high-risk-innerHTML': 1 },
+    workflow: { 'workflow-secret-injection': 1 },
+  });
+});
