@@ -82,7 +82,7 @@ Keep these visual invariants: [2–4 items].
 ## 8a. Knowledge review map / 认知回顾图（仅已规划的 review 任务）
 
 ~~~text
-Create one standalone knowledge-review map for a returning reader, using the supplied complete article as source, while preserving the approved conclusion and locked relationships: [one core question and conclusion], [essential nodes / relations / decision criteria], [necessary scope and evidence limit].
+Create one standalone knowledge-review map for a returning reader, using the supplied complete article as source, while preserving the approved conclusion and locked relationships: [one core question and conclusion], [essential scene / relations], [decision criteria only if central; qualifiers if needed].
 Build one recognizable scene or contrast from the article that leads into a coherent reasoning or decision structure, using short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
 ~~~
 

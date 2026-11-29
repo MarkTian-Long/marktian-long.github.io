@@ -44,7 +44,7 @@
 - Reading task (one sentence):
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
-- For review only: fixed source path, commit and blob; actual full-text extraction boundaries; governing question; supported conclusion; locked relationships / decision criteria / limits (one compact map, not the full article); reuse existing asset or generate:
+- For review only: fixed source path, commit and blob; actual full-text extraction boundaries; governing question; supported conclusion; locked relationships; decision criteria if central; qualifiers if needed; reuse existing asset or generate:
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):
