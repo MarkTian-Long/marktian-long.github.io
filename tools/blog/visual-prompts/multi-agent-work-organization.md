@@ -11,7 +11,7 @@
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
 - Stable review URL: `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: 四张成品已通过本地候选及浏览器验收，已登记用于同址预览。线上以实际 Pages 验证为准。
+- Packet status: 四张成品均已入库，并通过同一个 noindex 预览地址的线上浏览器验收。
 - Session mode: 原长会话因连续两次范围/媒介错误停止；作者已明确选择下一次新会话接续四个图片任务。本 Packet 保留失败证据与首图已选候选，不自动重做已合格图；新会话只激活当前一图，不加载全文到生图上下文，Image 04 最后处理。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
 
@@ -175,6 +175,8 @@ Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagra
 ~~~
 
 候选页在 1280×920 和 390×844、浅色和深色下检查实际截图与交互；回顾图首次不加载，打开、放大、平移、适屏、Esc、显式关闭、焦点与滚动恢复、失败回退、无脚本原图链接及无图文章均已检查。
+
+**线上验收。** 本篇预览提交 `97675cdec710e1467ad6fd2cce2f649a064eb436`，[Pages Actions 46269722183](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46269722183) 全量检查和部署成功。稳定预览 URL 返回 200，HTML SHA256 `b0d03c36226310c0c6cefea8834e0182ac7f714406a4662f60669fd782c86b55`。四个公开 WebP 和共享运行时字节均与候选一致。Chromium 实测 1280×920、390×844 两个视口的深浅主题，四图实际显示、页头入口、延迟加载、缩放与原图、关闭及失败回退通过。公开页面保持 noindex；正式文章索引、RSS 和 sitemap 无本稿条目。四张图的最终结论均为 Accept。
 
 ## Handoff
 
