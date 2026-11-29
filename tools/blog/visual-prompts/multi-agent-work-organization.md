@@ -108,7 +108,7 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 
 **同稿正文调整（2026-11-29）：** 作者确认回归原工作委托问题的导语、第一章及第四章决策表局部调整。已同步 Image 02 alt，将“通过同一授权约束”修正为“按各自的授权范围”；三图阅读任务、资产字节、模型尝试状态不变，本轮不调用生图。实际新版候选的 HTML blob 为 `ad1d34f5bcad50df362c63469e45b1f515879918`，四视口检查 [46253048632](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253048632) 成功；main 562555f，标准 Pages [46253324630](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253324630) 部署成功，独立线上访问尚未核验。
 
-**文字逻辑回归（2026-11-29）：** 本次仅修订文字和论证，三图任务、WebP、alt/caption 不变，模型重绘仍暂停。候选 [46257906513](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46257906513) 四视口通过，HTML blob bd6907a36457db70df35421f201ba4886381f97c；同址部署待核验。
+**文字逻辑回归（2026-11-29）：** 本次仅修订文字和论证，三图任务、WebP、alt/caption 不变，模型重绘仍暂停。候选 [46257906513](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46257906513) 四视口通过，HTML blob bd6907a36457db70df35421f201ba4886381f97c；main a87dca0 回读通过。标准部署 46258271769 两次失败（初次未找到 Pages 产物，重试同名产物重复），新版线上未核验。
 
 ## Handoff
 
