@@ -2,7 +2,7 @@
 category: 行业
 tags: ["技术判断","市场格局"]
 topics: ["科研自动化"]
-concepts: ["AI 研发自加速","数量级推演","数字产能","持久化多 Agent","智能需求弹性","产业化时滞","竞争优势折旧","预测校准"]
+concepts: ["AI 研发自加速","数量级推演","数字产能","持久化多 Agent","产业化时滞","竞争优势折旧","预测校准"]
 share_quote: "值得追踪的不只是智能变强的速度，还有智能能否把限制它产生价值的条件一起改变。"
 relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug":"ai-rd-self-acceleration-rsi","type":"builds_on"}]
 ---
