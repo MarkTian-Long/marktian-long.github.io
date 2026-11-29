@@ -198,6 +198,8 @@ Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagra
 
 `knowledge-review.webp` 在同一公开资产路径更新，原始 PNG 1448×1086，成品 WebP 1280×960，197844 B，SHA256 `0afe92a74cc8ecf4793a25aed8f2c975c84d3d18746788749d4fd8207bc175bc`。旧版精确 SVG 仅为原图记录。本次更新工作稿 `review_map` 的 alt/caption，同源重建稳定预览，正文、三张正文图和正式索引沿用原版本。
 
+**替换版验收。** [Pages Actions 46271502193](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46271502193) 全量检查、产物与部署成功（main `9678d7ee8d6c84c7db61e274c23a7a06efb3bde1`）。稳定预览 200，HTML SHA256 `ad91bfaa3403b4726e956707a3d2e188f42e3c51b6249bbcb9d055841c5bbdf2`；四张资产字节与候选一致。Chromium 线上用 1280×920 和 390×844 两个视口、深浅主题复检，三张正文图、两张表、七个目录锚点、参考资料展开与 11 条链接可见、回顾图按需加载、放大与适屏、原图、Esc 关闭及焦点恢复通过。正文逐字保持已验稿，正式索引、sitemap、RSS 未登记。手机适屏保留场景主线，图内细字通过放大阅读。深色主题正文图注使用现有共享样式，当前对比较弱。图的最终结论为 Accept。
+
 ## Handoff
 
 每张图最多一次初始生成、必要时一次定向修订。依次激活，逐图核对 Final Prompt 与实际提交文本。合格候选才规范化为站点契约 WebP（或准确 SVG）、实际写入资产并原位更新 draft；保留必要可编辑逻辑源，清理不再采用的公开资产。不得把临时 SVG、Prompt、生成候选或单图检查冒称最终图文完成。候选网页、深浅主题、桌面/移动、公开部署仍待实际检查与授权。
