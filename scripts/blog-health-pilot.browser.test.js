@@ -132,8 +132,10 @@ test('blog health pilot keeps key secondary text readable in both themes and wid
 });
 
 
-// Candidate-only visual evidence. Regular CI remains independent of external font services.
-if (process.env.GITHUB_HEAD_REF === 'maintenance/2026-11-blog-health-pilot') {
+// Opt-in visual review of real external fonts. Regular CI remains network independent.
+// BLOG_HEALTH_REAL_FONT_REVIEW=1 node --test scripts/blog-health-pilot.browser.test.js
+// Set BLOG_HEALTH_SCREENSHOT_DIR to save images; otherwise emit reviewable JPEG evidence.
+if (process.env.BLOG_HEALTH_REAL_FONT_REVIEW === '1') {
   test('capture candidate visual evidence after loading real blog fonts', { timeout: 180000 }, async () => {
     await withSite(async (browser, url) => {
       for (const viewport of viewports) {
@@ -161,8 +163,14 @@ if (process.env.GITHUB_HEAD_REF === 'maintenance/2026-11-blog-health-pilot') {
               const id = spec.id + '-' + viewport.width + '-' + (dark ? 'dark' : 'light');
               console.log('BLOG_VISUAL_FONTS ' + id + ' ' + JSON.stringify(fonts));
               const capture = async (label) => {
-                const data = (await page.screenshot({ type: 'jpeg', quality: 55, animations: 'disabled' })).toString('base64');
-                const chunks = data.match(/.{1,3000}/g);
+                const screenshot = await page.screenshot({ type: 'jpeg', quality: 55, animations: 'disabled' });
+                const outputDir = process.env.BLOG_HEALTH_SCREENSHOT_DIR;
+                if (outputDir) {
+                  fs.mkdirSync(outputDir, { recursive: true });
+                  fs.writeFileSync(path.join(outputDir, label + '-real-fonts.jpg'), screenshot);
+                  return;
+                }
+                const chunks = screenshot.toString('base64').match(/.{1,3000}/g);
                 for (let index = 0; index < chunks.length; index++) {
                   console.log('BLOG_VISUAL_IMAGE ' + label + ' ' + (index + 1) + '/' + chunks.length + ' ' + chunks[index]);
                 }
