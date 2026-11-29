@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 5 0 10Z" fill="#344f65"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="960" fill="#faf6ee"/>
+  <g fill="none" stroke="#344f65" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M640 156v25"/><path d="M640 244v25"/>
+    <path d="M640 339v18H330v19"/><path d="M640 339v18h310v19"/>
+    <path d="M330 482v35h301v22"/><path d="M950 482v35H649v22"/>
+    <path d="M640 604v31"/><path d="M640 736v20H326v17"/><path d="M640 736v20h314v17"/>
+  </g>
+  <g stroke="#324d62" stroke-width="2">
+    <rect x="379" y="98" width="522" height="58" rx="10" fill="#fffdf7"/>
+    <rect x="379" y="185" width="522" height="59" rx="10" fill="#fffdf7"/>
+    <rect x="379" y="274" width="522" height="65" rx="10" fill="#f5dbca"/>
+    <rect x="50" y="380" width="560" height="102" rx="10" fill="#e8eff3"/>
+    <rect x="670" y="380" width="560" height="102" rx="10" fill="#e8eff3"/>
+    <rect x="398" y="544" width="484" height="60" rx="10" fill="#183a53"/>
+    <rect x="350" y="640" width="580" height="96" rx="10" fill="#fffdf7"/>
+    <rect x="42" y="778" width="568" height="121" rx="10" fill="#e8eff3"/>
+    <rect x="670" y="778" width="568" height="121" rx="10" fill="#f5dbca"/>
+  </g>
+  <g font-family="Noto Sans CJK SC,sans-serif" text-anchor="middle" fill="#0f273b">
+    <text x="640" y="70" font-size="59" font-weight="800">企业 Agent 工作组织</text>
+    <g font-size="39" font-weight="700">
+      <text x="640" y="140">企业共同目标</text>
+      <text x="640" y="228">角色责任与决策权</text>
+      <text x="640" y="320">可验收的委托任务</text>
+      <text x="330" y="424">后台执行</text>
+      <text x="950" y="424">多人协作</text>
+      <text x="640" y="588" fill="#fffdf7">正式成果验收</text>
+    </g>
+    <g font-size="34">
+      <text x="330" y="462">能力复用 · 按约束分工</text>
+      <text x="950" y="462">共同业务对象 · 交接与授权</text>
+    </g>
+    <g font-size="27" font-weight="700" fill="#8c3c28">
+      <text x="219" y="554">共享能力 ≠ 共享权限</text>
+      <text x="1068" y="586">任务完成 ≠ 业务达标</text>
+    </g>
+    <text x="640" y="681" font-size="35" font-weight="700">固定后台，验证人的工作组织</text>
+    <text x="640" y="719" font-size="29">人工协调 · 权限错误 · 交付质量</text>
+    <text x="326" y="830" font-size="32">已解决主要问题</text>
+    <text x="326" y="875" font-size="39" font-weight="700">保留执行架构</text>
+    <text x="954" y="816" font-size="25">仍有执行依赖、专业隔离或反馈复用问题</text>
+    <text x="954" y="853" font-size="34" font-weight="700">独立对比执行分工</text>
+    <text x="954" y="882" font-size="25">成本 · 冲突 · 反馈 · 有效成果</text>
+    <text x="640" y="938" font-size="26" fill="#8c3c28">设计判据，尚无同口径经营效果对照</text>
+  </g>
+</svg>

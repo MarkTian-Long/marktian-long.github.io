@@ -46,6 +46,7 @@ const PUBLIC_FILES = [
   'assets/images/blog/multi-agent-work-organization/opening-work-organization.webp',
   'assets/images/blog/multi-agent-work-organization/role-capability-map.webp',
   'assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp',
+  'assets/images/blog/multi-agent-work-organization/knowledge-review.webp',
   'assets/images/blog/ai-chat-vs-other-interfaces/interaction-surfaces.svg',
   'assets/images/blog/ai-chat-vs-other-interfaces/title-style-action-cycle.svg',
   'assets/images/blog/agent-scale-git-infrastructure/agent-parallel-development.webp',

@@ -166,6 +166,9 @@ async function syncPostMetadataAsync({ sourcePath, rootDir = process.cwd(), date
     slug,
     rootDir,
   });
+  const review = parsed.frontmatter.review_map;
+  const reviewAsset = review && (inlineVisuals.find(image => image.src === review.src)
+    || await validateBlogImageAsset({ rootDir, imagePath: review.src }));
   if (!existing && inlineVisuals.length === 0) {
     throw new Error('New articles require at least one registered inline image, including the opening image: ' + sourcePath);
   }
@@ -191,6 +194,14 @@ async function syncPostMetadataAsync({ sourcePath, rootDir = process.cwd(), date
     url: 'posts/' + slug + '.html',
   };
   if (!existing) synced.visuals = { inline: inlineVisuals };
+  if (review) {
+    synced.visuals = { ...(synced.visuals || { inline: inlineVisuals }), review: {
+      ...review, width: reviewAsset.width, height: reviewAsset.height,
+    } };
+  } else if (synced.visuals?.review) {
+    const { review: previousReview, ...visuals } = synced.visuals;
+    synced.visuals = visuals;
+  }
   validateDate(synced.date);
   const next = { ...metadata, posts: [...metadata.posts] };
   if (existingIndex === -1) next.posts.unshift(synced);

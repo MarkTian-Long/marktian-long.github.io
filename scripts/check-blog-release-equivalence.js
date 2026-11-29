@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
+const { readReviewMap } = require('../tools/blog/markdown-source');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const META_PATH = 'tools/blog/data/posts-meta.json';
 const TEMPLATE_PATH = 'tools/blog/article-template.html';
@@ -35,6 +36,11 @@ function checkSource(rootDir, post, template, errors) {
   let parsed;
   try { parsed = parseSourceMarkdown(source, sourcePath); } catch (error) { errors.push(error.message); return; }
   if (!parsed.frontmatter) return;
+  const review = parsed.frontmatter.review_map;
+  const registered = post.visuals?.review;
+  if (Boolean(review) !== Boolean(registered) || (review && Object.keys(review).some(key => review[key] !== registered[key]))) {
+    errors.push(`${sourcePath}: review_map does not match published review metadata.`);
+  }
   const expected = buildPage(template, parsed.bodyMarkdown, post, sourcePath);
   const actual = read(rootDir, htmlPath);
   if (extractBody(actual) !== extractBody(expected)) {
@@ -95,6 +101,10 @@ function verifyPromotion(approvedSource, publishedSource, options = {}) {
   });
   if ((approved.match(/^!\[/gm) || []).length !== images.length) throw new Error('Unexpected approved image path or syntax');
   if (promoted !== published) throw new Error('Approved content changed beyond image paths or line endings');
+  const review = readReviewMap(approved, `drafts/blog/${slug}.md`);
+  if (review && !images.some(image => image.approvedRepositoryPath === review.src)) {
+    images.push({ approved: review.src, path: review.src, approvedRepositoryPath: review.src });
+  }
   const assets = images.map(image => {
     if (typeof readApprovedImage !== 'function' || typeof readPublishedImage !== 'function') {
       throw new Error('Both image readers are required to verify image bytes');

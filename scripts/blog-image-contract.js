@@ -32,8 +32,8 @@ function assertExactKeys(value, keys, label) {
 
 function assertVisualKeys(value, label) {
   const keys = Object.keys(value);
-  if (!keys.includes('inline') || keys.some(key => key !== 'cover' && key !== 'inline')) {
-    throw new Error(`${label} must contain inline and may optionally contain cover`);
+  if (!keys.includes('inline') || keys.some(key => !['cover', 'inline', 'review'].includes(key))) {
+    throw new Error(`${label} must contain inline and may optionally contain cover and review`);
   }
 }
 
@@ -70,18 +70,32 @@ function validateCover(post, paths) {
   registerPath(paths, cover.src);
 }
 
-function validateInlineImage(post, image, paths) {
-  const label = `Post ${post.slug} inline image`;
-  assertPlainObject(image, label);
-  assertExactKeys(image, ['src', 'alt', 'caption', 'width', 'height'], label);
-  const escapedSlug = post.slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = new RegExp(`^assets/images/blog/${escapedSlug}/([a-z0-9]+(?:-[a-z0-9]+)*)\\.(?:webp|svg)$`).exec(image.src);
+function validateImageDescription(slug, image, label) {
+  if (!SAFE_SLUG.test(slug) || typeof image.src !== 'string') throw new Error(`${label} requires a local image path`);
+  const match = new RegExp(`^assets/images/blog/${slug}/([a-z0-9]+(?:-[a-z0-9]+)*)\\.(?:webp|svg)$`).exec(image.src);
   if (!match) {
-    throw new Error(`${label} path must stay under assets/images/blog/${post.slug}/ and use a kebab-case .webp or .svg filename`);
+    throw new Error(`${label} path must stay under assets/images/blog/${slug}/ and use a kebab-case .webp or .svg filename`);
   }
   if (GENERIC_INLINE_NAMES.test(match[1])) {
-    throw new Error(`Post ${post.slug} inline image needs a descriptive filename: ${match[1]}`);
+    throw new Error(`${label} needs a descriptive filename: ${match[1]}`);
   }
+  assertText(image.alt, `${label} alt`);
+  assertText(image.caption, `${label} caption`);
+  assertMarkdownImageText(image.alt, `${label} alt`, /[\]\r\n]/);
+  assertMarkdownImageText(image.caption, `${label} caption`, /["\r\n]/);
+}
+
+function validateReviewMap(slug, review) {
+  const label = `Post ${slug} review_map`;
+  assertPlainObject(review, label);
+  assertExactKeys(review, ['src', 'alt', 'caption'], label);
+  validateImageDescription(slug, review, label);
+}
+
+function validateInlineImage(post, image, paths, label = `Post ${post.slug} inline image`) {
+  assertPlainObject(image, label);
+  assertExactKeys(image, ['src', 'alt', 'caption', 'width', 'height'], label);
+  validateImageDescription(post.slug, image, label);
   const isSvg = image.src.endsWith('.svg');
   const validHeights = isSvg ? [INLINE_HEIGHT, INLINE_TALL_SVG_HEIGHT] : [INLINE_HEIGHT, INLINE_4_3_WEBP_HEIGHT];
   if (image.width !== INLINE_WIDTH || !validHeights.includes(image.height)) {
@@ -90,10 +104,6 @@ function validateInlineImage(post, image, paths) {
       : `${INLINE_WIDTH} x ${INLINE_HEIGHT} or ${INLINE_WIDTH} x ${INLINE_4_3_WEBP_HEIGHT}`;
     throw new Error(`${label} dimensions must be ${expected}`);
   }
-  assertText(image.alt, `${label} alt`);
-  assertText(image.caption, `${label} caption`);
-  assertMarkdownImageText(image.alt, `${label} alt`, /[\]\r\n]/);
-  assertMarkdownImageText(image.caption, `${label} caption`, /["\r\n]/);
   registerPath(paths, image.src);
 }
 
@@ -144,6 +154,18 @@ function validateImageContract(metadata) {
     }
     if (post.visuals.cover !== undefined) validateCover(post, paths);
     for (const image of post.visuals.inline) validateInlineImage(post, image, paths);
+    const review = post.visuals.review;
+    if (review !== undefined) {
+      validateInlineImage(post, review, new Set(), `Post ${post.slug} review image`);
+      const reused = post.visuals.inline.find(image => image.src === review.src);
+      if (reused) {
+        if (Object.keys(reused).some(key => reused[key] !== review[key])) {
+          throw new Error(`Reused review image must match inline metadata: ${review.src}`);
+        }
+      } else {
+        registerPath(paths, review.src);
+      }
+    }
   }
   return true;
 }
@@ -153,6 +175,7 @@ function collectPostImagePaths(posts) {
   for (const post of posts || []) {
     if (!post || !post.visuals) continue;
     if (post.visuals.cover && post.visuals.cover.src) paths.add(post.visuals.cover.src);
+    if (post.visuals.review) paths.add(post.visuals.review.src);
     for (const image of post.visuals.inline || []) {
       if (image && image.src) paths.add(image.src);
     }
@@ -181,6 +204,7 @@ module.exports = {
   INLINE_4_3_WEBP_HEIGHT,
   MAX_INLINE_IMAGES,
   validateImageContract,
+  validateReviewMap,
   collectPostImagePaths,
   resolvePostCover,
 };

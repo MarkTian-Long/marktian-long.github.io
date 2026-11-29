@@ -198,7 +198,80 @@
     var link = document.createElement('a');
     link.id = 'shareCardLink'; link.className = 'share-card-link'; link.href = shareCardHref(post);
     link.textContent = '生成分享图'; link.setAttribute('aria-label', '为《' + post.title + '》生成分享图');
+    link.classList.toggle('share-card-after-review', Boolean(topBar.querySelector('.review-map-link')));
     topBar.appendChild(link);
+  }
+  function initializeReviewMap() {
+    var link = document.querySelector('.top-bar .review-map-link');
+    if (!link || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+    var style = document.createElement('style');
+    style.textContent = [
+      '.top-bar .review-map-link{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:.32rem .62rem;border:1px solid var(--border);border-radius:999px;background:var(--bg-subtle);color:var(--text-2);font-size:.75rem;text-decoration:none;white-space:nowrap}',
+      '.top-bar .share-card-after-review{margin-left:0;white-space:nowrap}',
+      '.review-map-link:hover,.review-map-dialog a:hover,.review-map-dialog button:hover{color:var(--clay)}',
+      '.review-map-link:focus-visible,.review-map-dialog :focus-visible{outline:2px solid var(--clay);outline-offset:2px}',
+      'html:has(.review-map-dialog[open]),body:has(.review-map-dialog[open]){overflow:hidden}',
+      '.review-map-dialog{box-sizing:border-box;width:min(1080px,94vw);max-width:100%;max-height:94dvh;margin:auto;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text-1);overflow:hidden}',
+      '.review-map-dialog[open]{display:flex;flex-direction:column;gap:.65rem}',
+      '.review-map-dialog::backdrop{background:var(--text-1);opacity:.45}',
+      '[data-theme="dark"] .review-map-dialog::backdrop{background:var(--bg);opacity:.8}',
+      '.review-map-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}',
+      '.review-map-controls strong{margin-right:auto;font-size:1rem}',
+      '.review-map-controls a,.review-map-controls button{padding:.35rem .5rem;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:8px;background:var(--bg-subtle);color:var(--text-2);font:inherit;font-size:.8rem;text-decoration:none;cursor:pointer;box-sizing:border-box}',
+      '.review-map-controls button:disabled{opacity:.55;cursor:default}',
+      '.review-map-frame{min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px}',
+      '.review-map-frame img{display:block;width:auto;height:auto;max-width:100%;max-height:72dvh;margin:auto}',
+      '.review-map-frame img[hidden],.review-map-copy:empty{display:none}',
+      '.review-map-frame.is-zoomed img{width:max(100%,1280px);max-width:none;max-height:none;margin:0}',
+      '.review-map-copy{margin:0;color:var(--text-2);font-size:.85rem;line-height:1.45}',
+      '@media(max-width:600px){.review-map-dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:.75rem}.review-map-frame{flex:1;display:flex;flex-direction:column}.review-map-frame.is-zoomed{display:block}}'
+    ].join('');
+    document.head.appendChild(style);
+    var dialog = document.createElement('dialog');
+    dialog.className = 'review-map-dialog';
+    dialog.setAttribute('aria-labelledby', 'review-map-heading');
+    dialog.innerHTML = '<div class="review-map-controls"><strong id="review-map-heading">认知回顾</strong><button type="button" data-zoom aria-pressed="false" disabled>放大</button><a data-original target="_blank" rel="noopener">查看原图</a><button type="button" data-close autofocus>关闭</button></div><div class="review-map-frame" tabindex="0" aria-label="回顾图，可在放大后滚动查看"><img hidden></div><p class="review-map-copy" data-caption></p><p class="review-map-copy" role="status"></p>';
+    document.body.appendChild(dialog);
+    var frame = dialog.querySelector('.review-map-frame');
+    var img = frame.querySelector('img');
+    var zoom = dialog.querySelector('[data-zoom]');
+    var status = dialog.querySelector('[role="status"]');
+    img.alt = link.dataset.reviewAlt;
+    dialog.querySelector('[data-caption]').textContent = link.dataset.reviewCaption;
+    dialog.querySelector('[data-original]').href = link.href;
+    link.setAttribute('aria-haspopup', 'dialog');
+    function setZoom(enabled) {
+      frame.classList.toggle('is-zoomed', enabled);
+      zoom.textContent = enabled ? '适屏' : '放大';
+      zoom.setAttribute('aria-pressed', String(enabled));
+      if (!enabled) frame.scrollTo(0, 0);
+    }
+    img.addEventListener('load', function () {
+      img.hidden = false;
+      zoom.disabled = false;
+      status.textContent = '';
+    });
+    img.addEventListener('error', function () {
+      img.hidden = true;
+      zoom.disabled = true;
+      img.removeAttribute('src');
+      status.textContent = '回顾图加载失败，可尝试打开原图。';
+    });
+    link.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      if (!img.hasAttribute('src')) {
+        status.textContent = '正在加载回顾图…';
+        img.src = link.href;
+      }
+    });
+    zoom.addEventListener('click', function () { setZoom(!frame.classList.contains('is-zoomed')); });
+    dialog.querySelector('[data-close]').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('close', function () {
+      setZoom(false);
+      link.focus({ preventScroll: true });
+    });
   }
   function renderContinueReading(candidates) {
     var section = document.getElementById('continueReading'); var list = document.getElementById('continueReadingList');
@@ -318,6 +391,6 @@
       renderTags(current); renderShareCardLink(current); renderContinueReading(selectContinueReading(posts, slug, bodyLinkedSlugs(posts))); renderPostNav(posts, slug);
     }).catch(showMetadataFallback);
   }
-  function boot() { loadArticleLinkStyles(); applyTheme(); installStyles(); installReferencePresentationStyles(); document.addEventListener('DOMContentLoaded', function () { window.setTimeout(function () { applyTheme(); applyReferencePresentation(); renderReadingMeta(); initializeNavigation(); }, 0); }); }
+  function boot() { loadArticleLinkStyles(); applyTheme(); installStyles(); installReferencePresentationStyles(); document.addEventListener('DOMContentLoaded', function () { window.setTimeout(function () { applyTheme(); applyReferencePresentation(); renderReadingMeta(); initializeReviewMap(); initializeNavigation(); }, 0); }); }
   return { articleHref: articleHref, RELATION_LABELS: RELATION_LABELS, explicitCandidates: explicitCandidates, selectContinueReading: selectContinueReading, relationLabel: relationLabel, adjacentPosts: adjacentPosts, shareCardHref: shareCardHref, readingUnitsFromText: readingUnitsFromText, formatReadingMeta: formatReadingMeta, readingTextFromNodes: readingTextFromNodes, renderReadingMeta: renderReadingMeta, isReferenceHeading: isReferenceHeading, referencePresentationRoles: referencePresentationRoles, referenceDisclosureCopy: referenceDisclosureCopy, shouldExpandReferenceForHash: shouldExpandReferenceForHash, boot: boot };
 });

@@ -5,6 +5,8 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const sharp = require('sharp');
 const { PUBLIC_FILES, resolvePublicPath } = require('./public-dist-manifest');
+const { readReviewMap } = require('../tools/blog/markdown-source');
+const { renderReviewLink } = require('../tools/blog/generate-post');
 
 const {
   validateImageContract,
@@ -96,6 +98,7 @@ function validateRenderedPostImages(rootDir, metadata) {
     }
     const html = fs.readFileSync(postPath, 'utf8').replace(/\r\n?/g, '\n');
     validateSourcedPhotos(html, post);
+    validateRenderedReview(html, post.slug, post.visuals?.review);
     const coverMarker = '<figure class="post-cover">';
     const coverCount = occurrenceCount(html, coverMarker);
     if (!post.visuals) {
@@ -140,6 +143,14 @@ function validateRenderedPostImages(rootDir, metadata) {
   }
 }
 
+function validateRenderedReview(html, slug, review) {
+  const count = occurrenceCount(html, 'class="review-map-link"');
+  const topBar = /<div class="top-bar">([^]*?)<\/div>/.exec(html)?.[1];
+  if (review ? count !== 1 || !topBar?.includes(renderReviewLink(slug, review)) : count !== 0) {
+    throw new Error(`Post ${slug} rendered review map must match its registration in the top bar`);
+  }
+}
+
 function listAssetFiles(rootDir) {
   const assetRoot = path.join(rootDir, 'assets', 'images', 'blog');
   if (!fs.existsSync(assetRoot)) return [];
@@ -178,6 +189,8 @@ function collectDraftSourceImagePaths(rootDir) {
     }
     const sourcePath = 'drafts/blog/' + entry.name;
     const markdown = fs.readFileSync(path.join(draftsDir, entry.name), 'utf8').replace(/\r\n?/g, '\n');
+    const review = readReviewMap(markdown, sourcePath);
+    if (review) images.add(review.src);
     const imagePattern = /^!\[([^\]\r\n]+)\]\(([^)\s()]+)\s+"([^"\r\n]+)"\)$/gm;
 
     for (const match of markdown.matchAll(imagePattern)) {
@@ -224,6 +237,8 @@ function collectDraftPreviewImagePaths(rootDir, previewPaths = PUBLIC_FILES.filt
       throw new Error('Draft preview must be noindex: ' + previewPath);
     }
     const markdown = fs.readFileSync(draftPath, 'utf8').replace(/\r\n?/g, '\n');
+    const review = readReviewMap(markdown, 'drafts/blog/' + slug + '.md');
+    validateRenderedReview(html, slug, review);
     const imagePattern = /^!\[([^\]\r\n]+)\]\(\.\.\/\.\.\/(assets\/images\/blog\/([a-z0-9-]+)\/[a-z0-9-]+\.(?:svg|webp)) "([^"\r\n]+)"\)$/gm;
     const matches = [...markdown.matchAll(imagePattern)];
     if (occurrenceCount(html, '<figure class="post-figure">') !== matches.length) {
@@ -232,6 +247,9 @@ function collectDraftPreviewImagePaths(rootDir, previewPaths = PUBLIC_FILES.filt
     const currentImages = new Set();
     for (const match of matches) {
       const [, alt, imagePath, imageSlug, caption] = match;
+      if (review?.src === imagePath && (review.alt !== alt || review.caption !== caption)) {
+        throw new Error('Reused review image must match inline metadata: ' + imagePath);
+      }
       if (imageSlug !== slug || !alt.trim() || !caption.trim() || alt.length > 160 || caption.length > 160) {
         throw new Error('Invalid or cross-article draft preview image: ' + imagePath);
       }
@@ -248,6 +266,7 @@ function collectDraftPreviewImagePaths(rootDir, previewPaths = PUBLIC_FILES.filt
       currentImages.add(imagePath);
       images.add(imagePath);
     }
+    if (review) images.add(review.src);
     for (const ref of html.matchAll(/src="\.\.\/\.\.\/\.\.\/(assets\/images\/blog\/[^"]+)"/g)) {
       if (!currentImages.has(ref[1])) throw new Error('Unregistered preview image: ' + ref[1]);
     }
@@ -347,6 +366,9 @@ async function validateBlogImages({ rootDir = path.resolve(__dirname, '..'), pre
   const actual = listAssetFiles(rootDir);
   const declaredSet = new Set(declared);
   const actualSet = new Set(actual);
+  const reviewsByPath = new Map(metadata.posts
+    .filter(post => post.visuals?.review)
+    .map(post => [post.visuals.review.src, post.visuals.review]));
   for (const imagePath of declared) {
     if (!actualSet.has(imagePath)) throw new Error(`Missing declared blog image: ${imagePath}`);
   }
@@ -357,7 +379,11 @@ async function validateBlogImages({ rootDir = path.resolve(__dirname, '..'), pre
   let checked = 0;
   for (const imagePath of declared) {
     if (publicImages.has(imagePath)) {
-      await validateBlogImageAsset({ rootDir, imagePath });
+      const asset = await validateBlogImageAsset({ rootDir, imagePath });
+      const review = reviewsByPath.get(imagePath);
+      if (review && (asset.width !== review.width || asset.height !== review.height)) {
+        throw new Error('Review image dimensions must match the file: ' + imagePath);
+      }
     } else {
       await validateDraftBlogImageAsset({ rootDir, imagePath });
     }

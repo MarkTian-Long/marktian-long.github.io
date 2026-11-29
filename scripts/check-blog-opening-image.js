@@ -126,6 +126,14 @@ async function inspectDraftImages({
     visuals.inline.push(visual);
     images.push({ ...visual, bytes: asset.bytes, sha256: asset.sha256 });
   }
+  const review = parsedSource.frontmatter.review_map;
+  if (review) {
+    safeRepositoryPath(rootDir, review.src);
+    const reused = images.find(image => image.src === review.src);
+    const asset = reused || await validateBlogImageAsset({ rootDir, imagePath: review.src });
+    visuals.review = { ...review, width: asset.width, height: asset.height };
+    if (!reused) images.push({ ...visuals.review, bytes: asset.bytes, sha256: asset.sha256 });
+  }
   const imageMetadata = {
     image_contract: { version: 1, legacy_without_visuals: [] }, posts: [{ slug, visuals }],
   };

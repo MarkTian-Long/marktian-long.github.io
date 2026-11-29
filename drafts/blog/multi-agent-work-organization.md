@@ -5,6 +5,7 @@ topics: ["Agent", "人机协作"]
 concepts: ["企业角色与任务映射", "角色化协作入口", "执行能力复用", "共同业务状态", "跨角色任务交接", "专业反馈边界"]
 share_quote: "企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。"
 relations: [{"slug":"ontology-business-semantic-layer","type":"builds_on"},{"slug":"agent-boundary","type":"builds_on"},{"slug":"ai-work-system-competition","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/multi-agent-work-organization/knowledge-review.webp","alt":"从企业目标与角色责任定义委托任务，区分共享能力和跨岗位协作，并分别验证工作组织及 Agent 执行分工。","caption":"企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。本文提出设计判据，尚无同口径经营效果对照。"}
 ---
 
 # 企业 Agent 产品，应该围绕谁来组织工作？
@@ -13,7 +14,7 @@ relations: [{"slug":"ontology-business-semantic-layer","type":"builds_on"},{"slu
 
 ---
 
-![三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料](../../assets/images/blog/multi-agent-work-organization/opening-work-organization.webp "概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。")
+![三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料](../../assets/images/blog/multi-agent-work-organization/opening-work-organization.webp "AI 生成概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。")
 
 2026 年 11 月 17 日，Replit 发布了 [Missions](https://replit.com/blog/introducing-replit-missions)。官方介绍以获得首批十位付费企业客户为例：用户先约定什么算付费客户、预算和外部行动的审批条件，系统再组织 Agent 调研目标账户、制作演示、准备外联材料。这是产品机制的示例，不是已经取得十位付费客户的经营实绩。
 

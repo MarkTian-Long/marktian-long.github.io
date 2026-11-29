@@ -121,6 +121,32 @@ test('new previews require an opening figure before prose, including when a late
   }
 });
 
+test('review assets are registered independently and reuse is checked against the figure', (t) => {
+  const root = fixture(t);
+  const reviewPath = `assets/images/blog/${slug}/knowledge-review.svg`;
+  const review = { src: reviewPath, alt: '回顾中的判断关系', caption: '已有证据边界。' };
+  const withReview = review => source().replace('relations: []', 'relations: []\nreview_map: ' + JSON.stringify(review));
+  put(root, sourcePath, withReview(review));
+  const args = ['--source', sourcePath];
+  assert.notEqual(cli(root, args).status, 0, 'missing review image');
+  put(root, reviewPath, svg);
+  const result = cli(root, [...args, '--write', '--out', 'build/candidate-site/review']);
+  assert.equal(result.status, 0, result.stderr);
+  const report = JSON.parse(result.stdout);
+  assert.deepEqual(report.metadata.visuals.review, { ...review, width: 1280, height: 720 });
+  const html = fs.readFileSync(path.join(root, 'build/candidate-site/review', report.previewPath), 'utf8');
+  const $ = cheerio.load(html);
+  assert.equal($('.top-bar .review-map-link').attr('href'), '../../../' + reviewPath);
+  assert.equal($('img[src$="knowledge-review.svg"], meta[content$="knowledge-review.svg"]').length, 0);
+  assert.equal($('.post-body figure').length, 1);
+  put(root, sourcePath, withReview({ ...review, src: imagePath }));
+  assert.match(cli(root, args).stderr, /Reused review image must match/);
+  put(root, sourcePath, withReview({ src: imagePath, alt: '开篇对象与问题关系', caption: '开篇对象帮助读者理解本文的问题。' }));
+  assert.equal(JSON.parse(cli(root, args).stdout).images.length, 1);
+  put(root, sourcePath, withReview({ ...review, src: 'https://example.com/map.svg' }));
+  assert.match(cli(root, args).stderr, /path must stay under/);
+});
+
 test('preview writes require an explicit bounded output and reject existing content without deleting it', (t) => {
   const root = fixture(t);
   for (const args of [

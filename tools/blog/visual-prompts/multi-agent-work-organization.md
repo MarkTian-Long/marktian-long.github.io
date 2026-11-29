@@ -10,8 +10,8 @@
 - Branch: `main`
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
-- Stable review URL (Pages deploy success; independent live access pending): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: Paused in previous session — 首图合格候选待交接，第二图两次范围错误淘汰，第三图未调用；已追加 Image 04 认知回顾图，待作者新开干净会话顺序接续。现有正文仍为三张原审阅 WebP；页头回顾入口及登记契约尚待实现。
+- Stable review URL: `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
+- Packet status: 四张成品已通过本地候选及浏览器验收，已登记用于同址预览。线上以实际 Pages 验证为准。
 - Session mode: 原长会话因连续两次范围/媒介错误停止；作者已明确选择下一次新会话接续四个图片任务。本 Packet 保留失败证据与首图已选候选，不自动重做已合格图；新会话只激活当前一图，不加载全文到生图上下文，Image 04 最后处理。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
 
@@ -19,14 +19,14 @@
 
 | Order | Image block ID | Current source asset | Intended final asset | Status |
 |---|---|---|---|---|
-| 1 | Image 01 | tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Generated; upload pending |
-| 2 | Image 02 | tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Rejected twice; paused |
-| 3 | Image 03 | tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Paused; no model call |
-| 4 | Image 04 (review) | 本块冻结逻辑；暂无图源 | assets/images/blog/multi-agent-work-organization/knowledge-review.webp | Ready for new visual session; zero calls |
+| 1 | Image 01 | tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Selected · new WebP |
+| 2 | Image 02 | tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Selected · model + exact typography |
+| 3 | Image 03 | tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Selected · model + exact typography |
+| 4 | Image 04 (review) | tools/blog/visual-prompts/multi-agent-work-organization/knowledge-review.svg | assets/images/blog/multi-agent-work-organization/knowledge-review.webp | Selected · editable SVG to WebP |
 
 ## Image 01 — opening-work-organization
 
-- Status: Generated — candidate accepted for content/visual quality; asset upload pending
+- Status: Selected — 现会话补生，见执行记录
 - Current source: `tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg`（可编辑源，不是模型生成图）。
 - Target: `assets/images/blog/multi-agent-work-organization/opening-work-organization.webp`
 - Insertion: 摘要后分隔线、导语前。
@@ -50,7 +50,7 @@ Create one standalone 16:9 editorial illustration for an article about AI-suppor
 
 ## Image 02 — role-capability-map
 
-- Status: Rejected — two scope/medium failures; stop this session
+- Status: Selected — 本轮成品见执行记录；保留上轮失败证据
 - Current source: `tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg`（精确逻辑源）。
 - Target: `assets/images/blog/multi-agent-work-organization/role-capability-map.webp` 或经确定性中文/关系叠加后准确收口的 SVG。
 - Insertion: 第二章说明两个角色可复用能力后。
@@ -75,7 +75,7 @@ Create one independent editorial relationship illustration based on the supplied
 
 ## Image 03 — opportunity-handoff
 
-- Status: Paused — no call after two consecutive scope errors
+- Status: Selected — 本轮成品见执行记录
 - Current source: `tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg`（精确逻辑源）。
 - Target: `assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp` 或经精确关系叠加的 SVG。
 - Insertion: 第三章假设试点商机交接描述之后。
@@ -100,8 +100,8 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 ## Image 04 — knowledge-review (review)
 
 - Usage: review (独立页头「认知回顾」入口，非正文图、OG 或分享图)
-- Status: Ready for new visual session — 当前未生成，页面能力待实现
-- Current source: 本块冻结逻辑；当前无回顾图片资产，不虚构已有 SVG
+- Status: Selected — 可编辑 SVG 规范化 WebP，候选预览已验证
+- Current source: `tools/blog/visual-prompts/multi-agent-work-organization/knowledge-review.svg`
 - Target: `assets/images/blog/multi-agent-work-organization/knowledge-review.webp`；若采用精确 SVG 则按同源单资产原则确认实际扩展名；不写平行副本
 - Source baseline: `drafts/blog/multi-agent-work-organization.md` blob `9d3ac34199d1bdde8e54713f9256521f289431fd`（本轮核对当前成稿第四章及上轮正文逻辑验收；新会话先核对 SHA，若仅格式变化不重做图意）
 - Insertion / entry: 文章页头右侧，在「生成分享图」左侧；独立弹层/移动全屏，不插入正文第四张 figure。具体登记和组件按 Writing Guide 的试点目标契约实现后使用。
@@ -143,6 +143,38 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 **文字逻辑回归（2026-11-29）：** 本次仅修订文字和论证，三图任务、WebP、alt/caption 不变，模型重绘仍暂停。候选 [46257906513](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46257906513) 四视口通过，HTML blob bd6907a36457db70df35421f201ba4886381f97c；main a87dca0 回读通过。标准部署 46258271769 两次失败（初次未找到 Pages 产物，重试同名产物重复），新版线上未核验。
 
 **新会话交接（2026-11-29）：** 作者确认回顾图作为顶部独立功能，本轮 SOP v76、图表 v15、Visual Guide 2.8、生图工作流 2.4 和相关验收/交付规范更新；首个试点选本篇。Image 01/02/03 的原局部 Brief 和 Final Prompt、精确源与失败记录均保留；首图候选先核实能否取得原始/规范化字节，能取得则优先复用，不能则如实记录并在作者新会话授权范围内单图生成；不得把本轮零模型调用记为换图。Image 04 最后单独激活；本轮不修改正文和现有图片，不写未支持的 review_map 字段。新会话在选定资产后按 Writing Guide 实现可选回顾登记、共享查看器及测试，沿用本篇已有 noindex 预览授权，在实际构建与部署验收后交付同一 URL；旧 Pages 部署异常状态也需复核，不误报正式发布。
+
+
+## 顺序制作与候选验收（2026-11-29，上海时间）
+
+初始调用逐次仅传本图 Final Prompt；修订仅传该图的上一候选和下列局部 Prompt。首图原候选字节未随会话交接，本轮补生一次。三张 AI 辅助图是本文自制的概念或设计示意，无第三方素材。六项评分按主体、层级、构图、表现、一致性、阅读尺度排序。四张均通过本地单图和页面候选检查。
+
+| 图 | 制作、语义检查与失败归因 | WebP 规格 | 六项评分 |
+|---|---|---|---|
+| 01 | 1 次。三人各自处理资料，围绕同一业务记录。无可读文字和标识。 | 1280×720／138194 B | 3/3/3/3/3/3 |
+| 02 | 2 次。首轮 C：用占位标签。修订保留各自授权的两条路径，用确定性排版补「复用能力」。对照原逻辑 SVG 核验。 | 1280×720／85252 B | 3/3/3/3/3/2 |
+| 03 | 2 次。首轮 C：缺待授权、资源状态和留痕。修订后精确加三项状态、资源安排边界和补充后复核。4:3 保全画面；手机辨认主路径和分支，状态细节与正文互补。 | 1280×960／124200 B | 3/2/2/3/3/2 |
+| 04 | 2 次。首轮 C：缺两组验证观察项；修订 C：重复两条边界。采用可编辑 SVG 重排，逐字核对关系和观察项。手机适屏辨认主线，放大查看判据。图注包含原 share_quote 与经营效果证据边界。 | 1280×960／73548 B | 3/3/2/2/3/2 |
+
+**Image 02 定向修订**
+
+~~~text
+Keep this single 16:9 paper-relief diagram and its two separate arrows leading to the same set of three capabilities. Replace all placeholder text with these exact labels only: top left “一线销售” and “推进具体商机”, top right “销售经理” and “比较商机与投入”; above the two separate paths place “按各自任务范围和授权调用”; below use “复用能力”, then “客户查询”, “产品检索”, “资格校验”, and the boundary “不合并个人任务与权限”. No additional text, nodes or arrows.
+~~~
+
+**Image 03 定向修订**
+
+~~~text
+Retain this single paper-relief opportunity handoff diagram, with three equal contributors connected separately to one shared record and two branches from the approval state. Replace the labels with exactly these groups: “销售 / 提出试点方案 / 待授权”, “经理 / 安排售前资源 / 资源已安排”, “专业审批 / 核验试点资格 / 作出授权决定”, “共同商机记录 / 方案版本 · 资源状态 · 审批状态”, “未获批/需补充 / 不作承诺、补充或停止”, “已获有效授权 / 按权限推进并留痕”. Preserve the meaning that resource allocation is not trial approval and that the shared record is read and updated by each role. Use large clean Chinese lettering and no other labels or new objects.
+~~~
+
+**Image 04 定向修订**
+
+~~~text
+Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagram, with the same nodes, arrow endpoints, branch conditions and evidence note. Keep every current Chinese label verbatim. Add “人工协调 · 权限错误 · 交付质量” directly under “固定后台，验证人的工作组织”, and “成本 · 冲突 · 反馈 · 有效成果” directly under “再独立对比执行分工”. Place “共享能力 ≠ 共享权限” beside 后台执行 and “任务完成 ≠ 业务达标” beside 正式成果验收 without connecting either note with an arrow. Rebalance spacing to keep the text legible. Do not insert any other label, connection or numeric information.
+~~~
+
+候选页在 1280×920 和 390×844、浅色和深色下检查实际截图与交互；回顾图首次不加载，打开、放大、平移、适屏、Esc、显式关闭、焦点与滚动恢复、失败回退、无脚本原图链接及无图文章均已检查。
 
 ## Handoff
 

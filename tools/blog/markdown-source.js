@@ -1,6 +1,7 @@
 'use strict';
 
 const { validateSemanticMetadata } = require('./blog-taxonomy.js');
+const { validateReviewMap } = require('../../scripts/blog-image-contract.js');
 
 const REQUIRED_FRONTMATTER_FIELDS = new Set(['category', 'tags', 'topics', 'concepts', 'share_quote', 'relations']);
 
@@ -18,7 +19,7 @@ function parseFrontmatter(lines, sourcePath) {
     const match = /^([a-z_]+):\s*(.*)$/.exec(line);
     if (!match) throw new Error(`Markdown frontmatter must use one field per line: ${sourcePath}`);
     const [, field, rawValue] = match;
-    if (!REQUIRED_FRONTMATTER_FIELDS.has(field)) throw new Error(`Markdown frontmatter contains an unknown field: ${field} (${sourcePath})`);
+    if (!REQUIRED_FRONTMATTER_FIELDS.has(field) && field !== 'review_map') throw new Error(`Markdown frontmatter contains an unknown field: ${field} (${sourcePath})`);
     if (Object.hasOwn(frontmatter, field)) throw new Error(`Markdown frontmatter field is duplicated: ${field} (${sourcePath})`);
     if (field === 'category') {
       if (!rawValue || rawValue !== rawValue.trim() || rawValue.startsWith('"')) throw new Error(`Markdown frontmatter category must be an unquoted value: ${sourcePath}`);
@@ -34,7 +35,18 @@ function parseFrontmatter(lines, sourcePath) {
   for (const field of REQUIRED_FRONTMATTER_FIELDS) {
     if (!Object.hasOwn(frontmatter, field)) throw new Error(`Markdown frontmatter is missing required field: ${field} (${sourcePath})`);
   }
+  if (Object.hasOwn(frontmatter, 'review_map')) {
+    const slug = sourcePath.split(/[\\/]/).pop().replace(/\.md$/, '');
+    validateReviewMap(slug, frontmatter.review_map);
+  }
   return { frontmatter, contentStartIndex: closingIndex + 1 };
+}
+
+function readReviewMap(markdown, sourcePath) {
+  const lines = normalizedLines(markdown);
+  const end = lines.indexOf('---', 1);
+  if (lines[0] !== '---' || !lines.slice(1, end < 0 ? undefined : end).some(line => line.startsWith('review_map:'))) return undefined;
+  return parseFrontmatter(lines, sourcePath).frontmatter.review_map;
 }
 
 function parseSourceMarkdown(markdown, sourcePath = '<inline Markdown>') {
@@ -119,6 +131,7 @@ function extractSourceSummary(markdown, sourcePath) {
 
 module.exports = {
   parseSourceMarkdown,
+  readReviewMap,
   extractSummaryBlockquote,
   extractSourceSummary
 };

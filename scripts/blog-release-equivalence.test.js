@@ -29,6 +29,20 @@ test('rejects rewritten conclusion', () => assert.throws(() => verifyPromotion(a
 test('rejects changed emphasis', () => assert.throws(() => verifyPromotion(approved, published.replaceAll('**', ''), options), /Approved content changed/));
 test('rejects changed captions', () => assert.throws(() => verifyPromotion(approved, published.replace('说明', '新图注'), options), /Approved content changed/));
 test('rejects substituted image bytes', () => assert.throws(() => verifyPromotion(approved, published, { ...options, readPublishedImage: () => Buffer.from('<svg>changed</svg>') }), /Image bytes changed/));
+test('verifies the original bytes of an independent review map', () => {
+  const src = 'assets/images/blog/example-post/knowledge-review.svg';
+  const review = { src, alt: '关系', caption: '说明' };
+  const frontmatter = [
+    '---', 'category: 商业', 'tags: []', 'topics: []', 'concepts: []',
+    'share_quote: "核心判断。"', 'relations: []', 'review_map: ' + JSON.stringify(review), '---', '',
+  ].join('\n');
+  const source = frontmatter + approvedCanonical;
+  assert.equal(verifyPromotion(source, source, options).images, 2);
+  assert.throws(() => verifyPromotion(source, source, {
+    ...options,
+    readPublishedImage: (_, path) => Buffer.from(path === src ? '<svg>changed</svg>' : '<svg/>'),
+  }), /Image bytes changed: .*knowledge-review/);
+});
 test('rejects unsafe article names', () => assert.throws(() => verifyPromotion(approved, published, { ...options, slug: '../example-post' }), /Invalid slug/));
 test('rejects unexpected image source paths', () => assert.throws(() => verifyPromotion(approved.replace('assets/example-post/', 'elsewhere/'), published, options), /Unexpected approved image path/));
 test('supports text-only articles', () => assert.equal(verifyPromotion('# Title\n', '# Title\n', options).images, 0));

@@ -4,6 +4,7 @@ const config = require('../../scripts/site-config.js');
 const { articleUrl, ensureArticleSeo } = require('../../scripts/search-foundation.js');
 const { parseSourceMarkdown } = require('./markdown-source.js');
 const { parsePublishHandoff } = require('./publish-handoff.js');
+const { validateReviewMap } = require('../../scripts/blog-image-contract.js');
 
 function parseGeneratorArgs(generatorArgs) {
   if (generatorArgs.includes('--write') && generatorArgs.includes('--candidate')) throw new Error('Choose exactly one generator mode');
@@ -232,6 +233,11 @@ function renderToc(sections) {
   }).join('');
 }
 
+function renderReviewLink(slug, { src, alt, caption }) {
+  validateReviewMap(slug, { src, alt, caption });
+  return `<a class="review-map-link" href="../../../${src}" data-review-alt="${escapeHtml(alt)}" data-review-caption="${escapeHtml(caption)}">认知回顾</a>`;
+}
+
 function buildPage(template, markdown, metadata, sourceRepoPath, { preview = false } = {}) {
   const rendered = renderMarkdown(markdown, metadata, sourceRepoPath);
   let page = template;
@@ -263,6 +269,11 @@ function buildPage(template, markdown, metadata, sourceRepoPath, { preview = fal
   const badges = preview ? [...metadata.tags, ...(metadata.topics || [])].map(tag => '<span class="tag">' + escapeHtml(tag) + '</span>').join('') : '';
   page = page.replace(/<span class="post-date">[^<]*<\/span>[\s\S]*?<h1 class="post-title">[\s\S]*?<\/h1>[\s\S]*?<p class="post-summary">[\s\S]*?<\/p>/, () => '<span class="post-date">' + (preview ? '未发布预览' : metadata.date) + '</span><span id="post-tags">' + badges + '</span></div><h1 class="post-title">' + inline(metadata.title) + '</h1><p class="post-summary">' + inline(metadata.summary) + '</p>');
   page = injectPostCover(page, metadata);
+  if (metadata.visuals?.review) {
+    const topBar = /(<div class="top-bar">[^]*?)(<\/div>)/;
+    if (!topBar.test(page)) throw new Error('Missing article top bar for review map');
+    page = page.replace(topBar, (_, start, end) => start + renderReviewLink(metadata.slug, metadata.visuals.review) + end);
+  }
   page = page.replace(/<div class="post-body">[\s\S]*?<\/div>\s*<section class="continue-reading"/, () => '<div class="post-body">' + rendered.bodyHtml + '</div>\n        <section class="continue-reading"');
   return page;
 }
@@ -307,6 +318,11 @@ function generatePost({ mode, sourcePath, outputPath }) {
         throw new Error(`Metadata ${field} does not match final Markdown frontmatter: ${slug}`);
       }
     }
+    const review = parsedSource.frontmatter.review_map;
+    const registered = metadata.visuals?.review;
+    if (Boolean(review) !== Boolean(registered) || (review && Object.keys(review).some(key => review[key] !== registered[key]))) {
+      throw new Error(`Metadata review image does not match final Markdown frontmatter: ${slug}`);
+    }
   }
 
   const template = fs.readFileSync('tools/blog/article-template.html', 'utf8');
@@ -330,6 +346,7 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) main();
 
 module.exports = {
+  renderReviewLink,
   buildPage,
   escapeHtml,
   generatePost,
