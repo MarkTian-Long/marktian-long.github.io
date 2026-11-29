@@ -82,18 +82,18 @@ Keep these visual invariants: [2–4 items].
 ## 8a. Knowledge review map / 认知回顾图（仅已规划的 review 任务）
 
 ~~~text
-Create one standalone knowledge-review map for a returning reader, based only on the supplied approved conclusion and locked relationships: [one core question and conclusion], [essential nodes / relations / decision criteria], [necessary scope and evidence limit].
-Show one coherent reasoning or decision structure with short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
+Create one standalone knowledge-review map for a returning reader, using the supplied complete article as source, while preserving the approved conclusion and locked relationships: [one core question and conclusion], [essential nodes / relations / decision criteria], [necessary scope and evidence limit].
+Build one recognizable scene or contrast from the article that leads into a coherent reasoning or decision structure, using short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
 ~~~
 
-正文验收后确定内容，先检查是否已有图可复用；精确图优先保证节点、条件和关系。单图独立 Prompt 不等于把全文或完整大纲交给模型。
+正文验收后确定内容，先检查是否已有图可复用；精确图优先保证节点、条件和关系。首轮在本图指令之后附同篇已验收全文。全文供取证与选场景，成品仍只围绕一个复习任务。
 
 ## 9. Prompt review before generation
 
 - Is this one independent image asset for one section-level reading task or the planned knowledge-review task?
 - Does the Prompt Packet exist, and is the selected image block marked Ready?
-- Is the actual handoff only this image's Final Prompt plus the necessary style anchor?
-- Is the prompt free of full-article text, complete outline, other image briefs and webpage preview? For a review map, are the cross-section relationships limited to the approved compact map, rather than a multi-section summary poster?
+- Does the actual handoff contain this image's Final Prompt and only the necessary image references? For a review first pass, does it attach the pinned article's complete text?
+- Are complete outlines, unrelated materials, other image briefs and webpage previews excluded? Is complete article text limited to the standalone review first pass, with one approved visual proposition?
 - Are subject, action, relationship, composition and 2–4 high-signal constraints explicit?
 - Are exact labels, numbers and branches frozen in the logic source and checked after generation?
 - Is this the first candidate, or is a single, narrow correction justified?
