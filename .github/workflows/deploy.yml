@@ -98,6 +98,12 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: Upload verified Pages artifact
+        if: needs.classify.outputs.public_changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
   deploy:
     needs: [classify, verify]
     if: needs.classify.outputs.public_changed == 'true' && needs.verify.result == 'success'
@@ -114,17 +120,6 @@ jobs:
     steps:
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Download verified public artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: public-dist
-          path: dist/
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/
 
       - name: Deploy to GitHub Pages
         id: deployment

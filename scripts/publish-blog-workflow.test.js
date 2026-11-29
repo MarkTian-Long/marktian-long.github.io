@@ -64,6 +64,17 @@ test('release verification fetches the pre-push commit for historical body compa
   assert.match(verifyJob, /uses: actions\/checkout@v4\s+with:\s+fetch-depth: 0/);
 });
 
+test('Pages deploy retries reuse the artifact uploaded after verification', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/deploy.yml'), 'utf8');
+  const deployStart = workflow.indexOf('\n  deploy:');
+  const verifyJob = workflow.slice(workflow.indexOf('\n  verify:'), deployStart);
+  const deployJob = workflow.slice(deployStart);
+  assert.match(verifyJob, /Smoke public artifact[\s\S]*uses: actions\/upload-pages-artifact@v3/);
+  assert.match(deployJob, /needs: \[classify, verify\]/);
+  assert.match(deployJob, /uses: actions\/deploy-pages@v4/);
+  assert.doesNotMatch(deployJob, /actions\/upload-pages-artifact/);
+});
+
 test('legacy migration no longer offers template or writing-guide overwrite commands', () => {
   const script = path.join(__dirname, 'migrate-blog-continue-reading.js');
   for (const flag of ['--create-template', '--update-writing-guide']) {
