@@ -161,3 +161,43 @@ test('complex inline SVG scroll stays inside the mobile article', { timeout: 600
     await stopServer(server);
   }
 });
+
+test('article metadata cannot inject attributes into navigation or turn text into markup', { timeout: 30000 }, async () => {
+  const { server, url } = await startServer();
+  let browser;
+  try {
+    browser = await chromium.launch({
+      headless: true,
+      ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {}),
+    });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    await page.route('https://**/*', route => route.abort());
+    const base = require('../tools/blog/data/posts-meta.json');
+    const current = base.posts.find(entry => entry.slug === 'agent-boundary');
+    const valid = { ...current, slug: 'valid-related', url: 'posts/valid-related.html', title: 'A <b>literal</b>', relations: [] };
+    const invalid = { ...current, slug: 'invalid-related', url: 'posts/invalid-related.html" data-health-test="injected', title: 'Invalid path', relations: [] };
+    await page.route('**/tools/blog/data/posts-meta.json', route => route.fulfill({
+      status: 200, contentType: 'application/json',
+      body: JSON.stringify({ ...base, posts: [
+        { ...current, tags: ['literal <b>'], relations: [{ slug: 'valid-related', type: 'companion' }, { slug: 'invalid-related', type: 'companion' }] },
+        valid, invalid,
+      ] }),
+    }));
+    await page.goto(url + '/tools/blog/posts/agent-boundary.html', { waitUntil: 'domcontentloaded' });
+    const list = page.locator('#continueReadingList .continue-reading-item');
+    await list.first().waitFor({ state: 'visible' });
+    assert.equal(await list.count(), 1);
+    assert.equal(await list.first().getAttribute('href'), 'valid-related.html');
+    assert.equal(await list.first().getAttribute('data-analytics-source'), 'continue_reading');
+    assert.equal(await list.first().getAttribute('data-relation-type'), 'companion');
+    assert.equal(await list.first().locator('.continue-reading-title').textContent(), 'A <b>literal</b>');
+    assert.equal(await list.first().locator('b').count(), 0);
+    assert.equal(await page.locator('[data-health-test="injected"]').count(), 0);
+    assert.equal(await page.locator('#post-tags .tag').first().textContent(), 'literal <b>');
+    assert.equal(await page.locator('#post-tags b').count(), 0);
+    await page.close();
+  } finally {
+    if (browser) await browser.close();
+    await stopServer(server);
+  }
+});
