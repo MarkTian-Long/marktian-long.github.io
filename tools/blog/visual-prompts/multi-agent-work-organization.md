@@ -43,7 +43,7 @@ Create one standalone 16:9 editorial illustration for an article about AI-suppor
 
 - Actual Prompt echo: 未提交；0 次调用。
 - Review: 待按单图任务、硬门、视觉评分和资产门验收。
-- Alt: 销售人员、团队负责人和专业审批人员分别围绕同一业务记录开展工作，后台提供共享能力
+- Alt: 三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料
 - Caption: AI 生成概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。
 
 ## Image 02 — role-capability-map
