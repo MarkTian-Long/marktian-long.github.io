@@ -9,12 +9,94 @@
 - Unique draft: drafts/blog/agent-business-value-measurement.md
 - Prompt Packet: tools/blog/visual-prompts/agent-business-value-measurement.md
 - Current noindex preview: https://marktian-long.github.io/tools/blog/previews/agent-business-value-measurement.html
-- Packet status: New-round generation stopped after two consecutive scope errors; partial SVG fallback applied; selected generated WebP assets pending binary handoff; original preview address unchanged.
-- Session mode: One new clean session for this article; process the three diagram tasks sequentially in this same session. Do not open a separate session per image.
-- Existing hero to retain: assets/images/blog/agent-business-value-measurement/opening-work-system.webp
-- Current source diagrams: four-step-map.svg; workflow-before-after.svg; measurement-evidence-map.svg
-- Intended final diagram assets: corresponding .webp files with the same base names.
+- Packet status: 2026-11-29 四张独立 WebP 已选定并在本篇预览变更中同步登记。
+- Session mode: 同一会话按开篇、框架、流程、指标顺序独立生成。
 - Shared visual anchor: 暖米白背景；深海军蓝主色；克制陶土橙与支撑蓝点缀；轻 3D / 纸雕与编辑图形混合质感；柔和真实光照；清晰焦点和充足留白。避免通用机器人头像、霓虹科技装饰、漂浮 UI、无意义数据流和密集矩形卡片。
+
+## 当前配图与逐图生成记录
+
+本轮四张均为生成式编辑图片。首图为概念示意，其余三张按图中文字和关系逐项核对。
+
+### 图 1 · opening-work-system
+
+- 当前资产：`assets/images/blog/agent-business-value-measurement/opening-work-system.webp`
+- 制作记录：内置生图模型独立生成，首轮目视采用。源 PNG 1672×941，成品 WebP 1280×720，74022 bytes。
+- Alt：业务请求沿连续工作台经过 Agent 与业务工具处理，由人工复核后形成带验收标记的交付件
+- Caption：业务请求从进入到验收经过工具和人工判断，Agent 的价值要在这条完整工作流中衡量。
+
+实际提交的 Prompt
+
+```text
+独立横向 16:9 无文字编辑概念插图。一条连续的业务工作系统场景从左到右：纸质业务请求从左侧进入；中部有 Agent 工作台与业务工具协同处理纸张和文件；右侧由一位人类审核人员复核并作出判断；最右端形成整齐的夹页交付件，带独立的无文字勾形验收标记。用连贯的台面、文件的流转以及前后纵深连接环节，表现完整工作系统，有空间层次，清晰简洁。专业中文科技与商业博客的编辑插画，暖米白背景、深海军蓝主色、陶土橙与支撑蓝点缀，轻 3D、纸雕与插画混合质感，柔和光照，适当留白。图上完全没有标题、文字、字母、数字、水印、矩形流程卡片、通用机器人头像、霓虹或无意义数据流。输出纯独立成品插图。
+```
+
+### 图 2 · four-step-map
+
+- 当前资产：`assets/images/blog/agent-business-value-measurement/four-step-map.webp`
+- 制作记录：内置生图模型独立生成，首轮目视采用。源 PNG 1448×1086，成品 WebP 1280×960，117444 bytes。
+- Alt：Agent 业务价值的四步衡量框架：价值目标与主体、工作系统变化、结果证据与归因、价值兑现与投入决策，另有技术诊断与硬护栏
+- Caption：四个阶段依次确定价值目标与主体、梳理工作系统变化、验证结果与归因，再判断价值兑现与后续投入。技术诊断和硬护栏贯穿四步。
+
+实际提交的 Prompt
+
+```text
+生成一张独立横向 4:3 信息图，主题仅是四步衡量框架。专业中文科技与商业博客编辑视觉，暖米白背景、深海军蓝字、陶土橙与支撑蓝点缀，轻 3D 纸雕图标，柔和光照，清晰简洁。现代高对比中文正文字体，保证汉字正确，字号尽量大，适合嵌入正文；让图标大小服从文字可读性。使用紧凑边距。顶部标题原样排印「Agent 业务价值的四步衡量框架」。主体四个等宽且等权模块从左到右，模块之间只用三个细右箭头相连。每一个模块都有不同的小纸雕图标，依次为目标与人群、互通的工作台、对照的文件和放大镜、收益与投入的秤；每个标题和说明原样排印，允许适当断行：
+「01 价值目标与主体」
+「谁受益、谁付款、谁承担风险？」
+「02 工作系统变化」
+「任务、人机分工和交接怎样改变？」
+「03 结果证据与归因」
+「相对基线，结果是否改善？」
+「04 价值兑现与投入决策」
+「收益是否实现，扩围是否仍值得？」
+主体下方两条简洁的横向浅色辅助带均跨越四步，无步号亦无连接箭头。逐字排印：
+「技术诊断：正确性 · 可靠性 · 延迟 · 成本」
+「硬护栏：授权 · 安全 · 质量 · 合规」
+仅此文字与构图。不添加案例、其他指标、图例、页码、通用机器人头像、霓虹或无意义数据流。
+```
+
+### 图 3 · workflow-before-after
+
+- 当前资产：`assets/images/blog/agent-business-value-measurement/workflow-before-after.webp`
+- 制作记录：内置生图模型独立生成，首轮目视采用。源 PNG 1448×1086，成品 WebP 1280×960，71604 bytes。
+- Alt：Agent 介入前后双车道对照：授权与风险条件均满足时执行工具，任一不满足则由人工判断或暂停，两条路径汇入交付核验
+- Caption：示意流程。Agent 处理后，只有在授权范围内且风险可接受时才执行工具。工具执行与人工判断两条路径都以状态核验和交付收尾。
+
+实际提交的 Prompt
+
+```text
+一张独立横向 4:3 的双车道业务流程对照图，中文文字逐字准确、高对比易读。暖米白底、深海军蓝文字和主箭头、陶土橙人工路径、支撑蓝工具路径，轻 3D 纸雕小图标，柔和光照，清晰留白。上方浅色车道的标题精确为「引入前：人工主导」。上方车道只有从左到右的四个节点「请求进入」→「人工分流」→「判断与操作」→「复核与跟进」。
+下方车道标题精确为「引入后：Agent 与人协作」。靠左「请求进入」→「Agent 处理」→一个明显的菱形。在同一菱形内部两行原样排印「在授权范围？」和「风险可接受？」。菱形只有一个入口和两个出口；出口都朝右，分别通向上下错开的两个节点。上方出口的路径标签为「两项均是」，其箭头指向「工具执行」。下方出口的路径标签为「任一为否」，其箭头指向「人工判断或暂停」。最后，两节点各自用一根向右箭头指向下方车道最右侧的同一终点「状态核验与交付」。两条路线均明确到达同一终点，终点只有一个。没有其他连线，没有跳过判断的线路，没有两个问题之间的分叉，也没有将两项条件表现成任选。两个车道不相连。图标服务于阅读，真人小图标表现人工判断，Agent 用工作台/软件工具符号，无机器人头像。只放上述文字，不额外加总标题、指标、框架、装饰流线。
+```
+
+### 图 4 · measurement-evidence-map
+
+- 当前资产：`assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp`
+- 制作记录：内置生图模型独立生成，首轮目视采用。源 PNG 1448×1086，成品 WebP 1280×960，98982 bytes。
+- Alt：业务结果、流程机制和 Agent 诊断三条并列指标带，下方是共用的归因条件与硬护栏
+- Caption：业务结果、流程变化和 Agent 自身表现分别回答不同的问题。基线、对照、分母和观察窗口用于归因，授权、安全、质量和合规构成硬护栏。
+
+实际提交的 Prompt
+
+```text
+生成一张独立横向 4:3 的指标诊断信息图。专业中文科技与商业博客编辑风格：暖米白背景、深海军蓝文字、陶土橙与支撑蓝点缀、轻 3D 纸雕小图标、柔和光照。清晰高对比简体中文排版，汉字一律逐字准确，留白适度，图标小，正文可读性优先。
+顶部主标题「指标有不同职责，不能互相替代」
+副标题「分别观察经营结果、流程变化与 Agent 自身表现」
+中部为堆叠排列的三条同宽、同高、等权、互相平行的横向诊断带。每一条左侧为小立体纸雕图标，右侧是标题和清单，逐字排印：
+「业务结果指标」
+「成本 · 合格吞吐 · 收入 · 客户结果 · 风险」
+「流程机制指标」
+「覆盖 · 分流 · 周期 · 交接 · 接管 · 返工 · 重开」
+「Agent 诊断指标」
+「最终状态 · 完整验收 · 可靠性 · 延迟 · 工具错误 · 调用成本」
+底部两条更浅的横向通栏，逐字排印：
+「归因条件：基线 · 对照 · 分母 · 观察窗口」
+「硬护栏：授权 · 安全 · 质量 · 合规」
+三条诊断带是并列视角，不画箭头、连线、阶梯、编号或层级指示。不得添加其他文字、指标、步骤、额外标题、通用机器人头像、霓虹或无意义数据流。
+```
+
+<details>
+<summary>历史生产记录（已由本轮配图替代）</summary>
 
 ## Single-session handoff prompt
 
@@ -214,3 +296,5 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Four-step and workflow generated candidates are locally normalized but not committed: current connector accepts base64 content, while generated files are available as opaque references or local bytes; no verified transfer path established. Do not replace references before binary upload is verified.
 - Metric generation failed twice by combining multiple diagrams; stop condition enforced. Existing opening and four-step assets retained; workflow and metric SVG semantics and accessibility captions revised in the same draft/preview. Full four-image generated replacement not completed.
 - Quality change: Visual Guide 2.7, Image Review Checklist 1.5, Workflow 2.3; 1600px source width is a recommendation only. Page deployment and actual browser visual QA require separate verification.
+
+</details>

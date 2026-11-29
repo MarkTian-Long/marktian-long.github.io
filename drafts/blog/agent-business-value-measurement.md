@@ -13,7 +13,7 @@ relations: []
 
 ---
 
-![纸质业务请求沿连续路径经过 Agent 工作台、业务工具和人工复核，最终形成已核验交付](../../assets/images/blog/agent-business-value-measurement/opening-work-system.webp "概念示意：Agent 的价值要放回完整工作系统，连同工具执行、人工判断和最终验收一起衡量。")
+![业务请求沿连续工作台经过 Agent 与业务工具处理，由人工复核后形成带验收标记的交付件](../../assets/images/blog/agent-business-value-measurement/opening-work-system.webp "业务请求从进入到验收经过工具和人工判断，Agent 的价值要在这条完整工作流中衡量。")
 
 Agent 指标看起来不错，企业却未必因此得到更多价值。
 
@@ -29,7 +29,7 @@ Intercom 在 2026 年 8 月调整其客服 Agent Fin 的表现指标时，给出
 
 为了把这些问题变成可执行的衡量顺序，本文归纳为四步；这是本文的工作框架，不是行业统一标准。
 
-![Agent 业务价值的四步衡量框架：价值目标与主体、工作系统变化、结果证据与归因、价值兑现与投入决策](../../assets/images/blog/agent-business-value-measurement/four-step-map.svg "四个连续判断构成本文主线；技术指标用于诊断，授权、安全、质量与合规作为护栏。")
+![Agent 业务价值的四步衡量框架：价值目标与主体、工作系统变化、结果证据与归因、价值兑现与投入决策，另有技术诊断与硬护栏](../../assets/images/blog/agent-business-value-measurement/four-step-map.webp "四个阶段依次确定价值目标与主体、梳理工作系统变化、验证结果与归因，再判断价值兑现与后续投入。技术诊断和硬护栏贯穿四步。")
 
 ## 一、企业引入 Agent，究竟希望获得谁的什么价值？
 
@@ -73,7 +73,7 @@ Intercom 在 2026 年 8 月调整其客服 Agent Fin 的表现指标时，给出
 
 衡量单位应当尽可能贴近业务对象，而不是模型调用或聊天轮次。客服场景可能是一件客户问题，交易场景可能是一笔订单，金融场景可能是一项审核申请，研发场景可能是一项最终合并的代码变更。同一业务对象可能经过多个会话、系统和人员；如果只统计 Agent 处理过的那一段，后续接管、返工或重开就容易漏掉。
 
-![Agent 介入前后流程：授权与风险条件均满足时进入工具执行，任一不满足则人工判断或暂停，两条路径汇入状态核验与交付](../../assets/images/blog/agent-business-value-measurement/workflow-before-after.svg "示意流程，不代表某家企业的实测流程；Agent 可能减少重复交接，也可能增加授权、审批与核验。")
+![Agent 介入前后双车道对照：授权与风险条件均满足时执行工具，任一不满足则由人工判断或暂停，两条路径汇入交付核验](../../assets/images/blog/agent-business-value-measurement/workflow-before-after.webp "示意流程。Agent 处理后，只有在授权范围内且风险可接受时才执行工具。工具执行与人工判断两条路径都以状态核验和交付收尾。")
 
 引入 Agent 不等于流程节点必然减少。它可以替人收集上下文、查询系统、生成方案或执行低风险动作，也可能引入新的授权检查、状态核验和异常升级。节点数量只是表面变化，端到端交付是否更快、更好、更可靠才是判断依据。
 
@@ -101,7 +101,7 @@ Intercom 在 2026 年 8 月调整其客服 Agent Fin 的表现指标时，给出
 
 为避免把不同层级的数字混在一起，本文把指标分为三类：
 
-![业务结果、流程机制与 Agent 诊断三种并列观察视角，以及横跨三者的归因条件与硬护栏](../../assets/images/blog/agent-business-value-measurement/measurement-evidence-map.svg "三类指标承担不同职责，既非相互替代，也非单向因果链；归因条件和硬护栏跨越三类指标。")
+![业务结果、流程机制和 Agent 诊断三条并列指标带，下方是共用的归因条件与硬护栏](../../assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp "业务结果、流程变化和 Agent 自身表现分别回答不同的问题。基线、对照、分母和观察窗口用于归因，授权、安全、质量和合规构成硬护栏。")
 
 - **业务结果指标**回答企业最终得到了什么，例如合格产出、收入、客户结果或风险变化。
 - **流程机制指标**解释变化通过什么发生，例如等待时间、交接次数、人工接管、返工、积压和重开。
