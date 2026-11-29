@@ -9,7 +9,7 @@
 - Unique draft: drafts/blog/agent-business-value-measurement.md
 - Prompt Packet: tools/blog/visual-prompts/agent-business-value-measurement.md
 - Current noindex preview: https://marktian-long.github.io/tools/blog/previews/agent-business-value-measurement.html
-- Packet status: Author-requested re-evaluation under revised visual quality criteria; four existing image slots only; no additional overview.
+- Packet status: New-round generation stopped after two consecutive scope errors; partial SVG fallback applied; selected generated WebP assets pending binary handoff; original preview address unchanged.
 - Session mode: One new clean session for this article; process the three diagram tasks sequentially in this same session. Do not open a separate session per image.
 - Existing hero to retain: assets/images/blog/agent-business-value-measurement/opening-work-system.webp
 - Current source diagrams: four-step-map.svg; workflow-before-after.svg; measurement-evidence-map.svg
@@ -137,7 +137,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Attempt log: 2026-11-29 — 初始生成 1/2；独立四步构图、两辅助带，未发现跨章节范围错误。实测源文件 PNG 1402×1122，1,702,043 bytes，低于 Visual Guide 原始宽度至少 1600 px 门槛；拒绝入稿，C（模型输出规格偏差）。内置入口未提供可核验的实际内部 Prompt，已逐字回显 Packet 指定 Final Prompt，不宣称上下文技术隔离。下一次仅针对原生分辨率定向重生成，不插值放大。
 - Revision Prompt (attempt 2): 仅重生成当前四步框架图，保持上一张的四个等权阶段、全部原有中文标签、三枚向右箭头、两条横向辅助带以及暖米白和海军蓝纸雕风格不变。唯一修改目标：原生输出横向至少 1600 像素，优先 2048×1638 的 5:4 清晰画幅，不做后期插值放大，不添加任何新文字或模块。
 - Attempt 2 result: 2026-11-29 — 定向重生成仍为 PNG 1402×1122（1,794,943 bytes）；C（原生输出规格偏差），未出现全文/媒介范围错误。两次调用预算用尽，拒绝两个候选，不放大、不入稿。现有 four-step-map.svg（blob c04b4ca1430fd0ebac0593294e01dee52c0a5f2b）逐项核对四步标签、三个向下连接及两条辅助带，保留可编辑、准确的纵向回退，未声称新增 WebP 或页面视觉验收通过。
-- Final decision: Historical resolution rejection superseded by author feedback and Visual Guide 2.7; first candidate eligible for reuse after final normalization/readability checks; no upload claimed.
+- Final decision: Historical resolution rejection superseded by author feedback and Visual Guide 2.7; first candidate normalized locally to 1280×960 WebP, 137668 bytes, quality 92; not uploaded. Existing SVG retained.
 
 ---
 
@@ -169,13 +169,13 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Author intervention: 作者明确放宽原始像素门并要求重新处理四个现有图位，准许新一轮有界尝试；不将历史错误候选当成合格流程图。
 - New-round scoped prompt (4:3): 独立横向 4:3 编辑流程插图：Agent 介入前后工作流对照。上下两条车道。上方「引入前：人工主导」：请求进入 → 人工分流 → 判断与操作 → 复核与跟进。下方「引入后：Agent 与人协作」：请求进入 → Agent 处理 → 菱形判断「在授权范围？」「风险可接受？」；两项均是 → 工具执行；任一否 → 人工判断或暂停；两路汇入「状态核验与交付」。中文清楚、路径完整。暖米白底、海军蓝文字、陶土橙和支撑蓝、轻纸雕质感。只画这两条车道及其节点。
 - New-round result: 2026-11-29 — 1448×1086 PNG (1590558 bytes), visual content matches upper/lower lanes, decision with AND/OR branches and shared verification end; labels correct. Minor robot pictogram/style deviation does not prevent reading. Candidate selected under revised quality rules; WebP normalization, repository and page QA pending.
-- Final decision: Visually usable candidate; generation closed.
+- Final decision: Visually usable candidate; normalized locally to 1280×960 WebP, 116220 bytes, quality 92; not uploaded. Independent SVG fallback now has explicit AND/OR branches; generation closed.
 
 ---
 
 ### Image 04 — measurement-evidence-map
 
-- Status: Active
+- Status: Closed — deterministic SVG fallback; generated candidate rejected
 - Current source asset: assets/images/blog/agent-business-value-measurement/measurement-evidence-map.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp
 - Insertion position: 第三章“怎样证明业务结果确实因 Agent 而改变？”开头
@@ -198,7 +198,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - New-round scoped prompt (4:3): 独立横向 4:3 编辑信息图。标题「指标有不同职责，不能互相替代」，副标题「分别观察经营结果、流程变化与 Agent 自身表现」。三条等权平行横带，不用箭头：业务结果指标：成本·合格吞吐·收入·客户结果·风险；流程机制指标：覆盖·分流·周期·交接·接管·返工·重开；Agent 诊断指标：最终状态·完整验收·可靠性·延迟·工具错误·调用成本。底部两条跨域辅助带：归因条件：基线·对照·分母·观察窗口；硬护栏：授权·安全·质量·合规。暖米白、海军蓝、陶土橙与支撑蓝，轻纸雕质感，文字清楚。三类指标是并列观察视角。
 - Attempt log: 新一轮首次输出三图组合，B（可见输出跨任务），拒绝，不裁切冒充独立资产。
 - Targeted retry prompt: 单张 4:3 指标诊断图，标题「指标有不同职责，不能互相替代」。三条等宽横带纵向排列：业务结果指标（成本、合格吞吐、收入、客户结果、风险）；流程机制指标（覆盖、分流、周期、交接、接管、返工、重开）；Agent 诊断指标（最终状态、完整验收、可靠性、延迟、工具错误、调用成本）。底部两条横带：归因条件（基线、对照、分母、观察窗口）；硬护栏（授权、安全、质量、合规）。不画任何连接箭头。暖米白背景，海军蓝与陶土橙纸雕风格，文字大而清晰。整个画面仅此一张指标诊断图。
-- Final decision: Pending
+- Final decision: New-round second output again combined three diagrams; B scope contamination. Stop further calls. Retain independent SVG fallback (three equal-weight bands, no arrows).
 
 ## Asset and preview rules
 
@@ -206,3 +206,11 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Final WebP target paths: `four-step-map.webp`, `workflow-before-after.webp`, `measurement-evidence-map.webp`.
 - The current draft still references the three SVG source files. Do not change Markdown paths until each corresponding WebP has passed the image review gate and has been uploaded.
 - The current noindex preview is a previous version. After all three replacements pass, regenerate and update the same preview URL; do not create a second preview file or formally publish the article.
+
+
+### Latest author request — four existing slots (2026-11-29)
+
+- Opening slot: existing opening-work-system.webp retained because generation stopped before opening retry. Future independent brief: 单张横向 16:9 无文字编辑插图；连续纸质业务请求经过工作台、工具执行与人工核验，最终成为可交付结果；暖米白背景、海军蓝与少量陶土橙，轻纸雕立体感，单一场景而非流程总览。此提示词仅保存，未调用。
+- Four-step and workflow generated candidates are locally normalized but not committed: current connector accepts base64 content, while generated files are available as opaque references or local bytes; no verified transfer path established. Do not replace references before binary upload is verified.
+- Metric generation failed twice by combining multiple diagrams; stop condition enforced. Existing opening and four-step assets retained; workflow and metric SVG semantics and accessibility captions revised in the same draft/preview. Full four-image generated replacement not completed.
+- Quality change: Visual Guide 2.7, Image Review Checklist 1.5, Workflow 2.3; 1600px source width is a recommendation only. Page deployment and actual browser visual QA require separate verification.

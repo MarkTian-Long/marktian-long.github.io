@@ -92,7 +92,7 @@ category: 商业
 <p>确定目标后，第二个问题不是“Agent 做了多少次调用”，而是：<strong>原来哪一项业务工作，现在由谁、通过什么路径完成？</strong></p>
 <p>衡量单位应当尽可能贴近业务对象，而不是模型调用或聊天轮次。客服场景可能是一件客户问题，交易场景可能是一笔订单，金融场景可能是一项审核申请，研发场景可能是一项最终合并的代码变更。同一业务对象可能经过多个会话、系统和人员；如果只统计 Agent 处理过的那一段，后续接管、返工或重开就容易漏掉。</p>
 <figure class="post-figure">
-  <img src="../../../assets/images/blog/agent-business-value-measurement/workflow-before-after.svg" alt="Agent 进入前后的典型业务流程对照：人工分流与处理，转为 Agent 在授权范围内执行，按风险分流到工具执行或人工判断，最后核验交付" width="1280" height="1024" loading="lazy" decoding="async" />
+  <img src="../../../assets/images/blog/agent-business-value-measurement/workflow-before-after.svg" alt="Agent 介入前后流程：授权与风险条件均满足时进入工具执行，任一不满足则人工判断或暂停，两条路径汇入状态核验与交付" width="1280" height="1024" loading="lazy" decoding="async" />
   <figcaption>示意流程，不代表某家企业的实测流程；Agent 可能减少重复交接，也可能增加授权、审批与核验。</figcaption>
 </figure>
 <p>引入 Agent 不等于流程节点必然减少。它可以替人收集上下文、查询系统、生成方案或执行低风险动作，也可能引入新的授权检查、状态核验和异常升级。节点数量只是表面变化，端到端交付是否更快、更好、更可靠才是判断依据。</p>
@@ -108,8 +108,8 @@ category: 商业
 <p>流程图说明工作方式可能怎样变化，但它本身不能证明结果改善。第三步要回答：<strong>相对于原来的工作方式，业务结果是否变好？有多少变化能够归因于 Agent 介入？</strong></p>
 <p>为避免把不同层级的数字混在一起，本文把指标分为三类：</p>
 <figure class="post-figure">
-  <img src="../../../assets/images/blog/agent-business-value-measurement/measurement-evidence-map.svg" alt="从技术表现到经营结果的衡量地图：业务结果、流程机制、Agent 诊断指标，以及横跨各层的基线与护栏" width="1280" height="1024" loading="lazy" decoding="async" />
-  <figcaption>业务结果、流程机制与 Agent 诊断指标承担不同职责；图示是诊断层级，不表示单向因果。</figcaption>
+  <img src="../../../assets/images/blog/agent-business-value-measurement/measurement-evidence-map.svg" alt="业务结果、流程机制与 Agent 诊断三种并列观察视角，以及横跨三者的归因条件与硬护栏" width="1280" height="1024" loading="lazy" decoding="async" />
+  <figcaption>三类指标承担不同职责，既非相互替代，也非单向因果链；归因条件和硬护栏跨越三类指标。</figcaption>
 </figure>
 <ul><li><strong>业务结果指标</strong>回答企业最终得到了什么，例如合格产出、收入、客户结果或风险变化。</li><li><strong>流程机制指标</strong>解释变化通过什么发生，例如等待时间、交接次数、人工接管、返工、积压和重开。</li><li><strong>Agent 诊断指标</strong>解释系统在限定任务中的表现，例如最终状态是否正确、完整验收率、重复可靠性、工具错误、延迟和调用成本。</li></ul>
 <p>这三类指标是诊断层级，不与前面的四步一一对应；每一步都可能同时使用业务结果、流程机制和 Agent 诊断指标。授权、安全、合规和关键质量要求是不可折抵的护栏，不能用平均收益抵消一次越权操作或严重质量事故。</p>
