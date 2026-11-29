@@ -18,11 +18,18 @@ for(const [i,fig] of (await page.locator('.post-body figure').all()).entries()){
 await page.locator('.blog-table').first().screenshot({path:path.join(out,w+'-'+theme+'-table.png'),animations:'disabled'});
 await page.locator('.post-body h2.reference-section').scrollIntoViewIfNeeded();await page.locator('.reference-toggle').click();await page.screenshot({path:path.join(out,w+'-'+theme+'-references.png'),animations:'disabled'});
 await page.close();
-if(data.scroll>data.viewport||data.images.length!==3||data.images.some(i=>!i.loaded||i.width<=0)||data.tables.some(t=>t.scroll>t.w+2)||!data.toc||data.references!==1||!data.robots?.includes('noindex')||errors.length||localErrors.length)throw Error('Browser check failed: '+JSON.stringify(data));
+if(data.scroll>data.viewport||data.images.length!==3||data.images.some(i=>!i.loaded||i.width<=0||i.width>data.viewport-18)||data.tables.some(t=>t.scroll>t.w+2)||!data.toc||data.references!==1||!data.robots?.includes('noindex')||errors.length||localErrors.length)throw Error('Browser check failed: '+JSON.stringify(data));
 }
 fs.writeFileSync(path.join(out,'qa-report.json'),JSON.stringify(results,null,2));
 console.log('QA_RESULT '+JSON.stringify(results));
 const hex=crypto.createHash('sha1').update('blob '+payload.length+'\0').update(payload).digest('hex');
 console.log('PREVIEW_HASH '+hash+' '+hex+' '+payload.length);
+for(const name of ['opening-work-organization','role-capability-map','opportunity-handoff']){
+ const bytes=fs.readFileSync(path.join(root,'assets/images/blog/multi-agent-work-organization/'+name+'.webp'));
+ const digest=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+ console.log('ASSET_HASH '+name+' '+digest+' '+bytes.length);
+ const encoded=bytes.toString('base64');for(let n=0;n<encoded.length;n+=3000)console.log('ASSET_B64 '+name+' '+String(n/3000).padStart(4,'0')+' '+encoded.slice(n,n+3000));
+}
+const src=fs.readFileSync('drafts/blog/multi-agent-work-organization.md');console.log('DRAFT_HASH '+crypto.createHash('sha1').update('blob '+src.length+'\0').update(src).digest('hex'));
 const encoded=payload.toString('base64');for(let n=0;n<encoded.length;n+=3000)console.log('PREVIEW_B64 '+String(n/3000).padStart(4,'0')+' '+encoded.slice(n,n+3000));
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

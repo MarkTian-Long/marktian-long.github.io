@@ -20,6 +20,24 @@ jobs:
       - name: Install repository verification dependencies
         working-directory: scripts
         run: npm ci
+      - name: Install CJK fonts and normalize responsive images
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match "Noto Sans CJK SC"
+          for name in opening-work-organization role-capability-map opportunity-handoff; do
+            node scripts/prepare-blog-image.js --slug multi-agent-work-organization --role inline --name "$name" --input "assets/images/blog/multi-agent-work-organization/$name.svg"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("drafts/blog/multi-agent-work-organization.md")
+          s=p.read_text()
+          for name in ("opening-work-organization","role-capability-map","opportunity-handoff"):
+              old=name+".svg"
+              assert s.count(old)==1
+              s=s.replace(old,name+".webp")
+          p.write_text(s)
+          PY
       - name: Build exact isolated candidate
         run: |
           mkdir -p build
