@@ -1,0 +1,35 @@
+name: Isolated multi-agent preview candidate
+on:
+  push:
+    branches: [candidate-build/multi-agent-work-organization]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - name: Install repository verification dependencies
+        working-directory: scripts
+        run: npm ci
+      - name: Build exact isolated candidate
+        run: |
+          mkdir -p build
+          node tools/blog/build-preview.js --source drafts/blog/multi-agent-work-organization.md --write --out build/candidate-site/blog-preview/multi-agent-work-organization | tee build/candidate-report.json
+      - name: Upload candidate and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-agent-preview-candidate
+          path: |
+            build/candidate-site/blog-preview/multi-agent-work-organization/
+            build/candidate-report.json
+          if-no-files-found: error
+          retention-days: 1
