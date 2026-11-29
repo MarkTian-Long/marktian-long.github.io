@@ -143,7 +143,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 ### Image 03 — workflow-before-after
 
-- Status: Active
+- Status: Closed — visual candidate selected; repository asset pending
 - Current source asset: assets/images/blog/agent-business-value-measurement/workflow-before-after.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/workflow-before-after.webp
 - Insertion position: 第二章“Agent 实际改变了哪段业务工作？”中
@@ -168,13 +168,14 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Attempt 2 result: 2026-11-29 — 再次误生成已关闭的四步框架；连续两次范围错误，B（可见输出与当前任务不符，内部提示词不可核验）；拒绝。
 - Author intervention: 作者明确放宽原始像素门并要求重新处理四个现有图位，准许新一轮有界尝试；不将历史错误候选当成合格流程图。
 - New-round scoped prompt (4:3): 独立横向 4:3 编辑流程插图：Agent 介入前后工作流对照。上下两条车道。上方「引入前：人工主导」：请求进入 → 人工分流 → 判断与操作 → 复核与跟进。下方「引入后：Agent 与人协作」：请求进入 → Agent 处理 → 菱形判断「在授权范围？」「风险可接受？」；两项均是 → 工具执行；任一否 → 人工判断或暂停；两路汇入「状态核验与交付」。中文清楚、路径完整。暖米白底、海军蓝文字、陶土橙和支撑蓝、轻纸雕质感。只画这两条车道及其节点。
-- Final decision: Rework — new-round attempt authorized
+- New-round result: 2026-11-29 — 1448×1086 PNG (1590558 bytes), visual content matches upper/lower lanes, decision with AND/OR branches and shared verification end; labels correct. Minor robot pictogram/style deviation does not prevent reading. Candidate selected under revised quality rules; WebP normalization, repository and page QA pending.
+- Final decision: Visually usable candidate; generation closed.
 
 ---
 
 ### Image 04 — measurement-evidence-map
 
-- Status: Queued
+- Status: Active
 - Current source asset: assets/images/blog/agent-business-value-measurement/measurement-evidence-map.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp
 - Insertion position: 第三章“怎样证明业务结果确实因 Agent 而改变？”开头
@@ -194,7 +195,8 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 生成一张独立的横向 5:4 指标诊断图，只说明三类指标的不同职责。顶部小标题“指标有不同职责，不能互相替代”，副标题“分别观察经营结果、流程变化与 Agent 自身表现”。主体为三条视觉并列、互不构成因果顺序的诊断带：第一条“业务结果指标”，下方短词“成本·合格吞吐·收入｜客户结果·风险”；第二条“流程机制指标”，下方短词“覆盖·分流·周期·交接｜接管·返工·重开”；第三条“Agent 诊断指标”，下方短词“最终状态·完整验收·可靠性｜延迟·工具错误·调用成本”。三条诊断带只作并列观察视角，使用相同层级和视觉权重，不画连接箭头、不表达成熟度或单向因果。底部设置两条横向辅助带：“归因条件：基线·对照·分母·观察窗口”和“硬护栏：授权·安全·质量·合规”，明确它们横跨三类指标。采用暖米白背景、深海军蓝文字、克制陶土橙与支撑蓝、轻 3D 纸雕编辑图形风格；文字大而清楚，留白充足。不要数据数值、额外章节、网页截图或全文总结海报。
 
-- Attempt log: 尚未在新会话调用。
+- New-round scoped prompt (4:3): 独立横向 4:3 编辑信息图。标题「指标有不同职责，不能互相替代」，副标题「分别观察经营结果、流程变化与 Agent 自身表现」。三条等权平行横带，不用箭头：业务结果指标：成本·合格吞吐·收入·客户结果·风险；流程机制指标：覆盖·分流·周期·交接·接管·返工·重开；Agent 诊断指标：最终状态·完整验收·可靠性·延迟·工具错误·调用成本。底部两条跨域辅助带：归因条件：基线·对照·分母·观察窗口；硬护栏：授权·安全·质量·合规。暖米白、海军蓝、陶土橙与支撑蓝，轻纸雕质感，文字清楚。三类指标是并列观察视角。
+- Attempt log: 新一轮独立调用待执行。
 - Final decision: Pending
 
 ## Asset and preview rules
