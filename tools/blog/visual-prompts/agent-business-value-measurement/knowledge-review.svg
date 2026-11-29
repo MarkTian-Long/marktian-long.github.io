@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960">
+  <title>Agent 复盘：这一批量实绩，下一批算扩围</title>
+  <desc>以文章的客服假设算例区分两类决策。复杂工单本身省下三百元时，若原队列增加四百元复核支出，整体反而多花一百元。即使省钱，原队列的等待和质量仍须达标。</desc>
+  <rect width="1280" height="960" fill="#f8f2e8"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" fill="#142c3e">
+    <rect x="60" y="53" width="66" height="7" rx="3.5" fill="#ae512f"/>
+    <text x="64" y="115" font-size="61" font-weight="700">测实绩，再决定扩不扩</text>
+    <text x="65" y="166" font-size="36" fill="#435760">客服 Agent 上线复盘</text>
+
+    <rect x="60" y="204" width="1160" height="188" rx="18" fill="#e1ebe9"/>
+    <text x="99" y="270" font-size="49" font-weight="700">这一批 · 用同口径比较交付</text>
+    <text x="100" y="325" font-size="37">原流程与当前流程采用同分母、质量标准和观察期</text>
+    <text x="100" y="369" font-size="32" fill="#42555e">失败、接管和重开都要计入。省下工时先算作产能</text>
+
+    <text x="63" y="472" font-size="49" font-weight="700">下一批 · 从新增节省中扣掉原队列负担</text>
+    <text x="66" y="526" font-size="34" fill="#435760">原文假设 · 同一批 20 件复杂工单，仅比较变动支出</text>
+    <line x1="64" y1="552" x2="1216" y2="552" stroke="#d7cbbb" stroke-width="3"/>
+
+    <g text-anchor="middle">
+      <text x="237" y="636" font-size="60" font-weight="700">省 300 元</text>
+      <text x="237" y="691" font-size="34">复杂单 1,000 → 700</text>
+      <text x="442" y="632" font-size="49" font-weight="700" fill="#76513e">−</text>
+      <text x="634" y="636" font-size="60" font-weight="700">成本 400 元</text>
+      <text x="634" y="691" font-size="34">原队列新增复核支出</text>
+      <text x="825" y="632" font-size="49" font-weight="700" fill="#76513e">=</text>
+      <rect x="880" y="574" width="338" height="138" rx="18" fill="#f1ddcf"/>
+      <text x="1049" y="636" font-size="55" font-weight="700" fill="#873b24">多花 100 元</text>
+      <text x="1049" y="691" font-size="34" fill="#713f2e">整条流程的净结果</text>
+    </g>
+
+    <rect x="60" y="753" width="1160" height="143" rx="18" fill="#183448"/>
+    <text x="101" y="813" font-size="44" font-weight="700" fill="#fff8ed">即使省钱，原队列也要按标准交付</text>
+    <text x="103" y="866" font-size="36" fill="#ece9dd">等待或质量越线，先调整流程再测。</text>
+  </g>
+</svg>

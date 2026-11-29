@@ -5,6 +5,7 @@ topics: ["模型能力"]
 concepts: ["FSD 训练经验","Optimus","跨本体学习","驾驶与机器人操作","机器人接触反馈","机器人数据训练","技术复用边界"]
 share_quote: "FSD 可能让 Optimus 提前起跑，却不能直接替它跨过接触和操作物体这道门槛。"
 relations: [{"slug":"physical-world-llm","type":"builds_on"},{"slug":"video-world-model","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/fsd-optimus/knowledge-review.svg","alt":"FSD 可能提供学习起点，接触与操作仍要练。分别验证模型或数据的学习增益与工程体系的效率，再对照其他路线检验真实交付的稳定性、人工干预及成本。","caption":"判断 FSD 对 Optimus 的帮助，分别比较同等硬件、机器人数据与训练投入下的新任务表现，以及研发与迭代效率。公开披露支持部分复用，独立收益仍未量化。"}
 ---
 
 # 特斯拉的 FSD 经验，究竟能迁移到机器人多少？

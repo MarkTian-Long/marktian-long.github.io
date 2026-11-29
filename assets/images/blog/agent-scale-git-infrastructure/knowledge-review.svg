@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 写代码，Git 何时要重构？</title>
+  <desc id="desc">按现有系统的瓶颈选择改造范围。人工操作多时先加自动化，协作等待时局部改造，核心机制承压时评估整体重构，最后以可靠交付和全周期成本验证取舍。</desc>
+  <rect width="1280" height="1024" fill="#faf7ef"/>
+  <rect width="1280" height="14" fill="#bd6141"/>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#142838">
+    <text x="64" y="114" font-size="64" font-weight="800">Agent 写代码，Git 何时要重构？</text>
+    <text x="68" y="186" font-size="48" font-weight="700" fill="#9d452c">先定位瓶颈，再选择改造范围</text>
+    <text x="68" y="248" font-size="38" fill="#334b5d">旧系统负载可能上升，部分实现成本可能下降。</text>
+    <rect x="64" y="282" width="1152" height="426" rx="22" fill="#fffdf8" stroke="#c9c1b2" stroke-width="2"/>
+    <path d="M64 405H1216 M64 548H1216" stroke="#d9d0c2" stroke-width="2"/>
+    <path d="M516 337h74m-21-16 21 16-21 16 M516 476h74m-21-16 21 16-21 16 M516 622h74m-21-16 21 16-21 16" fill="none" stroke="#ac5438" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="94" y="335" font-size="44" font-weight="700">人工操作多</text>
+    <text x="94" y="379" font-size="36" fill="#334b5d">核心机制仍适用</text>
+    <text x="632" y="355" font-size="48" font-weight="800">保留核心，加自动化</text>
+    <text x="94" y="473" font-size="44" font-weight="700">跨系统协作卡住</text>
+    <text x="94" y="521" font-size="36" fill="#334b5d">核心系统仍可靠</text>
+    <text x="632" y="494" font-size="48" font-weight="800">局部改接口与协作</text>
+    <text x="94" y="608" font-size="44" font-weight="700">核心机制承压</text>
+    <text x="94" y="661" font-size="36" fill="#334b5d">且持续修补更贵</text>
+    <text x="632" y="640" font-size="48" font-weight="800">评估整体重构</text>
+    <rect x="64" y="750" width="1152" height="229" rx="24" fill="#142838"/>
+    <text x="97" y="818" font-size="45" font-weight="800" fill="#fff9eb">验收：可靠交付有没有变快？</text>
+    <text x="97" y="883" font-size="40" fill="#fff9eb">比较全周期成本：运行、迁移、维护与风险</text>
+    <text x="97" y="940" font-size="38" fill="#f6d2bd">代码写得快，不能代替验证。</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" role="img" aria-labelledby="title description">
+  <title id="title">FSD 给机器人什么优势？</title>
+  <desc id="description">FSD 可能提供学习起点，机器人仍需练习接触和操作。分别验证模型或数据的学习收益与工程体系的效率收益，再与其他路线比较真实客户任务的稳定性、人工干预和成本。公开披露的技术复用尚未量化独立收益。</desc>
+  <rect width="1280" height="1024" fill="#faf9f5"/>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#141b25">
+    <path d="M56 58h112" stroke="#c96442" stroke-width="10" stroke-linecap="round"/>
+    <text x="56" y="144" font-size="70" font-weight="800">FSD 给机器人什么优势？</text>
+    <rect x="56" y="175" width="1168" height="94" rx="17" fill="#f2ddcf"/>
+    <text x="88" y="237" fill="#633122" font-size="48" font-weight="700">可能提前起跑，接触与操作仍要练</text>
+
+    <text x="56" y="326" font-size="39" font-weight="700" fill="#474c57">分别验证两类收益</text>
+    <rect x="56" y="348" width="568" height="312" rx="22" fill="#fbf2ec" stroke="#e4c8b8" stroke-width="2"/>
+    <rect x="656" y="348" width="568" height="312" rx="22" fill="#edf2f7" stroke="#ccd8e5" stroke-width="2"/>
+    <text x="91" y="422" font-size="55" font-weight="800" fill="#663224">模型与数据</text>
+    <text x="691" y="422" font-size="55" font-weight="800" fill="#273d59">工程体系</text>
+    <text x="91" y="482" font-size="41">任务相关、模型能吸收</text>
+    <text x="691" y="482" font-size="41">复用仿真、训练与部署</text>
+    <path d="M91 508h498" stroke="#e1c2b2" stroke-width="2"/>
+    <path d="M691 508h498" stroke="#c5d3e2" stroke-width="2"/>
+    <text x="91" y="559" font-size="40">同硬件、机器人数据和投入</text>
+    <text x="91" y="615" font-size="40" font-weight="700">看新任务学习与泛化</text>
+    <text x="691" y="559" font-size="40">看研发周期、失败修复</text>
+    <text x="691" y="615" font-size="40" font-weight="700">与开发成本</text>
+
+    <path d="M340 665v23h300m300-23v23H640v27" fill="none" stroke="#9b6f5c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m628 707 12 15 12-15" fill="none" stroke="#9b6f5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="739" width="1168" height="169" rx="21" fill="#182636"/>
+    <text x="88" y="807" fill="#ffffff" font-size="54" font-weight="800">真实交付才检验壁垒</text>
+    <text x="88" y="869" fill="#f0e5db" font-size="41">对照其他路线的稳定性、人工干预与成本</text>
+    <text x="56" y="969" fill="#565047" font-size="39">已披露部分复用，独立收益尚未量化</text>
+  </g>
+</svg>

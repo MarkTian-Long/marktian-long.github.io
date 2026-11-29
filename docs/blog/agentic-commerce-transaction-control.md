@@ -5,6 +5,7 @@ topics: ["Agent"]
 concepts: ["Agentic Commerce", "交易协调权", "代理授权", "Agent 支付", "渠道迁移", "净新增交易"]
 share_quote: "Agent 改变的不是交易第一次出现多方分工，而是消费者有机会通过独立代理者重新组织原有交易能力。"
 relations: [{"slug":"ai-innovation-value-capture","type":"builds_on"}, {"slug":"personal-agent","type":"builds_on"}]
+review_map: {"src": "assets/images/blog/agentic-commerce-transaction-control/knowledge-review.svg", "alt": "同一交易可分别考察入口迁移、交易协调权迁移和商业价值迁移，三者并不必然同时发生。检验净新增交易须比较没有 Agent 的情况并扣除新增成本。", "caption": "沿一笔真实交易追问谁接到需求、谁跨商家协调、谁获得持续收益，并区分新增成交与渠道替代，扣除新增的接入、风控和售后成本。"}
 ---
 
 # 当 AI 开始替用户付款，谁真正拥有交易？

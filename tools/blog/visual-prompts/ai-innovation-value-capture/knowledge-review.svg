@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960">
+  <title>技术领先，谁能留下回报？</title>
+  <desc>先区分客户收益、企业回报和市场估值，再核对商业化配套、双方可信替代和付款与风险承担。估值只有在融资或股权支付等依赖条件下才可能改变下一轮经营选择。</desc>
+  <rect width="1280" height="960" fill="#f8f2e8"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" fill="#142c3e">
+    <rect x="62" y="52" width="66" height="7" rx="3.5" fill="#ae512f"/>
+    <text x="64" y="115" font-size="61" font-weight="700">技术领先，谁能留下回报？</text>
+    <text x="65" y="167" font-size="37" fill="#435760">技术创造机会。企业留下多少，要看交易与成本。</text>
+
+    <rect x="60" y="208" width="1160" height="117" rx="16" fill="#e1ebe9"/>
+    <path d="M446 226v81m388-81v81" fill="none" stroke="#a9bbb9" stroke-width="2"/>
+    <rect x="447" y="208" width="386" height="117" fill="#f1ddcf"/>
+    <g text-anchor="middle">
+      <text x="254" y="258" font-size="41" font-weight="700">客户收益</text>
+      <text x="254" y="300" font-size="29">业务改善多少</text>
+      <text x="640" y="258" font-size="41" font-weight="700" fill="#873b24">企业回报</text>
+      <text x="640" y="300" font-size="29" fill="#713f2e">交易后能留下多少</text>
+      <text x="1026" y="258" font-size="41" font-weight="700">市场估值</text>
+      <text x="1026" y="300" font-size="29">未来回报值多少</text>
+    </g>
+
+    <text x="64" y="396" font-size="46" font-weight="700">追踪企业回报，核对三件事</text>
+    <line x1="64" y1="428" x2="1216" y2="428" stroke="#d7cbbb" stroke-width="3"/>
+    <g font-weight="700">
+      <text x="68" y="495" font-size="45" fill="#a1472a">01</text>
+      <text x="176" y="495" font-size="44">商业化需要谁的资源？</text>
+      <text x="68" y="600" font-size="45" fill="#a1472a">02</text>
+      <text x="176" y="600" font-size="44">双方有什么可信替代？</text>
+      <text x="68" y="705" font-size="45" fill="#a1472a">03</text>
+      <text x="176" y="705" font-size="44">谁先付款，谁承担卖不出去的风险？</text>
+    </g>
+    <g font-size="34" fill="#435760">
+      <text x="176" y="540">先查配套，如算力、产品入口和客户交付</text>
+      <text x="176" y="645">按同任务、质量和周期，核对双方的备选方案</text>
+      <text x="176" y="750">收入下滑时，长期付款承诺可能照旧</text>
+    </g>
+
+    <rect x="60" y="786" width="1160" height="113" rx="18" fill="#183448"/>
+    <text x="100" y="835" font-size="32" font-weight="700" fill="#fff8ed">估值可能通过外部融资或股权支付改变下一轮选择。</text>
+    <text x="100" y="875" font-size="31" fill="#ece9dd">它既不能证明利润已经兑现，也不能单独判定谁会赢。</text>
+  </g>
+</svg>

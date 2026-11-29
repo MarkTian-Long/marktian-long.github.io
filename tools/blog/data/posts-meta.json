@@ -45,6 +45,76 @@
   },
   "posts": [
     {
+      "slug": "multi-agent-work-organization",
+      "date": "2026.11",
+      "title": "企业 Agent 产品，应该围绕谁来组织工作？",
+      "summary": "当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。",
+      "category": "产品",
+      "tags": [
+        "决策框架"
+      ],
+      "topics": [
+        "Agent",
+        "人机协作"
+      ],
+      "concepts": [
+        "企业角色与任务映射",
+        "角色化协作入口",
+        "执行能力复用",
+        "共同业务状态",
+        "跨角色任务交接",
+        "专业反馈边界"
+      ],
+      "share_quote": "企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。",
+      "relations": [
+        {
+          "slug": "ontology-business-semantic-layer",
+          "type": "builds_on"
+        },
+        {
+          "slug": "agent-boundary",
+          "type": "builds_on"
+        },
+        {
+          "slug": "ai-work-system-competition",
+          "type": "builds_on"
+        }
+      ],
+      "url": "posts/multi-agent-work-organization.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/multi-agent-work-organization/opening-work-organization.webp",
+            "alt": "三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料",
+            "caption": "AI 生成概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/multi-agent-work-organization/role-capability-map.webp",
+            "alt": "一线销售与销售经理分别委派商机推进和团队分析任务，按各自的授权范围复用客户查询等能力",
+            "caption": "本文设计示意：服务对象、任务与执行能力并非一一对应；共享能力不等于共享全部数据或权限。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp",
+            "alt": "同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进",
+            "caption": "假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。",
+            "width": 1280,
+            "height": 960
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/multi-agent-work-organization/knowledge-review.webp",
+          "alt": "同一试点商机由销售提出方案，资源安排与试点授权分别由经理和专业审批者决定；两项交接条件满足后按权限对客推进。右栏列出四个设计问题和两步验证。",
+          "caption": "AI 生成的假设试点场景。资源安排和试点授权可分别推进。先固定后台验证工作组织；若执行依赖、专业隔离或反馈复用仍有问题，再独立对比执行分工。本文提出设计判据，尚无同口径经营效果对照。",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "agent-business-value-measurement",
       "date": "2026.11",
       "title": "Agent 上线后，怎样量出真实业务价值？",
@@ -98,7 +168,14 @@
             "width": 1280,
             "height": 960
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/agent-business-value-measurement/knowledge-review.webp",
+          "alt": "客服 Agent 扩围先按同口径核对这一批的实际交付，再算下一批节省减去原队列新增负担。原队列仍须按标准交付。",
+          "caption": "客服假设算例中，复杂工单最多省 300 元，原队列若新增 400 元复核支出，整体反而多花 100 元。等待或质量越线须先调整。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -141,7 +218,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-chat-vs-other-interfaces/knowledge-review.svg",
+          "alt": "按任务困难选择交互：目标模糊用聊天或搜索澄清，横向比较用并列界面，精确反复修改用可编辑控件，长期任务用状态视图；状态须能核验来源和时间。",
+          "caption": "先看用户被哪一步卡住，再组合聊天、比较、编辑与持续状态视图。评估覆盖整条任务链，包括查找、核验和出错恢复。",
+          "width": 1280,
+          "height": 720
+        }
       }
     },
     {
@@ -200,7 +284,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/agentic-commerce-transaction-control/knowledge-review.svg",
+          "alt": "同一交易可分别考察入口迁移、交易协调权迁移和商业价值迁移，三者并不必然同时发生。检验净新增交易须比较没有 Agent 的情况并扣除新增成本。",
+          "caption": "沿一笔真实交易追问谁接到需求、谁跨商家协调、谁获得持续收益，并区分新增成交与渠道替代，扣除新增的接入、风控和售后成本。",
+          "width": 1280,
+          "height": 720
+        }
       }
     },
     {
@@ -242,7 +333,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-riemann-math-milestone/knowledge-review.svg",
+          "alt": "黎曼猜想案例显示同一成果须分开核验证明正确性、数学思想价值和正式认定。前者看独立复核，后两项仍取决于后续理解和制度程序。",
+          "caption": "重要的新结果因可独立核验、可接续研究而具有里程碑意义。形式化通过不代表已获正式认定，也不能预示下一道题同样能解出。",
+          "width": 1280,
+          "height": 1024
+        }
       }
     },
     {
@@ -295,7 +393,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/agent-scale-git-infrastructure/knowledge-review.svg",
+          "alt": "核心可靠时，按瓶颈加自动化或局部改造协作。核心机制承压且继续修补更贵时，才评估整体重构。",
+          "caption": "AI 可能提高旧系统负载、降低部分实现成本。改造仍要比较全周期成本，并以验证后的可靠交付衡量效果。",
+          "width": 1280,
+          "height": 1024
+        }
       }
     },
     {
@@ -347,7 +452,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/fsd-optimus/knowledge-review.svg",
+          "alt": "FSD 可能提供学习起点，接触与操作仍要练。分别验证模型或数据的学习增益与工程体系的效率，再对照其他路线检验真实交付的稳定性、人工干预及成本。",
+          "caption": "判断 FSD 对 Optimus 的帮助，分别比较同等硬件、机器人数据与训练投入下的新任务表现，以及研发与迭代效率。公开披露支持部分复用，独立收益仍未量化。",
+          "width": 1280,
+          "height": 1024
+        }
       }
     },
     {
@@ -410,7 +522,14 @@
             "width": 1280,
             "height": 1024
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-innovation-value-capture/knowledge-review.webp",
+          "alt": "客户收益、企业回报、市场估值是不同口径。沿互补资源、双方可信替代及付款与履约风险核对企业能否留下回报。",
+          "caption": "技术领先创造商业机会。估值在企业依赖外部融资或股权支付时才可能影响下一轮资源获取，仍须单独核对企业的可持续回报。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {

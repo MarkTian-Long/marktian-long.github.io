@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+date:    2026.11
+title:   企业 Agent 产品，应该围绕谁来组织工作？
+tags:    [决策框架]
+slug:    multi-agent-work-organization
+summary: 当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。
+category: 产品
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业 Agent 产品，应该围绕谁来组织工作？ — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。" />
+<link rel="canonical" href="https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="企业 Agent 产品，应该围绕谁来组织工作？" />
+<meta property="og:description" content="当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。" />
+<meta property="og:url" content="https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="企业 Agent 产品，应该围绕谁来组织工作？" />
+<meta name="twitter:description" content="当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"企业 Agent 产品，应该围绕谁来组织工作？","description":"当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。","url":"https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html"},"image":["https://marktian-long.github.io/assets/images/og-cover.png"],"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<!-- search-foundation:end -->
+<meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/multi-agent-work-organization/knowledge-review.webp" data-review-alt="同一试点商机由销售提出方案，资源安排与试点授权分别由经理和专业审批者决定；两项交接条件满足后按权限对客推进。右栏列出四个设计问题和两步验证。" data-review-caption="AI 生成的假设试点场景。资源安排和试点授权可分别推进。先固定后台验证工作组织；若执行依赖、专业隔离或反馈复用仍有问题，再独立对比执行分工。本文提出设计判据，尚无同口径经营效果对照。">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、不同岗位的人，应该向 AI 委托什么工作？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-2"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-2">二、同一套 AI 能力，为什么不必按岗位复制？</a></div><ul class="toc-sublist" id="toc-section-2" hidden><li><a href="#section-3">人的反馈怎样反过来影响分工？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">三、每个人都有自己的 AI，企业的工作怎样连成一体？</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">反馈应该沿责任和适用范围流转</a></li></ul></li><li><a href="#section-6">四、从企业服务对象倒推 Agent 产品，应该怎样做？</a></li><li><a href="#section-7">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">2026.11</span><span id="post-tags"></span></div><h1 class="post-title">企业 Agent 产品，应该围绕谁来组织工作？</h1><p class="post-summary">当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/multi-agent-work-organization/opening-work-organization.webp" alt="三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>AI 生成概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。</figcaption>
+</figure>
+<p>2026 年 11 月 17 日，Replit 发布了 <a href="https://replit.com/blog/introducing-replit-missions" target="_blank" rel="noopener noreferrer">Missions</a>。官方介绍以获得首批十位付费企业客户为例：用户先约定什么算付费客户、预算和外部行动的审批条件，系统再组织 Agent 调研目标账户、制作演示、准备外联材料。这是产品机制的示例，不是已经取得十位付费客户的经营实绩。</p>
+<p>它让一个工作组织问题变得具体。过去，人常常需要在文件、App 和页面之间协调操作；当 AI 能够承接目标、组织上下文（Context）、分配任务并检验结果，人便有机会把更多协调工作一并委托出去。文件和软件并没有因此消失，变化的是谁负责操作和衔接这些工具。</p>
+<p>然而，在一个需要多个岗位共同推进客户拓展的团队里，实现这个目标并不只是把销售任务交给 AI。销售负责人要确定达标口径，经理要分配团队资源，一线销售要推进具体客户，专业审批者还要控制对外承诺。即使 Agent 能自行拆分执行任务，企业仍要处理这些人之间的责任与决策关系。<strong>当执行不再完全依赖人亲自操作，AI 产品应该怎样接住不同岗位的委托，并让它们共同推进业务目标？</strong></p>
+<h2 id="section-1">一、不同岗位的人，应该向 AI 委托什么工作？</h2>
+<p>微软在 2026 年 9 月 24 日的<a href="https://www.microsoft.com/insidetrack/blog/driving-seller-adoption-of-sales-agent-through-role-based-change-management-at-microsoft/" target="_blank" rel="noopener noreferrer">内部 Sales Agent 实践报告</a>中描述了从信息检索到工作流执行的转变。销售人员可以通过一个入口调用最多 25 个正式业务系统的能力，创建商机或提交投资申请，系统自动选择相应的 Agent 服务。但微软仍为约 20 种一线业务角色编制了经从业者验证的使用指导。通用能力介绍并不能回答员工应该怎样用 AI 完成自己的工作；这些指导也不是部署了 20 个独立 Agent 的证据。</p>
+<p>假设一家软件企业正在推进开篇所说的客户拓展目标，并规定只有符合条件的付费合同才算达标。其中一个客户希望试用尚未正式开放的功能。一线销售需要准备试点方案，团队负责人需要在多个商机之间安排售前资源，专业审批者需要核实试点资格和承诺范围，销售负责人则需要判断整个商机组合距离目标还有多大差距。</p>
+<p>下表按照这个假设团队中的责任范围，比较不同角色可委托的工作。它不代表所有企业的岗位或权限设置。</p>
+<div class="blog-table"><table><thead><tr><th>服务对象</th><th>可委托 AI 的工作</th><th>交付与核验依据</th></tr></thead><tbody><tr><td>一线销售</td><td>调研需求、准备试点方案</td><td>方案与跟进记录</td></tr><tr><td>团队负责人</td><td>比较商机、拟定资源安排</td><td>建议与获批安排</td></tr><tr><td>销售负责人</td><td>分析商机组合与目标差距</td><td>经营分析与获批策略</td></tr><tr><td>专业审批者</td><td>整理证据、核对试点资格</td><td>核验依据与审批记录</td></tr></tbody></table></div>
+<p>经理与一线销售的差异首先是工作范围：前者考虑团队的商机组合，后者推进具体客户。专业审批者则有不同性质的责任，即使经理可以决定安排售前人员，也未必有权批准试点。AI 可以准备依据、提出建议，并按实际授权执行相应动作；表中的正式决定须由具备相应权限的主体作出，不能仅凭 AI 的建议认定。</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction" target="_blank" rel="noopener noreferrer">Microsoft Sales agent 的产品文档</a>也区分了销售人员的邮件、销售材料与下一步建议，以及经理的团队洞察与协作。这些是公开的角色能力差异，不表示上述假设团队已经按同样方式部署。</p>
+<p>其实，<a href="https://learn.microsoft.com/en-us/dynamics365/sales/dashboards" target="_blank" rel="noopener noreferrer">Dynamics 365 Sales 的仪表盘</a>早已按销售人员与经理的工作范围呈现信息。Agent 带来的变化不只是显示不同的看板，而是让员工委托一个有明确结果的任务，系统负责选择所需工具、补充上下文、执行并返回可核验的成果。比如经理不只查看停滞商机，还可以委托 AI 找出停滞原因、比较优先级、形成资源调整建议，自己处理需要决定的部分。</p>
+<p>因此，一个主要协作入口的价值在于减少员工亲自协调工具与 Agent 的负担，而不是把所有工作塞进一个聊天框。需要持续观察进度的工作可能更适合任务列表，需要澄清目标的工作则可能更适合对话。<strong>角色决定产品要帮谁完成什么工作，却不能直接决定后台需要几个 Agent。</strong> 接下来要从这些工作所需的能力出发设计执行分工。</p>
+<h2 id="section-2">二、同一套 AI 能力，为什么不必按岗位复制？</h2>
+<p>仍以试点商机为例。销售需要了解客户需求和沟通历史，经理需要比较这项商机与团队其他项目。两项任务都可能使用客户查询、产品检索等能力，但目标、查询范围与交付结果不同。资格校验若有明确规则，也可以由确定性业务服务承担。</p>
+<p>不必因此为两个岗位分别建设客户查询 Agent。产品可以为相同能力维护一份可复用的定义、工具接口与验证标准，在具体任务运行时再配置相应上下文和授权。共享能力并不意味着共享同一个执行实例，更不意味着将不同用户的数据放进同一段会话。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/multi-agent-work-organization/role-capability-map.webp" alt="一线销售与销售经理分别委派商机推进和团队分析任务，按各自的授权范围复用客户查询等能力" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>本文设计示意：服务对象、任务与执行能力并非一一对应；共享能力不等于共享全部数据或权限。</figcaption>
+</figure>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/sales/ai-agents-apps" target="_blank" rel="noopener noreferrer">Dynamics 365 的技能型 Agent 文档</a>给出了实际例子：销售线索筛选、成交和商机推进 Agent 可以共用邮件校验 Agent，后者只需在 Copilot Studio 中配置一次。这支持能力复用的产品机制，而非所有调用应共享状态或权限。</p>
+<p>复用需要解决两个已有的问题。<a href="https://marktian-long.github.io/tools/blog/posts/ontology-business-semantic-layer.html" target="_blank" rel="noopener noreferrer">《从同义词表到业务语义层：企业 AI 如何减少对业务含义的猜测》</a>讨论了如何让客户、商机、产品及授权在不同应用中具有一致含义。同一客户查询能力可以识别销售获准访问的账户，也可以返回经理所管理团队的商机；对象定义相同，数据范围却不同。<a href="https://marktian-long.github.io/tools/blog/posts/agent-boundary.html" target="_blank" rel="noopener noreferrer">《业务流程，如何变成 Agent 产品架构？》</a>则提出先判断是否需要自主决策，再判断是否存在值得独立的执行边界，以及拆分收益能否覆盖协调成本。共用能力可以是工具、规则服务或 Agent；独立授权也不一定要求独立的长期 Agent。</p>
+<h3 id="section-3">人的反馈怎样反过来影响分工？</h3>
+<p>2026 年 11 月 14 日，LangChain 与 Actively 团队在<a href="https://www.langchain.com/blog/goal-engineering" target="_blank" rel="noopener noreferrer">《Goal Engineering: How to Design Goals》</a>中回顾了销售 Agent 的职责重组。最初每个账户对应一个推进 Agent，客户历史容易保留，但销售人员需要在不同账户之间反复切换，而如何做好外联、怎样调整沟通策略等经验经常需要跨账户复用。第二种方案将部分执行职责改为跨账户的销售动作（Motion），由账户上下文收集 Agent 继续维护各客户的背景，销售人员可以集中审查相似工作。</p>
+<p>假设销售人员发现首次外联应该先讨论客户的业务问题，而不是直接罗列功能。这个判断适合用于相似的首次外联，却不一定适用于已经进入技术评审的客户。如果只是逐个会话审查很麻烦，可以先保持账户级执行分工，将同类草案集中呈现，并把反馈关联到适用任务；如果后续的执行策略、专业知识和反馈也长期高度相似，才值得进一步考虑按销售动作重组执行职责。</p>
+<p>Actively 的披露支持反馈成本会影响分工的判断，但没有给出同口径的业务效果对照。账户历史高度连续或保密要求不同的工作仍可能适合按账户组织。<strong>决定是否重新划分 Agent，既要看执行上的收益，也要看人的专业判断怎样进入后续工作。</strong> 这并不要求每次改变用户的审查方式都重构后台。</p>
+<p>同样的执行能力可以服务不同岗位，同一岗位也可以委托不同能力。可是，如果这些能力分别交付了各自的任务，企业的共同业务目标如何继续推进？</p>
+<h2 id="section-4">三、每个人都有自己的 AI，企业的工作怎样连成一体？</h2>
+<p>回到同一试点商机。销售委托 AI 整理需求、准备试点方案，方案中的待确认事项同时构成后续工作的输入：经理要根据商机价值及团队负荷安排售前支持，专业审批者要根据具体方案版本核验功能范围和客户资格。经理的资源安排与审批者的授权决定可以分别推进，销售则需要取得满足条件的两个结果，再决定如何与客户沟通。</p>
+<p>这不是要求三个 Agent 共享一段对话。产品需要让商机、方案版本、支持事项与审批事项保持可追踪的关联，并把各角色的交付结果记录下来。例如经理已经安排售前资源，但试点授权仍待补充材料，销售的后续任务便不能直接变成发送承诺；经理也应能从商机进展中看到这一阻塞，而不是根据 Agent 的“任务完成”消息判断试点已经开始。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp" alt="同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进" width="1280" height="960" loading="lazy" decoding="async" />
+  <figcaption>假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。</figcaption>
+</figure>
+<p>如果试点获批、完成演示，仍不等于取得了符合条件的付费合同。开篇的企业拓展目标应当按约定的合同或付款口径核验，而不是把各 Agent 完成的内部任务相加。如果两项商机需要同一位售前人员，还要由拥有资源调配责任的人作出取舍；共享信息本身不会消除目标或资源冲突。</p>
+<p>现有产品已经提供了一些可以组合的机制。<a href="https://cursor.com/docs/agent/projects" target="_blank" rel="noopener noreferrer">Cursor Projects</a>允许项目成员各自使用协调 Agent 与执行 Agent，同时共享项目任务板及上下文；来自其他协调者的消息不会自动授予接收方权限。<a href="https://linear.app/docs/assigning-issues" target="_blank" rel="noopener noreferrer">Linear 的事项委派机制</a>则将负责事项的人（Assignee）与受委派的 Agent（Delegate）分开，同一事项可以按照负责人或执行 Agent 查看。前者解释个人协作入口怎样连接共同工作，后者说明工作责任可以独立于执行者保存；它们并未共同实现上述销售案例。</p>
+<p>企业产品不必强迫每个人都使用同一个协调 Agent。它需要统一的是共同业务对象的身份、交接条件、正式状态及责任记录；个人草稿、客户机密材料与专业审批证据仍按实际授权开放。如果有一项工作已经满足交接条件，可以让系统触发后续任务；如果前置结果不完整或授权缺失，就应保留待处理事项，而不是让下游 Agent 自行猜测。</p>
+<h3 id="section-5">反馈应该沿责任和适用范围流转</h3>
+<p>如果审批者发现若干外联草案把试点功能误写为正式上线，可以依据权威产品状态识别需要复核的产物。已发送的错误承诺需要保留历史记录并安排补救，待发送草案可以在授权范围内修改，具有有效试点授权且表述正确的客户材料则不必修改。共同事实的适用范围不等于需要修订的产物范围，也不等于行动授权范围。没有完整的依赖记录时，AI 可以帮助查找可能受影响的工作，但不能保证找齐。</p>
+<p><strong>企业里的 AI 可以分别服务不同的人，但共同工作的正式状态不能被分割在这些人的 Agent 会话中。</strong> 让一个角色的交付结果成为另一个角色可核验的工作前提，才使这些委托能够共同服务业务目标。</p>
+<h2 id="section-6">四、从企业服务对象倒推 Agent 产品，应该怎样做？</h2>
+<p>此前<a href="https://marktian-long.github.io/tools/blog/posts/ai-work-system-competition.html" target="_blank" rel="noopener noreferrer">《半年之后，AI 办公从产品赛马走向体系竞争》</a>提出，角色助手描述的是愿景，可交付任务才是产品建设和评测的基本单位。当企业已经确定一批可交付任务，接下来既不应按岗位直接复制独立助手，也不应预设一个通用 Agent 能承担所有任务。前面三个章节分别提供了判断这些任务怎样组合的依据。</p>
+<p>下表是本文对四个设计对象的归纳。它们针对的是不同的设计决策，不是四层固定架构，也不是要求分别建设四个系统。</p>
+<div class="blog-table"><table><thead><tr><th>设计对象</th><th>判断依据</th><th>设计选择</th></tr></thead><tbody><tr><td>产品服务</td><td>谁发起任务、作出决定</td><td>经常跨工具协调时整合入口</td></tr><tr><td>任务交付</td><td>成果及验收责任是否独立</td><td>独立验收的成果分别定义任务</td></tr><tr><td>后台执行</td><td>能力共性、依赖及隔离要求</td><td>共用能力复用，必要时拆分</td></tr><tr><td>多人协作</td><td>成果是否依赖其他角色</td><td>明确交接条件、责任及正式状态</td></tr></tbody></table></div>
+<p>比如，客户经理和销售经理需要不同的任务视角，却可以复用同一客户查询能力。试点审批与资源调配需要分别记录决定和责任，但不一定需要两个独立执行 Agent。如果工作本身主要由一个人委托，个人协作入口可能足够；如果多个角色持续围绕同一商机工作，共同工作区与独立授权更重要；如果是持续监控产品状态等任务，则可能适合后台长期运行的组织级服务。这些方式可以并存。</p>
+<p>实际设计可以做两组对照。第一组固定后台执行架构、任务、权限与验收标准，比较按 Agent 会话组织工作与按角色和共同任务组织工作的差异。观察销售人员完成可发送方案所需的人工协调时间，经理是否及时取得资源安排所需的信息，以及未获批方案是否被错误发送。减少切换或补充上下文只是中间收益，仍须核对最终交付的准确性、及时性及权限错误。</p>
+<p>第二组再改变执行分工。在相同任务及总资源条件下，比较单 Agent 配合工具、并行执行与按专业职责拆分等方案的成本、冲突、反馈复用和有效成果。如果第一组已经解决了主要问题，就不必为新入口重建后台；如果存在明显的执行依赖冲突、专业隔离要求，或共通反馈无法被可靠地传递，再考虑改变执行边界。目前的公开案例没有提供这样一组完整的企业业务效果对照，因此这些是待验证的设计判据，而不是已经证明的普遍最优架构。</p>
+<p>把方法迁移到保险理赔，材料审核和赔付审批可以复用保单查询与规则校验能力。如果各任务的权限由系统独立校验、审批记录可追踪，两者未必需要分别使用两个自主 Agent；但若复用同一执行单元仍可能越过独立否决或读取未授权数据，就需要更严格的上下文和执行隔离。决定拆不拆的证据应来自实际任务、权限与失效模式，而不是岗位名称。</p>
+<p>当 AI 可以接管更多操作，产品可以让人少关心具体由哪个 Agent 执行，却不能省略业务责任、交接条件和正式成果的定义。<strong>企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。</strong></p>
+<h2 id="section-7">参考资料</h2>
+<h3 id="section-8">企业实践与产品文档</h3>
+<ul><li>Replit Team，<a href="https://replit.com/blog/introducing-replit-missions" target="_blank" rel="noopener noreferrer">Introducing Replit Missions</a>，2026-11-17（11 月 19 日更新）。</li><li>David Hirning，Microsoft Inside Track，<a href="https://www.microsoft.com/insidetrack/blog/driving-seller-adoption-of-sales-agent-through-role-based-change-management-at-microsoft/" target="_blank" rel="noopener noreferrer">Driving seller adoption of Sales Agent through role-based change management at Microsoft</a>，2026-09-24。</li><li>Microsoft Learn，<a href="https://learn.microsoft.com/en-us/microsoft-sales-copilot/introduction" target="_blank" rel="noopener noreferrer">Welcome to Sales agent</a>。</li><li>Microsoft Learn，<a href="https://learn.microsoft.com/en-us/dynamics365/sales/dashboards" target="_blank" rel="noopener noreferrer">Gain insights with dashboards</a>。</li><li>Microsoft Learn，<a href="https://learn.microsoft.com/en-us/dynamics365/sales/ai-agents-apps" target="_blank" rel="noopener noreferrer">Copilot Studio agents and app registrations for sales agents</a>。</li><li>Harrison Chase、Mihir Garimella、Anshul Gupta，<a href="https://www.langchain.com/blog/goal-engineering" target="_blank" rel="noopener noreferrer">Goal Engineering: How to Design Goals</a>，2026-11-14。</li><li>Cursor Docs，<a href="https://cursor.com/docs/agent/projects" target="_blank" rel="noopener noreferrer">Projects</a>。</li><li>Linear Docs，<a href="https://linear.app/docs/assigning-issues" target="_blank" rel="noopener noreferrer">Assign and delegate issues</a>。</li></ul>
+<p>来源边界：上述材料属于参与方实践披露与官方产品文档，支持公开机制及设计变化，不构成独立的业务效果验证。销售试点商机与理赔例子均为假设设计案例。</p>
+<h3 id="section-9">相关文章</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/ontology-business-semantic-layer.html" target="_blank" rel="noopener noreferrer">从同义词表到业务语义层：企业 AI 如何减少对业务含义的猜测</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/agent-boundary.html" target="_blank" rel="noopener noreferrer">业务流程，如何变成 Agent 产品架构？</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-work-system-competition.html" target="_blank" rel="noopener noreferrer">半年之后，AI 办公从产品赛马走向体系竞争</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

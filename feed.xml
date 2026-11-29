@@ -5,6 +5,12 @@
     <link>https://marktian-long.github.io/tools/blog/</link>
     <description>Leo Liu 关于 AI 技术、产品、商业、行业与实践的长期思考。</description>
     <item>
+      <title>企业 Agent 产品，应该围绕谁来组织工作？</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html</guid>
+      <description>当 AI 开始承接目标并组织执行，企业仍需要把共同目标落实到不同岗位的责任与任务。本文结合目标委托、销售 AI 和多人协作产品的实践，讨论怎样分别组织产品服务、任务交付、后台执行与跨岗位协作，并判断什么时候需要重新划分 Agent 的职责。</description>
+    </item>
+    <item>
       <title>Agent 上线后，怎样量出真实业务价值？</title>
       <link>https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html</guid>
@@ -117,12 +123,6 @@
       <link>https://marktian-long.github.io/tools/blog/posts/alignment-under-change.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/alignment-under-change.html</guid>
       <description>过去谈 AI Alignment，往往隐含着一个静态假设：人提供目标，AI 学会这个目标。但当 AI 开始长期记忆、持续适应甚至修改自身的 Harness，而人也会在长期互动中被 AI 影响，对齐越来越不像一个训练完成就结束的问题，更像一个持续治理过程：什么可以变，什么不该轻易变，以及一次变化什么时候有资格长期留下来。</description>
-    </item>
-    <item>
-      <title>AI 研发已经开始自我加速，但这还不是 RSI</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html</guid>
-      <description>AI 已经进入代码、实验、训练和评估等下一代 AI 的研发循环，并出现了研发自我加速的早期正反馈；但研究方向、结果解释和评价标准等关键判断权仍未形成自主闭环，因此这还不是递归式自我改进。</description>
     </item>
   </channel>
 </rss>

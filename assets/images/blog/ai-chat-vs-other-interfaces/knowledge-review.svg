@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="1280" height="720" fill="#f4f0e7"/>
+<path d="M0 0H1280V153H0Z" fill="#182c3a"/>
+<path d="M60 44v67" stroke="#8bc6bb" stroke-width="8" stroke-linecap="round"/>
+<text x="86" y="105" fill="#fffdf7" font-size="56" font-weight="700">先看任务卡在哪，再选界面</text>
+<text x="64" y="207" fill="#42625e" font-size="35" font-weight="700">用户被什么卡住</text>
+<text x="500" y="207" fill="#42625e" font-size="35" font-weight="700">可以优先试什么</text>
+<rect x="52" y="230" width="1176" height="336" rx="20" fill="#fffdf7"/>
+<path d="M52 314H1228M52 398H1228M52 482H1228" stroke="#d6ded7" stroke-width="2"/>
+<path d="M445 250V546" stroke="#8bb5aa" stroke-width="3"/>
+<g fill="#174d46" font-size="43" font-weight="700">
+  <text x="78" y="285">目标模糊</text>
+  <text x="78" y="369">横向比较</text>
+  <text x="78" y="453">精确反复修改</text>
+  <text x="78" y="537">回来接着做</text>
+</g>
+<g fill="#182c3a" font-size="43" font-weight="600">
+  <text x="500" y="285">聊天澄清 · 搜索找方向</text>
+  <text x="500" y="369">并列卡片、列表或表格</text>
+  <text x="500" y="453">直接操作或可编辑控件</text>
+  <text x="500" y="537">任务视图或看板</text>
+</g>
+<rect x="52" y="590" width="1176" height="100" rx="16" fill="#dbece6"/>
+<text x="76" y="629" fill="#174d46" font-size="38" font-weight="700">核验状态：查数据来源和更新时间</text>
+<text x="76" y="671" fill="#213843" font-size="36">评估整条任务链：查找、修改、核验与出错恢复</text>
+</g>
+</svg>

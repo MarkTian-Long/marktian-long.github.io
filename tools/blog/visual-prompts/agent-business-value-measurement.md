@@ -306,3 +306,19 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Quality change: Visual Guide 2.7, Image Review Checklist 1.5, Workflow 2.3; 1600px source width is a recommendation only. Page deployment and actual browser visual QA require separate verification.
 
 </details>
+
+
+## 认知回顾 · knowledge-review
+
+- Usage: review，正式文章页头独立入口。
+- 状态：Ready。正式稿 `docs/blog/agent-business-value-measurement.md`，正文冻结 blob `851e804084d40f5dbbc0b47e052e6f67dfe8f8df`，正式页面 https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html 。
+- 读图任务：在客服 Agent 复盘时区分“这一批改善了吗”和“下一批还值得扩吗”。现有四步正文图承担导航，未包含扩围的反事实和硬护栏；新图只提取同一决策的两组证据。
+- 唯一判断：扩围同时要求新增任务划算和原队列继续达标，现有常规单的结果不能替代复杂单证据。
+- 冻结关系：原流程与当前流程按同分母、质量标准和观察期比较，记录失败、接管、重开。下一批计算复杂单本身的变动支出差，再扣原队列新增负担；原队列等待或质量越线先调整。假设算例比较同一批 20 件复杂单，1,000 → 700 元，最多节省 300 元；原队列若多花 400 元，整体反而多花 100 元。产能释放本身不构成现金节省。
+- 表达边界：假设算例只比较相同质量条件下的变动支出，图中数字不能用于实际 ROI 或推断其他客服团队表现。
+- 构图：4:3；上方呈现现状对照，下方以一条减法账和独立交付底线解释扩围；暖米白、海军蓝、陶土橙，同篇正文图仅作调色参考。
+- 源图：`tools/blog/visual-prompts/agent-business-value-measurement/knowledge-review.svg`。
+- 目标：`assets/images/blog/agent-business-value-measurement/knowledge-review.webp`。
+- Final Prompt：按上述冻结节点及条件，用 4:3 静态 SVG 精确排版。加减数值保持原文，两个验收条件互不替代，输出单张 1280×960 WebP。
+- Alt：客服 Agent 扩围先按同口径核对这一批的实际交付，再算下一批节省减去原队列新增负担。原队列仍须按标准交付。
+- Caption：客服假设算例中，复杂工单最多省 300 元，原队列若新增 400 元复核支出，整体反而多花 100 元。等待或质量越线须先调整。

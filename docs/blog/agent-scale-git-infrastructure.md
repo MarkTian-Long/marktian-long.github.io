@@ -5,6 +5,7 @@ topics: ["Agent"]
 concepts: ["Agent 规模化开发", "代码版本管理", "源代码管理架构", "Git 兼容性", "基础设施重构成本", "系统协调成本", "可靠交付"]
 share_quote: "AI 扩大了企业可选的技术方案，却不会替企业决定哪一种方案值得选择。"
 relations: [{"slug":"ai-software-operator-shift","type":"builds_on"},{"slug":"ai-saas-build-vs-buy","type":"companion"}]
+review_map: {"src":"assets/images/blog/agent-scale-git-infrastructure/knowledge-review.svg","alt":"核心可靠时，按瓶颈加自动化或局部改造协作。核心机制承压且继续修补更贵时，才评估整体重构。","caption":"AI 可能提高旧系统负载、降低部分实现成本。改造仍要比较全周期成本，并以验证后的可靠交付衡量效果。"}
 ---
 
 # 当 AI Agent 开始大规模写代码，Git 还够用吗？

@@ -8,9 +8,10 @@
 - Article slug: `multi-agent-work-organization`
 - Repository: `MarkTian-Long/marktian-long.github.io`
 - Branch: `main`
-- Unique draft path: `drafts/blog/multi-agent-work-organization.md`
+- Source: `docs/blog/multi-agent-work-organization.md`（由原唯一 draft 晋升）
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
-- Stable review URL: `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
+- Formal URL: `https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html`
+- Former review URL: `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`（保留 noindex 跳转）
 - Packet status: 四张成品均已入库，并通过同一个 noindex 预览地址的线上浏览器验收。
 - Session mode: 原长会话因连续两次范围/媒介错误停止；作者已明确选择下一次新会话接续四个图片任务。本 Packet 保留失败证据与首图已选候选，不自动重做已合格图；新会话只激活当前一图，不加载全文到生图上下文，Image 04 最后处理。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
@@ -199,6 +200,8 @@ Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagra
 `knowledge-review.webp` 在同一公开资产路径更新，原始 PNG 1448×1086，成品 WebP 1280×960，197844 B，SHA256 `0afe92a74cc8ecf4793a25aed8f2c975c84d3d18746788749d4fd8207bc175bc`。旧版精确 SVG 仅为原图记录。本次更新工作稿 `review_map` 的 alt/caption，同源重建稳定预览，正文、三张正文图和正式索引沿用原版本。
 
 **替换版验收。** [Pages Actions 46271502193](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46271502193) 全量检查、产物与部署成功（main `9678d7ee8d6c84c7db61e274c23a7a06efb3bde1`）。稳定预览 200，HTML SHA256 `ad91bfaa3403b4726e956707a3d2e188f42e3c51b6249bbcb9d055841c5bbdf2`；四张资产字节与候选一致。Chromium 线上用 1280×920 和 390×844 两个视口、深浅主题复检，三张正文图、两张表、七个目录锚点、参考资料展开与 11 条链接可见、回顾图按需加载、放大与适屏、原图、Esc 关闭及焦点恢复通过。正文逐字保持已验稿，正式索引、sitemap、RSS 未登记。手机适屏保留场景主线，图内细字通过放大阅读。深色主题正文图注使用现有共享样式，当前对比较弱。图的最终结论为 Accept。
+
+**正式切换。** 作者确认的已部署预览基线为 `9678d7ee8d6c84c7db61e274c23a7a06efb3bde1`。晋升检查验证 Markdown 与四个公开图片字节一致；正文源迁入 `docs/blog/`，原预览成为 noindex 跳转。
 
 ## Handoff
 
