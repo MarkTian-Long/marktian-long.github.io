@@ -15,11 +15,11 @@ relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug"
 
 ![2024 年预测的 2026 年最大训练集群约 100 万 H100 等效算力，与 2026 年 Colossus 2 整个数据中心约 147.5 万 H100 等效算力的量级对照](../../assets/images/blog/ai-acceleration-outlook/opening-forecast.svg "据阿申布伦纳 2024 年预测表及 Epoch AI 2026 年 11 月 23 日设施估算自绘。两者数量级接近，但设施汇总并不等于单一同步训练集群。")
 
-2026 年 11 月 24 日，前 OpenAI 研究员、Situational Awareness LP 创始人利奥波德·阿申布伦纳（Leopold Aschenbrenner）向投资者发出第五封股东信。按照[腾讯科技 11 月 29 日的报道](https://www.huxiu.com/article/4909287.html)，基金三季度净亏损 65%，他对 AI 的判断却更加激进：2027 年的技术进步可能相当于三个通常的年份，2028 年可能出现超级智能；前沿 AI 实验室到 2027 年底的合计年化收入可能突破一万亿美元。
+2026 年 11 月 24 日，前 OpenAI 研究员、Situational Awareness LP 创始人利奥波德·阿申布伦纳（Leopold Aschenbrenner）向投资者发出第五封股东信。按照[腾讯科技 11 月 29 日的报道](https://www.huxiu.com/article/4909287.html)，基金三季度净亏损 65%，他对 AI 的判断却更加激进：2027 年的技术进步可能相当于 2024 年进步幅度的三倍（模型预测的中位数），2028 年可能出现超级智能；前沿 AI 实验室到 2027 年底的合计年化收入可能突破一万亿美元。
 
 投资亏损不是技术预测错误的证明，过去赚到钱也不是未来预测正确的保证。真正值得把这封信和两年前的文章放在一起看的原因，是它提供了一次罕见的机会：一些曾经听起来很远的预测，已经有了可对照的现实数据。
 
-这篇文章使用他 2024 年公开发布的 *Situational Awareness: The Decade Ahead* 做历史回测；2026 年信件的完整 167 页原件尚未取得，信中观点依据腾讯科技转载的报道、图表及[阅信者 JP Caparas 的交叉核查](https://news.sulat.com/2026/11/28/situational-awareness-letter/)转述，不冒充全文独立审阅。接下来以公开实验室数据、研究机构报告和经济学研究检验这些命题，而不是把投资者自己的模型当成答案。文中的时点判断以 2026 年 11 月 29 日为基准。
+这篇文章使用他 2024 年公开发布的 *Situational Awareness: The Decade Ahead* 做历史回测；2026 年信件的完整 167 页原件尚未取得，信中观点依据腾讯科技的报道、所附图表及[阅信者 JP Caparas 的交叉核查](https://news.sulat.com/2026/11/28/situational-awareness-letter/)转述。下文将以公开实验室数据、研究机构报告和经济学研究检验这些命题。文中的时点判断以 2026 年 11 月 29 日为基准。
 
 ## 一、两年前的预测，为什么值得重新审视？
 
@@ -35,7 +35,7 @@ relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug"
 
 ### 哪些预测得到了现实支持？
 
-下面选取 2024 年公开原文中与新信最相关、截至当前可核对的判断。评价列区分方向、数量级、截止时间和结果，不给尚未到期的命题记成功。
+下面选取 2024 年公开原文（包括[《Racing to the Trillion-Dollar Cluster》](https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/)）中与新信最相关、截至当前可核对的判断。评价列区分方向、数量级、截止时间和结果，不给尚未到期的命题记成功。
 
 | 2024 年预测或假设 | 截至 2026 年 11 月的对照 | 本文评价 |
 |---|---|---|
@@ -57,7 +57,7 @@ relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug"
 
 ### 两个可能相互加强的研发循环
 
-2026 年股东信的核心并不是简单把 AGI 日期提前。按[报道第 3—6 页对应的技术推演](https://www.huxiu.com/article/4909287.html)，他的判断分成两种加速：第一种是算法及软件层面，AI 帮助研究团队设计实验、写代码、优化训练，下一代模型因而变强并继续帮助研发；第二种是物理层面，如果 AI 进一步参与芯片设计、半导体工厂建设与数据中心部署，机器人也能进入建设和运维过程，算力供给的扩张就可能随之变快。他把后一个循环放在 2028 年起的情景中。
+2026 年股东信的核心并不是简单把 AGI 日期提前。按[腾讯科技的报道及所附技术推演图表](https://www.huxiu.com/article/4909287.html)，他的判断分成两种加速：第一种是算法及软件层面，AI 帮助研究团队设计实验、写代码、优化训练，下一代模型因而变强并继续帮助研发；第二种是物理层面，如果 AI 进一步参与芯片设计、半导体工厂建设与数据中心部署，机器人也能进入建设和运维过程，算力供给的扩张就可能随之变快。他把后一个循环放在 2028 年起的情景中。按报道，他估计算法进步已经加速到原来的 2—3 倍，综合考虑实际算力扩张后，AI 整体的进步速度约为此前的 1.5—2 倍。这些是他的模型估计，并非直接测量值。
 
 如果仅仅是一个研究员每天快一倍，研发可能只获得一次效率跃迁；如果每一代模型都能进一步提高下一代模型的研发效率，变化的就是进步速度。两者可以同时发生，但需要不同证据。
 
@@ -69,13 +69,13 @@ AI 的特殊潜力在于，同一种通用智能不仅可能改善设计工具�
 
 METR 在[2026 年 11 月的独立评估](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)中估计，Anthropic 内部模型的 AECI（基于明确任务的能力指数）自 2025 年 10 月以来的增长速率约为之前的 1.9 倍，95% 置信区间为 1.5—2.8 倍。研究团队认为，AI 辅助研发是当前加速的重要原因，但约 80% 的归因只是带有很大不确定性的主观估计。相当一部分支撑结论的内部资料没有公开，基准方法和非 AI 因素也可能影响结果。
 
-如果以前一年平均提升 15 个基准点，现在一年提升 30 点，那才是该研究所说的“两倍加速”。它不是智能水平翻倍，更不是全部科研工作的生产率翻倍。
+例如，假设在同一量尺上，以前一年平均提升 15 个点，现在一年提升 30 点，这才是进步速度翻倍。它不是智能水平翻倍，更不是全部科研工作的生产率翻倍。
 
 这一信号比之前写的[《AI 研发已经开始自我加速，但这还不是 RSI》](https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html)更进一步：除了观察 AI 进入研发循环，现在还可以尝试测量整个能力曲线的斜率是否变化。但该研究的增长率基线并不是阿申布伦纳预测所用的“2024 等效年”，不能直接拿 1.9 倍验证其三倍预测。
 
-有趣的是，股东信本身也承认反馈链条可能受到限制。按报道所述，研究人员能够编写约 50 倍的代码，并不意味着实验量可以同步提高，后者可能只增加约两倍。这个例子与现实数据的方向相符：[Anthropic 2026 年 11 月提交的 S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)第 138—139 页披露，三季度工程师人均日代码贡献量超过 2024 年的 45 倍；[OpenAI 11 月报告](https://openai.com/index/research-acceleration-jagged-frontier/)则记录截至 10 月 18 日四周，人均记录实验量为 2025 年基线的 1.68 倍。它们是两家机构不同口径的内部数据，不能相除计算从代码到实验的转化率，但提醒我们必须分别跟踪投入、实验与研究结果。
+股东信也考虑了反馈链条自身的限制。按报道所述，研究人员能够编写约 50 倍的代码，并不意味着实验量可以同步提高，后者可能只增加约两倍。这个例子与现实数据的方向相符：[Anthropic 2026 年 11 月提交的 S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)第 138—139 页披露，三季度工程师人均日代码贡献量超过 2024 年的 45 倍；[OpenAI 11 月报告](https://openai.com/index/research-acceleration-jagged-frontier/)则记录截至 10 月 18 日四周，人均记录实验量为 2025 年基线的 1.68 倍。它们是两家机构不同口径的内部数据，不能相除计算从代码到实验的转化率，但提醒我们必须分别跟踪投入、实验与研究结果。
 
-另一个限制来自自主性。Anthropic 的 R&D Automation Index 将 AI 主导、人监督的研发任务归为 AL4；截至 2026 年 8 月，该档约占 26%，纳入测量的任务还没有达到完全自主的 AL5。[OpenAI 对研究任务的内部估计](https://openai.com/index/research-acceleration-jagged-frontier/)显示，原需人类 2—4 小时的任务，从 3 月到 10 月自主成功率由 23% 升至 46%；4—8 小时的任务则由 13% 升至 35%。执行监测和生成代码以外，选择重要的研究方向、发现异常结果真正意味着什么，仍然有独立的判断要求。
+另一个限制来自自主性。[Anthropic 的 R&D Automation Index（研发自动化指数）](https://www.anthropic.com/institute/measuring-pace-of-ai-development) 将 AI 主导、人监督的研发任务归为 AL4；截至 2026 年 8 月，该档约占 26%，纳入测量的任务还没有达到完全自主的 AL5。[OpenAI 对研究任务的内部估计](https://openai.com/index/research-acceleration-jagged-frontier/)显示，原需人类 2—4 小时的任务，从 3 月到 10 月自主成功率由 23% 升至 46%；4—8 小时的任务则由 13% 升至 35%。执行监测和生成代码以外，选择重要的研究方向、发现异常结果真正意味着什么，仍然有独立的判断要求。
 
 按报道，阿申布伦纳的模型将 2027 年技术进步推到约 1.8—6.2 个 2024 等效年（第 20 至第 80 百分位），中位数约三个。他还外推到 2027 年 11 月约 95% 的模型研发任务完全自动化。报道所附图表已经注明，完全自动化曲线基于假设，并不是对已有 AL5 实际观测值的拟合。由于无法审阅原信模型及其敏感性分析，不能据此为日期给出独立的概率。
 
@@ -85,25 +85,27 @@ METR 在[2026 年 11 月的独立评估](https://metr.org/blog/2026-11-05-anthro
 
 ### 从用户席位到可调度的数字产能
 
-股东信里另一个值得认真读的概念是 HPMA（Highly Persistent Multi-Agent，高度持久化多智能体系统）。按腾讯科技报道，它不是把几条提示词组成一个流程，而是设想由多个管理和执行 Agent 组成持续运行的数字部门，能够跨数天或数周维持工作目标、分工、进度和协同。
+股东信里另一个值得认真读的概念是 HPMA（Highly Persistent Multi-Agent，高度持久化多智能体系统）。按腾讯科技报道，它设想由多个管理和执行 Agent 组成持续运行的数字部门，能够跨数天或数周维持工作目标、分工、进度和协同。
 
-这个设想的商业意义可能比组织形式本身更大。过去 SaaS（Software as a Service，软件即服务）的收入很大一部分受软件使用者数量和席位价格约束。员工工作一天，通常也只购买一个软件席位。如果同一个人可以同时委托多个持续推进的工作，实际购买的智能服务量就不再局限于他自己的工作时长。
+这个设想的商业意义可能比组织形式本身更大。过去 SaaS（Software as a Service，软件即服务）的收入很大一部分受软件使用者数量和席位价格约束。按席位收费的产品，收入通常不会随着单个员工同时推进的任务数同比增长。如果同一个人可以同时委托多个持续推进的工作，实际购买的智能服务量就不再局限于他自己的工作时长。
 
 它不是完全假想的现象。[OpenAI 的研发报告](https://openai.com/index/research-acceleration-jagged-frontier/)给出了一组更具体的口径：一个 Agent 工作日按八小时运行时间计算，每位研究人员的平均 Agent 使用量已从 0.5 个工作日增加到 5.7 个工作日，预训练和后训练团队约为八个。10 月中位研究人员每天的使用量，按 API（应用程序接口）公开标价折算约为 2400 美元，第 90 百分位约为 23000 美元。这是官方内部用量的标价折算，不是实际外部客户账单，也不代表 5.7 名同质量员工。
 
-这些数字至少说明，用量正在成为一种新的增长维度：人可以委托多个系统同时工作，但每个工作最终是否有用，要经过状态、质量、权限和结果的约束。前文的 AI 研发循环就是这个变化最早发生的一个高价值场景。
+这些数字至少说明，用量正在成为一种新的增长维度：人可以委托多个系统同时工作，但每个工作最终是否有用，要经过状态、质量、权限和结果的约束。前文的 AI 研发循环提供了这个变化在高价值专业场景中的现实例子。
 
 ### 一万亿美元收入究竟依赖什么？
 
-阿申布伦纳在信中给出的商业路径有两条。按[腾讯科技的报道及图表](https://www.huxiu.com/article/4909287.html)，一是把 coding 已验证的工作模式扩展到法律、金融、咨询等领域，以更大的白领工作市场作为潜在需求；二是同一个客户部署更多能够持久运行的 Agent，提高其智能消费强度。他用约五万个高强度使用者、每年各约两千万美元用量的情景，得到一万亿美元年化收入的数量级。报道中的基金自身 Claude 支出图，在 11 月 18 日按过去 30 天支出折年约为 1800 万美元，属于基金整体的用量信号，不是某个个人已实际支付整年两千万美元。
+阿申布伦纳在信中给出的商业路径有两条。按[腾讯科技的报道及图表](https://www.huxiu.com/article/4909287.html)，一是把 coding 已验证的工作模式扩展到法律、金融、咨询等领域，以更大的白领工作市场作为潜在需求（报道转述其全球白领工资市场估算约 30 万亿美元）；二是同一个客户部署更多能够持久运行的 Agent，提高其智能消费强度。他用约五万个高强度使用者、每年各约两千万美元用量的情景，得到一万亿美元年化收入的数量级。报道中的基金自身 Claude 支出图，在 11 月 18 日按过去 30 天支出折年约为 1800 万美元，属于基金整体的用量信号，不是某个个人已实际支付整年两千万美元。
 
-这种计算最有价值的部分不是一万亿美元本身，而是它把需求增长拆成使用对象扩张和单对象使用强度增长。传统的用户数乘席位价，可能不再足以解释未来的智能消费。
+这一计算把需求增长拆成使用对象扩张和单对象使用强度增长。传统的用户数乘席位价，可能不再足以解释未来的智能消费。
 
 然而，把基金内部的高强度使用直接外推给数万家客户，至少缺少三项检验：该工作是否有真实需求；系统在完整交付后是否仍有足够高的净收益；客户能否、是否愿意把这一部分收益支付给模型或 Agent 供应商。即使全球白领工资总额很大，也不能把工资总额直接当作 AI 公司的可兑现市场。
 
+信中对前沿实验室的看好还有另一层逻辑。按报道，他将领先实验室比作能够不断推出新一代发动机的制造商：旧模型可能逐渐商品化，但新模型能够创造此前无法提供的工作与服务。他对 Anthropic 的推理业务利润率和整体经营表现也十分乐观。这里需要区分推理服务的边际经济性和整个公司的盈利能力。[Anthropic 的 S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)显示，2026 年前九个月收入约 332 亿美元，按美国会计准则仍有约 13 亿美元经营亏损；公司披露的调整后经营利润约 41 亿美元。不同利润口径和期间不能直接互换。即使单位推理利润较高，训练、研发、销售及其他运营费用也会影响整个公司的回报。
+
 新一代模型的成本下降还可能改变这笔账。[Epoch AI 2026 年 9 月研究](https://epoch.ai/publications/the-plunging-price-of-thought)根据五类评测中的最低可达表现价格估计，同等表现的推理价格自 2023 年起平均每季度下降约 47%。这意味着已经具备的智能能力可能越来越便宜，但不能推出用户的总支出一定下降，也不能推出端到端业务成本同步下降。复杂任务可能需要更多推理步骤、更长状态、更大的验证预算；原本不值得尝试的任务也可能首次变得可行。
 
-所以对某个 Agent 产品，至少需要把账算到完整工作：实际获得的合格产出、运行和人工审核总成本、客户支付以及持续使用。只看 Token 数、Agent 数和运行时间，很容易把消耗当成生产力。上一篇[《Agent 上线后，怎样量出真实业务价值？》](https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html)已讨论如何测量完整结果，这里进一步关注这种工作形态如何形成新的市场需求。
+所以对某个 Agent 产品，至少需要把账算到完整工作：实际获得的合格产出、运行和人工审核总成本、客户支付以及持续使用。只看 Token 数、Agent 数和运行时间，很容易把消耗当成生产力。此前的[《Agent 上线后，怎样量出真实业务价值？》](https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html)已讨论如何测量完整结果，这里进一步关注这种工作形态如何形成新的市场需求。
 
 ![能力供给、可调度数字产能和经济结果之间存在两道需要验证的条件关系](../../assets/images/blog/ai-acceleration-outlook/acceleration-conditions.svg "本文归纳的条件性关系：智能更强或更便宜，不直接等于合格交付和客户付费；必要资源及替代选择决定后续稀缺性。")
 
@@ -131,7 +133,7 @@ METR 在[2026 年 11 月的独立评估](https://metr.org/blog/2026-11-05-anthro
 
 信中对传统企业的判断更激进。它认为，超级智能可能大幅削弱知识、研发、人才及部分管理能力原有的稀缺性，进而改变高估值公司的价值基础。据报道，他甚至认为标普500 中逾 400 家公司可能失去相当一部分原有价值。他对 NVIDIA、ASML、微软、苹果及药企的例子，分别对应芯片和软件设计壁垒、制造技术、交互入口以及药物研发和专利优势。它也解释了他为什么一方面看好近期计算需求增长，另一方面怀疑部分基础设施企业的长期壁垒。
 
-投资逻辑不是永远持有目前的稀缺资源，而是希望在这些稀缺性被突破之前取得足够的回报；或者寻找即使智能技术高度成熟也难以复制的价值。报道最后以历史艺术品为例，说明文化历史形成的独特性不等同于生产技术稀缺。这是一个关于资产耐久性的有趣视角，但不能把艺术品、黄金或房地产等资产的极端预测直接当作配置建议。
+投资逻辑不是永远持有目前的稀缺资源，而是希望在这些稀缺性被突破之前取得足够的回报；或者寻找即使智能技术高度成熟也难以复制的价值。报道最后以《蒙娜丽莎》为例，说明文化历史形成的独特性不等同于生产技术稀缺。这是一个关于资产耐久性的有趣视角，但不能把艺术品、黄金或房地产等资产的极端预测直接当作配置建议。
 
 这里最强的竞争解释是：现有企业同样可以利用 AI。如果芯片设计知识更容易获得，既有厂商也有机会用智能改善设计；长期工艺经验、制造设施、供应链、客户信任和生态仍可能是重要的互补资产。旧优势可能折旧，也可能与新技术结合，形成新的优势。
 
@@ -156,7 +158,7 @@ METR 在[2026 年 11 月的独立评估](https://metr.org/blog/2026-11-05-anthro
 
 对 AI Builder，更实际的含义是重新考虑一些隐含的时间假设。假设正在规划一个原本必须依赖大量人工交付的企业 AI 产品，值得做的不只是问模型什么时候能可靠地完成当前任务。还要看：新一代模型能否降低系统集成和质量验证的成本；客户能否把工作长期委托给它；一旦这种工作变得经济可行，需求会不会从一次查询扩展到持续工作；自己建设的技术、业务知识或客户关系，哪些会被更通用的智能吸收，哪些能随着它变强而发挥更大的作用。
 
-面对可能很快发生的技术变化，可以提前做可逆的实验、验证新的工作单位和积累必要的业务能力；对需要长周期、不可逆投入的项目，则应该把实验、供给、真实客户采用等成熟条件单独列出来。不是因为某个超级智能年份特别可信，而是即使不知道确切年份，这种准备也有助于自己在技术变化时更快调整。
+股东信中的基金亏损也提示了另一种时间差：据报道，它此前采用了高杠杆及多空策略，在剧烈市场波动中被迫去杠杆，后来调整风控。一个对技术方向的判断即使最终正确，也未必能让采取这一判断的人在兑现之前承受得住成本和风险。对产品和组织同样如此。面对可能很快发生的技术变化，可以提前做可逆的实验、验证新的工作单位和积累必要的业务能力；对需要长周期、不可逆投入的项目，则应该把实验、供给、真实客户采用等成熟条件单独列出来。不是因为某个超级智能年份特别可信，而是即使不知道确切年份，这种准备也有助于自己在技术变化时更快调整。
 
 我之前在[《看 AI，不要只问它像历史上的哪一年》](https://marktian-long.github.io/tools/blog/posts/ai-industry-history-mechanisms.html)里强调，历史更适合帮助我们辨认机制，而不是提供一个虚假的精确坐标。再往前走一步，如果 AI 本身能够改进技术和产业化所需的条件，历史上的速度也未必是一个固定参照。反过来，把研发曲线直接当成整个经济的曲线，同样会错过实际世界的约束。
 
@@ -164,33 +166,43 @@ METR 在[2026 年 11 月的独立评估](https://metr.org/blog/2026-11-05-anthro
 
 ## 参考资料
 
-### 原始预测与新信的公开报道
+### 2024 年原始预测
 
 - [Leopold Aschenbrenner，2024：From GPT-4 to AGI: Counting the OOMs](https://situational-awareness.ai/from-gpt-4-to-agi/)
 - [From AGI to Superintelligence: The Intelligence Explosion](https://situational-awareness.ai/from-agi-to-superintelligence/)
 - [Racing to the Trillion-Dollar Cluster](https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/)
-- [腾讯科技，2026-11-29：爆仓的“AI股神”写了一封167页的长信（虎嗅转载；用户提供同文 PDF）](https://www.huxiu.com/article/4909287.html)
+
+### 2026 年信件转述及收入报道
+
+- [腾讯科技，2026-11-29：爆仓的“AI股神”写了一封167页的长信（虎嗅转载）](https://www.huxiu.com/article/4909287.html)
 - [JP Caparas，2026-11-28：Leopold Aschenbrenner’s Q3 letter to investors（阅信者核查，非原信）](https://news.sulat.com/2026/11/28/situational-awareness-letter/)
 
-### 独立研究、官方披露与可核验数据
+- [Reuters：OpenAI annualized revenue hits $10 billion，2025-06-09](https://www.reuters.com/business/media-telecom/openais-annualized-revenue-hits-10-billion-up-55-billion-december-2024-2025-06-09/)
+
+### 独立研究与行业数据
 
 - [Epoch AI：Compute Trends Across Three Eras of Machine Learning](https://epoch.ai/publications/compute-trends)
 - [Epoch AI：Colossus 2 数据中心估算，2026-11-23](https://epoch.ai/data/ai-data-centers/directory/colossus-2)
 - [Epoch AI：开放权重模型与闭源前沿的差距](https://epoch.ai/data-insights/open-closed-eci-gap)
 - [METR：Independent Assessment of AI R&D Acceleration at Anthropic in October 2026](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)
+- [Epoch AI：The plunging price of thought，2026-09-22](https://epoch.ai/publications/the-plunging-price-of-thought)
+- [IEA：Powering Artificial Intelligence，2026](https://www.iea.org/reports/powering-artificial-intelligence/executive-summary)
+
+### 实验室内部数据与官方披露
+
 - [Anthropic：Measurements for understanding the pace of AI development inside frontier labs](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
 - [OpenAI：Research acceleration: The jagged frontier，2026-11-18](https://openai.com/index/research-acceleration-jagged-frontier/)
 - [Anthropic S-1/A，2026-11-02](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)
-- [Epoch AI：The plunging price of thought，2026-09-22](https://epoch.ai/publications/the-plunging-price-of-thought)
-- [IEA：Powering Artificial Intelligence，2026](https://www.iea.org/reports/powering-artificial-intelligence/executive-summary)
-- [Reuters：OpenAI annualized revenue hits $10 billion，2025-06-09](https://www.reuters.com/business/media-telecom/openais-annualized-revenue-hits-10-billion-up-55-billion-december-2024-2025-06-09/)
 - [Alphabet Q3 2026 Earnings Call](https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/)
 - [美国能源部：Genesis Mission One Year](https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission-one-year)
 
-### 历史和经济学研究
+### 历史资料与已发表研究
 
 - [Computer History Museum：Computer-Aided Design Tools Developed for ICs](https://www.computerhistory.org/siliconengine/computer-aided-design-tools-developed-for-ics/)
 - [Bloom et al.：Are Ideas Getting Harder to Find?，AER 2020](https://jenni.uchicago.edu/econ341/readings/Bloom_Jones_VanReenen_etal_2020_AER_v110_n4.pdf)
+
+### 经济学工作论文
+
 - [Demirer, Musolff, Yang：Writing Code vs. Shipping Code，NBER 35275，2026 年 9 月修订](https://doi.org/10.3386/w35275)
 - [Fiszbein et al.：NBER Working Paper 28076，2024 年修订](https://www.nber.org/system/files/working_papers/w28076/w28076.pdf)
 - [Babina et al.：NBER Working Paper 35684，2026](https://www.nber.org/system/files/working_papers/w35684/w35684.pdf)
