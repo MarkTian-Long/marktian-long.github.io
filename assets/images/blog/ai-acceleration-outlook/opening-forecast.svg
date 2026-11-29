@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">百万卡级的预测与现实</title><desc id="desc">2024年对2026年最大训练集群的粗略预测为100万H100等效算力，2026年11月Colossus 2整个数据中心的估计为147.5万H100等效算力。两者不是完全相同的统计对象。</desc>
+<rect width="1280" height="720" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18">
+<text x="72" y="99" font-size="60" font-weight="700">百万卡级：预测与现实</text>
+<text x="72" y="161" font-size="34" fill="#4f5967">H100 等效算力 · 量级对照</text>
+<path d="M72 200H1208" stroke="#c4c8cc" stroke-width="2"/>
+<text x="72" y="273" font-size="47" font-weight="600">2024 年预测的训练集群</text>
+<rect x="72" y="303" width="678" height="96" fill="#dce6f3" rx="8"/>
+<rect x="72" y="303" width="14" height="96" fill="#2563eb"/>
+<text x="102" y="369" font-size="54" font-weight="700">约 100 万</text>
+<text x="72" y="482" font-size="47" font-weight="600">2026 年 Colossus 2 数据中心</text>
+<rect x="72" y="511" width="1000" height="96" fill="#efb19c" rx="8"/>
+<rect x="72" y="511" width="14" height="96" fill="#c96442"/>
+<text x="102" y="577" font-size="54" font-weight="700">约 147.5 万</text>
+<text x="72" y="666" font-size="37" fill="#4f5967">数量级接近；设施总量不等于单一同步训练集群。</text>
+</g></svg>

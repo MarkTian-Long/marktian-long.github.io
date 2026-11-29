@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" role="img" aria-labelledby="title desc">
+<title id="title">从智能进步到经济价值</title><desc id="desc">研发反馈能改善能力与成本；持续并行的智能体可扩大可调度任务；真实交付与客户付款决定经济结果。三个层面之间都要验证必要条件，资源价格与互补资产随供需变化。</desc>
+<rect width="1280" height="1024" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18">
+<text x="70" y="93" font-size="60" font-weight="700">从智能进步到经济价值</text>
+<path d="M70 126H1210" stroke="#c4c8cc" stroke-width="2"/>
+<rect x="70" y="168" width="1140" height="170" rx="18" fill="#f0d8cd"/>
+<path d="M70 186V320" stroke="#c96442" stroke-width="14" stroke-linecap="round"/>
+<text x="108" y="231" font-size="52" font-weight="700">能力供给</text><text x="108" y="292" font-size="43">研发效率 · 能力 · 单位任务成本</text>
+<path d="M640 348V408" stroke="#66778a" stroke-width="5" stroke-dasharray="12 10"/>
+<path d="M625 394L640 415L655 394" stroke="#66778a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="674" y="391" font-size="36" fill="#4f5967">可靠性、算力、工具与权限</text>
+<rect x="70" y="430" width="1140" height="170" rx="18" fill="#e5edf9"/>
+<path d="M70 448V582" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+<text x="108" y="493" font-size="52" font-weight="700">可调度的数字产能</text><text x="108" y="554" font-size="43">持续委托 · 并行执行 · 有效吞吐</text>
+<path d="M640 610V670" stroke="#66778a" stroke-width="5" stroke-dasharray="12 10"/>
+<path d="M625 656L640 677L655 656" stroke="#66778a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="674" y="653" font-size="36" fill="#4f5967">合格交付、真实需求与采用</text>
+<rect x="70" y="692" width="1140" height="170" rx="18" fill="#e8e8e1"/>
+<path d="M70 710V844" stroke="#66778a" stroke-width="14" stroke-linecap="round"/>
+<text x="108" y="755" font-size="52" font-weight="700">经济结果</text><text x="108" y="816" font-size="43">客户付费 · 净收益 · 价值分配</text>
+<text x="70" y="941" font-size="40" font-weight="600">虚线：条件性传导，不代表同比增长。</text>
+<text x="70" y="987" font-size="34" fill="#4f5967">真正的稀缺性取决于必要资源与替代选择。</text>
+</g></svg>
