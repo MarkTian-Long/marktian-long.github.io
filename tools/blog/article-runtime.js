@@ -170,7 +170,11 @@
     note.style.cssText = 'margin-top:12px;font-size:.75rem;color:var(--text-2);'; note.textContent = '文章索引暂时不可用，正文仍可正常阅读。'; header.appendChild(note);
   }
   function currentSlug() { var match = location.pathname.match(/\/posts\/([^/]+)\.html$/); return match ? match[1] : ''; }
-  function articleHref(post) { return post.url.split('/').pop(); }
+  function articleHref(post) {
+    if (!post || typeof post.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) return null;
+    var filename = post.slug + '.html';
+    return post.url === 'posts/' + filename ? filename : null;
+  }
   function shareCardHref(post) { return '../share-card.html?slug=' + encodeURIComponent(post.slug); }
   function bodyLinkedSlugs(posts) {
     var links = new Set(); var byPath = new Map(posts.map(function (post) { return [post.url, post.slug]; }));
@@ -179,10 +183,14 @@
     });
     return links;
   }
-  function escapeHtml(value) { var node = document.createElement('span'); node.textContent = value; return node.innerHTML; }
+  function textSpan(className, value) {
+    var span = document.createElement('span');
+    span.className = className; span.textContent = value;
+    return span;
+  }
   function renderTags(post) {
     var target = document.getElementById('post-tags');
-    if (target) target.innerHTML = post.tags.concat(post.topics).map(function (tag) { return '<span class="tag">' + escapeHtml(tag) + '</span>'; }).join('');
+    if (target) target.replaceChildren.apply(target, post.tags.concat(post.topics).map(function (tag) { return textSpan('tag', tag); }));
   }
   function renderShareCardLink(post) {
     var topBar = document.querySelector('.top-bar');
@@ -195,17 +203,26 @@
   function renderContinueReading(candidates) {
     var section = document.getElementById('continueReading'); var list = document.getElementById('continueReadingList');
     if (!section || !list || !candidates.length) return;
-    list.innerHTML = candidates.map(function (candidate) {
-      var post = candidate.post;
-      return '<a class="continue-reading-item" data-analytics-source="continue_reading" data-relation-type="' + candidate.relationType + '" href="' + articleHref(post) + '"><span class="continue-reading-label">' + RELATION_LABELS[candidate.relationType] + '</span><span class="continue-reading-title">' + escapeHtml(post.title) + '</span><span class="continue-reading-date">' + escapeHtml(post.date) + '</span></a>';
-    }).join(''); section.hidden = false;
+    var links = candidates.map(function (candidate) {
+      var post = candidate.post; var href = articleHref(post);
+      if (!href || !Object.prototype.hasOwnProperty.call(RELATION_LABELS, candidate.relationType)) return null;
+      var link = document.createElement('a');
+      link.className = 'continue-reading-item'; link.href = href;
+      link.setAttribute('data-analytics-source', 'continue_reading');
+      link.dataset.relationType = candidate.relationType;
+      link.append(textSpan('continue-reading-label', RELATION_LABELS[candidate.relationType]),
+        textSpan('continue-reading-title', post.title), textSpan('continue-reading-date', post.date));
+      return link;
+    }).filter(Boolean);
+    list.replaceChildren.apply(list, links); section.hidden = links.length === 0;
   }
   function renderPostNav(posts, slug) {
     var adjacent = adjacentPosts(posts, slug);
     [[adjacent.prev, 'navPrev', 'navPrevTitle'], [adjacent.next, 'navNext', 'navNextTitle']].forEach(function (entry) {
       var post = entry[0]; var link = document.getElementById(entry[1]); var title = document.getElementById(entry[2]);
-      if (!post || !link || !title) return;
-      link.href = articleHref(post); link.style.display = 'flex'; link.dataset.analyticsSource = 'post_nav'; title.textContent = post.title;
+      var href = articleHref(post);
+      if (!href || !link || !title) return;
+      link.href = href; link.style.display = 'flex'; link.dataset.analyticsSource = 'post_nav'; title.textContent = post.title;
     });
   }
   function referenceDescriptor(element) { return { tagName: element.tagName, id: element.id, className: element.className, text: element.textContent }; }
@@ -296,10 +313,11 @@
   function initializeNavigation() {
     var slug = currentSlug(); if (!slug || !window.fetch) return;
     fetch('../data/posts-meta.json').then(function (response) { if (!response.ok) throw new Error('文章索引请求失败'); return response.json(); }).then(function (data) {
-      var posts = data.posts || []; var current = posts.find(function (post) { return post.slug === slug; }); if (!current) return;
+      var posts = Array.isArray(data.posts) ? data.posts.filter(function (post) { return articleHref(post) !== null; }) : [];
+      var current = posts.find(function (post) { return post.slug === slug; }); if (!current) return;
       renderTags(current); renderShareCardLink(current); renderContinueReading(selectContinueReading(posts, slug, bodyLinkedSlugs(posts))); renderPostNav(posts, slug);
     }).catch(showMetadataFallback);
   }
   function boot() { loadArticleLinkStyles(); applyTheme(); installStyles(); installReferencePresentationStyles(); document.addEventListener('DOMContentLoaded', function () { window.setTimeout(function () { applyTheme(); applyReferencePresentation(); renderReadingMeta(); initializeNavigation(); }, 0); }); }
-  return { RELATION_LABELS: RELATION_LABELS, explicitCandidates: explicitCandidates, selectContinueReading: selectContinueReading, relationLabel: relationLabel, adjacentPosts: adjacentPosts, shareCardHref: shareCardHref, readingUnitsFromText: readingUnitsFromText, formatReadingMeta: formatReadingMeta, readingTextFromNodes: readingTextFromNodes, renderReadingMeta: renderReadingMeta, isReferenceHeading: isReferenceHeading, referencePresentationRoles: referencePresentationRoles, referenceDisclosureCopy: referenceDisclosureCopy, shouldExpandReferenceForHash: shouldExpandReferenceForHash, boot: boot };
+  return { articleHref: articleHref, RELATION_LABELS: RELATION_LABELS, explicitCandidates: explicitCandidates, selectContinueReading: selectContinueReading, relationLabel: relationLabel, adjacentPosts: adjacentPosts, shareCardHref: shareCardHref, readingUnitsFromText: readingUnitsFromText, formatReadingMeta: formatReadingMeta, readingTextFromNodes: readingTextFromNodes, renderReadingMeta: renderReadingMeta, isReferenceHeading: isReferenceHeading, referencePresentationRoles: referencePresentationRoles, referenceDisclosureCopy: referenceDisclosureCopy, shouldExpandReferenceForHash: shouldExpandReferenceForHash, boot: boot };
 });
