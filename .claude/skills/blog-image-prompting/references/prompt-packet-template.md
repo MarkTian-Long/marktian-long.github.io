@@ -1,10 +1,10 @@
 # Visual Prompt Packet
 
-版本：1.2｜更新：2026-11-29
+版本：1.3｜更新：2026-11-29
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
-> **Never send this whole file to image_gen. Select only one image block's Final Prompt.**
+> **Never send this whole file to image_gen. Select only the active image block. A review first pass also attaches its own pinned, complete article source.**
 
 ## Article identity
 
@@ -44,13 +44,13 @@
 - Reading task (one sentence):
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
-- For review only: reviewed draft blob; governing question; supported conclusion; locked relationships / decision criteria / limits (one compact map, not the full article); reuse existing asset or generate:
+- For review only: fixed source path, commit and blob; actual full-text extraction boundaries; governing question; supported conclusion; locked relationships / decision criteria / limits (one compact map, not the full article); reuse existing asset or generate:
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):
 - Composition and aspect ratio:
 - Reference images and their roles (style / subject / edit target):
-- Final Prompt (this block alone is sent to image_gen):
+- Final Prompt (only the active instruction; for review first pass append pinned article text):
 - Actual Prompt echo (the exact text submitted in the current session):
 
 > <Use 1–3 clear sentences for a simple image. Use a short structured specification only for a complex diagram.>
