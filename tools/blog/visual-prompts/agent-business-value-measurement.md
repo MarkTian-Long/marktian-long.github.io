@@ -9,7 +9,7 @@
 - Unique draft: drafts/blog/agent-business-value-measurement.md
 - Prompt Packet: tools/blog/visual-prompts/agent-business-value-measurement.md
 - Current noindex preview: https://marktian-long.github.io/tools/blog/previews/agent-business-value-measurement.html
-- Packet status: Ready for one-session sequential production
+- Packet status: Author-requested re-evaluation under revised visual quality criteria; four existing image slots only; no additional overview.
 - Session mode: One new clean session for this article; process the three diagram tasks sequentially in this same session. Do not open a separate session per image.
 - Existing hero to retain: assets/images/blog/agent-business-value-measurement/opening-work-system.webp
 - Current source diagrams: four-step-map.svg; workflow-before-after.svg; measurement-evidence-map.svg
@@ -113,7 +113,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 ### Image 02 — four-step-map
 
-- Status: Closed — fallback SVG retained; generated WebP not accepted
+- Status: Closed — prior four-step candidate reopened for asset QA under revised criteria; SVG retained until verified replacement
 - Current source asset: assets/images/blog/agent-business-value-measurement/four-step-map.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/four-step-map.webp
 - Insertion position: 开篇导语之后、第一章之前
@@ -137,7 +137,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 - Attempt log: 2026-11-29 — 初始生成 1/2；独立四步构图、两辅助带，未发现跨章节范围错误。实测源文件 PNG 1402×1122，1,702,043 bytes，低于 Visual Guide 原始宽度至少 1600 px 门槛；拒绝入稿，C（模型输出规格偏差）。内置入口未提供可核验的实际内部 Prompt，已逐字回显 Packet 指定 Final Prompt，不宣称上下文技术隔离。下一次仅针对原生分辨率定向重生成，不插值放大。
 - Revision Prompt (attempt 2): 仅重生成当前四步框架图，保持上一张的四个等权阶段、全部原有中文标签、三枚向右箭头、两条横向辅助带以及暖米白和海军蓝纸雕风格不变。唯一修改目标：原生输出横向至少 1600 像素，优先 2048×1638 的 5:4 清晰画幅，不做后期插值放大，不添加任何新文字或模块。
 - Attempt 2 result: 2026-11-29 — 定向重生成仍为 PNG 1402×1122（1,794,943 bytes）；C（原生输出规格偏差），未出现全文/媒介范围错误。两次调用预算用尽，拒绝两个候选，不放大、不入稿。现有 four-step-map.svg（blob c04b4ca1430fd0ebac0593294e01dee52c0a5f2b）逐项核对四步标签、三个向下连接及两条辅助带，保留可编辑、准确的纵向回退，未声称新增 WebP 或页面视觉验收通过。
-- Final decision: Reject generated candidates; retain exact existing SVG as fallback. Close generation; page visual QA pending.
+- Final decision: Historical resolution rejection superseded by author feedback and Visual Guide 2.7; first candidate eligible for reuse after final normalization/readability checks; no upload claimed.
 
 ---
 
@@ -165,7 +165,10 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 - Attempt log: 2026-11-29 — 首次调用输出仍为已关闭的 Image 02 四步框架，而非当前上下双车道；B（会话上下文污染，依据可见输出与指定局部 Prompt 的差异；实际内部 Prompt 不可独立核验）。实测 1402×1122 PNG，1,953,012 bytes。范围错误连续计数 1；拒绝候选。仅一次定向重生成。
 - Revision Prompt (attempt 2): 重新生成且只生成本轮 Agent 介入前后工作流对照图，忽略上一张四步框架的主体和构图，仅继承暖米白、深海军蓝、陶土橙、支撑蓝与轻 3D 纸雕材质。上方车道“引入前：人工主导”：请求进入→人工分流→判断与操作→复核与跟进。下方车道“引入后：Agent 与人协作”：请求进入→Agent 处理→唯一一个菱形判断节点（在授权范围？风险可接受？）；两项均是→工具执行，任一否→人工判断或暂停；两条路径汇入状态核验与交付。横向 5:4 独立图，原生宽度至少 1600 px，全部文字和箭头准确。不要四步框架、技术诊断带、硬护栏带、指标图或全文总览。
-- Final decision: Rework
+- Attempt 2 result: 2026-11-29 — 再次误生成已关闭的四步框架；连续两次范围错误，B（可见输出与当前任务不符，内部提示词不可核验）；拒绝。
+- Author intervention: 作者明确放宽原始像素门并要求重新处理四个现有图位，准许新一轮有界尝试；不将历史错误候选当成合格流程图。
+- New-round scoped prompt (4:3): 独立横向 4:3 编辑流程插图：Agent 介入前后工作流对照。上下两条车道。上方「引入前：人工主导」：请求进入 → 人工分流 → 判断与操作 → 复核与跟进。下方「引入后：Agent 与人协作」：请求进入 → Agent 处理 → 菱形判断「在授权范围？」「风险可接受？」；两项均是 → 工具执行；任一否 → 人工判断或暂停；两路汇入「状态核验与交付」。中文清楚、路径完整。暖米白底、海军蓝文字、陶土橙和支撑蓝、轻纸雕质感。只画这两条车道及其节点。
+- Final decision: Rework — new-round attempt authorized
 
 ---
 
