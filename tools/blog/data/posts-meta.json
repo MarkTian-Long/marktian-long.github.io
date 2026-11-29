@@ -45,6 +45,63 @@
   },
   "posts": [
     {
+      "slug": "agent-business-value-measurement",
+      "date": "2026.11",
+      "title": "Agent 上线后，怎样量出真实业务价值？",
+      "summary": "企业引入 Agent，可能希望降低成本、增加产能、改善客户体验、促进增长或控制风险，但自动化率和任务成功率都不能单独证明这些结果。本文从价值目标、工作系统变化、结果归因和价值兑现四步，说明怎样判断 Agent 是否改善了业务，以及扩大任务范围是否仍值得。",
+      "category": "商业",
+      "tags": [
+        "决策框架"
+      ],
+      "topics": [
+        "Agent"
+      ],
+      "concepts": [
+        "Agent 可靠性",
+        "Agent 评测",
+        "企业工作系统",
+        "人机分工",
+        "指标口径",
+        "价值捕获",
+        "结果核验"
+      ],
+      "share_quote": "扩围要证明新增任务值得交给 Agent，也要证明原有队列还能按标准交付。",
+      "relations": [],
+      "url": "posts/agent-business-value-measurement.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/agent-business-value-measurement/opening-work-system.webp",
+            "alt": "业务请求沿连续工作台经过 Agent 与业务工具处理，由人工复核后形成带验收标记的交付件",
+            "caption": "业务请求从进入到验收经过工具和人工判断，Agent 的价值要在这条完整工作流中衡量。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/agent-business-value-measurement/four-step-map.webp",
+            "alt": "Agent 业务价值的四步衡量框架：价值目标与主体、工作系统变化、结果证据与归因、价值兑现与投入决策",
+            "caption": "四个阶段依次确定价值目标与主体、梳理工作系统变化、验证结果与归因，再判断价值兑现与后续投入。",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "assets/images/blog/agent-business-value-measurement/workflow-before-after.webp",
+            "alt": "Agent 介入前后双车道对照：授权与风险条件均满足时执行工具，任一不满足则由人工判断或暂停，两条路径汇入交付核验",
+            "caption": "示意流程。Agent 处理后，只有在授权范围内且风险可接受时才执行工具。工具执行与人工判断两条路径都以状态核验和交付收尾。",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp",
+            "alt": "业务结果、流程机制和 Agent 诊断三条并列指标带，下方是共用的归因条件与硬护栏",
+            "caption": "业务结果、流程变化和 Agent 自身表现分别回答不同的问题。基线、对照、分母和观察窗口用于归因，授权、安全、质量和合规构成硬护栏。",
+            "width": 1280,
+            "height": 960
+          }
+        ]
+      }
+    },
+    {
       "slug": "ai-chat-vs-other-interfaces",
       "date": "2026.11",
       "title": "AI 时代，什么时候该用聊天，什么时候该保留其他界面？",
