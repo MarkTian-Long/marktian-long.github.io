@@ -138,11 +138,13 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 |-------|------|----------|
 | `add-tool` | 新建工具页面完整流程 | 2026-04 |
 | `analyze-product` | 联网采集 AI 产品数据→写入 products.json | 2026-04 |
+| `blog-human-writing` | 博客写作阶段与人工表达规范 | 见规范源 |
+| `blog-image-prompting` | 博客图片简报、Prompt 与质检交接 | 2026-11-28 |
 | `brand-design-md` | 获取品牌 DESIGN.md 规范并生成 UI | 2026-04 |
-| `code-health-check` | 代码规范检查（含博客双主题） | 2026-04 |
+| `code-health-check` | 全站技术健康、覆盖证据与回归检查 | 2026-11-29 |
 | `sync-docs` | 代码变更后按责任文件同步文档（含博客预览/发布分流） | 2026-11-22 |
 | `update-trends` | 候选发现 → 人工事实复核 → 显式写入 trends.json | 2026-08 |
-| `monthly-review` | 月度维护：记忆清理 + 规范文档同步 + 季度架构快照 | 2026-05-13 |
+| `monthly-review` | 月度维护：治理一致性、健康复核与季度架构快照 | 2026-11-29 |
 | `publish-blog` | 博客候选预览、公开预览与正式发布执行及验证 | 2026-11-22 |
 
 **维护规则：**

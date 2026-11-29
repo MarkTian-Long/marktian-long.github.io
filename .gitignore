@@ -59,6 +59,8 @@ scripts/node_modules/
 !.agents/skills/analyze-product/**
 !.agents/skills/blog-human-writing/
 !.agents/skills/blog-human-writing/**
+!.agents/skills/blog-image-prompting/
+!.agents/skills/blog-image-prompting/**
 !.agents/skills/brand-design-md/
 !.agents/skills/brand-design-md/**
 !.agents/skills/code-health-check/

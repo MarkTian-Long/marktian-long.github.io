@@ -20,7 +20,10 @@ skills/                        # local legacy compatibility copy, do not edit
 - Edit project skills in `.agents/skills/<name>/SKILL.md`.
 - `scripts/repository-policy.json` is the machine-readable list of project-owned
   skills. Commit those entries under `.agents/skills/`; they must not be
-  excluded by `.gitignore`.
+  excluded by `.gitignore`. The repository-policy checker must also reject any
+  tracked canonical skill directory that is absent from the manifest; ignored
+  local vendor installations and vendor compatibility files are not inferred
+  to be project-owned.
 - Keep `.claude/skills/` as a tracked compatibility layer. Project-owned skill
   file names and contents must match `.agents/skills/`; agent-specific behavior
   belongs in `AGENTS.md` or `CLAUDE.md`, not in divergent copies. In particular,

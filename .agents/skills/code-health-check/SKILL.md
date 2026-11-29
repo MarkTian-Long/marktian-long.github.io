@@ -8,11 +8,18 @@ type: workflow
 
 检查范围：$ARGUMENTS（留空则检查整个项目）
 
+## 0. 输入、覆盖与验证证据
+
+- 固定默认分支 commit SHA，读取共享维护记录、规范、公开发布白名单、实际 Git tree、现有维护问题与最近真实全量 CI 作业步骤。CI 总状态 success 不证明被跳过的检查已执行。
+- 按 README 现有命令运行 `npm run check`、`npm run build:public`、`npm run check:public-dist` 及适用的浏览器回归；记录退出码、测试数与实际覆盖。无法运行时明确标记未执行，不以历史 CI 代替本次测试。
+- 对线上入口、sitemap 中的正式页面及资源做可用性检查；记录计划 URL、实测 URL、失败及未覆盖 URL。不得将抽样当作全站通过。
+- 先运行 `node scripts/check-repository-policy.js`、`node scripts/check-project-skill-compatibility.js`；从 Git tree 独立比对已跟踪 canonical Skill 目录与登记清单，避免清单漏项导致自证通过。
+
 ## 检查项目
 
 ### 1. CSS 规范检查
 读取 `assets/css/style.css`，检查：
-- 是否存在硬编码颜色值（如 `#xxx`, `rgba(...)` 出现在变量定义之外）
+- 是否存在非变量色值（如 `#xxx`, `rgba(...)` 出现在变量定义之外）；先区分 CSS 声明、变量、SVG/图表、注释与合理例外，不能把正则命中直接当成缺陷
 - 是否有重复定义的样式
 - CSS 变量是否都在 `:root` 中统一定义
 
@@ -43,8 +50,8 @@ type: workflow
 
 ### 5. index.html 一致性检查
 读取 `index.html`：
-- `works-list` 中的直链卡片数量是否与 `tools/` 目录下对外展示的工具数量一致（隐藏工具 dashboard / product-collector 不计入）
-- 是否存在 `tools/` 下有工具目录但未在 `works-list` 注册的情况
+- 对照 `scripts/public-dist-manifest.js`、根 README、首页 `works-list`、博客独立入口及实际目录，区分公开作品、博客、独立直链、预览和 dev-only 工具；只要求应展示的作品拥有首页卡片。
+- 对已公开但不在首页注册的独立入口核实归属、维护说明与公开授权；不能因缺卡片自行扩大公开范围或删除已有页面。
 
 ### 6. 博客双主题规范检查
 读取 `tools/blog/index.html`（或其内联 CSS）：
@@ -55,13 +62,19 @@ type: workflow
 
 读取 `tools/blog/data/posts-meta.json`：
 - 每条条目是否包含完整字段：`slug/date/title/summary/tags/topics/category/url`？
-- 是否有空字段或格式不符（如 date 非 `YYYY.MM`）？
+- 日期格式、字段数量与允许空值以当前 `blog-taxonomy.json`、`check-blog-taxonomy.js` 和 Writing Guide 为准；`tags`/`topics` 空数组不能一概视为非法。记录字段错误与语义复核信号，避免机械重标。
 
 ### 7. 可信度与生成器只读检查
 运行 `node scripts/check-static-client-secrets.js`、`node scripts/check-portfolio-evidence.js` 和 `node scripts/check-generator-contracts.js`：
 - 静态安全报告必须排除 `config.local.js`，只报告 workflow 注入、`innerHTML` 和证据敏感表述的位置；不输出 Secret，也不自动修复页面。
 - Portfolio schema 必须区分指标类型，并要求指标定义、来源、日期和 Mock 边界。
 - 生成器 contract 报告用于记录模板耦合、直接写公开产物和 partial 数据风险；发现后按迁移方案处理，不能在健康检查中执行生成器写模式。
+
+### 8. 线上体验、部署与检测机制自身
+
+- 对首页、博客归档、代表性文章和工具分别核查移动/桌面性能、键盘与对比度、布局稳定性、外部字体及脚本阻塞；记录 Lighthouse 版本、设备、测试页及 LCP/CLS/可用的 INP。实验室分数不代表真实访客分位数。先定位共同根因，再做小范围修复与同条件复测。
+- 核实最新实际部署、最近失败与恢复、构建和 Smoke 步骤是否真正执行，检查是否存在 CI 分类遗漏、只读脚本失效或规则与当前结构不符。
+- 回看上次未关闭项；每项记录稳定问题 ID、证据、严重度、修复、验证结果及剩余限制；已接受的合理例外不重复告警。检测机制有确定性漏报时补回归测试，不另建重复检查入口。
 
 ## 输出格式
 
@@ -81,4 +94,4 @@ type: workflow
 当前代码健康度：[良好 / 需要关注 / 建议重构]
 ```
 
-询问用户是否要立即修复发现的问题。修复时每次只改一个问题，改完确认再继续。
+已有用户技术整改授权时，直接处理确定性技术问题，按根因小步修改并添加回归验证；不用逐项请用户选择技术方案。未经授权不得修改线上内容立场、公开范围、凭据、CI/CD 配置或执行其他既有 HITL 操作。不能执行完整验证时提交候选变更并清楚标注未完成，不关闭问题或重置维护日期。

@@ -188,6 +188,18 @@ function validateSkillFrontmatter(content, skillName, filePath, errors) {
   }
 }
 
+function checkSkillRegistration(errors, tracked, projectSkills) {
+  const registered = new Set(projectSkills);
+  const canonical = new Set();
+  for (const filePath of tracked) {
+    const match = /^\.agents\/skills\/([^/]+)\//.exec(filePath);
+    if (match) canonical.add(match[1]);
+  }
+  for (const name of [...canonical].sort()) {
+    if (!registered.has(name)) errors.push(`项目 Skill 未登记: ${name}`);
+  }
+}
+
 function compareSkillTrees(errors, tracked) {
   for (const skillName of PROJECT_SKILLS) {
     const canonicalPrefix = `.agents/skills/${skillName}/`;
@@ -356,6 +368,7 @@ function main() {
     }
   }
 
+  checkSkillRegistration(errors, tracked, PROJECT_SKILLS);
   compareSkillTrees(errors, tracked);
   scanTrackedSecrets(trackedFiles, errors);
 
@@ -374,6 +387,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  checkSkillRegistration,
   decodeText,
   findSecrets,
   matchesLocalOnly,
