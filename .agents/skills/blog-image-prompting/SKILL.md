@@ -1,6 +1,7 @@
 ---
 name: blog-image-prompting
 description: 设计、生成、编辑和迭代 Blog 正文图片。用于开篇首图、概念/场景插图、机制关系图、流程对比图、框架图和视觉锚点；默认使用内置 image_gen，按项目视觉规范与图片质检门禁交付。
+type: workflow
 ---
 
 # Blog Image Prompting Skill

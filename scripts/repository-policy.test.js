@@ -253,3 +253,25 @@ test('repository policy CLI evaluates staged Skill content', (t) => {
 
   assert.equal(result.status, 0, result.output);
 });
+
+test('repository policy CLI rejects a tracked but unregistered canonical Skill and its references', (t) => {
+  const root = createRepositoryFixture(t);
+  const skillPath = '.agents/skills/unregistered-example/SKILL.md';
+  const reference = '.agents/skills/unregistered-example/references/example.md';
+  writeFile(root, skillPath, '---\nname: unregistered-example\ndescription: fixture skill\ntype: workflow\n---\n');
+  writeFile(root, reference, 'Fixture reference\n');
+  // Simulate a tracked policy violation in the disposable test repository only.
+  run(root, 'git', ['add', '--force', skillPath, reference]);
+  const result = runPolicy(root);
+  assert.notEqual(result.status, 0, result.output);
+  assert.equal((result.output.match(/项目 Skill 未登记: unregistered-example/g) || []).length, 1, result.output);
+});
+
+test('repository policy CLI allows ignored local vendor skills and existing vendor compatibility files', (t) => {
+  const root = createRepositoryFixture(t);
+  writeFile(root, '.agents/skills/vendor-example/SKILL.md', 'Local vendor skill\n');
+  writeFile(root, '.claude/skills/vendor-example/SKILL.md', 'Vendor compatibility skill\n');
+  run(root, 'git', ['add', '.claude/skills/vendor-example/SKILL.md']);
+  const result = runPolicy(root);
+  assert.equal(result.status, 0, result.output);
+});

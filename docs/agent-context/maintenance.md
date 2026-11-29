@@ -24,6 +24,27 @@ monthly-review: last=2026-06-16 next=2026-07-16
 The shared marker was reset on 2026-07-10 so both Claude and Codex now use one
 repository-visible schedule.
 
+## Website technical health cadence
+
+The recurring ChatGPT task “个人网站健康巡检” performs a weekly condition-based
+check, expands it into a full monthly review when due, and catches up overdue
+quarterly architecture snapshots. It complements, rather than duplicates, the
+Blog taxonomy watch and the website growth report. A session-start reminder is
+a fallback, not the only trigger.
+
+Use the current `code-health-check` and `monthly-review` skills as the source of
+scope and record actual input ref, coverage, verification output and blockers.
+Only reset the monthly marker after the complete review is actually verified.
+Keep unresolved items open, reuse existing issue/PR records, and notify on
+new or materially changed findings, overdue work or blocked checks only.
+
+The owner has delegated routine technical decisions and authorized
+deterministic technical fixes with validation. Prepare isolated PRs rather
+than pushing directly to main or merging without the existing release/HITL
+authorization. No automatic changes to credentials, publication/privacy scope,
+article positions, taxonomy meaning, CI/CD configuration or deletion of files.
+Report-only signals require evidence and classification before remediation.
+
 ## Recurring checks
 
 Run both checks after changes to shared agent context, skill policy, repository
