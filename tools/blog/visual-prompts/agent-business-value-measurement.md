@@ -113,7 +113,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 ### Image 02 — four-step-map
 
-- Status: Active
+- Status: Closed — fallback SVG retained; generated WebP not accepted
 - Current source asset: assets/images/blog/agent-business-value-measurement/four-step-map.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/four-step-map.webp
 - Insertion position: 开篇导语之后、第一章之前
@@ -136,7 +136,8 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 - Attempt log: 2026-11-29 — 初始生成 1/2；独立四步构图、两辅助带，未发现跨章节范围错误。实测源文件 PNG 1402×1122，1,702,043 bytes，低于 Visual Guide 原始宽度至少 1600 px 门槛；拒绝入稿，C（模型输出规格偏差）。内置入口未提供可核验的实际内部 Prompt，已逐字回显 Packet 指定 Final Prompt，不宣称上下文技术隔离。下一次仅针对原生分辨率定向重生成，不插值放大。
 - Revision Prompt (attempt 2): 仅重生成当前四步框架图，保持上一张的四个等权阶段、全部原有中文标签、三枚向右箭头、两条横向辅助带以及暖米白和海军蓝纸雕风格不变。唯一修改目标：原生输出横向至少 1600 像素，优先 2048×1638 的 5:4 清晰画幅，不做后期插值放大，不添加任何新文字或模块。
-- Final decision: Rework
+- Attempt 2 result: 2026-11-29 — 定向重生成仍为 PNG 1402×1122（1,794,943 bytes）；C（原生输出规格偏差），未出现全文/媒介范围错误。两次调用预算用尽，拒绝两个候选，不放大、不入稿。现有 four-step-map.svg（blob c04b4ca1430fd0ebac0593294e01dee52c0a5f2b）逐项核对四步标签、三个向下连接及两条辅助带，保留可编辑、准确的纵向回退，未声称新增 WebP 或页面视觉验收通过。
+- Final decision: Reject generated candidates; retain exact existing SVG as fallback. Close generation; page visual QA pending.
 
 ---
 
