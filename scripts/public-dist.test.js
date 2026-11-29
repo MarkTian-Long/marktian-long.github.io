@@ -151,3 +151,16 @@ test('public source paths cannot escape or use platform-specific separators', ()
   assert.match(resolvePublicPath(repoRoot, 'assets/images/og-cover.png'), /assets[\\/]images[\\/]og-cover\.png$/);
   assert.match(validateManifest(repoRoot, ['../outside.html']).join('\n'), /must stay within the public root/i);
 });
+
+test('public smoke covers explicit directory and same-origin absolute routes', () => {
+  const { siteUrl } = require('./site-config');
+  assert.equal(resolveReference('tools/blog/posts/example.html', '../'), 'tools/blog/index.html');
+  assert.equal(resolveReference('tools/blog/index.html', '/'), 'index.html');
+  assert.equal(resolveReference('index.html', 'tools/missing/'), 'tools/missing/index.html');
+  assert.equal(isLocalReference(siteUrl + '/tools/blog/'), true);
+  assert.equal(resolveReference('index.html', siteUrl + '/tools/blog/?a=1#top'), 'tools/blog/index.html');
+  assert.equal(resolveReference('index.html', '//' + new URL(siteUrl).host + '/feed.xml'), 'feed.xml');
+  assert.equal(isLocalReference('https://' + new URL(siteUrl).host + '.example.net/tools/blog/'), false);
+  assert.equal(resolveReference('index.html', 'https://example.com/tools/blog/'), null);
+  assert.deepEqual(referencedPaths('index.html', '<a href="tools/missing/">Missing</a>'), ['tools/missing/index.html']);
+});

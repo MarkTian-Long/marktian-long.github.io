@@ -80,3 +80,10 @@ test('root homepage changes remain full-site changes even when blog sources also
   assert.equal(result.fullCheck, true);
   assert.equal(result.blogReleaseChanged, true);
 });
+
+test('changes to shared agent governance or repository policy run full verification without deployment', () => {
+  for (const file of ['docs/repository-policy.md', 'docs/agent-context/maintenance.md', 'docs/agent-context/skills.md', 'docs/agent-context/memory.md']) {
+    assert.deepEqual(classifyChanges({ changedFiles: [file], currentPublicFiles: ['index.html'], basePublicFiles: ['index.html'] }),
+      { publicChanged: false, fullCheck: true, blogReleaseChanged: false });
+  }
+});

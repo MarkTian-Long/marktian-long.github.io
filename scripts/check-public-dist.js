@@ -25,28 +25,36 @@ function listFiles(rootDir, relativeDir = '') {
   });
 }
 
+const { siteUrl } = require('./site-config');
+const siteOrigin = new URL(siteUrl).origin;
+
+function sameOriginPath(value) {
+  if (!/^(?:https?:)?\/\//i.test(value)) return null;
+  try {
+    const url = new URL(value, siteUrl);
+    return url.origin === siteOrigin ? url.pathname : null;
+  } catch {
+    return null;
+  }
+}
+
 function isLocalReference(value) {
-  return value
-    && !value.startsWith('#')
-    && !value.startsWith('data:')
-    && !value.startsWith('mailto:')
-    && !value.startsWith('tel:')
-    && !value.startsWith('javascript:')
-    && !value.startsWith('%')
-    && !value.startsWith('//')
-    && !/^[a-z][a-z0-9+.-]*:/i.test(value)
-    && !value.includes('${');
+  if (!value || value.includes('${') || value.startsWith('#') || value.startsWith('%')) return false;
+  if (/^(?:https?:)?\/\//i.test(value)) return sameOriginPath(value) !== null;
+  return !/^[a-z][a-z0-9+.-]*:/i.test(value);
 }
 
 function resolveReference(fromFile, reference) {
-  const pathname = reference.split(/[?#]/, 1)[0];
-  if (!pathname || pathname.endsWith('/')) return null;
+  if (!isLocalReference(reference)) return null;
+  const pathname = sameOriginPath(reference) ?? reference.split(/[?#]/, 1)[0];
+  if (!pathname) return null;
+  const directory = pathname.endsWith('/') || /(?:^|\/)\.{1,2}$/.test(pathname);
   const base = pathname.startsWith('/')
     ? pathname.slice(1)
     : path.posix.join(path.posix.dirname(fromFile), pathname);
   const normalized = path.posix.normalize(base);
-  if (normalized.startsWith('../')) return null;
-  return normalized;
+  if (normalized === '..' || normalized.startsWith('../')) return null;
+  return directory ? path.posix.join(normalized, 'index.html') : normalized;
 }
 
 function referencedPaths(relativePath, text, resolutionFrom = relativePath) {

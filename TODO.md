@@ -1,6 +1,7 @@
 # 待办事项
 
-> 最后更新：2026-03-30
+> 2026-03-30 历史计划（保留原始产品待办，不能作为当前上线状态真源）。
+> 当前技术健康及整改事项统一见 [共享健康问题台账](docs/agent-context/maintenance.md#technical-health-issue-ledger)，实际公开工具及 Mock 边界以 [README](README.md) 为准。
 
 ## 下次开工
 

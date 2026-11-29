@@ -64,21 +64,34 @@ function scanFiles(root, files) {
   return findings;
 }
 
-function report(findings) {
+function summarizeFindings(findings, publishedFiles) {
+  const published = new Set(publishedFiles);
+  const summary = {};
+  for (const item of findings) {
+    const scope = WORKFLOW.test(item.file) ? 'workflow' : published.has(item.file) ? 'published' : 'repository-only';
+    if (!summary[scope]) summary[scope] = {};
+    summary[scope][item.rule] = (summary[scope][item.rule] || 0) + 1;
+  }
+  return summary;
+}
+
+function report(findings, publishedFiles) {
   if (!findings.length) {
     console.log('Static client safety report: no findings.');
     return;
   }
   console.log(`Static client safety report: ${findings.length} finding(s), report-only.`);
+  console.log('Static client safety breakdown (scope and rule; signals, not confirmed vulnerabilities): ' + JSON.stringify(summarizeFindings(findings, publishedFiles)));
   for (const item of findings) {
     console.log(`[REPORT] ${item.rule} ${item.file}:${item.line} — ${item.recommendation}`);
   }
 }
 
 function main() {
-  report(scanFiles(repoRoot, trackedFiles()));
+  const { publicFiles } = require('./public-dist-manifest');
+  report(scanFiles(repoRoot, trackedFiles()), publicFiles(repoRoot));
 }
 
 if (require.main === module) main();
 
-module.exports = { isScanTarget, scanFiles, scanText };
+module.exports = { isScanTarget, scanFiles, scanText, summarizeFindings };

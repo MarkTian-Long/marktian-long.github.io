@@ -27,6 +27,7 @@ function isFullCheckPath(filePath) {
   return filePath.startsWith('scripts/') || filePath.startsWith('.github/workflows/')
     || filePath.startsWith('.agents/') || filePath.startsWith('.claude/') || filePath.startsWith('site/')
     || filePath === 'AGENTS.md' || filePath === 'CLAUDE.md' || filePath === 'CONVENTIONS.md'
+    || filePath === 'docs/repository-policy.md' || filePath.startsWith('docs/agent-context/')
     || filePath === '.gitignore' || filePath === 'skills-lock.json' || filePath === 'eleventy.candidate.cjs'
     || filePath === 'tools/blog/data/blog-taxonomy.json'
     || (/^tools\/blog\/[^/]+\.(?:js|html|css)$/.test(filePath) && filePath !== 'tools/blog/index.html');
