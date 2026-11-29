@@ -143,7 +143,7 @@ GitHub 当前内容和 SHA 是唯一事实源。不要依赖旧会话摘要或�
 
 ### Image 03 — workflow-before-after
 
-- Status: Queued
+- Status: Active
 - Current source asset: assets/images/blog/agent-business-value-measurement/workflow-before-after.svg
 - Intended final asset: assets/images/blog/agent-business-value-measurement/workflow-before-after.webp
 - Insertion position: 第二章“Agent 实际改变了哪段业务工作？”中
