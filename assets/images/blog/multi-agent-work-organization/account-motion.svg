@@ -1,37 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-  <title>账户与销售动作采用不同的工作组织粒度</title>
-  <rect width="1280" height="720" fill="#faf9f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024">
+  <title>Actively 按账户与按销售动作组织工作的对照</title>
+  <rect width="1280" height="1024" fill="#faf9f5"/>
   <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#080c18">
-    <text x="64" y="78" font-size="44" font-weight="700">账户事实与销售经验，不必放在一起</text>
-    <line x1="64" y1="110" x2="1216" y2="110" stroke="#dedbd0" stroke-width="2"/>
-    <text x="64" y="170" font-size="36" font-weight="700">原方案：按账户执行</text>
-    <text x="692" y="170" font-size="36" font-weight="700">调整后：按动作执行</text>
-    <line x1="640" y1="145" x2="640" y2="635" stroke="#dedbd0" stroke-width="2"/>
-    <rect x="64" y="204" width="520" height="165" rx="17" fill="#eee9df" stroke="#d8d1c4" stroke-width="2"/>
-    <text x="96" y="249" font-size="34" font-weight="700">客户 A 的 Agent</text>
-    <rect x="92" y="274" width="220" height="66" rx="8" fill="#faf9f5"/>
-    <text x="202" y="318" font-size="30" text-anchor="middle">账户事实</text>
-    <rect x="328" y="274" width="228" height="66" rx="8" fill="#e8b9a6"/>
-    <text x="442" y="318" font-size="30" text-anchor="middle">外联草案</text>
-    <rect x="64" y="389" width="520" height="165" rx="17" fill="#eee9df" stroke="#d8d1c4" stroke-width="2"/>
-    <text x="96" y="434" font-size="34" font-weight="700">客户 B 的 Agent</text>
-    <rect x="92" y="459" width="220" height="66" rx="8" fill="#faf9f5"/>
-    <text x="202" y="503" font-size="30" text-anchor="middle">账户事实</text>
-    <rect x="328" y="459" width="228" height="66" rx="8" fill="#e8b9a6"/>
-    <text x="442" y="503" font-size="30" text-anchor="middle">外联草案</text>
-    <text x="324" y="610" font-size="31" text-anchor="middle" fill="#5e5d59">分别进入账户审查</text>
-    <rect x="692" y="204" width="246" height="92" rx="12" fill="#e6ecf1" stroke="#bdcbd7" stroke-width="2"/>
-    <rect x="962" y="204" width="246" height="92" rx="12" fill="#e6ecf1" stroke="#bdcbd7" stroke-width="2"/>
-    <text x="815" y="260" font-size="31" text-anchor="middle">A 的账户事实</text>
-    <text x="1085" y="260" font-size="31" text-anchor="middle">B 的账户事实</text>
-    <path d="M815 296 V333 H950 M1085 296 V333 H950 M950 333 V356" fill="none" stroke="#7595b5" stroke-width="4"/>
-    <rect x="692" y="356" width="516" height="198" rx="17" fill="#f2dfd5" stroke="#d97757" stroke-width="2"/>
-    <text x="950" y="410" font-size="36" font-weight="700" text-anchor="middle">外联 Motion</text>
-    <rect x="714" y="436" width="228" height="77" rx="8" fill="#faf9f5"/>
-    <rect x="958" y="436" width="228" height="77" rx="8" fill="#faf9f5"/>
-    <text x="828" y="485" font-size="31" text-anchor="middle">A 的草案</text>
-    <text x="1072" y="485" font-size="31" text-anchor="middle">B 的草案</text>
-    <text x="950" y="610" font-size="31" text-anchor="middle" fill="#5e5d59">同类判断集中反馈</text>
-    <text x="64" y="680" font-size="28" fill="#5e5d59">依据 Actively 公开案例归纳 · 非实际产品界面</text>
+    <text x="64" y="86" font-size="52" font-weight="700">原方案：按账户执行</text>
+    <rect x="64" y="128" width="552" height="246" rx="20" fill="#eee9df" stroke="#d8d1c4" stroke-width="2"/>
+    <rect x="664" y="128" width="552" height="246" rx="20" fill="#eee9df" stroke="#d8d1c4" stroke-width="2"/>
+    <text x="94" y="198" font-size="46" font-weight="700">客户 A 的 Agent</text>
+    <text x="694" y="198" font-size="46" font-weight="700">客户 B 的 Agent</text>
+    <rect x="94" y="224" width="234" height="104" rx="12" fill="#faf9f5"/>
+    <rect x="344" y="224" width="242" height="104" rx="12" fill="#e8b9a6"/>
+    <rect x="694" y="224" width="234" height="104" rx="12" fill="#faf9f5"/>
+    <rect x="944" y="224" width="242" height="104" rx="12" fill="#e8b9a6"/>
+    <text x="211" y="291" font-size="42" text-anchor="middle">账户事实</text>
+    <text x="465" y="291" font-size="42" text-anchor="middle">外联草案</text>
+    <text x="811" y="291" font-size="42" text-anchor="middle">账户事实</text>
+    <text x="1065" y="291" font-size="42" text-anchor="middle">外联草案</text>
+    <text x="340" y="430" font-size="42" text-anchor="middle" fill="#5e5d59">分别审查</text>
+    <text x="940" y="430" font-size="42" text-anchor="middle" fill="#5e5d59">分别审查</text>
+    <line x1="64" y1="463" x2="1216" y2="463" stroke="#dedbd0" stroke-width="3"/>
+    <text x="64" y="534" font-size="52" font-weight="700">调整后：按动作执行</text>
+    <rect x="64" y="576" width="420" height="104" rx="12" fill="#e6ecf1" stroke="#bdcbd7" stroke-width="2"/>
+    <rect x="796" y="576" width="420" height="104" rx="12" fill="#e6ecf1" stroke="#bdcbd7" stroke-width="2"/>
+    <text x="274" y="642" font-size="42" text-anchor="middle">A 的账户事实</text>
+    <text x="1006" y="642" font-size="42" text-anchor="middle">B 的账户事实</text>
+    <path d="M274 680 V719 H640 M1006 680 V719 H640 M640 719 V746" fill="none" stroke="#7595b5" stroke-width="6"/>
+    <path d="M628 734 L640 750 L652 734" fill="#7595b5"/>
+    <rect x="64" y="754" width="1152" height="216" rx="20" fill="#f2dfd5" stroke="#d97757" stroke-width="2"/>
+    <text x="640" y="820" font-size="48" font-weight="700" text-anchor="middle">外联 Motion · 集中反馈</text>
+    <rect x="94" y="850" width="526" height="90" rx="12" fill="#faf9f5"/>
+    <rect x="660" y="850" width="526" height="90" rx="12" fill="#faf9f5"/>
+    <text x="357" y="908" font-size="44" text-anchor="middle">A 的草案</text>
+    <text x="923" y="908" font-size="44" text-anchor="middle">B 的草案</text>
   </g>
 </svg>
