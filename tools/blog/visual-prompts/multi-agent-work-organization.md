@@ -10,8 +10,8 @@
 - Branch: `main`
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
-- Intended preview URL (not deployed): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: Ready for visual production — 三张独立图均为新的任务，现有 SVG 仅为内部概念/语义源，模型调用次数 0。
+- Stable review URL (deploy pending verification): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
+- Packet status: Complete responsive review assets selected; model illustration tasks deferred, zero model calls. 当前审阅版是精确 SVG 的规范化 WebP，不冒称生成式终图。
 - Session mode: 一个干净视觉生产会话顺序执行；只传当前 Final Prompt 与必要参考。旧会话无法可靠隔离全文上下文，不在此直接调用 image_gen。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
 
@@ -19,14 +19,14 @@
 
 | Order | Image block ID | Current source asset | Intended final asset | Status |
 |---|---|---|---|---|
-| 1 | Image 01 | assets/images/blog/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Ready |
-| 2 | Image 02 | assets/images/blog/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Ready / queued |
-| 3 | Image 03 | assets/images/blog/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Ready / queued |
+| 1 | Image 01 | tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Review asset selected; model pending |
+| 2 | Image 02 | tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Review asset selected; model pending |
+| 3 | Image 03 | tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Review asset selected; model pending |
 
 ## Image 01 — opening-work-organization
 
-- Status: Ready
-- Current source: `assets/images/blog/multi-agent-work-organization/opening-work-organization.svg`（内部临时首图，不是最终模型图）。
+- Status: Review asset selected; model generation deferred
+- Current source: `tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg`（可编辑源，不是模型生成图）。
 - Target: `assets/images/blog/multi-agent-work-organization/opening-work-organization.webp`
 - Insertion: 摘要后分隔线、导语前。
 - Reading task: 让读者看到不同职责的人如何围绕同一业务工作，而不是分别管理一套 AI。
@@ -48,8 +48,8 @@ Create one standalone 16:9 editorial illustration for an article about AI-suppor
 
 ## Image 02 — role-capability-map
 
-- Status: Ready / queued
-- Current source: `assets/images/blog/multi-agent-work-organization/role-capability-map.svg`（精确逻辑源）。
+- Status: Review asset selected; model generation deferred
+- Current source: `tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg`（精确逻辑源）。
 - Target: `assets/images/blog/multi-agent-work-organization/role-capability-map.webp` 或经确定性中文/关系叠加后准确收口的 SVG。
 - Insertion: 第二章说明两个角色可复用能力后。
 - Reading task: 区分服务角色、实际任务、授权及复用能力。
@@ -72,8 +72,8 @@ Create one independent editorial relationship illustration based on the supplied
 
 ## Image 03 — opportunity-handoff
 
-- Status: Ready / queued
-- Current source: `assets/images/blog/multi-agent-work-organization/opportunity-handoff.svg`（精确逻辑源）。
+- Status: Review asset selected; model generation deferred
+- Current source: `tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg`（精确逻辑源）。
 - Target: `assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp` 或经精确关系叠加的 SVG。
 - Insertion: 第三章假设试点商机交接描述之后。
 - Reading task: 分清资源安排、试点审批与对外推进的关系。
@@ -93,6 +93,10 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 - Review: 待检查审批条件、独立责任、实际动作权限及记录关系；必要时保留/重绘准确 SVG。
 - Alt: 同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进
 - Caption: 假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。
+
+## Current review assets — 2026-11-29
+
+作者要求完整预览，按本项目默认解释为本篇公开未发布预览授权，不含正式发布。由于当前长会话无法隔离单图上下文，模型调用仍为 0；先采用三个精确 SVG，使用仓库 `scripts/prepare-blog-image.js` 规范化为 1280×720 WebP（分别 12016、43122、55500 字节），解决移动端 SVG 被共享运行时强制 800px 宽度的问题；源 SVG 保留在本 Packet 同名非公共子目录。模型重绘仍待独立视觉会话，后续沿用同一预览 URL 与资产路径，不冒称已生成。实际构建及四视口证据：[Actions 46218386533](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218386533)。1280×920／390×844，浅／深主题，图片完整加载，宽 698／352px，目录、参考资料折叠和共享 CSS 正常，无页面/表格横向溢出、资源或 JS 错误；已查看四主题首屏、移动三图、表格截图。HTML blob eb898aabdeebabe421c7f9f820a91a6931ddca07，SHA256 1dade2312c0249c7f19e907187f03969f231477dbeac7f73f19607d349bc1535。候选验收时共享 runtime 为 c05debc；main 后续更新至 0f5bc30，仅正式文章导航/推荐/标签 DOM 安全收紧，未改预览所用主题、参考资料、图像布局；不得覆盖此并发安全修复，部署后核对实际页面。
 
 ## Handoff
 

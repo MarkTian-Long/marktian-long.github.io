@@ -13,7 +13,7 @@ relations: [{"slug":"ontology-business-semantic-layer","type":"builds_on"},{"slu
 
 ---
 
-![三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料](../../assets/images/blog/multi-agent-work-organization/opening-work-organization.svg "概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。")
+![三位承担不同职责的业务人员围绕同一份业务记录分别处理工作资料](../../assets/images/blog/multi-agent-work-organization/opening-work-organization.webp "概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。")
 
 2026 年 9 月 24 日，微软发表了一篇关于内部销售 AI 的[实践报告](https://www.microsoft.com/insidetrack/blog/driving-seller-adoption-of-sales-agent-through-role-based-change-management-at-microsoft/)。早期的 Sales Agent 主要帮助销售人员查找信息，后来逐渐转向工作流和动作执行。按照报告的描述，一个入口已经可以连接最多 25 个正式记录系统，自动选择已有的 Agent 服务，帮助销售人员创建商机、提交申请或准备销售材料。
 
@@ -50,7 +50,7 @@ relations: [{"slug":"ontology-business-semantic-layer","type":"builds_on"},{"slu
 
 如果分别按照岗位建立完整的 Agent 系统，很容易把这些能力复制几遍。另一种设计是，为不同工作组织所需的上下文和工具，在实际执行时复用已有服务。共享的是经过验证的能力，而不是将不同用户的任务和数据混进同一段对话。
 
-![一线销售与销售经理分别委派自己的商机推进和团队分析任务，通过同一授权约束复用客户信息查询等能力](../../assets/images/blog/multi-agent-work-organization/role-capability-map.svg "本文设计示意：服务对象、任务与执行能力并非一一对应；共享能力不等于共享全部数据或权限。")
+![一线销售与销售经理分别委派自己的商机推进和团队分析任务，通过同一授权约束复用客户信息查询等能力](../../assets/images/blog/multi-agent-work-organization/role-capability-map.webp "本文设计示意：服务对象、任务与执行能力并非一一对应；共享能力不等于共享全部数据或权限。")
 
 这种区分已经出现在实际产品里。[Dynamics 365 的技能型 Agent 文档](https://learn.microsoft.com/en-us/dynamics365/sales/ai-agents-apps)显示，销售线索筛选、成交和商机推进 Agent 可以共用邮件校验 Agent；共享的技能型 Agent 在 Copilot Studio 中只需配置一次。这里的复用指能力的配置与供给，不代表所有运行任务共用同一个执行实例或同样的访问权限。
 
@@ -80,7 +80,7 @@ Actively 的[官网](https://www.actively.ai/)仍以 Per-Account Agents 介绍�
 
 这三项工作不需要共用一段对话。它们需要关联同一客户、商机、方案版本和待审批事项，并让后续工作能够取得可信的决定。销售获得资源安排后仍不能向客户承诺试点，只有在审批决定有效且符合发送权限时，才能按批准范围推进。
 
-![同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进](../../assets/images/blog/multi-agent-work-organization/opportunity-handoff.svg "假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。")
+![同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进](../../assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp "假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。")
 
 这里存在两个特别容易混淆的状态：经理已经同意投入售前资源，与客户已经获得试点授权。即使 AI 可以将经理的意见直接传给销售的 Agent，它也不能把第一个状态当成第二个状态。若审批要求补充条件，系统需要保留待补充事项并重新核验，而不是让下游 Agent 猜测审批者的意图。
 
