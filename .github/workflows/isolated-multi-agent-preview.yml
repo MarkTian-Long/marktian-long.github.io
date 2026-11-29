@@ -24,6 +24,11 @@ jobs:
         run: |
           mkdir -p build
           node tools/blog/build-preview.js --source drafts/blog/multi-agent-work-organization.md --write --out build/candidate-site/blog-preview/multi-agent-work-organization | tee build/candidate-report.json
+      - name: Install Chromium for isolated visual checks
+        working-directory: scripts
+        run: npx playwright install --with-deps chromium
+      - name: Check exact candidate in desktop and mobile themes
+        run: node .candidate-preview-qa.cjs
       - name: Upload candidate and build evidence
         uses: actions/upload-artifact@v4
         with:
@@ -31,5 +36,6 @@ jobs:
           path: |
             build/candidate-site/blog-preview/multi-agent-work-organization/
             build/candidate-report.json
+            build/candidate-qa/
           if-no-files-found: error
           retention-days: 1
