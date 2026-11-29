@@ -22,7 +22,7 @@
 | 1 | Image 01 | tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Selected · new WebP |
 | 2 | Image 02 | tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Selected · model + exact typography |
 | 3 | Image 03 | tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Selected · model + exact typography |
-| 4 | Image 04 (review) | tools/blog/visual-prompts/multi-agent-work-organization/knowledge-review.svg | assets/images/blog/multi-agent-work-organization/knowledge-review.webp | Selected · editable SVG to WebP |
+| 4 | Image 04 (review) | 全文实验定向修订的生成候选，详见替换记录 | assets/images/blog/multi-agent-work-organization/knowledge-review.webp | Selected · trial scene |
 
 ## Image 01 — opening-work-organization
 
@@ -98,6 +98,8 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 - Caption: 假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。
 
 ## Image 04 — knowledge-review (review)
+
+下列为首个线上版记录，当前成品见「认知回顾图替换」。
 
 - Usage: review (独立页头「认知回顾」入口，非正文图、OG 或分享图)
 - Status: Selected — 可编辑 SVG 规范化 WebP，候选预览已验证
@@ -177,6 +179,24 @@ Keep the existing single 4:3 “企业 Agent 工作组织” relationship diagra
 候选页在 1280×920 和 390×844、浅色和深色下检查实际截图与交互；回顾图首次不加载，打开、放大、平移、适屏、Esc、显式关闭、焦点与滚动恢复、失败回退、无脚本原图链接及无图文章均已检查。
 
 **线上验收。** 本篇预览提交 `97675cdec710e1467ad6fd2cce2f649a064eb436`，[Pages Actions 46269722183](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46269722183) 全量检查和部署成功。稳定预览 URL 返回 200，HTML SHA256 `b0d03c36226310c0c6cefea8834e0182ac7f714406a4662f60669fd782c86b55`。四个公开 WebP 和共享运行时字节均与候选一致。Chromium 实测 1280×920、390×844 两个视口的深浅主题，四图实际显示、页头入口、延迟加载、缩放与原图、关闭及失败回退通过。公开页面保持 noindex；正式文章索引、RSS 和 sitemap 无本稿条目。四张图的最终结论均为 Accept。
+
+## 认知回顾图替换（2026-11-29）
+
+作者要求用全文试一次，并在比较后选定试点商机场景版。本次仅对独立回顾图例外传入同一工作稿从标题到参考资料的完整内容（Markdown blob `23b53591e52995fce62f04c4336c377634a39bad`，不含 frontmatter），普通正文配图范围锁沿用。初次候选借试点场景恢复核心判断，但把资源安排与试点授权画成串行，且右栏密度较高（C，执行偏差）。定向修订仅传上一张图与局部指令，保留人物、构图和主结论；两项决定并列，符合条件后按授权范围对客。右栏保留四个设计项和两步验证；图注补足反馈复用判据。手机先读场景与核心判断，细字可用现有放大功能。候选为本篇生成式设计插画，未使用外部图片素材。
+
+### 初次实验实际指令（随后附上述完整正文）
+
+~~~text
+根据下附全文，制作一张独立的 4:3 中文认知回顾图。面向读过文章的人，用一个具体场景帮助他们想起核心判断，以及下次做类似设计时该怎么判断。请自行从全文选取最有用的场景、关系和边界，组织成一个连贯画面。用暖米白、深海军蓝与陶土橙的编辑插画风格，手机适屏能辨认主线。中文使用准确短标签，不添加来源没有的数据、经营结果或真实产品界面。只输出图片。
+~~~
+
+### 实际定向修订指令
+
+~~~text
+编辑提供的 4:3 中文认知回顾图，保留标题、核心判断、人物插画、试点商机场景和暖米白／深蓝／陶土橙设计。只修正信息层：在「共同业务对象：试点商机」内，让「试点方案」分别连接并列的「资源安排（经理决定）」和「试点授权（审批决定）」，两条支路汇合后才接「对客推进（按授权范围）」，绝不能从资源安排画箭头指向试点授权。团队负责人委托 AI 的短标签写「比较商机、拟资源建议」。右栏保留「产品服务、任务交付、后台执行、多人协作」四个短项，压缩成每项一行，腾出空间写清「先固定后台，验证工作组织」和「仍有执行冲突或隔离需求，再对比执行分工」。用短注标出「设计判据，尚无同口径经营效果对照」。字尽量大，避免重复标签。只改这些内容，保留其余画面。
+~~~
+
+`knowledge-review.webp` 在同一公开资产路径更新，原始 PNG 1448×1086，成品 WebP 1280×960，197844 B，SHA256 `0afe92a74cc8ecf4793a25aed8f2c975c84d3d18746788749d4fd8207bc175bc`。旧版精确 SVG 仅为原图记录。本次更新工作稿 `review_map` 的 alt/caption，同源重建稳定预览，正文、三张正文图和正式索引沿用原版本。
 
 ## Handoff
 

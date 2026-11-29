@@ -5,7 +5,7 @@ topics: ["Agent", "人机协作"]
 concepts: ["企业角色与任务映射", "角色化协作入口", "执行能力复用", "共同业务状态", "跨角色任务交接", "专业反馈边界"]
 share_quote: "企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。"
 relations: [{"slug":"ontology-business-semantic-layer","type":"builds_on"},{"slug":"agent-boundary","type":"builds_on"},{"slug":"ai-work-system-competition","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/multi-agent-work-organization/knowledge-review.webp","alt":"从企业目标与角色责任定义委托任务，区分共享能力和跨岗位协作，并分别验证工作组织及 Agent 执行分工。","caption":"企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作。本文提出设计判据，尚无同口径经营效果对照。"}
+review_map: {"src":"assets/images/blog/multi-agent-work-organization/knowledge-review.webp","alt":"同一试点商机由销售提出方案，资源安排与试点授权分别由经理和专业审批者决定；两项交接条件满足后按权限对客推进。右栏列出四个设计问题和两步验证。","caption":"假设试点中，资源安排和试点授权可分别推进。先固定后台验证工作组织；若执行依赖、专业隔离或反馈复用仍有问题，再独立对比执行分工。本文提出设计判据，尚无同口径经营效果对照。"}
 ---
 
 # 企业 Agent 产品，应该围绕谁来组织工作？
