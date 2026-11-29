@@ -1,107 +1,99 @@
 # Visual Prompt Packet — multi-agent-work-organization
 
-更新：2026-11-29。唯一生图生产记录；不进入 public-dist。每次只激活并提交一张图的 Final Prompt，整份 Packet 不得作为单次生成请求。
+更新：2026-11-29。当前唯一图片生产记录。旧五章和反馈主线的候选任务已撤销，不生成旧图。队列仅用于调度，整份文件不得作为生图提示词。
 
 ## Article identity
 
-- Article title: 当多个 Agent 同时工作，人应该围绕什么组织工作？
+- Article title: 企业 Agent 产品，应该围绕谁来组织工作？
 - Article slug: `multi-agent-work-organization`
 - Repository: `MarkTian-Long/marktian-long.github.io`
 - Branch: `main`
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
 - Intended preview URL (not deployed): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: Paused（上一版正文对应的任务保留为历史候选；2026-11-29 作者提出角色与服务对象的新主线，待新大纲和正文确认后原位更新；当前禁止执行旧 Prompt，零次模型调用）
-- Session mode: 一个干净视觉生产会话，顺序一图一调用；当前写作会话仅准备任务与精确逻辑源
-- Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、支撑蓝；克制的纸雕/哑光编辑插画。后图只继承配色、材质、光线与视觉气质，不继承其他图的内容或构图。
-- Deterministic figure retained: 第一章 `assets/images/blog/multi-agent-work-organization/numpy-scaling.svg`，真实数值图，3.66× 与 18.92× 同以原程序为基线的运行加速比中位数。保持精确比例及数值，不要求模型重绘数据。可在单独需要时探索装饰性风格，不能取代数据源。
+- Packet status: Ready for visual production — 三张独立图均为新的任务，现有 SVG 仅为内部概念/语义源，模型调用次数 0。
+- Session mode: 一个干净视觉生产会话顺序执行；只传当前 Final Prompt 与必要参考。旧会话无法可靠隔离全文上下文，不在此直接调用 image_gen。
+- Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
 
 ## Session queue (orchestration only)
 
 | Order | Image block ID | Current source asset | Intended final asset | Status |
 |---|---|---|---|---|
-| 1 | Image 01 | assets/images/blog/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Paused |
-| 2 | Image 02 | assets/images/blog/multi-agent-work-organization/account-motion.svg | assets/images/blog/multi-agent-work-organization/account-motion.webp | Paused |
-| 3 | Image 03 | assets/images/blog/multi-agent-work-organization/work-organization-map.svg | assets/images/blog/multi-agent-work-organization/work-organization-map.webp | Paused |
+| 1 | Image 01 | assets/images/blog/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Ready |
+| 2 | Image 02 | assets/images/blog/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Ready / queued |
+| 3 | Image 03 | assets/images/blog/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Ready / queued |
 
 ## Image 01 — opening-work-organization
 
-- Status: Paused — do not generate before new outline and image brief are confirmed
-- Current source asset: `assets/images/blog/multi-agent-work-organization/opening-work-organization.svg`（临时概念图）
-- Intended final asset: `assets/images/blog/multi-agent-work-organization/opening-work-organization.webp`
-- Insertion position: 摘要后分隔线、无编号导语之前
-- Reading task: 进入人怎样对多项并行工作作出有范围的判断的场景。
-- Single visual proposition: 人不需要逐个管理 AI 执行者，而需要针对相关产物介入。
-- Local context: 多项外联工作共享产品事实，却对应不同客户与处理状态。
-- Required subjects / relationships: 一个人正在同一工作台上审查相关的工作产物；其他工作与独立成果文件夹保持可辨认。
-- Exact labels or numbers: 无。
-- Evidence boundary: 概念隐喻，不是实测、厂商 UI 或真实客户现场。
-- Composition and aspect ratio: 16:9 单一场景，俯视或轻微斜视；清楚的重点，手机尺度可辨。
-- Reference image role: 当前 SVG 仅作对象和配色参考，不复制模板框。
+- Status: Ready
+- Current source: `assets/images/blog/multi-agent-work-organization/opening-work-organization.svg`（内部临时首图，不是最终模型图）。
+- Target: `assets/images/blog/multi-agent-work-organization/opening-work-organization.webp`
+- Insertion: 摘要后分隔线、导语前。
+- Reading task: 让读者看到不同职责的人如何围绕同一业务工作，而不是分别管理一套 AI。
+- Single proposition: 共同业务对象连接不同的人与各自的工作。
+- Local context: 同一销售商机需要销售推进、管理资源和专业审批，三者工作不同。
+- Reference: 临时 SVG 只供主题与配色参考，不复制矩形排版。独立一图；不引用文章其他章节。
+- Evidence boundary: 概念示意，不是微软产品或真实公司工作现场。
+- Composition: 16:9，单一连续场景，三名从事不同工作的员工围绕一份共享的业务资料，保留空间层次与清楚主体；无需文字。
 - Final Prompt:
 
 ~~~text
-Create one standalone 16:9 editorial illustration: an overhead worktable where several streams of AI-produced documents arrive as small groups of paper objects, a person corrects a shared issue in two related documents while other work remains separate, and individual client folders keep the outputs distinct. Use sophisticated matte paper-cut relief, a warm off-white background, deep navy and muted terracotta with subtle supporting blue, natural light and generous breathing room. No text, numbers, robots, logos, UI, webpage or article-summary panels.
+Create one standalone 16:9 editorial illustration for an article about AI-supported work in a company. Show three business professionals at different sides of a shared worktable: one prepares a client proposal, another compares and allocates resources, and a specialist examines an approval document; their distinct paper artifacts connect naturally to the same central business record. Refined tactile matte paper-cut relief, warm ivory, deep navy, muted terracotta and supporting blue, soft natural light, coherent spatial composition, no text, metrics, logos, robots, UI mockups, infographic panels or article summary.
 ~~~
 
-- Actual Prompt echo: 未提交。
-- Attempt log: 0 次；未生成候选。
-- Final decision / Review record: Pending；逐图核对硬门、视觉评分、资产门，页面门待实际网页。
-- Alt: 人类集中检查多个 AI 工作产物中的共同问题，成果保持与不同客户的对应关系。
-- Caption: AI 生成概念示意：人可以围绕相关工作作出判断，而不必逐个管理执行者。
+- Actual Prompt echo: 未提交；0 次调用。
+- Review: 待按单图任务、硬门、视觉评分和资产门验收。
+- Alt: 销售人员、团队负责人和专业审批人员分别围绕同一业务记录开展工作，后台提供共享能力
+- Caption: AI 生成概念示意：企业里的不同角色可以围绕同一业务目标协作，而不必各自管理一套底层 Agent。
 
-## Image 02 — account-motion
+## Image 02 — role-capability-map
 
-- Status: Paused — do not generate before new outline and image brief are confirmed
-- Current source asset: `assets/images/blog/multi-agent-work-organization/account-motion.svg`（已登记的可编辑精确逻辑源）
-- Intended final asset: `assets/images/blog/multi-agent-work-organization/account-motion.webp`（若生图文字或关系无法满足，采用精确 SVG 或合成精确文字层）
-- Insertion position: 第二章 Actively 账户职责改为销售动作后
-- Reading task: 看懂同一批账户事实如何支持跨账户的同类外联工作。
-- Single visual proposition: 账户事实的归属仍按客户，部分执行及反馈改按销售动作组织。
-- Local context: Actively 从各账户 Agent 的分散执行调整为跨账户外联 Motion；后台账户事实仍分开维护。
-- Required subjects / relationships: 原方案：A、B 各有自己的账户 Agent，每个内有其账户事实与外联草案，各自审查。调整后：A 账户事实、B 账户事实分开，经连接提供给一个外联 Motion 职责，其中 A、B 草案分别保留身份，相似草案可集中审查；不混合客户事实。
-- Exact labels or numbers: 原方案、调整后、客户 A、客户 B、账户事实、外联草案、外联 Motion、分别审查、集中反馈。可用下面短标签，其余文字由确定性层承载；无数据值。
-- Evidence boundary: 据 LangChain/Actively 公开实践归纳，不是产品截图；无收益数据或生产采用结论。
-- Composition and aspect ratio: 横向 16:9 或受控 4:3，两个明确对照区域，避免密集小字，边界与箭头方向清楚。
-- Reference image role: 当前 SVG 是语义源，不得增加或合并节点；Image 01 仅作视觉锚点。
+- Status: Ready / queued
+- Current source: `assets/images/blog/multi-agent-work-organization/role-capability-map.svg`（精确逻辑源）。
+- Target: `assets/images/blog/multi-agent-work-organization/role-capability-map.webp` 或经确定性中文/关系叠加后准确收口的 SVG。
+- Insertion: 第二章说明两个角色可复用能力后。
+- Reading task: 区分服务角色、实际任务、授权及复用能力。
+- Single proposition: 多个角色可调用同一组后台能力，不必分别复制完整能力集。
+- Locked objects / relationships: 一线销售→推进具体商机，销售经理→比较商机与投入；两种任务分别经各自范围与权限约束进入可复用的客户查询、产品检索、资格校验能力；不暗示两个角色有同一数据范围或共享执行实例。下方三能力可由确定性工具/服务或 Agent 实现。
+- Exact text: 一线销售、推进具体商机、销售经理、比较商机与投入、按各自任务范围和授权调用、客户查询、产品检索、资格校验、复用能力，不合并个人任务与权限。
+- Reference: 当前 SVG 是关系依据；Image 01 仅复用材质、色彩与光线；使用中文短标签精确叠加。
+- Evidence boundary: 假设设计图，非 Microsoft 产品截图或架构复刻。
+- Composition: 16:9，对照上方两种服务任务，下方同一组能力；视觉区隔明确。不得画出虚假的 Agent 职级树或未经确认的强制调用路径。
 - Final Prompt:
 
 ~~~text
-Create one standalone before-and-after editorial relationship diagram, based strictly on the supplied logic reference. Before: two distinct account-agent groups A and B, each with its own account facts and outreach draft; they are reviewed separately. After: two separate account-fact groups feed a single cross-account outreach work group, containing the same A and B drafts for joint review; preserve each account's identity and do not imply that account facts are merged. Use warm off-white, navy, muted terracotta and supporting blue with refined paper-cut shapes, restrained depth, large clear areas for exact Chinese labels to be overlaid, and readable composition. No invented metrics, real product UI, logos, extra stages, extra nodes, or article summary.
+Create one independent editorial relationship illustration based on the supplied single logic diagram: two different professional work objectives at the top access a common set of three reusable business capabilities below through their own authorized scopes. Keep the two users' work and data distinct; share the capability set rather than merge the people or suggest a mandatory management hierarchy. Use a refined warm ivory, navy, terracotta and supporting-blue paper-relief style, clear large shapes and generous areas for accurate Chinese label overlays, no invented nodes, figures, logos, dashboards or extra article topics.
 ~~~
 
-- Actual Prompt echo: 未提交。
-- Attempt log: 0 次；未生成候选。
-- Final decision / Review record: Pending；与原 SVG 逐节点、分组及连线核对，必要时用准确排版层恢复中文与关系。
-- Alt: Actively 从按客户配置 Agent，调整为分开维护账户事实、跨账户组织同类外联任务与反馈。
-- Caption: 根据 Actively 与 LangChain 公开案例绘制的机制示意，非实际产品界面。
+- Actual Prompt echo: 未提交；0 次调用。
+- Review: 待逐项对照锁定关系、中文、权限边界与缩小尺度；不能以模型错误关系替代精确源。
+- Alt: 一线销售与销售经理分别委派自己的商机推进和团队分析任务，通过同一授权约束复用客户信息查询等能力
+- Caption: 本文设计示意：服务对象、任务与执行能力并非一一对应；共享能力不等于共享全部数据或权限。
 
-## Image 03 — work-organization-map
+## Image 03 — opportunity-handoff
 
-- Status: Paused — do not generate before new outline and image brief are confirmed
-- Current source asset: `assets/images/blog/multi-agent-work-organization/work-organization-map.svg`（本轮随 A/B/C 示例同步修订的精确逻辑源）
-- Intended final asset: `assets/images/blog/multi-agent-work-organization/work-organization-map.webp`（若精确标签或关系不合格，采用精确 SVG 或合成精确文字层）
-- Insertion position: 第五章三个组织视角讨论
-- Reading task: 同一组实际工作怎样因执行、反馈、验收目的不同而重新分组。
-- Single visual proposition: A/B/C 三项工作在三个组织视角中保持身份，但分组方式不同。
-- Local context: A 错误邮件已发；B 错误草案未发；C 试点草案拥有有效授权。共同反馈纠正 A、B，C 保留例外；每项处理需回到各自客户。
-- Required subjects / relationships (locked): 执行分工：A 已发邮件、B 待发草案、C 试点草案，均在外联工作组。反馈组织：A、B 共同纠错组，C 单独授权例外组。成果与责任：A→客户 A 补救事项，B→客户 B 修正待验，C→客户 C 核验并保留。三个视角是同一批工作的分组比较，不画为必须依次执行的流程；不把草案等同于签约回款，不暗示 A 已完成补救。
-- Exact labels or numbers: 执行分工、反馈组织、成果与责任；外联工作、共同纠错、授权例外；A 已发邮件、B 待发草案、C 试点草案；客户 A / 补救事项、客户 B / 修正待验、客户 C / 核验并保留。精确中文由确定性层承载或逐字验收；无虚构数值。
-- Evidence boundary: 本文假设设计案例，不是实际产品界面、通用行业标准或效果证明。
-- Composition and aspect ratio: 优先受控 4:3，三条横向对照带，A/B/C 的身份保持清晰，分组边界变化可见；不加跨带流程箭头。
-- Reference image role: 当前 SVG 是唯一语义源；Image 01 仅作风格锚点。
+- Status: Ready / queued
+- Current source: `assets/images/blog/multi-agent-work-organization/opportunity-handoff.svg`（精确逻辑源）。
+- Target: `assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp` 或经精确关系叠加的 SVG。
+- Insertion: 第三章假设试点商机交接描述之后。
+- Reading task: 分清资源安排、试点审批与对外推进的关系。
+- Single proposition: 共同商机状态连接不同职责，只有有效授权后才能按权限推进。
+- Locked objects / relationships: 销售提出试点方案（待授权）；经理安排售前资源（资源已安排）；专业审批核验资格并作出授权决定。三个角色写入/读取共同商机记录中的方案版本、资源状态和审批状态，不是严格三步上下级链。分支以试点授权为条件：未获批/需补充→不作承诺，补充或停止；已获有效授权→按实际发送权限推进并留痕。资源安排不是授权，实际发送不等于审批完成；补充事项需要重新核验。图上不假定发送已经成功。
+- Exact text: 销售、提出试点方案、待授权、经理、安排售前资源、资源已安排、专业审批、核验试点资格、作出授权决定、共同商机记录、未获批/需补充、已获有效授权、不作承诺/补充或停止、按权限推进并留痕。
+- Reference: 当前 SVG 是逻辑参考；Image 01 仅继承视觉风格。可先让模型探索主体、构图与层次，关键箭头和标签后期精确叠加。
+- Evidence boundary: 本文假设的销售案例，并非任何厂商产品运行现场。
+- Composition: 16:9；上部不同职责共享一个稳定记录；下部审批条件两个结果，不画成自动从销售经经理通向审批的固定流程。
 - Final Prompt:
 
 ~~~text
-Create one standalone editorial relationship diagram for three views of the exact same work items A, B and C; use the supplied logic reference. Show three aligned bands, not sequential process steps: execution has one group containing all A/B/C; feedback has one group containing A/B and a separate exception group containing C; result responsibility has three separate client groups A, B, C, each preserving its identity. Visually emphasize changing group boundaries and stable item identities with warm off-white, navy, muted terracotta and supporting blue, refined matte paper-cut editorial forms and ample room for exact label overlays. Do not introduce arrows between views, extra items, metrics, panels about other topics, or a claim that the work is completed.
+Create a standalone, clean editorial relationship diagram for one client trial opportunity. Three distinct contributors — sales preparing a proposal, a manager assigning support resources, and an independent specialist deciding trial approval — refer to the same shared opportunity record. Below that record show two clearly distinct outcomes based only on the approval state: unapproved or needs information means no external commitment, whereas valid approval allows a separate authorized next action. Follow the supplied logic reference exactly; resource allocation never implies approval. Warm ivory, deep navy, muted terracotta, supporting blue, refined paper-relief shapes with space for precise Chinese labels. No extra nodes, invented metrics, fake UI, or claim of completed sales.
 ~~~
 
-- Actual Prompt echo: 未提交。
-- Attempt log: 0 次；未生成候选。
-- Final decision / Review record: Pending；按上述分组全集逐项验收，确认 C 不进入共同纠错、三视角不被误画成固定流程。
-- Alt: 同一批 A、B、C 客户工作在执行、反馈及成果责任视角下分别采用一组、两组和三组的组织关系。
-- Caption: 本文设计示意：不同组织视角共享工作对象，最终处理回到独立的客户记录。
+- Actual Prompt echo: 未提交；0 次调用。
+- Review: 待检查审批条件、独立责任、实际动作权限及记录关系；必要时保留/重绘准确 SVG。
+- Alt: 同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进
+- Caption: 假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。
 
-## Handoff / bounded review
+## Handoff
 
-三张图每张默认一次初始生成，必要时最多一次定向修订；只有对应当前图块进入 Active 后才向模型提交其 Final Prompt 和必要参考。完成单图语义及视觉质量检查后才规范化写入最终资产、修改同一 Markdown 的图片行及 alt/caption，移除不再引用的被替代资产；必要的精确逻辑源不得误删，应保留于受控非公开源路径或在原有 SVG 中准确收口，不制造孤立公共资产。保留 Replit 数值 SVG。未取得实际模型输出、实际资产写入与整页渲染，不宣称生图或预览完成。公开预览尚未授权。
+每张图最多一次初始生成、必要时一次定向修订。依次激活，逐图核对 Final Prompt 与实际提交文本。合格候选才规范化为站点契约 WebP（或准确 SVG）、实际写入资产并原位更新 draft；保留必要可编辑逻辑源，清理不再采用的公开资产。不得把临时 SVG、Prompt、生成候选或单图检查冒称最终图文完成。候选网页、深浅主题、桌面/移动、公开部署仍待实际检查与授权。
