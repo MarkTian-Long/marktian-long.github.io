@@ -130,3 +130,65 @@ test('blog health pilot keeps key secondary text readable in both themes and wid
     }
   });
 });
+
+
+// Candidate-only visual evidence. Regular CI remains independent of external font services.
+if (process.env.GITHUB_HEAD_REF === 'maintenance/2026-11-blog-health-pilot') {
+  test('capture candidate visual evidence after loading real blog fonts', { timeout: 180000 }, async () => {
+    await withSite(async (browser, url) => {
+      for (const viewport of viewports) {
+        for (const dark of [false, true]) {
+          for (const spec of routes) {
+            const page = await browser.newPage({ viewport, colorScheme: dark ? 'dark' : 'light' });
+            try {
+              await page.route('**/*', route => {
+                const request = new URL(route.request().url());
+                return request.origin === url || ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(request.hostname)
+                  ? route.continue() : route.abort();
+              });
+              await page.addInitScript(value => localStorage.setItem('blog_theme', value), dark ? 'dark' : 'light');
+              await page.goto(url + spec.route, { waitUntil: 'domcontentloaded', timeout: 15000 });
+              await page.locator(spec.ready).first().waitFor({ state: 'visible' });
+              await page.waitForFunction(() => document.querySelector('link[data-blog-fonts]').rel === 'stylesheet', null, { timeout: 15000 });
+              const fonts = await page.evaluate(async () => {
+                const names = ['Libre Baskerville', 'Source Sans 3'];
+                await Promise.all(names.map(name => document.fonts.load('400 20px "' + name + '"', 'Agent AI Builder')));
+                await document.fonts.ready;
+                return names.map(name => ({ name, loaded: [...document.fonts].some(face => face.family.replace(/["']/g, '') === name && face.status === 'loaded') }));
+              });
+              assert.ok(fonts.every(font => font.loaded), JSON.stringify(fonts));
+              assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'no horizontal overflow');
+              const id = spec.id + '-' + viewport.width + '-' + (dark ? 'dark' : 'light');
+              console.log('BLOG_VISUAL_FONTS ' + id + ' ' + JSON.stringify(fonts));
+              const capture = async (label) => {
+                const data = (await page.screenshot({ type: 'jpeg', quality: 55, animations: 'disabled' })).toString('base64');
+                const chunks = data.match(/.{1,3000}/g);
+                for (let index = 0; index < chunks.length; index++) {
+                  console.log('BLOG_VISUAL_IMAGE ' + label + ' ' + (index + 1) + '/' + chunks.length + ' ' + chunks[index]);
+                }
+              };
+              await capture(id);
+              if (spec.id === 'archive' && viewport.width === 390) {
+                const tabs = page.locator('.cat-tab:visible');
+                if (await tabs.count() > 1) {
+                  await tabs.nth(1).click();
+                  await page.locator('.cat-tab.active:visible').waitFor({ state: 'visible' });
+                  await capture(id + '-filter');
+                }
+              }
+              if (spec.id === 'article' && viewport.width === 1440) {
+                const tocLink = page.locator('.toc-list a:visible').first();
+                if (await tocLink.count()) {
+                  await tocLink.hover();
+                  await capture(id + '-toc');
+                }
+              }
+            } finally {
+              await page.close();
+            }
+          }
+        }
+      }
+    });
+  });
+}
