@@ -17,7 +17,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5f4ed'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'>✍</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link data-blog-fonts rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
     <style>
         :root {
             --bg:        #f5f4ed;
@@ -25,10 +26,10 @@
             --bg-hover:  #f0eee6;
             --text-1:    #141413;
             --text-2:    #5e5d59;
-            --text-3:    #87867f;
+            --text-3:    #68675f;
             --border:    #e8e6dc;
             --accent:    #2563eb;
-            --clay:      #c96442;
+            --clay:      #c96442; --clay-text:#a34b33;
             --clay-soft: rgba(201, 100, 66, 0.10);
             --site-nav-space: 8px;
             --site-nav-separation: 24px;
@@ -43,10 +44,10 @@
             --bg-hover:  rgba(255,255,255,0.07);
             --text-1:    #f0f4ff;
             --text-2:    #8a95b5;
-            --text-3:    #4a5270;
+            --text-3:    #7d88a7;
             --border:    rgba(255,255,255,0.08);
             --accent:    #4f8fff;
-            --clay:      #d97757;
+            --clay:      #d97757; --clay-text:#d97757;
             --clay-soft: rgba(217, 119, 87, 0.12);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,7 +90,7 @@
             font-size: 13px;
             transition: color 0.2s;
         }
-        .back-link:hover { color: var(--clay); }
+        .back-link:hover { color:var(--clay-text); }
         .blog-site-nav {
             display: flex;
             flex-direction: column;
@@ -242,7 +243,7 @@
         }
         .time-option.active {
             background: var(--clay-soft);
-            color: var(--clay);
+            color:var(--clay-text);
             font-weight: 600;
         }
         .time-option:focus-visible {
@@ -261,7 +262,7 @@
         .time-option-check {
             flex: 0 0 auto;
             width: 12px;
-            color: var(--clay);
+            color:var(--clay-text);
             font-size: 11px;
             text-align: right;
             opacity: 0;
@@ -288,7 +289,7 @@
             text-align: left;
         }
         .cat-btn:hover { background: var(--bg-hover); color: var(--text-1); }
-        .cat-btn.active { color: var(--clay); font-weight: 600; background: var(--clay-soft); }
+        .cat-btn.active { color:var(--clay-text); font-weight: 600; background: var(--clay-soft); }
         .cat-btn:focus-visible,
         .cat-tab:focus-visible {
             outline: 2px solid var(--clay);
@@ -302,7 +303,7 @@
             text-align: right;
             font-variant-numeric: tabular-nums;
         }
-        .cat-btn.active .cat-count { color: var(--clay); opacity: 0.7; }
+        .cat-btn.active .cat-count { color:var(--clay-text); opacity:1; }
         .blog-header {
             display: flex;
             align-items: flex-start;
@@ -323,7 +324,7 @@
             flex-shrink: 0;
             transition: color 0.2s, border-color 0.2s;
         }
-        .theme-toggle:hover { color: var(--clay); border-color: var(--clay); }
+        .theme-toggle:hover { color:var(--clay-text); border-color: var(--clay); }
 
         /* ── 右侧主区 ── */
         .blog-main { padding: 48px 0 80px; }
@@ -332,7 +333,7 @@
             font-weight: 600;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--clay);
+            color:var(--clay-text);
         }
         .blog-title {
             font-family: 'Libre Baskerville', Georgia, serif;
@@ -382,7 +383,7 @@
             border: 0;
             background: transparent;
             padding: 0;
-            color: var(--clay);
+            color:var(--clay-text);
             font: inherit;
             font-weight: 600;
             cursor: pointer;
@@ -409,7 +410,7 @@
             transition: color 0.15s;
         }
         .post-heading { margin: 0; font-size: inherit; line-height: 1.45; font-weight: inherit; }
-        .post-row:hover .post-title { color: var(--clay); }
+        .post-row:hover .post-title { color:var(--clay-text); }
         .post-summary {
             font-size: 13px;
             color: var(--text-2);
@@ -422,7 +423,7 @@
             padding: 2px 8px;
             border-radius: 20px;
             background: var(--clay-soft);
-            color: var(--clay);
+            color:var(--clay-text);
         }
         .featured-section { margin-bottom: 36px; }
         .featured-label {
@@ -450,7 +451,7 @@
         .filter-status button {
             border: 0;
             background: transparent;
-            color: var(--clay);
+            color:var(--clay-text);
             font: inherit;
             cursor: pointer;
             padding: 4px 0;
@@ -473,13 +474,13 @@
             padding: 3px 8px;
             border-radius: 20px;
             background: var(--clay-soft);
-            color: var(--clay);
+            color:var(--clay-text);
             line-height: 1;
         }
         .chip-clear {
             background: none;
             border: none;
-            color: var(--clay);
+            color:var(--clay-text);
             cursor: pointer;
             font-size: 13px;
             padding: 0;
@@ -513,7 +514,7 @@
             transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
         .page-btn:hover { background: var(--bg-hover); color: var(--text-1); }
-        .page-btn.active { background: var(--clay-soft); color: var(--clay); border-color: transparent; font-weight: 600; }
+        .page-btn.active { background: var(--clay-soft); color:var(--clay-text); border-color: transparent; font-weight: 600; }
         .page-btn:disabled { opacity: 0.35; cursor: default; }
         .page-ellipsis { font-size: 13px; color: var(--text-3); padding: 0 4px; }
 
@@ -570,7 +571,7 @@
                 transition: background 0.15s, color 0.15s;
                 white-space: nowrap;
             }
-            .cat-tab.active { background: var(--clay-soft); color: var(--clay); border-color: transparent; }
+            .cat-tab.active { background: var(--clay-soft); color:var(--clay-text); border-color: transparent; }
         }
     </style>
 </head>

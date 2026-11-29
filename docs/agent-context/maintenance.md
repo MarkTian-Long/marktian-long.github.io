@@ -39,9 +39,12 @@ Keep unresolved items open, reuse existing issue/PR records, and notify on
 new or materially changed findings, overdue work or blocked checks only.
 
 The owner has delegated routine technical decisions and authorized
-deterministic technical fixes with validation. Prepare isolated PRs rather
-than pushing directly to main or merging without the existing release/HITL
-authorization. No automatic changes to credentials, publication/privacy scope,
+deterministic technical fixes with validation. On 2026-11-29 the owner explicitly
+authorized merging routine low-risk technical fixes into main after full CI
+passes and review confirms the exact head and scope. Use isolated PRs, check
+for concurrent changes, merge only verified revisions, and verify main CI and
+actual deployment when applicable. Do not push directly to main.
+No automatic changes to credentials, publication/privacy scope,
 article positions, taxonomy meaning, CI/CD configuration or deletion of files.
 Report-only signals require evidence and classification before remediation.
 
@@ -87,3 +90,51 @@ notifies only meaningful changes, overdue issues or execution blockers.
 Do not reset the project-wide monthly-review marker after a taxonomy-only check.
 Do not create duplicate review files or alter public labels merely to reduce a
 statistical concentration signal.
+
+
+## Technical health issue ledger
+
+This section is the current operational backlog, not another monthly report.
+Use stable IDs; update an existing row rather than opening another copy.
+Status: open / investigating / candidate / merged / verified / accepted / blocked.
+A merged change is not necessarily deployed; close only after the relevant
+acceptance evidence is recorded. A test signal is not a confirmed defect.
+Record the input ref, source links, actual check coverage, next action and
+remaining blockers in each material update. Monthly completion remains
+independent of individual issue closure.
+
+Initial baseline: 2026-11-29, [PR #10](https://github.com/MarkTian-Long/marktian-long.github.io/pull/10)
+merged as `b4de6a0`. [PR CI](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46216964365)
+ran 466 tests (466 pass, 0 fail), 546 tracked-file policy checks, 10 Skill
+compatibility checks and a 152-file public build/smoke test.
+The [main verification](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46217727437)
+ran full repository checks successfully; public build/deployment correctly
+skipped because the change did not modify the public artifact.
+
+| ID | Priority | Status | Evidence / next acceptance gate |
+| --- | --- | --- | --- |
+| HEALTH-001 | P1 | verified | Unregistered canonical Skill now fails repository policy; 10 registered/mirrored; PR #10 and main checks passed. Reopen on inventory drift. |
+| HEALTH-002 | P1 | verified | PR #11 (`7d9b601`) adds same-origin absolute and directory route regression tests and smoke coverage. Main [run 46218776849](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218776849) built/smoke-tested 156 public files and deployed successfully. Reopen on resolver regression; this is not a complete external crawl. |
+| HEALTH-003 | P1 | investigating | PR #11 splits published/repository-only findings; PR #12 (`b4cf9bf`) uses canonical article paths and DOM text/attribute APIs, with malformed metadata regression. Main deployed successfully, 471/471 tests. Latest report: 295 signals (published 105 innerHTML + 150 evidence; repository-only 25 innerHTML + 15 evidence; zero workflow injection matches). Continue sink-by-sink tracing, not mechanical removal or a claim of 295 vulnerabilities. |
+| HEALTH-004 | P1 | candidate | All three travel pages remain explicitly allowlisted direct links, outside homepage tools. Existing Hangzhou add commit `d06308f`, Liyang explicit public release `b31ab8b`, Yichun existing maintenance README confirm historical scope. Add missing repository-only maintenance READMEs for Hangzhou/Liyang; no changes to public pages, manifest, sitemap or scope. Any new privacy restriction/expansion requires owner decision. |
+| HEALTH-005 | P1 | candidate | [Lighthouse baseline](https://app.openseo.so/p/f44b21e9-b35a-45e1-bf49-ae4561b73a80/audit?auditId=1560c828-3aa8-462d-b689-1f98f279d089): mobile archive 70, sampled articles 64–85, home 98; external Google Fonts render-blocking. [PR #13](https://github.com/MarkTian-Long/marktian-long.github.io/pull/13) pilots nonblocking font CSS with no-JS fallback in archive and agent-boundary HEAD. Both new browser tests passed at initial candidate; full CI failed a generated-article consistency test when the template changed. Template restored at `4c50b33`; rerun full CI, review actual screenshots and compare Lighthouse before expanding scope. No claim of performance gain yet. |
+| HEALTH-006 | P2 | candidate | PR #13 pilots contrast-specific secondary text and clay text tokens, preserving decorative brand color, and tests computed key text contrast at mobile/desktop in light/dark. Actual screenshots with loaded fonts and full CI required before merge; historical articles not bulk rewritten. |
+| HEALTH-007 | P2 | investigating | Main CSS has non-token color candidates; identify actual declarations, legitimate illustration exceptions and generated styles. Make small visual-regression-tested changes, no mass replacement. |
+| HEALTH-008 | P2 | investigating | Architecture inventory at `2f227cc`: 550 tracked files; 156 built public files per main run; lockfile v3 with 191 package entries and 7 direct dependencies. `scripts/equivalence/site-matrix.js` retains approved 73-file/49-route snapshot; `prepareSnapshots` explicitly enforces that frozen inventory. Do not silently rebaseline, and do not treat ordinary CI as full-site equivalence. Read-only npm advisory audit blocked by registry DNS in current environment; no clean bill or dependency upgrades claimed. Complete architecture review and an online advisory audit. |
+| HEALTH-009 | P2 | investigating | PR #10 and #11 add inventory, route resolver, report scope and governance-trigger regression coverage. Main verified 471/471 and public artifact smoke/deployment. Remaining: full planned-vs-checked online URL inventory and periodic checks; previous external crawl reached 50 pages with 26 untested. |
+| HEALTH-010 | P3 | open | SEO description/heading signals: distinguish language-specific advisory from errors; generated heads come from site-config/metadata; preserve approved historical bodies, source sync and publication scope. |
+| HEALTH-011 | P1 | blocked | Full November monthly review not completed; last verified 2026-08-27. Complete all required checks, document open issues and blockers; do not reset marker early. |
+| HEALTH-012 | P2 | investigating | One duplicate Pages artifact incident, followed by successful deployments including runs 46218576750 and 46218776849. Monitor recurrence and record attempt/concurrency evidence; no workflow config changes. |
+
+The weekly task uses this ledger and the current Skills, not a frozen count.
+Only notify on new or materially changed evidence, validated fixes, overdue
+work or actual blockers. Other content, growth and taxonomy tasks keep their own
+scopes. A monthly review may retain documented nonblocking debt, but must not
+claim checks or visual tests that did not run.
+
+
+### 2026-11-29 verified remediation checkpoint
+
+- PR #10, #11 and #12 merged. [Combined main run](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218576750): 471 pass, 0 fail, public artifact smoke and Pages deployment success. Later main `2f227cc` run also passed 471/471, checked 550 tracked files and deployed 156 public files.
+- Read-only inventory: the largest public HTML files include service-agent (~166 KB), memory-system (~136 KB) and llm-customer-service-tech-guide (~117 KB). Size alone does not justify decomposition, especially for approved historical articles. Preserve frozen content boundaries. Architecture review remains incomplete.
+- No monthly checkpoint reset: advisory network, complete online URL coverage, broader security tracing, visual validation and remaining monthly review steps are not complete.

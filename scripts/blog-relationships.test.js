@@ -105,3 +105,18 @@ test('previous and next remain date navigation', () => {
   const nav = runtime.adjacentPosts(posts, 'current');
   assert.equal(nav.prev.slug, 'new'); assert.equal(nav.next.slug, 'old');
 });
+
+test('article links accept only a canonical relative path matching a valid slug', () => {
+  assert.equal(runtime.articleHref({ slug: 'valid-post', url: 'posts/valid-post.html' }), 'valid-post.html');
+  for (const entry of [
+    { slug: 'valid-post', url: 'posts/valid-post.html" data-health-test="injected' },
+    { slug: 'valid-post', url: 'https://example.test/valid-post.html' },
+    { slug: 'wrong', url: 'posts/valid-post.html' },
+    { slug: '../bad', url: 'posts/../bad.html' },
+    null,
+  ]) assert.equal(runtime.articleHref(entry), null);
+  // Preserve every published path; no editorial metadata is migrated.
+  for (const entry of require('../tools/blog/data/posts-meta.json').posts) {
+    assert.equal(runtime.articleHref(entry), entry.slug + '.html');
+  }
+});

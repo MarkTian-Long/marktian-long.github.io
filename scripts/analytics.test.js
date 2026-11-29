@@ -11,7 +11,7 @@ test('blog click analytics separates all internal navigation surfaces without co
     assert.match(source, new RegExp(`['"]${surface}['"]`));
   }
   assert.match(runtime, /analyticsSource = 'post_nav'/);
-  assert.match(runtime, /data-analytics-source="continue_reading"/);
+  assert.match(runtime, /setAttribute\('data-analytics-source', 'continue_reading'\)/);
   assert.match(source, /relation_type/);
   assert.match(source, /BLOCKED_KEYS = \/email\|phone\|name\|content\/i/);
 });
