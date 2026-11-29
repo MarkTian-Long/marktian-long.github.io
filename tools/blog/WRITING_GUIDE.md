@@ -80,6 +80,18 @@ relations: [{"slug":"llm-saas-moat-disruption","type":"builds_on"}]
 - 主页与 Blog 列表继续保持纯文字，`visuals` 只服务文章页、OG/Twitter 分享预览、JSON-LD 和 public dist 白名单。
 - 数量参考、图文分工、尺寸、体积、alt/caption 与预览验收详见 [VISUAL_GUIDE.md](VISUAL_GUIDE.md)；正文生图的执行步骤见 [IMAGE_GENERATION_WORKFLOW.md](IMAGE_GENERATION_WORKFLOW.md)。发布层不重复制定配图数量或替写作阶段判断。
 
+### 独立认知回顾资产与入口（试点目标契约，尚未实现）
+
+SOP 已确定认知回顾图的适用性、选择与生产流程；本节定义首个试点应达到的发布行为。**当前 `markdown-source.js` 只接受六个必填 frontmatter 字段，`blog-image-contract.js` 只接受 inline 与可选 cover，尚不支持以下新增字段。** 在解析、验证、生成、公共产物和浏览器测试实现通过前，不向任何当前稿写入未受支持字段，不把目标契约说成现有能力。
+
+- 单一语义来源：拟在现有 Markdown frontmatter 增加一个可选 `review_map` JSON 对象（`src`、`alt`、`caption`）。src 使用同篇仓库根相对 `assets/images/blog/<slug>/<descriptive-name>.webp` 或符合契约的 .svg；无图则省略字段，不用空对象、猜测路径或占位图。复用正文图时指向同一路径，描述与该图一致。
+- 发布端拟由源稿登记和实际文件确定性派生 `visuals.review`（src、alt、caption、width、height）；仍保留现有 `visuals.inline` 和可选 `cover` 的职责。不得手工维护第二份语义或新增正文图片行只为通过 CI。同一文章最多一个当前回顾入口；复用同篇 inline 时校验其元数据与字节一致、公共路径去重，不允许跨文章隐式复用。历史兼容图和首图门禁不因新字段而改变。保留 posts-meta v4 既有兼容；image_contract 如需版本迁移按代码和测试一次性处理，不仅改说明。
+- 预览阶段由同一 draft 解析出候选回顾描述与尺寸，交给正式生成器，生成页面自身可用的安全静态登记，加载同一共享 runtime；不向正式 posts-meta 添加草稿。正式页同样由生成器与共享 runtime 消费派生登记；已有正式文章未配置则不显示入口。只接受同篇本地合法路径，转义所有文本和属性，不通过未验证 URL、HTML、内联事件或动态模型生成内容。无 JS 时入口可退化为本地图片链接。
+- 入口位于 .top-bar 内，在现有分享入口左侧；预览本来没有分享入口时独立靠右。复用共享组件/CSS，不逐篇手工修改 HTML。视觉、按需加载与可访问性按 Visual Guide。回顾图不进入 OG/Twitter/JSON-LD、RSS、sitemap、列表封面或推荐索引，不替代正文摘要/首图。
+- 首次实现必须同时检查 `tools/blog/markdown-source.js`、源稿/metadata 同步与严格字段校验、`tools/blog/generate-post.js`、`tools/blog/build-preview.js`、`scripts/blog-image-contract.js`、图片检查、public-dist 精确白名单/孤立资产、确认稿等价检查、`tools/blog/article-runtime.js` 与共享 CSS，以及受影响的源稿/构建/浏览器测试。先读取实际脚本接口再确定最小实现；不要照文档添加未实现命令、伪造登记或扩张 Pages 写权限。必须覆盖未配置、独立资产、复用正文图、缺失/非法资产、预览与正式一致、确认稿回顾图字节变化被拒绝、打开/关闭/按需加载及深浅主题/手机显示；测试通过后更新本节实现状态及实际契约。未经验证的字段/兼容能力不得提前进入正式文章。
+
+图片本身的选型、Prompt 和验收记录由同篇 Packet 管理，不将 Prompt 保存进公开 metadata。
+
 ### 文章页头标签与候选预览
 
 - 正式文章页头沿用模板的 `.post-meta`：日期占据日期位置，非空 `tags` 与 `topics` 由共享运行时渲染为关键词徽章；`category` 是栏目元数据，不在当前文章页头重复显示为徽章。

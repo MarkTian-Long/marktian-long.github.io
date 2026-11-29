@@ -11,8 +11,8 @@
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
 - Stable review URL (Pages deploy success; independent live access pending): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
-- Packet status: Paused — 首图已通过单图内容/视觉候选检查并规范化，未入仓库；第二图连续两次范围错误淘汰；第三图未调用。当前线上仍为三张原审阅 WebP。
-- Session mode: 按作者明确要求在原长会话有界尝试；未技术隔离上下文，第二图连续两次范围/媒介错误后停止本会话。后续须由新的干净视觉会话接续，不自动开启或继续本会话剩余生成。
+- Packet status: Paused in previous session — 首图合格候选待交接，第二图两次范围错误淘汰，第三图未调用；已追加 Image 04 认知回顾图，待作者新开干净会话顺序接续。现有正文仍为三张原审阅 WebP；页头回顾入口及登记契约尚待实现。
+- Session mode: 原长会话因连续两次范围/媒介错误停止；作者已明确选择下一次新会话接续四个图片任务。本 Packet 保留失败证据与首图已选候选，不自动重做已合格图；新会话只激活当前一图，不加载全文到生图上下文，Image 04 最后处理。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
 
 ## Session queue (orchestration only)
@@ -22,6 +22,7 @@
 | 1 | Image 01 | tools/blog/visual-prompts/multi-agent-work-organization/opening-work-organization.svg | assets/images/blog/multi-agent-work-organization/opening-work-organization.webp | Generated; upload pending |
 | 2 | Image 02 | tools/blog/visual-prompts/multi-agent-work-organization/role-capability-map.svg | assets/images/blog/multi-agent-work-organization/role-capability-map.webp | Rejected twice; paused |
 | 3 | Image 03 | tools/blog/visual-prompts/multi-agent-work-organization/opportunity-handoff.svg | assets/images/blog/multi-agent-work-organization/opportunity-handoff.webp | Paused; no model call |
+| 4 | Image 04 (review) | 本块冻结逻辑；暂无图源 | assets/images/blog/multi-agent-work-organization/knowledge-review.webp | Ready for new visual session; zero calls |
 
 ## Image 01 — opening-work-organization
 
@@ -96,6 +97,37 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 - Alt: 同一商机由销售发起待核验的试点方案，经理安排支持资源，专业审批者决定试点授权，获批后销售按授权范围推进
 - Caption: 假设销售场景的状态与责任交接：资源安排不是对客承诺授权，审批决定与实际发送须分别留痕。
 
+## Image 04 — knowledge-review (review)
+
+- Usage: review (独立页头「认知回顾」入口，非正文图、OG 或分享图)
+- Status: Ready for new visual session — 当前未生成，页面能力待实现
+- Current source: 本块冻结逻辑；当前无回顾图片资产，不虚构已有 SVG
+- Target: `assets/images/blog/multi-agent-work-organization/knowledge-review.webp`；若采用精确 SVG 则按同源单资产原则确认实际扩展名；不写平行副本
+- Source baseline: `drafts/blog/multi-agent-work-organization.md` blob `9d3ac34199d1bdde8e54713f9256521f289431fd`（本轮核对当前成稿第四章及上轮正文逻辑验收；新会话先核对 SHA，若仅格式变化不重做图意）
+- Insertion / entry: 文章页头右侧，在「生成分享图」左侧；独立弹层/移动全屏，不插入正文第四张 figure。具体登记和组件按 Writing Guide 的试点目标契约实现后使用。
+- Reading task: 已读文章的人再次面对企业 Agent 项目时，快速恢复从人的职责与可交付任务反推执行组织、跨岗协作及验证的判断路径。
+- Single visual proposition: 企业的组织责任决定 Agent 为谁工作，任务本身的性质决定 Agent 怎样工作；人侧工作组织与后台执行组织应分别设计、分别验证。
+- Local context: 正文以多人共同推进销售商机为例，区分岗位责任、可验收任务、能力复用及共同业务状态；后台可以服务多个角色，但共享能力不等于共享权限。
+- Locked relationships / exact labels:
+  - 图的唯一标题：「企业 Agent 工作组织」；副题或底部一句核心结论为上面已确认的 share_quote 原句（若长句放在图注则不再塞入图内）。
+  - 中央推导主线：企业共同目标 → 角色责任与决策权 → 可验收的委托任务。任务依赖两个互补维度：一支「后台执行：能力复用 / 按约束分工」，另一支「多人协作：共同业务对象 / 交接与授权」；两支共同支持「正式成果验收」。箭头表示设计依赖与汇合，不是固定执行时间顺序。
+  - 从「正式成果验收」引出验证设计：先「固定后台，验证人的工作组织」（人工协调、权限错误、交付质量）；若已解决主要问题，「保留执行架构」；如仍有执行依赖冲突、专业隔离需求或反馈复用问题，则「独立对比执行分工」（成本、冲突、反馈、有效成果）。两组比较是可分别开展的验证方法，不是已证实的经营因果或强制串行流程；不暗示只要两个条件满足就必然达标。
+  - 必须可读的边界短句：「共享能力 ≠ 共享权限」「任务完成 ≠ 业务达标」「设计判据，尚无同口径经营效果对照」。其中第一、二句靠近相关节点，最后一句作为图内短注或可见 caption。
+- Evidence boundary: 本文综合与条件性设计判断，非厂商实测架构、真实业务结果、行业标准或普遍最优；不新增数据、品牌、章标题、未经论证的箭头。已有正文图分别承担局部关系和案例，本图不重画销售审批细节。
+- Composition: 独立 4:3（优先 1280×960 WebP 规范化，保持完整标签）或能保真显示的 16:9；一个连贯的主图，顶部共同目标与角色/任务，中部两支互补设计关系及共同成果，底部短判据；暖米白、深蓝、陶土橙与前图一致，图中文字短、精确、主次清楚，手机适屏先辨认主线，放大读判据。必要时采用可编辑确定性逻辑源与精确文字层。
+- Reference: 仅本块冻结逻辑；Image 01 如已选定可作配色/材质锚点，不复制场景。不要引用失败的整篇海报。可优先使用编辑性关系图的视觉表达，不让模型自动补写章节或画网站弹窗。
+- Final Prompt:
+
+~~~text
+制作一张独立的中文认知回顾关系图，标题“企业 Agent 工作组织”，4:3 暖米白、深蓝、陶土橙的克制编辑式信息图。仅按这一套关系绘制：企业共同目标 → 角色责任与决策权 → 可验收的委托任务；任务分别依赖“后台执行：能力复用、按约束分工”和“多人协作：共同业务对象、交接与授权”，共同支持正式成果验收。验收下方用简短判据表示“固定后台，验证人的工作组织”；已解决主要问题则保留执行架构，存在执行依赖、专业隔离或反馈复用问题时再独立对比执行分工。保留“共享能力 ≠ 共享权限”“任务完成 ≠ 业务达标”及“设计判据，尚无同口径经营效果对照”。用清楚的主次、短标签、足够留白与必要连线表达一个判断结构，不做章节摘要卡片，不画真实企业架构、网页、弹窗，不添加数字、案例、节点或因果；准确中文及连线必要时后期精确排版。
+~~~
+
+- Actual Prompt echo: 未提交；本轮仅准备。
+- Attempt log: 0 次调用；暂无候选或最终资产。
+- Review: 按冻结正文核验唯一主结论、所有关系与判断条件，不能误画为固定技术架构或实证闭环；执行单图语义/资产门及页头回顾交互门，未实现不标记已入稿。
+- Alt: 从企业目标与角色责任定义委托任务，区分共享能力和跨岗位协作，并分别验证工作组织及 Agent 执行分工。
+- Caption: 本文认知回顾：先按人的责任与任务组织工作，再按实际依赖决定执行分工；设计判据尚缺同口径经营效果对照。
+
 ## Current review assets — 2026-11-29
 
 作者要求完整预览，按本项目默认解释为本篇公开未发布预览授权，不含正式发布。由于当前长会话无法隔离单图上下文，模型调用仍为 0；先采用三个精确 SVG，使用仓库 `scripts/prepare-blog-image.js` 规范化为 1280×720 WebP（分别 12016、43122、55500 字节），解决移动端 SVG 被共享运行时强制 800px 宽度的问题；源 SVG 保留在本 Packet 同名非公共子目录。模型重绘仍待独立视觉会话，后续沿用同一预览 URL 与资产路径，不冒称已生成。实际构建及四视口证据：[Actions 46218386533](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218386533)。1280×920／390×844，浅／深主题，图片完整加载，宽 698／352px，目录、参考资料折叠和共享 CSS 正常，无页面/表格横向溢出、资源或 JS 错误；已查看四主题首屏、移动三图、表格截图。HTML blob eb898aabdeebabe421c7f9f820a91a6931ddca07，SHA256 1dade2312c0249c7f19e907187f03969f231477dbeac7f73f19607d349bc1535。候选验收时共享 runtime 为 c05debc；main 后续更新至 0f5bc30，仅正式文章导航/推荐/标签 DOM 安全收紧，未改预览所用主题、参考资料、图像布局；不得覆盖此并发安全修复，部署后核对实际页面。
@@ -109,6 +141,8 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 **同稿正文调整（2026-11-29）：** 作者确认回归原工作委托问题的导语、第一章及第四章决策表局部调整。已同步 Image 02 alt，将“通过同一授权约束”修正为“按各自的授权范围”；三图阅读任务、资产字节、模型尝试状态不变，本轮不调用生图。实际新版候选的 HTML blob 为 `ad1d34f5bcad50df362c63469e45b1f515879918`，四视口检查 [46253048632](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253048632) 成功；main 562555f，标准 Pages [46253324630](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46253324630) 部署成功，独立线上访问尚未核验。
 
 **文字逻辑回归（2026-11-29）：** 本次仅修订文字和论证，三图任务、WebP、alt/caption 不变，模型重绘仍暂停。候选 [46257906513](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46257906513) 四视口通过，HTML blob bd6907a36457db70df35421f201ba4886381f97c；main a87dca0 回读通过。标准部署 46258271769 两次失败（初次未找到 Pages 产物，重试同名产物重复），新版线上未核验。
+
+**新会话交接（2026-11-29）：** 作者确认回顾图作为顶部独立功能，本轮 SOP v76、图表 v15、Visual Guide 2.8、生图工作流 2.4 和相关验收/交付规范更新；首个试点选本篇。Image 01/02/03 的原局部 Brief 和 Final Prompt、精确源与失败记录均保留；首图候选先核实能否取得原始/规范化字节，能取得则优先复用，不能则如实记录并在作者新会话授权范围内单图生成；不得把本轮零模型调用记为换图。Image 04 最后单独激活；本轮不修改正文和现有图片，不写未支持的 review_map 字段。新会话在选定资产后按 Writing Guide 实现可选回顾登记、共享查看器及测试，沿用本篇已有 noindex 预览授权，在实际构建与部署验收后交付同一 URL；旧 Pages 部署异常状态也需复核，不误报正式发布。
 
 ## Handoff
 

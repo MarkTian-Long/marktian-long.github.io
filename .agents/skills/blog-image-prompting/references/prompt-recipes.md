@@ -1,6 +1,6 @@
 # Blog Image Prompt Recipes
 
-版本：1.3｜更新：2026-11-28
+版本：1.4｜更新：2026-11-29
 
 这些模板只服务于独立图片资产。每篇文章先在 tools/blog/visual-prompts/<slug>.md 保存逐图 Brief 和 Final Prompt；一个新会话负责同篇所有图片，按队列顺序一图一调用；实际调用只取当前图片块，不把整个文件或文章全文交给模型。
 
@@ -79,12 +79,21 @@ Create a new independent image for [this section's one task]; do not copy Image 
 Keep these visual invariants: [2–4 items].
 ~~~
 
+## 8a. Knowledge review map / 认知回顾图（仅已规划的 review 任务）
+
+~~~text
+Create one standalone knowledge-review map for a returning reader, based only on the supplied approved conclusion and locked relationships: [one core question and conclusion], [essential nodes / relations / decision criteria], [necessary scope and evidence limit].
+Show one coherent reasoning or decision structure with short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
+~~~
+
+正文验收后确定内容，先检查是否已有图可复用；精确图优先保证节点、条件和关系。单图独立 Prompt 不等于把全文或完整大纲交给模型。
+
 ## 9. Prompt review before generation
 
-- Is this one independent image asset for one section-level reading task?
+- Is this one independent image asset for one section-level reading task or the planned knowledge-review task?
 - Does the Prompt Packet exist, and is the selected image block marked Ready?
 - Is the actual handoff only this image's Final Prompt plus the necessary style anchor?
-- Is the prompt free of full-article text, complete outline, other image briefs, webpage preview, and multi-section summary language?
+- Is the prompt free of full-article text, complete outline, other image briefs and webpage preview? For a review map, are the cross-section relationships limited to the approved compact map, rather than a multi-section summary poster?
 - Are subject, action, relationship, composition and 2–4 high-signal constraints explicit?
 - Are exact labels, numbers and branches frozen in the logic source and checked after generation?
 - Is this the first candidate, or is a single, narrow correction justified?

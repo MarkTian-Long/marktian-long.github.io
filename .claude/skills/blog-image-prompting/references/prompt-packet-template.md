@@ -1,6 +1,6 @@
 # Visual Prompt Packet
 
-版本：1.1｜更新：2026-11-28
+版本：1.2｜更新：2026-11-29
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
@@ -39,10 +39,12 @@
 - Status: Draft / Ready / Active / Generated / Accepted / Rejected
 - Current source asset:
 - Intended final asset:
-- Insertion position:
+- Usage: inline / review (review only when planned; reuse allowed)
+- Insertion position / review entry:
 - Reading task (one sentence):
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
+- For review only: reviewed draft blob; governing question; supported conclusion; locked relationships / decision criteria / limits (one compact map, not the full article); reuse existing asset or generate:
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):
@@ -57,7 +59,7 @@
   - Attempt 1: date / actual output / pass-fail / failure class (A/B/C) / specific defect
   - Attempt 2 (only if justified): one change / output / pass-fail / failure class (A/B/C)
 - Final decision: Accept / Rework / Reject
-- Review record: hard gate / visual score / semantic gate / asset gate / page gate
+- Review record: hard gate / visual score / semantic gate / asset gate / page gate (review: also verify the recall task and real header entry)
 
 ---
 
