@@ -10,7 +10,7 @@
 - Branch: `main`
 - Unique draft path: `drafts/blog/multi-agent-work-organization.md`
 - This Prompt Packet: `tools/blog/visual-prompts/multi-agent-work-organization.md`
-- Stable review URL (deploy pending verification): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
+- Stable review URL (Pages deploy success; independent live access pending): `https://marktian-long.github.io/tools/blog/previews/multi-agent-work-organization.html`
 - Packet status: Complete responsive review assets selected; model illustration tasks deferred, zero model calls. 当前审阅版是精确 SVG 的规范化 WebP，不冒称生成式终图。
 - Session mode: 一个干净视觉生产会话顺序执行；只传当前 Final Prompt 与必要参考。旧会话无法可靠隔离全文上下文，不在此直接调用 image_gen。
 - Shared visual anchor: 暖米白背景、深海军蓝、陶土橙、辅助蓝；精细的哑光纸雕/编辑插画，温和自然光。图形尽量轻量，中文关系与标签保留精确排版。
@@ -97,6 +97,8 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 ## Current review assets — 2026-11-29
 
 作者要求完整预览，按本项目默认解释为本篇公开未发布预览授权，不含正式发布。由于当前长会话无法隔离单图上下文，模型调用仍为 0；先采用三个精确 SVG，使用仓库 `scripts/prepare-blog-image.js` 规范化为 1280×720 WebP（分别 12016、43122、55500 字节），解决移动端 SVG 被共享运行时强制 800px 宽度的问题；源 SVG 保留在本 Packet 同名非公共子目录。模型重绘仍待独立视觉会话，后续沿用同一预览 URL 与资产路径，不冒称已生成。实际构建及四视口证据：[Actions 46218386533](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218386533)。1280×920／390×844，浅／深主题，图片完整加载，宽 698／352px，目录、参考资料折叠和共享 CSS 正常，无页面/表格横向溢出、资源或 JS 错误；已查看四主题首屏、移动三图、表格截图。HTML blob eb898aabdeebabe421c7f9f820a91a6931ddca07，SHA256 1dade2312c0249c7f19e907187f03969f231477dbeac7f73f19607d349bc1535。候选验收时共享 runtime 为 c05debc；main 后续更新至 0f5bc30，仅正式文章导航/推荐/标签 DOM 安全收紧，未改预览所用主题、参考资料、图像布局；不得覆盖此并发安全修复，部署后核对实际页面。
+
+**部署回读：** main 2f227cc；Actions 46218776849 部署成功，public-dist artifact 15293167156 与候选 HTML SHA256 一致。公开产物仅三张当前 WebP，未发布稿、精确源及生产记录不在 public-dist；正式索引未登记。外部 web 打开失败、Opera 未连接，在线可达性与线上视觉独立验收保留待验。模型调用次数仍为 0。
 
 ## Handoff
 
