@@ -1,6 +1,6 @@
 # Blog 标签巡检与历史问题台账
 
-<!-- taxonomy-review: last=2026-11-23 next=2026-11-30 monthly-next=2026-12-07 timezone=Asia/Shanghai -->
+<!-- taxonomy-review: last=2026-11-30 next=2026-12-07 monthly-next=2026-12-07 timezone=Asia/Shanghai -->
 
 本文件是分类与标签维护的**单一运行入口和问题台账**，不另建词典。适用于 ChatGPT 定时任务及读取仓库的 Claude/Codex；它本身不会执行任务或发送通知。实际周期执行由 ChatGPT「Blog 标签巡检」任务承担。没有修改 GitHub Actions 配置，也没有扩大为整个网站的内容事实审计。
 
@@ -62,6 +62,11 @@ node --test scripts/taxonomy-health.test.js
 每条问题至少保留：ID、首次发现/最后核验日期、对象与证据、当前判断、已做操作、验收依据、下一步或重开条件。需要延期才填写目标日期；没有人实际承诺的日期只称计划，不冒充业务承诺。修复必须能说明改了什么，以及原问题如何不再成立；合并提交或统计变少本身不算关闭依据。
 
 ## 最近检查
+
+- **2026-11-30 周期巡检（真实启动，北京时间 2026-11-30 08:03:25 +08:00）**：默认分支 `main` 输入提交 [`72ba90f9992e816af609fa44103c6d3f1cdd22f1`](https://github.com/MarkTian-Long/marktian-long.github.io/commit/72ba90f9992e816af609fa44103c6d3f1cdd22f1)；taxonomy semantic revision **6**／blob `915df20eb258ae808853ba3cde2c51e2fa62e837`（未变）；完整索引 **58 篇**／blob `050a910ae7c2067b8879873dce818f40d94d1948`。对照 11-23 成功巡检输入 `7759a464c584711a2690dcbbd43b922b73d5eb66`／索引 `0b832f61ffbe8e9118047a947e6862ed145f7b9f`，前进173个提交，新增3篇 `multi-agent-work-organization`、`agent-business-value-measurement`、`ai-chat-vs-other-interfaces`，无删除；旧55条中5条仅 visuals 变化（agentic-commerce-transaction-control、ai-riemann-math-milestone、agent-scale-git-infrastructure、fsd-optimus、ai-innovation-value-capture），其余50条逐字段不变。未发生词义迁移。
+- **2026-11-30 全量数据等价与源稿增量核对**：依据本 ref 的 `blog-taxonomy.js`、`check-taxonomy-health.js` 和 `generate-search-assets.js`，对58条完整索引以独立只读程序核查分类、词表状态、数组基数/去重、概念通用词及精确重叠、分享句非空、日期格式/顺序、slug/URL 唯一及格式、关系类型/目标/双向邻域：58/58无字段错误；技术25／产品16／行业8／商业7／实践2；密度1项4篇、2项34篇、3项20篇，0/4均0；空 topics 1（TAX-011），空 tags 8；无未使用 active 词、非法/候选/退役词在用、重复、关系越界；显式关系33条，最大邻域4；58个发布 HTML 路径全部存在。目录对照上轮48份 Markdown：当前51份，43份路径和 blob SHA 完全相同（承接上轮核验，不冒称本轮重读）；新增/变化8份均重新读取，严格 frontmatter 六个语义字段、标题、摘要与索引一致，分享句存在于正文。结合上一轮同 SHA 基线共13份严格稿、38份历史稿（历史稿不能进行同等字段核验）。批量尝试重读全部51份遇单次工具调用数上限，采用上述可复核 SHA 增量对照；未独立复跑完整图片契约。
+- **2026-11-30 增量正文和历史问题**：正式线上三篇新文及价值捕获文无法访问，读取同 ref 仓库发布 HTML，并核对新稿与索引；组织工作文围绕角色委托、共用执行能力、职责及交接条件，产品／决策框架／Agent／人机协作有据（产品设计亦相邻，但已有三个前台标签，暂不机械叠加）；业务价值衡量文以价值主体、流程、归因、兑现及边际投入四步为核心，商业／决策框架／Agent 有据；聊天界面文讨论行动阶段、聊天与直接操作、持续状态及可迁移设计选择，产品／决策框架／产品设计／人机协作有据，不因使用 AI 就加 Agent。另复核价值捕获、Agent交易及 SaaS 买与建的发布 HTML。健康信号仍3项：topic-gap（TAX-011）、技术判断15/25（TAX-004，无具体复发）、Agent **21/58（36.2%）**（TAX-009，新增两篇有核心对象证据）。产品设计9/16，新增聊天界面文有独立设计依据（TAX-005）；不因集中度判错。TAX-011 有新证据：新业务价值衡量文 concepts 含「价值捕获」，正文明确区分价值创造与捕获，直接承接原价值捕获文；第四章区分潜在产能与实际经济回报。它是候选 topic 的新边界例，但主要贡献仍是上线归因与投入决策，并非跨主体交易分配机制，建议纳入正反例讨论而非立即补标；原价值捕获文仍是明确正例，Agent交易文涉及控制点及收益分配，SaaS 买与建仍以采购经济性为主。保留 pending_decision，不另建 TAX ID、不改变正式词表。TAX-005/009 accepted，TAX-006/007/010 closed，TAX-008 reviewing（首轮消息已发出，无新增送达证据），无证据重开其他问题。未见明确到期承诺。
+- **2026-11-30 CI 与覆盖边界**：输入提交 [run 46279424764](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46279424764) success（北京时间11-29 23:37:16），实际仅 classify 成功，verify/deploy skipped；不能将工作流 success 等同重新部署。[run 46276080170](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46276080170) full repository checks success、deploy skipped；其后的 [run 46277454291](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46277454291) focused checks success、deploy skipped。向前核实最近实际部署 [run 46274881098](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46274881098)，北京时间11-29 22:50:43工作流完成，verify full checks、build、smoke、upload、deploy 均 success；部署输入 `4abd446657811940c917126abb920c6cc747ab44` 的 metadata blob 与本次完全一致（58篇），未独立获取 ZIP 或证明线上缓存/正文一致。Node v22.16.0 可用，但 git ls-remote 因 github.com DNS 失败，未获得完整本地仓库；本轮未直接执行 `node tools/blog/check-taxonomy-health.js --json`、`node tools/blog/check-blog-taxonomy.js`、`node --test scripts/taxonomy-health.test.js`，没有宣称全部本地原始测试通过。只检查新增和关联边界正文，不重新精读所有旧文；未修改词典、文章、关系、UI、脚本、CI。下次周期及月初语义复核 **2026-12-07**，重点复核 TAX-011 新边界例和集中度具体反例。台账写入后独立回读 SHA；新提交的工作流状态另查，不预称通过。首轮验收不再发出，无实际送达证据不关闭 TAX-008，不更新最后通知日期。
 
 - **2026-11-23 周期巡检（真实执行，北京时间 2026-11-23 08:05:49 +08:00）**：默认分支 `main` 输入提交 [`7759a464c584711a2690dcbbd43b922b73d5eb66`](https://github.com/MarkTian-Long/marktian-long.github.io/commit/7759a464c584711a2690dcbbd43b922b73d5eb66)；taxonomy semantic revision **6**／blob SHA `915df20eb258ae808853ba3cde2c51e2fa62e837`；完整索引 **55 篇**／blob SHA `0b832f61ffbe8e9118047a947e6862ed145f7b9f`。对照最近一次**成功周期巡检** 2026-11-16 的输入 `88f529016855586544df35035de4fc9928e3731f`、索引 SHA `ebc5ec34428eb3c9dedfa019b4c3968929e68f69`：输入前进114个提交，新增 **2 篇** `agentic-commerce-transaction-control`、`ai-riemann-math-milestone`，无删除；原53篇索引记录逐字段未变。词典 revision 5→6，新增 active topic「AI数学」、澄清「科研自动化」，已在11-22事件审查由作者确认、完成真实基线审查与部署验收（TAX-006/007），本轮不二次迁移或机械重标。
 - **2026-11-23 全量元数据与源稿等价核查**：以当前 `blog-taxonomy.js`、`check-taxonomy-health.js`、`generate-search-assets.js`、图片契约的现行字段/阈值为依据，对完整55条逐项只读核对：**55/55合法**，分类 技术25／产品14／行业8／商业6／实践2；前台密度 1项4、2项33、3项18，0项/4项均0；空 topics **1 篇**（`ai-innovation-value-capture`，TAX-011）、空 tags 8篇；active tags 7、active topics 18，未使用有效词0；非法分类/标签、候选/退役词在用、重复 slug/URL/字段值、概念/前台词精确重复、关系类型/目标/邻域越界均0；显式关系30条，全部55个仓库发布 HTML 路径及24项图片元数据指向的资源路径存在。已从 GitHub 逐份读取 `docs/blog` 根目录 **48份 Markdown**：**10份严格 frontmatter** 的 category/tags/topics/concepts/share_quote/relations、标题、摘要与索引一致，分享句出现在各自正文；其余**38份历史源稿**无严格 frontmatter，只确认已读取，不能冒充相同字段级源稿核验；另有子目录辅助文档12份不属于发布源稿校验范围。
@@ -141,12 +146,14 @@ node --test scripts/taxonomy-health.test.js
 
 ### TAX-005｜产品设计是否重复栏目
 
-- 首次发现：2026-10-15；最后核验：2026-11-09；状态：`accepted`。
+- 首次发现：2026-10-15；最后核验：2026-11-30；状态：`accepted`。
 - 复核 7 篇：`ai-software-operator-shift`、`agent-boundary`、`perplexity-analysis`、`claude-design-blog`、`manus-agent-analysis`、`openclaw-brand-creation`、`memory-system`。
 - 判断：产品职责、Agent 分工、交互/功能取舍、用户任务和记忆方案均有实质论证，不是仅因产品栏目而打标。保留名称与7篇标注；未借本次整理扩充产品话题词库。
 - 2026-10-18 手工增量复核：新增 `personal-agent` 正文围绕持续委托场景、产品职责、服务周期与验证标准展开，产品栏目及「Agent／产品设计」都由主线支持。当前匹配 8 篇，`accepted` 继续有效；发现后续仅谈商业竞争却贴产品设计的反例才重开。
 - 2026-11-02 月初复核：索引 8 篇产品设计均属于产品栏目，但回看 8 篇中相关发布正文及产品栏目中未标「产品设计」的边界反例，未找到仅靠栏目兜底或仅市场叙述却误标的事实；保持接受判断。
 - 重开条件：新增文章只有市场竞争叙述却贴产品设计，或读者寻找同类内容时出现具体反例。栏目相关性高本身不构成误标。
+
+- 2026-11-30 增量：聊天界面文研究任务阶段与交互设计，产品设计标注有独立依据；9/16，保留 accepted 与重开条件。
 
 ### TAX-006｜前沿研究混合研究成熟度与对象
 
@@ -169,7 +176,7 @@ node --test scripts/taxonomy-health.test.js
 
 ### TAX-008｜周期执行与历史台账脱节
 
-- 首次发现：2026-10-15；最后核验：2026-11-23；状态：`reviewing`（真实周期巡检、完整索引核查、台账回读和一次性聊天验收消息均已完成；通知送达尚无可验证证据）。
+- 首次发现：2026-10-15；最后核验：2026-11-30；状态：`reviewing`（真实周期巡检、完整索引核查、台账回读和一次性聊天验收消息均已完成；通知送达尚无可验证证据）。
 - 处理：本文件、只读健康脚本与测试、跨 Agent 维护入口链接及 ChatGPT「Blog 标签巡检」任务。任务已创建，不另建 GitHub 定时工作流；首次计划执行后再记录 last_run 和实际覆盖。
 - 已核验：2026-10-26 在周期任务中实时读取 main 最新 50 篇 metadata，完成等价元数据检查、相关发布 HTML 与源稿核查，并在本文件记录 ref、SHA 与不可访问项；2026-10-19 任务曾核查但回写遭拦截，不算成功。推送与邮件通知接口均未启用，不能由此推断用户终端设置，也不能承诺已送达。
 - 2026-10-18 已校正唯一已有巡检任务：计划统一为每周一北京时间 08:00（`DTSTART;TZID=Asia/Shanghai:20261019T080000`），避免旧起始时间与 RRULE 不一致。首次真实成功运行后增加一次性验收通知，即使无异常也报告输入 ref、检查覆盖和台账回写结果；往后恢复仅异常提醒。未另外创建同类周期任务。
@@ -177,17 +184,19 @@ node --test scripts/taxonomy-health.test.js
 - **2026-11-16 连续执行复核**：新输入53篇、两篇新增均已定向审查且完成台账写入核对；仍无用户确认收到此前验收通知的证据，保留 `reviewing`，不重复发出一次性验收。2026-11-23 已再次完成全量55篇索引及台账写入核对，未获取此前通知的送达证据，继续 `reviewing`；不补发10-26首轮验收。此前2026-11-09复核记录如下。
 - **2026-11-09 连续执行复核**：已读取 51 篇完整索引、增量检查新文与更新插图，并在本文件记录本轮输入和覆盖；无用户明确收到通知的回执或等效送达证据，不能关闭。单次聊天验收已于 2026-10-26 发出，本轮不重复发送。
 - **关闭条件**：①真实定时执行记录（不同于手工预检）；②读取当时最新完整索引与词典并真实检查、如实说明覆盖缺口；③原位回写台账且核实 GitHub SHA；④已实际发出一次性验收通知，并有可验证的通知送达证据（如用户确认收到）。任何一环失败维持 `reviewing` 并记录阻塞。
-- 下一步：2026-11-23 再核对回写连续性与是否存在送达回执；2026-12-07 做下次月初语义边界抽查；不重复首轮验收通知，不创建第二个任务。没有实际送达证据时维持 `reviewing`。
+- 下一步：2026-12-07 再核对回写连续性与是否存在送达回执；2026-12-07 做下次月初语义边界抽查；不重复首轮验收通知，不创建第二个任务。没有实际送达证据时维持 `reviewing`。
 
 ### TAX-009｜Agent 集中度信号的去重基线
 
-- 首次发现：2026-10-15；最后核验：2026-11-23；状态：`accepted`；最后通知：无独立告警（历史汇总说明）。
+- 首次发现：2026-10-15；最后核验：2026-11-30；状态：`accepted`；最后通知：无独立告警（历史汇总说明）。
 - 信号：`corpus-concentration / topics:Agent`，此前 16/48（33.3%）；2026-10-18 最新手工预检 17/49（34.7%）。新增成员 `personal-agent` 的已发布正文确以持续代理机制与产品角色为主线，未发现因这次增长形成的具体误标，不按30%筛查阈值自动删除。旧 fingerprint 为当时已接受基线，不冒称对 49 篇重算了同一 fingerprint。
 - 2026-11-09 复核：17/51（33.3%），与 2026-11-02 完整索引的成员及词义相同，仅因新商业文章使分母 50→51，属于原集中度信号，无新增实质反证；未重新精读全部 17 篇。
 - 2026-11-16 增量复核：18/53（34.0%），新增 `agent-scale-git-infrastructure` 的仓库发布 HTML／严格 Markdown 说明编程 Agent 的并发源码读取、提交、测试及源代码管理重构为正文核心问题，命中 Agent 并非偶然提及；保持 `accepted`，仅统计成员扩展、不据占比重开。既有 fingerprint 保持历史记录，不冒称仍代表当前成员集合。
 - 已接受 fingerprint：`f0116d1fd9e5bcb6fc074c3b3d2c10cfef3e5d7cf2ef109c25bcb8be63bee304`（保留早期原 fingerprint，非当前索引重算值）。
 - 重开条件：新增成员、定义或正文发生实质变化且形成具体语义问题；仅同一信号每周再出现不通知。小幅分母变化更新统计即可，不等于发现新误标。
 - 2026-11-22 事件复核：Agent 19/55（34.5%），新增 `agentic-commerce-transaction-control` 已读发布 HTML，Agent 作为消费者委托代理者协调跨商家交易是正文主对象。保持 `accepted`，不据集中度自动删标；当前 fingerprint 为 `9ec5a06c6115ca217588dcc58261becd88b419a9495ac58acc97ac161d4fbdb8`，早期 fingerprint 留作历史。
+
+- 2026-11-30 增量复核：Agent 21/58（36.2%），新增组织工作及业务价值衡量两文均以 Agent 委托、执行/交付或上线经营效果为核心，维持 accepted；未重算历史 fingerprint，保留原重开条件。
 
 ### TAX-010｜历史影响审查的可用性迁移与证据边界
 
@@ -198,9 +207,10 @@ node --test scripts/taxonomy-health.test.js
 
 ### TAX-011｜价值捕获文章缺少准确话题
 
-- 首次发现：2026-11-09（此前已记录在最近检查）；独立建卡／最后核验：2026-11-22；状态：`pending_decision`。
+- 首次发现：2026-11-09（此前已记录在最近检查）；独立建卡：2026-11-22；最后核验：2026-11-30；状态：`pending_decision`。
 - 对象与证据：`ai-innovation-value-capture` topics=[]，发布正文以互补资产、替代选择、交易承诺及融资条件如何决定企业捕获价值为主。现有企业AI、产业史和算力基础设施均不能准确承载主问题；空值有依据，但不代表缺口已解决。
 - 候选与边界：可独立评估 topic「价值捕获」，涵盖创造的价值怎样经资产控制、交易与替代选择被分配和持续保留；它不是商业栏目所有文章的默认标签。Agent 交易文是重要历史候选，需判断既有三标签之外是否提供独立信息；SaaS 买与建是采购经济性的相邻反例，不只因出现议价就补标。其他竞争／市场文尚需定向正文核查，不批量迁移。
+- 2026-11-30 新证据：agent-business-value-measurement 明确区别创造与捕获、直接引用原文，并在价值兑现章节区分实际经济回报和潜在产能；concepts 已含「价值捕获」。它是候选话题的边界例，主线为部署后的结果归因与增量投资而非交易价值分配；暂不改标，建议在12-07月初抽查一并明确候选词是否涵盖经营兑现，与原文正例、Agent交易文及 SaaS买与建反例比较。
 - 下一步：形成独立定义、正反例与相关历史文章逐篇决定后交作者确认；不以尚未多发文章作为暂缓的唯一理由。若启用同名 topic，价值捕获文 concepts 中的精确同名项须同步移除，余下五项仍合规。本轮不改词典与文章。
 
 
