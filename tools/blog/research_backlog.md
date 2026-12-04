@@ -53,7 +53,7 @@
 
 **已发布文章与在途系列，不重复新建卡。** 产业史系列 02《[技术最领先的人，为什么不一定拿走最大的价值？](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)》已于 2026-11-08 正式发布，正式 Markdown 在 [`docs/blog/ai-innovation-value-capture.md`](../../docs/blog/ai-innovation-value-capture.md)；不再把旧 Brief 的“优先启动候选”或已失效 draft 路径当成当前状态。系列 03／04／05 的本轮证据见[系列分支补证](#series-evidence-20261107)，规划归属仍在原 Brief。多模态—视频—世界模型系列已结项，不自动补第六篇。
 
-已发布主题的后续证据：[记忆与 Harness 优化：Dreaming、Harness²、AGL-SKILL／Amazon、RegretBench](#blog-memory-dreaming-20261107)；[AI 编程采用与招聘结构：Raymond／Dillon 研究](#blog-ai-coding-labor-20261126)；[企业模型 API 数据安全：Together AI 已证泄露事件](#blog-api-data-security-together-20261122)；[企业 Agent 治理：Control Room、持久化 Agent、供应链与后台访问、AISI／DecepEval](#blog-control-room-20261110)；[Skills 治理：Databricks Genie One](#blog-skill-governance-20261116)；[硬件验证与生产设计后续：BTTF、OpenAI × AMD](#blog-hardware-eda-20261116)。教育效果的反证归[产业史系列 04](#series-evidence-20261107)，不另立卡。
+已发布主题的后续证据：[技术消亡度与 AI 产品功能生命周期](#blog-tech-obsolescence-product-lifecycle-20261204)；[记忆与 Harness 优化：Dreaming、Harness²、AGL-SKILL／Amazon、RegretBench](#blog-memory-dreaming-20261107)；[AI 编程采用与招聘结构：Raymond／Dillon 研究](#blog-ai-coding-labor-20261126)；[企业模型 API 数据安全：Together AI 已证泄露事件](#blog-api-data-security-together-20261122)；[企业 Agent 治理：Control Room、持久化 Agent、供应链与后台访问、AISI／DecepEval](#blog-control-room-20261110)；[Skills 治理：Databricks Genie One](#blog-skill-governance-20261116)；[硬件验证与生产设计后续：BTTF、OpenAI × AMD](#blog-hardware-eda-20261116)。教育效果的反证归[产业史系列 04](#series-evidence-20261107)，不另立卡。
 
 **11/07 三篇来稿归位。** AI 写作与 AGI／研究选择两篇进入[系列 04 的材料](#series-evidence-20261107)；Persom 进入[既有 Memory／Harness 后续证据](#blog-memory-dreaming-20261107)，并由持续委托和成功任务指标两卡交叉引用。不增加独立 BR 卡，不把来源观点改成作者立场，不改变文章排期。正文依据为用户上传的完整 PDF；原文链接按用户提供的对应关系保留，本轮微信原站读取受限，不将 PDF 阅读说成在线全文核验。
 
@@ -1125,6 +1125,21 @@
 
 “Agent 而不是文件”的研究由 [BR-20261009-01](#br-20261009-01)独立维护；Personal Agent 只是长期场景的对照，不再维护一份同名聚合候选。
 
+<a id="blog-tech-obsolescence-product-lifecycle-20261204"></a>
+
+### 已发表技术消亡度主题后续研究：模型升级后，怎样管理 AI 产品功能生命周期？
+
+**去向与判断（2026-12-04 核验，作者确认收录 Follow Builders 候选 1）。** 复读[《技术消亡度框架：判断哪些 AI 技术值得长期投入》](posts/tech-obsolescence.html)、[《当人和 AI 都在改变，“对齐”还能一次完成吗？》](posts/alignment-under-change.html)、[《AI 时代，什么时候该用聊天，什么时候该保留其他界面？》](posts/ai-chat-vs-other-interfaces.html)的正式 HTML、metadata 与研究卡。日报原建议 P0 新题；作者同时提醒避免将可合并的问题拆成独立卡。旧文已明确区别补救模型缺陷与编码领域知识及技术投资折旧；交互旧文已讨论模型代替操作不等于取消控制、状态和验收；对齐旧文已讨论长期规则的晋升、降级与撤回。本次保留的**待检验子问题是面向真实用户的产品功能组合如何随模型变化管理引入、整合、隐藏、退役及迁移，组织怎样兼顾探索与稳定交付**。现阶段主要是一组受访者经验，不能只把旧框架的技术对象换成功能就当成新文章。归技术消亡度已发表主题后续证据，不新增 BR ID，不重开已归档的 BR-20260930-03。
+
+**原始证据与边界。** [Dan Shipper 2026-12-02 原帖](https://x.com/danshipper/status/2128176755274113260)为日报触发；本轮直接阅读 [Every 官方《How OpenAI Decides What to Ship》（OpenAI 怎样决定发布什么，2026-12-02）访谈逐字稿及章节](https://every.to/podcast/transcript-how-openai-decides-what-to-ship)，未完整复听音视频。
+- **02:00 起：** OpenAI Codex 团队成员 Andrew Ambrosino 以 Plan Mode（规划模式）、Goal Mode（目标持续执行模式）说明模型能力缺口促成功能设计；称这类功能为 “crutches”（临时辅助支撑），自述不再使用规划模式，并认为 Astra 能在不启用目标模式时持续完成目标。其语境还包括已有大规模用户与产品形态可能过时的难题。并非两种模式已正式退役的公告、使用率统计或跨模型评测。
+- **04:06 起、15:29 起、17:34 起：** Andrew 回顾独立 Codex 桌面产品与 ChatGPT Work 整合的困难，以及把 Dot（持续个人智能体）放入现有应用以利用分发的取舍；希望减少界面开关，将点击响应目标定为 100 毫秒（设计目标，非已达到性能）。他认为自下而上并行探索有长期优势，也描述重复功能、意外出现的标签页及协调困难。属于个人组织经验，不证明同一结构普遍最优。
+- **21:39 起、24:16 起：** Andrew 描述直接收集 X 用户反馈并利用 Dot 分类，同时提醒 X 反馈并不代表所有用户；Dan Shipper 介绍 Every 的 Frontier Team（前沿探索团队），不承担持续正式产品交付责任，试验新模型与工作方法并把有效做法转给交付团队。Dan 评价有效，但未提供生产率对照或成本；Andrew 仅表示 OpenAI 有类似的非正式探索与交流方式，不将 Every 的正式分工归给 OpenAI。
+
+**本项目分析与反证。** 功能价值可分别检验对模型能力不足的补偿、用户控制与可理解性、业务状态与授权规则、验收及恢复的贡献；角色可并存。更强模型可能消除补偿性步骤，但原功能仍可能因控制需求、用户习惯、迁移成本、风险及兼容性有价值。并行研发降低试验摩擦不等于整合、筛选、维护与退出成本下降；比较探索／交付分工与全员探索时，应计入反馈传递、重复投入及团队规模。可用同任务同权限的新旧模型×有无功能对照，记录任务质量、时间、用户控制与错误恢复、使用率、迁移支持及维护净成本；观察真实合并／退役案例的留存、客服与回归问题。**升级为独立立项的条件：** 取得足够独立的真实功能生命周期决策案例、对照及组织实践，能够回答旧文尚未覆盖的产品投资与退出决策，而非重复模型替代技术的判断；届时再与作者确认。未实测 Codex 或 Every 团队效率，未取得实际退役前后效果。
+
+**关联分流。** BR-20261128-01 的新产品相对胜算可引用功能投资和停止条件；BR-20261113-02 的任务交互、BR-20261101-01 的持续控制可引用界面保留反例；已发表对齐及 Harness 主题可引用经验治理机制。原始材料仅在本条保存，不扩大相关卡的大纲、不复制证据、不重启已发布文章。本轮仅收录 Follow Builders 候选 1。
+
 <a id="blog-memory-dreaming-20261107"></a>
 
 ### 已发布记忆系统与 Personal Harness 的后续研究：Dreaming 能否形成经验纠错闭环？
@@ -1261,6 +1276,7 @@
 
 | 日期 | 决策／变化 | 原因与去向 |
 |---|---|---|
+| 2026-12-04 | 用户确认 Follow Builders 候选 1；复核独立立项边界后归已发表主题 | Every 12/02 Andrew Ambrosino 访谈关于模型补偿性功能、产品合并与协调成本、Every 前沿探索团队的材料归[技术消亡度旧文后续研究](#blog-tech-obsolescence-product-lifecycle-20261204)。旧文已覆盖核心消亡机制，新增产品功能退役及组织治理仍缺真实迁移／使用效果对照，保留后续研究及升级条件；不为新题数量要求增加卡。本轮保持当前 26 ID 及四状态，保留并行 AIHOT 更新，不修改正文、metadata、Series、排期、发布或日报任务配置。 |
 | 2026-12-04 | 用户确认 AIHOT Blog 新题候选 1、2，新增两张独立研究卡 | BR-20261204-01（待补证）：核 Emergent 创始人采访、Replit 11/12 官方发布及图库市场供需研究摘要，限定供给普及后商家获客的实际新增需求、成本及竞争优势；缺商家同口径增量结果。BR-20261204-02（可进大纲）：通过 PMC 取得 Parent 等 11/11 论文全文，保留 442,760 次妊娠、外部 6,105 次验证、干预窗口、成本效益估算及反例；结合已有决策理论与决策曲线，限定预测到行动策略的增量价值，不称临床部署成效。已核 58 篇 metadata 和高重叠正式 HTML／研究卡；合计 26 ID（9 可进大纲、7 待补证、9 已转入、1 已归档），不修改既有卡判断、正文、metadata、Series、正式大纲、排期或发布。QJE DOI 直开失败，仅保留可见摘要与发表状态；未实测广告、模型或干预。 |
 | 2026-12-02 | 用户确认 Follow Builders 候选 2：脑连接组原位补证 | 归 BR-20261108-01：重核 11/30 Latent Space 节目说明、上游转录及 9/03 Google Research 项目原文、Cell 可检索段落，保留 166,700 个神经元、1.242 亿已校对突触连接、44 人年校对估算和完整性口径；区分 Pathfinder 降错成本推算与 MoGen 特定测试集 4.4% 降错、静态结构与动态实验／因果干预。论文 DOI 与存档全文直读未成功，未复听全部录音或实测。保留 24 个 ID 与既有四状态、虚拟细胞主线，不新卡、不改正文、metadata、Series、排期或发布。 |
 | 2026-12-01 | 用户确认 AIHOT Blog 候选 1、2、4 原位补证 | METR 固定任务提效／成本与 RSIBox 评估瓶颈归 BR-20261129-01；Covera 跨系统报价、部署复用与替代成本归 BR-20261128-01，YC 自报 ARR 校准为 64.1 万美元；Mollick、AWS Quick、Claude Projects 归 BR-20261009-01 的已发表主题后续证据，同步纠正该卡过时的未发布状态（依据现有发布 HTML、metadata，不是本轮发布）。保持 24 个稳定 ID、现有四状态及既定写作边界；部分来源直链失败改用官方检索正文，未审计经营、未实测或重新核验线上部署；未改正文、metadata、Series、排期或发布状态。 |
