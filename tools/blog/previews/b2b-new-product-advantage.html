@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+status:  unpublished-preview
+title:   B 端软件做新产品，如何判断自己的胜算？
+tags:    [决策框架]
+slug:    b2b-new-product-advantage
+summary: 新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。
+category: 商业
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B 端软件做新产品，如何判断自己的胜算？ — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="B 端软件做新产品，如何判断自己的胜算？" />
+<meta property="og:description" content="新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="B 端软件做新产品，如何判断自己的胜算？" />
+<meta name="twitter:description" content="新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<!-- search-foundation:end -->
+<meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<meta name="robots" content="noindex, nofollow" />
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg" data-review-alt="同一客户任务：现有系统加人工补查，与整体替换原系统、保留原系统并新增专业检查两种候选方案对照" data-review-caption="本文自绘的假设任务对照。新产品可以争取替换整套系统，也可以只承接尚未解决的检查；后者仍须证明独立价值、接入可行及后续交付成本。">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-1"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-1">一、机会：客户的痛点，为什么一直没被解决？</a></div><ul class="toc-sublist" id="toc-section-1" hidden><li><a href="#section-2">先找缺口的成因</a></li><li><a href="#section-3">重新选择竞争场域</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">二、优势：公司的积累，什么条件下才算有胜算？</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">把资源对应到具体约束</a></li><li><a href="#section-6">同一行业，不一定是同一个买家</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-7"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-7">三、差异：怎样把能力变成客户可验收的改善？</a></div><ul class="toc-sublist" id="toc-section-7" hidden><li><a href="#section-8">AI-native 能改变什么？</a></li><li><a href="#section-9">用一条规则解释架构怎样影响结果</a></li><li><a href="#section-10">在相同质量门槛下比较完整任务</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-11"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-11">四、成交：客户认可价值，为什么还会买不下来？</a></div><ul class="toc-sublist" id="toc-section-11" hidden><li><a href="#section-12">把首单的风险做小，而不是把演示做大</a></li><li><a href="#section-13">决定卖产品、卖模块，还是借助合作完成交付</a></li><li><a href="#section-14">第一单之后，什么能够留下来？</a></li></ul></li><li><a href="#section-15">结语</a></li><li><a href="#section-16">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">决策框架</span></span></div><h1 class="post-title">B 端软件做新产品，如何判断自己的胜算？</h1><p class="post-summary">新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg" alt="同一客户任务：现有系统加人工补查，与整体替换原系统、保留原系统并新增专业检查两种候选方案对照" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>本文自绘的假设任务对照。新产品可以争取替换整套系统，也可以只承接尚未解决的检查；后者仍须证明独立价值、接入可行及后续交付成本。</figcaption>
+</figure>
+<p>最近负责的一款 AI 质检产品完成了一期开发，接下来需要考虑商业化。和领导讨论时，有一个问题比产品功能本身更难回答：客户已经可以购买成熟的质检产品，我们应该凭什么说服他们选择一款新产品？</p>
+<p>技术、数据、对业务的理解、公司的既有客户和交付案例，都可以被列进产品介绍。问题是，客户不会因为供应商拥有这些资源，就自然认定它能把自己眼前的事情做好。新产品又缺少自己的落地案例，如果所有说服力都来自团队的自我评价，产品介绍很容易变成一份无法验证的优势清单。</p>
+<p>我想借这个问题整理一套更通用的判断方法。它不只适用于 AI 软件：成熟 B 端软件公司拓展新产品，也要面对同样的需求、替代方案、采购和交付问题。AI 的特殊之处在于，它既可能使原本难以自动化的任务变得可行，也会让竞争者更容易取得新的技术能力。四个问题彼此制约：缺口为什么存在，我们的积累能否改变它的成因，产品是否交付可验收的改善，以及客户愿不愿买、我们能不能持续交付。</p>
+<h2 id="section-1">一、机会：客户的痛点，为什么一直没被解决？</h2>
+<h3 id="section-2">先找缺口的成因</h3>
+<p>发现客户在做一件繁琐的事，并不足以证明存在新产品机会。假设某个流程仍需人工搬运数据、核对文件和反复确认。这里至少有几种解释：需求很少，自动化不值这个钱；现有产品其实可以解决，只是客户还没配置或升级；任务横跨多个系统与部门，单个软件厂商不容易承接整段工作；或者过去的技术只能处理少数标准输入，扩展到真实业务的成本太高。</p>
+<p>这些解释看起来都对应一个“痛点”，对产品策略的含义却完全不同。需求不足时，不应因为做出了功能而继续寻找购买者；如果现成方案只缺一次配置，更适合提供实施服务或放弃重复建设；如果原有软件的边界刚好把一项工作割裂开，新产品才有机会接走跨系统的那一段。</p>
+<p><a href="https://covera-agents.com/" target="_blank" rel="noopener noreferrer">Covera</a> 的保险经纪业务是一个具体例子。经纪人需要从邮件和资料中整理风险信息，在不同保险公司的报价门户录入，再比较方案，将成交结果写回经纪管理系统。按其官网介绍，Covera 选择承接资料收集、门户录入、报价比较和结果同步，而定价、保单绑定及专业建议等仍由经纪业务人员负责。它选择的产品切口是散落在已有系统之间的工作，而非再做一套经纪管理系统。</p>
+<p>这只是厂商描述的产品路线，不能据此断定所有经纪机构都有同样的缺口，或它已实现所宣称的经营收益。需要进一步判断的是：这些工作为何没有被原系统处理掉，是否存在低成本的现成替代，以及客户是否愿意为持续解决它付费。如果每家保险公司的界面变化都需要重新开发，跨系统能力本身也可能变成昂贵的维护负担。</p>
+<h3 id="section-3">重新选择竞争场域</h3>
+<p>新产品未必需要与成熟产品争夺同一项完整订单。客户可能已经认可并依赖现有软件，但愿意为它尚未覆盖的任务购买额外能力；另一类客户则可能从未采购过专门的系统，因为过去的部署成本超过了需求价值。两者对应不同的产品边界、预算和销售方式。</p>
+<div class="blog-table"><table><thead><tr><th>客户目前的选择</th><th>新产品可争取的购买决定</th><th>必须解决的障碍</th></tr></thead><tbody><tr><td>已使用成熟软件</td><td>替换原有产品</td><td>改善足以补偿迁移、培训与履约风险</td></tr><tr><td>原系统仍留下重要人工任务</td><td>购买补充能力</td><td>任务可以独立验收，接入后有净改善</td></tr><tr><td>过去没有经济的自动化方案</td><td>新增一个可采购的任务</td><td>需求和预算真实存在，技术已达到可用门槛</td></tr><tr><td>业务平台需要专业能力</td><td>采购模块或服务接口</td><td>可可靠集成、责任可划分、服务能够收费</td></tr></tbody></table></div>
+<p>这些不是互斥的市场分类。同一个产品可以随客户而改变交付边界，但不必在第一笔订单里证明自己能覆盖整个品类。Roger Martin 在<a href="https://rogerlmartin.com/thought-pillars/strategy" target="_blank" rel="noopener noreferrer">战略选择级联（Strategy Choice Cascade）</a>中将竞争场域、获胜方式、所需能力等视为相互依赖的选择。对新软件产品而言，这意味着选择在哪儿竞争，本身就会改变我们必须建立的能力和要面对的替代方案。</p>
+<p><strong>判断新产品的胜算，首先要确定自己准备赢下客户的哪一个购买决定。</strong> 找到一个任务缺口之后，还要判断为什么是我们有机会补上它，而不是任何一个已有厂商都能以相同代价补齐。</p>
+<h2 id="section-4">二、优势：公司的积累，什么条件下才算有胜算？</h2>
+<h3 id="section-5">把资源对应到具体约束</h3>
+<p>一家软件公司拥有多年行业经验、客户关系和技术积累，与它在某项新业务上拥有竞争优势，是两个不同的判断。中间要补上资源如何进入任务、改变什么约束、能否被其他供应商取得的解释。</p>
+<div class="blog-table"><table><thead><tr><th>积累</th><th>能改变的约束</th><th>需要验证的条件</th></tr></thead><tbody><tr><td>技术与工程能力</td><td>检查质量、时效、复杂场景支持</td><td>在目标任务和同等质量要求下优于可行替代</td></tr><tr><td>数据与领域知识</td><td>识别对象、业务含义、条件与例外</td><td>数据具有相关性和使用权，知识可进入执行及评测</td></tr><tr><td>客户案例与品牌信用</td><td>降低采购方对履约的不确定性</td><td>案例与本次任务、部署条件和承诺范围有关</td></tr><tr><td>客户关系与业务入口</td><td>找到需求、取得必要上下文、进入流程</td><td>能接触真正的使用者、责任人和预算方</td></tr><tr><td>集成与实施经验</td><td>降低迁移、对接、后续维护投入</td><td>经验能够复用，而非依赖原项目人员反复定制</td></tr></tbody></table></div>
+<p>表中还有一个容易忽略的区别：拥有一份数据属于资产，持续将业务问题转化为可执行规则和评测样本属于组织能力，掌握一个已嵌入业务的入口则属于市场位置。它们不是同一种优势，也不必全部自建。可以从合作伙伴获得专业能力，或者使用开源组件承担通用工作，把有限的资源投向自己确实能做出差异的部分。</p>
+<p>判断一项积累是否有价值，不妨做一个删除测试：如果拿掉这项积累，仍然可以用市场上容易取得的资源，以相近的时间和成本完成同样的交付，它对这项业务的相对优势就比较弱。反过来，某项技术并不独有，但公司有能力把它和难以取得的业务知识、接口与实施关系组合起来，也可能形成有意义的差异。</p>
+<h3 id="section-6">同一行业，不一定是同一个买家</h3>
+<p>生命科学软件公司 Veeva 的早期扩张很能说明这个问题。它从行业 CRM 进入受监管的内容管理与协作领域，随后把 Vault 扩展到研发业务。其<a href="https://www.sec.gov/Archives/edgar/data/1393052/000119312513397141/d541293ds1a.htm" target="_blank" rel="noopener noreferrer">2013 年招股书</a>一方面披露既有 CRM 客户扩大了对包括 PromoMats 在内的应用使用，另一方面指出大型生命科学公司的研发部门和商业部门可能拥有不同的技术与业务决策者，因此按不同买家组织销售团队，并计划拓展研发部门的客户关系。</p>
+<p>这不是跨产品扩张失败的证据。它揭示的是迁移的边界：对同一个行业有深入理解，并不自动等于已经拥有另一条业务线的采购关系。如果新产品需要取得新的数据权限、改变另一个部门的责任分工，或者使用不同的预算，就仍需重新建立相应能力。</p>
+<p>这也是我理解成熟业务系统与新产品结合时，更愿意关注的问题。已有的 SCRM（社交化客户关系管理）等产品可能提供客户触达渠道，但更重要的是，它们是否已经管理新任务所依赖的业务对象、材料版本、身份、审批记录和执行入口。这些条件如果可以合法复用，新产品不只省去部分获客投入，也可能减少客户重复提供信息、操作多个系统和协调供应商的负担。</p>
+<p>如果新产品面对的是另一个部门，或者现有系统拿不到完成任务所需的证据，那么共享客户名称仍然不够。<strong>企业的积累只有在迁移之后改变了某个竞争条件，才构成该项新业务的优势。</strong> 而最直接、也最难用自述证明的条件，是实际产品能不能完成一类更有价值的任务。</p>
+<h2 id="section-7">三、差异：怎样把能力变成客户可验收的改善？</h2>
+<h3 id="section-8">AI-native 能改变什么？</h3>
+<p>从 AI 能力和业务场景出发设计产品，是我们在质检产品建设中考虑的方向。它与先有一套软件、再逐个加入模型能力的路线可能不同：团队可以重新选择任务单元、规则表达、材料处理方式以及人与程序的职责。不过，从零设计并不保证方案更合理，也不意味着成熟厂商无法利用同一代技术。</p>
+<p>Henderson 和 Clark 的<a href="https://scholarsarchive.byu.edu/facpub/8984/" target="_blank" rel="noopener noreferrer">架构创新研究（1990）</a>区分了产品组件与组件之间的组织方式。既有企业对架构的理解可能嵌入组织结构和信息处理机制，因此即便组件本身没有根本变化，重新组织它们也可能使既有经验不再完全适用。这项研究针对半导体设备而非 AI 软件，不能直接用来预测某家软件厂商的胜负，但提示了一个值得检验的机制：新技术条件下，原本合理的产品边界和内部协作方式，可能成为重新设计的成本。</p>
+<p>成熟厂商也可能反过来发挥领域积累的优势。庖丁在<a href="https://www.paodingai.com/blog/AutoDoc重磅升级，借助大模型自动复核上市公司年报财务数据/" target="_blank" rel="noopener noreferrer">AutoDoc 年报审核升级说明</a>中提到，年报的附注可能包含子公司或特定条件下的金额，复杂表格又有多层表头与合并单元格，同名科目并不一定具有相同含义。其公开方案将财报领域经验与大模型结合，改善章节和指标理解，再执行勾稽及计算检查。厂商称准确性有所改善，但没有在该说明中给出可复现的同口径对照；这至少表明不能将现有质检产品一概视为旧技术。</p>
+<p>因此，AI-native 是否有优势，要比较客户当前所用版本、客户今天能够采购的成熟方案，以及我们当前可交付的方案。只用前者作为竞品，容易高估设计差异；只看厂商新版本的功能表，又可能忽略真实升级与接入成本。</p>
+<h3 id="section-9">用一条规则解释架构怎样影响结果</h3>
+<p>质检一期已经支持多模态材料，不同模态采用不同处理链路。相比介绍采用了多少模型或工具，更值得讨论的是不同规则到底需要系统做什么。</p>
+<p>举一个假设场景：一份营销报告的正文写某项业务占比为 30%，配图显示 18%。逐段检查文字、逐张检查图片，可能都看不出异常；把两个数字直接比较，也可能错判，因为它们可能来自不同期间，或分母不是同一种统计口径。</p>
+<p>一个面向此类规则设计的检查系统，需要先确认文字和图表所指的对象、期间、单位与统计范围，再判断是否可以比较。图表识别和语义理解可以由适合的模型或解析器承担，数值比较则可交给确定性程序。如果证据不足，应返回待核实项，而不是猜出一个合规或违规结论。最后，问题单应能关联具体规则、原文和图表区域，供业务审核人复核。这是用于解释设计机制的假设，并非当前产品已实现该规则的声明。</p>
+<p>这里的 Harness 指围绕模型组织上下文、工具、执行与结果校验的工程机制。它的价值不是让所有规则都走复杂的 Agent 链路，而是使不同性质的任务获得恰当的处理方式：格式检查使用简单规则；复杂语义检查需要获取相关证据；涉及多种材料的判断还需保留对象关系；对无法确认的结果，留下明确的人工处理路径。领域理解提供正确的比较条件，工程设计决定证据是否能可靠抵达判断环节。</p>
+<p>如果系统能查到原来漏掉的问题，同时没有显著增加无效告警或人工复核负担，那么这才是设计产生的业务价值。规则配置更方便当然有用，但它主要改善适配和维护；如果不能进一步降低客户的工作投入、扩展其所需的检查范围或缩短上线时间，就不能替代核心质检效果。</p>
+<h3 id="section-10">在相同质量门槛下比较完整任务</h3>
+<p>没有成熟落地数字时，可以先把候选优势变成可复核的测试。用同一批有代表性的材料、相同规则版本和判定口径，比较客户现行方式、可采购的成熟产品和我们的方案。另设充分提示的通用多模态模型作工程基线，必要时固定输入解析结果，只调整证据组织或工具使用方式，以判断改善来自哪里。</p>
+<div class="blog-table"><table><thead><tr><th>候选优势</th><th>需要交付的证据</th></tr></thead><tbody><tr><td>能查得更多</td><td>客户重要规则中实际达到质量门槛的范围，包含失败与转人工的任务</td></tr><tr><td>能查得更准</td><td>应检出的真实问题中找到了多少，告警中多少确实有问题，重要风险不得被平均分掩盖</td></tr><tr><td>结果更容易复核</td><td>规则、证据位置、判断理由是否正确，人工确认和处理需要多少时间</td></tr><tr><td>新场景更快上线</td><td>从材料和规则取得到验收所需的研发、配置、测试及复核投入</td></tr></tbody></table></div>
+<p>其中，工程对照与商业对照的任务不同：前者解释系统比简单实现多提供了什么，后者判断客户为什么要采购。例如，公开研究 <a href="https://aclanthology.org/2024.findings-acl.828/" target="_blank" rel="noopener noreferrer">ChartCheck（2024）</a> 提供约 1,700 张真实图表和 10,500 条人工编写的声明与解释，可参考其图表事实核验任务来测试图文判断。它不覆盖企业完整质检流程，具体数据许可及目标场景适用性需另行确认。仅在此类基准上领先通用模型，不足以证明产品优于成熟软件；采购判断仍需要客户实际规则、正常与异常样本、失败处理和全链路成本。</p>
+<p>传统软件同样需要验证交付效果，但 AI 又引入了概率性错误、推理开销和持续评测。相同的流程节点减少，可能让业务更轻松，也可能把工作转移到人工复核。因而我更愿意把架构优势理解为一个可能存在的时间窗口：新设计如果确实能更早达到任务要求，就应尽快把阶段差异转成真实交付证据和能够持续维护的能力；一旦成熟厂商以相近代价完成同样的任务，架构名称本身不再是购买理由。</p>
+<h2 id="section-11">四、成交：客户认可价值，为什么还会买不下来？</h2>
+<h3 id="section-12">把首单的风险做小，而不是把演示做大</h3>
+<p>成熟 B 端产品不仅有功能，还有经过生产验证的履约记录、已经建立的服务关系和客户熟悉的操作流程。新产品的任务即使做得更好，采购方还需要考虑引入供应商、系统接入、失败之后的责任和持续维护。此前讨论的技术、案例和信任，恰好分别作用于这些不同的障碍。</p>
+<p>没有本产品的落地案例时，公司既有项目可以说明相关的行业经验和履约能力；同规则、同材料的对照测试可以说明当前版本在约定任务上的效果。这两类证据都重要，却不能互相冒充。首单更需要一个能够承诺和验收的交付范围：做哪些检查、不做哪些检查、结果交给谁、发生失败时如何处理、哪些条件达成才扩围。</p>
+<p>英国政府的<a href="https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/the-digital-data-and-technology-playbook-html" target="_blank" rel="noopener noreferrer">数字、数据与技术采购指南</a>提出，在放大部署前设置清楚、可衡量的目标、测试范围、时间和商业安排；涉及替换旧系统时还应考虑并行运行。这种思路也可以用于普通企业采购，但具体合同、试运行和责任仍由双方确定。</p>
+<p>对于质检产品，可以先提供一种限定范围、带清晰验收的交付，而非要求客户立即替换整个审核系统。与原流程并行运行时，客户审核人员可以确认实际问题及误报，再决定是否把某类检查交给新系统承担。能否收费需要事先讨论采购方与预算；有意义的付费试点不只是把一次免费演示换个名字，而是让双方在真实工作里验证一项明确的业务承诺。</p>
+<h3 id="section-13">决定卖产品、卖模块，还是借助合作完成交付</h3>
+<p>如果公司已经服务相关客户，另一个选择是让质检能力进入旧产品的实际工作中。以 SCRM 为例，假设原系统已经管理营销材料、活动与发布任务，可以在使用前取得对应材料版本和已授权的业务上下文，执行约定检查，将问题和依据交回原审核人，再根据审核结果决定材料能否进入后续流程。这样，客户可能减少重复上传、解释背景、定位证据和协调结果的工作。</p>
+<p>不过，既有入口同样可以接入第三方能力。例如，<a href="https://redmarkertech.github.io/api-docs/" target="_blank" rel="noopener noreferrer">Red Marker 的 API 文档</a>已经描述从营销工作流传递资产、触发审核与返回结果的接入方式。这说明专业检查能力不一定由掌握业务入口的厂商自研。如果第三方在相同任务上效果更好、接入更快且总成本更低，合作应成为实际备选，而不是为了保护自研产品而排除它。</p>
+<div class="blog-table"><table><thead><tr><th>进入方式</th><th>客户为什么可能选择</th><th>供应商必须承担什么</th></tr></thead><tbody><tr><td>独立质检产品</td><td>专业检查效果足以支持单独采购</td><td>完整交付、集成、服务和获客</td></tr><tr><td>既有系统的增购模块</td><td>在熟悉流程中新增一项业务能力</td><td>适配原系统、确认新预算及责任</td></tr><tr><td>能力服务或合作方案</td><td>客户保留原系统，由专业方解决限定任务</td><td>接口、服务质量、伙伴依赖和收益分配</td></tr><tr><td>限定范围的专业交付</td><td>客户先取得可验收的结果，再考虑扩大使用</td><td>必要的人工和实施成本、后续产品化</td></tr></tbody></table></div>
+<p>甚至不一定要将新增能力作为独立收费产品。如果它确实能够提升旧产品的续约、增购或整体中标机会，也可能值得建设。但这时候应验证主产品的增量收益与新增服务成本，而不是把免费使用客户数当成新产品独立商业化成功。</p>
+<h3 id="section-14">第一单之后，什么能够留下来？</h3>
+<p>创造价值也并不等于能按自己期望的方式收费。Ode 的负责人在<a href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" target="_blank" rel="noopener noreferrer">一次关于 AI 服务商业化的访谈</a>中回忆，一位客户原来处理文档的成本约为每份一美元，团队预计可以降至约八美分，提出固定费用加部分节约分成的安排。客户认可这一潜力，却希望自己保留节约收益，没有接受分成条款。这些成本是访谈中的原有成本与预计效果，并非本文核验的已实现收益；它说明客户看见价值后，仍会选择对自己更有利的交易条件。</p>
+<p>因此，即使通过合作、现有客户或小范围交付拿到首单，也还要继续问第二单的经济性。一次项目可能积累了更完整的规则结构、对异常样本的判断、连接器和验收方法；也可能只为一位客户写了大量无法复用的代码。前者能够降低相似客户达到质量标准的投入，后者更接近单次项目服务。客户原始数据、特定业务规则和案例的公开使用，还受授权与合同约束，不能因为我们完成了项目就默认属于可共享资产。</p>
+<p>用简化的单位经济性判断，至少要将项目或订阅收入减去实施、模型运行、复核支持、维护及相关服务成本，再评估哪些投入需要随着每个客户重复发生。一次交付产生收入并不等于形成产品化优势；首单让我们建立真实信用，重复交付的投入下降且质量不退化，才说明原先的竞争判断有可能持续。</p>
+<h2 id="section-15">结语</h2>
+<p>回到最初的问题，当领导问起新产品的竞争力，我希望自己能够先确定一个目标客户和任务，而不是直接回答我们具备多少技术、数据或案例。可以将上面的四个判断用在两个具体候选方向上：</p>
+<div class="blog-table"><table><thead><tr><th>判断</th><th>假设 A：独立复杂文档审核</th><th>假设 B：既有业务系统中的发布前检查</th></tr></thead><tbody><tr><td>缺口</td><td>重要复杂检查仍需人工完成？</td><td>原流程存在值得独立改善的检查环节？</td></tr><tr><td>优势</td><td>领域知识、取证与判断是否达到相对优势？</td><td>原有客户、业务上下文和流程是否可迁移？</td></tr><tr><td>可验收差异</td><td>同口径漏检、误报和复核成本是否更好？</td><td>在同等质量下是否减少接入与交接负担？</td></tr><tr><td>成交与复用</td><td>新采购关系能否建立，下一家需重做多少？</td><td>谁付新增费用，自研是否比合作更合算？</td></tr></tbody></table></div>
+<p>这是对两个候选方案的决策示意，并非它们的实际产品评估。A 可能因为重要检查能力领先而值得投入，也可能因为客户已有充分的方案而不成立；B 可能更容易进入客户业务，也可能只是旧产品本来就应具备的功能。不能预先断定哪一个更好。</p>
+<p>如果限制胜算的是检查质量，下一笔投入应该用于理解难例、完善证据链和专项评测；如果质量已经达标而采购仍然困难，就应优先改善接入、商业安排和交付承诺；如果连愿意为此付费的客户群都未找到，继续增加功能可能不会解决问题。对于 B 端新产品，首要任务不是在功能介绍里填满优势，而是从一个可交付的购买理由出发，积累下一次更有说服力的证据。</p>
+<p><strong>新产品的胜算取决于能否把自身积累转化为客户愿意采购、企业能够重复交付的改善。</strong> 这套判断与此前讨论的<a href="https://marktian-long.github.io/tools/blog/posts/ai-saas-build-vs-buy.html" target="_blank" rel="noopener noreferrer">客户买建选择</a>、<a href="https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html" target="_blank" rel="noopener noreferrer">技术价值捕获</a>以及<a href="https://marktian-long.github.io/tools/blog/posts/enterprise-agent-fde.html" target="_blank" rel="noopener noreferrer">企业 Agent 交付复用</a>相连，但此处关心的是供应商在承诺更多资源之前，怎样选择一个有机会成立的竞争方向。判断胜算不是提前预测哪家公司会赢，而是找到当前最需要验证的条件，以及什么结果会让我们继续、调整或停止投入。</p>
+<h2 id="section-16">参考资料</h2>
+<h3 id="section-17">研究与战略方法</h3>
+<ul><li><a href="https://rogerlmartin.com/thought-pillars/strategy" target="_blank" rel="noopener noreferrer">Roger Martin：Strategy Choice Cascade</a></li><li><a href="https://scholarsarchive.byu.edu/facpub/8984/" target="_blank" rel="noopener noreferrer">Henderson &amp; Clark：Architectural Innovation（1990，公开摘要）</a></li><li><a href="https://aclanthology.org/2024.findings-acl.828/" target="_blank" rel="noopener noreferrer">Akhtar 等：ChartCheck（ACL Findings 2024）</a></li></ul>
+<h3 id="section-18">官方产品、披露与采购文件</h3>
+<ul><li><a href="https://covera-agents.com/" target="_blank" rel="noopener noreferrer">Covera：保险经纪工作流</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1393052/000119312513397141/d541293ds1a.htm" target="_blank" rel="noopener noreferrer">Veeva：2013 年 S-1/A 招股书</a></li><li><a href="https://www.paodingai.com/blog/AutoDoc重磅升级，借助大模型自动复核上市公司年报财务数据/" target="_blank" rel="noopener noreferrer">庖丁科技：AutoDoc 年报审核升级</a></li><li><a href="https://www.gov.uk/government/publications/the-digital-data-and-technology-playbook/the-digital-data-and-technology-playbook-html" target="_blank" rel="noopener noreferrer">英国政府：Digital, Data and Technology Playbook</a></li><li><a href="https://redmarkertech.github.io/api-docs/" target="_blank" rel="noopener noreferrer">Red Marker：API 集成文档</a></li></ul>
+<h3 id="section-19">访谈</h3>
+<ul><li><a href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" target="_blank" rel="noopener noreferrer">Latent Space：Inside Ode with Anthropic's $1.5B AI Services Bet（50:31 起的定价讨论）</a></li></ul>
+<h3 id="section-20">相关旧文</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-saas-build-vs-buy.html" target="_blank" rel="noopener noreferrer">当 AI 能替你造软件，哪些服务仍值得买？</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html" target="_blank" rel="noopener noreferrer">技术最领先的人，为什么不一定拿走最大的价值？</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/enterprise-agent-fde.html" target="_blank" rel="noopener noreferrer">从 WorkBuddy 到 FDE：企业 Agent 为什么会走向不同落地方式？</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

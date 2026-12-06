@@ -56,6 +56,8 @@ const PUBLIC_FILES = [
   'assets/images/blog/agent-business-value-measurement/measurement-evidence-map.webp',
   'assets/images/blog/agent-business-value-measurement/workflow-before-after.webp',
   'assets/images/blog/agent-business-value-measurement/four-step-map.webp',
+  'tools/blog/previews/b2b-new-product-advantage.html',
+  'assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg',
   'tools/blog/data/featured-posts.json',
   'tools/blog/data/posts-meta.json',
   'tools/blog/data/share-card-config.json',
