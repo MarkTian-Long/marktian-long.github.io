@@ -27,9 +27,12 @@ jobs:
           node scripts/check-blog-opening-image.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/opening-image.json
           cp build/candidate-site/blog-preview/ai-acceleration-outlook/tools/blog/previews/ai-acceleration-outlook.html build/preview-evidence/preview.html
           sha256sum build/preview-evidence/preview.html
-      - name: Install Chromium
+      - name: Install Chromium and Chinese fonts
         working-directory: scripts
-        run: npx playwright install --with-deps chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npx playwright install --with-deps chromium
       - name: Actual candidate browser checks
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory build/candidate-site/blog-preview/ai-acceleration-outlook >/tmp/blog-preview-server.log 2>&1 &
@@ -53,12 +56,15 @@ jobs:
                   assert.match(await page.title(),/当智能开始扩张自身供给/);
                   assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
                   assert.equal(await page.locator('body').getAttribute('data-theme'),theme);
+                  await page.evaluate(()=>document.fonts.ready);
                   const figures=page.locator('.post-body figure img');
                   assert.equal(await figures.count(),3);
                   for(let i=0;i<3;i++) {
                     await figures.nth(i).scrollIntoViewIfNeeded();
                     await figures.nth(i).evaluate(el=>el.decode());
-                    assert.ok(await figures.nth(i).evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().width<=window.innerWidth+1));
+                    const metrics=await figures.nth(i).evaluate(el=>({naturalWidth:el.naturalWidth,width:el.getBoundingClientRect().width,viewport:innerWidth,page:document.documentElement.scrollWidth}));
+                    console.log(JSON.stringify({device,theme,figure:i+1,...metrics}));
+                    assert.ok(metrics.naturalWidth>0&&metrics.width<=metrics.viewport+1,JSON.stringify(metrics));
                     await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'.png'});
                   }
                   await page.evaluate(()=>scrollTo(0,0));
