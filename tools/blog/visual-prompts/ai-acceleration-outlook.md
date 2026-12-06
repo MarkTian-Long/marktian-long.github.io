@@ -62,3 +62,4 @@
 ## 本轮阅读密度迭代
 
 - 作者要求精简文字并以结论图表呈现。保留三张既有图及原回顾图，新增一张真实用量/支出量级对照图；五章主线与预测条件不变。原有公开预览授权沿用，无正式发布授权。正文可见字符（去链接地址、图片及参考资料）12978→6573；段落正文字符 11061→4574；37 个参考链接、4 图、6 表。
+- 精简版 [候选构建与四视口检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624573741)、[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624834110)、[公网字节核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624964001) 均通过；四图和 HTML 同源，未增加生成式图。CI 截图中文缺字限制仍保留；新增 SVG 已本地核读。预览维持原地址。
