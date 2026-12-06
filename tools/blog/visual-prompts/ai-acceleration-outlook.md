@@ -74,3 +74,4 @@
 ## 本轮逻辑与重点可读性迭代
 
 收入推演按报告第7页补足反推逻辑、等效年口径、单家/合计范围；第五章最后的全文主结论显式加粗。四张正文图、六张表及37个参考链接保持，主线不变；认知回顾更新为上述独立流程图，同址预览授权沿用。
+- 本轮回顾图与结尾加粗的 [候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47625892584)、[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626075988)、[公网核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626175752) 均通过；HTML 与回顾图线上字节一致。新回顾图已本地核读，CI 中文截图完整人工阅读限制仍保留。
