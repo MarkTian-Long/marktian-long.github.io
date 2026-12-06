@@ -79,9 +79,19 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 ### 需求不再只是增加用户数
 
-据[腾讯科技对收入预测的梳理](https://www.huxiu.com/article/4909287.html)，阿申布伦纳将市场对 Anthropic 2027 年末年化收入的预期（1200 亿—2000 亿美元）代入历史能力—收入关系，反推出约 0.3—0.6 个正常年份的技术进步。这是他对市场预期的解释，并非市场分析师明确采用的假设。这里的“年”衡量能力进步量，不是日历时间。
+收入推演先要分清单家与合计两种口径。[腾讯科技报道](https://www.huxiu.com/article/4909287.html)中的 1200 亿—2000 亿美元，是买方对 Anthropic 单家公司 2027 年末年化收入的估计；股东信 Figure 23 则把 OpenAI 与 Anthropic 的合计年化收入和 Epoch Capabilities Index（ECI）历史数据拟合，再将买方对两家合计收入的预期映射到曲线上。阿申布伦纳据此反推，市场预期隐含的 2027 年技术进步只有 0.3—0.6 个“2024 等效进步年”。这不是买方明确声明的技术假设，也不是从 Anthropic 单家 1200 亿—2000 亿美元直接换算出来的结果。一个“进步年”指能力指数增加 2024 年全年的幅度，不是日历时间。
 
-他预计 2027 年实际进步可能达到 2024 年全年进步量的三倍。若历史关系延续，新增任务和更高使用强度就可能推动收入大幅上修。报道未披露完整换算公式，不能把进步倍数直接乘到收入上；其万亿美元基准情景也指前沿实验室合计年化收入，而非 Anthropic 单家公司。
+这条拟合又分为两种模型，不能把结果混成一个预测：
+
+| 原信模型 | 口径与假设 | 2027 年末年化收入运行率 |
+|---|---|---|
+| Figure 23：不计采用滞后 | OpenAI + Anthropic 合计；1、2、3 个 2024 等效进步年 | 约 5070 亿、1.8 万亿、6.3 万亿美元 |
+| Figure 24：加入采用过程 | 两家合计；实际收入向能力所对应的潜在收入水平收敛，半衰期约半年 | 三年进步的中心情景约 2 万亿美元 |
+| Figure 34：pacing 情景 | Anthropic 单家；买方预期为 1200 亿—2000 亿美元 | 基金情景：强 pacing 约 4200 亿、pacing 约 7800 亿、无 pacing 约 1.2 万亿美元 |
+
+Figure 23 的 6.3 万亿美元是没有采用滞后的外推；Figure 24 把收入追赶潜在市场的过程纳入模型，半年是半衰期，不是固定等半年才开始增长。Figure 34 又是 Anthropic 单家模型，其中 pacing 指技术进步被主动放慢，不等于客户采用滞后。[Longbridge 对原信图表的逐图梳理](https://longbridge.com/en/news/307199676)也将这几张图分开解释。所有数字都是作者的年化收入运行率模型情景，不是已实现收入或独立验证的市场规模。
+
+所以，这里的关键不是把“三年技术进步”乘到收入上，而是检验能力提升能否打开更多可付费任务、客户能否及时采用，以及价格和竞争会怎样改变最终收入。阿申布伦纳提出两条需求扩张路径：
 
 | 需求扩张路径 | 新信的推演 | 必要条件 |
 |---|---|---|
@@ -192,6 +202,7 @@ AI 的特殊性在于，它可能同时改变下一代技术的生产方式，�
 
 - [腾讯科技，2026-11-29：爆仓的“AI股神”写了一封167页的长信（虎嗅转载）](https://www.huxiu.com/article/4909287.html)
 - [JP Caparas，2026-11-28：股东信核查（阅信者分析，非原信）](https://news.sulat.com/2026/11/28/situational-awareness-letter/)
+- [Longbridge：66 Charts from Situational Awareness Partners' Letter，2026-11-30（逐图梳理，二手资料）](https://longbridge.com/en/news/307199676)
 - [Refine：Situational Awareness LP Q3 2026 Letter（产品方的审阅案例，非同行评审）](https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter)
 - [Reuters，2025-06-09：OpenAI annualized revenue hits $10 billion](https://www.reuters.com/business/media-telecom/openais-annualized-revenue-hits-10-billion-up-55-billion-december-2024-2025-06-09/)
 

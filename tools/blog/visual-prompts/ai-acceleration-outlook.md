@@ -75,3 +75,7 @@
 
 收入推演按报告第7页补足反推逻辑、等效年口径、单家/合计范围；第五章最后的全文主结论显式加粗。四张正文图、六张表及37个参考链接保持，主线不变；认知回顾更新为上述独立流程图，同址预览授权沿用。
 - 本轮回顾图与结尾加粗的 [候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47625892584)、[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626075988)、[公网核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626175752) 均通过；HTML 与回顾图线上字节一致。新回顾图已本地核读，CI 中文截图完整人工阅读限制仍保留。
+
+## 本轮收入推演口径校准
+
+- 作者指出 1200—2000 亿美元与 0.3—0.6 进步年之间的原表述难以理解。复核腾讯科技报道与公开逐图梳理后，正文拆开 Anthropic 单家买方估计、两家实验室合计 ECI—收入拟合、无采用滞后 Figure 23、半年半衰期 Figure 24，以及 Anthropic 单家 pacing Figure 34。明确 0.3—0.6 是作者对两家合计买方收入预期的模型反推，不是买方明示假设，也不能直接由 Anthropic 单家收入数字换算；2024 等效进步年不是日历时间。半年半衰期不是固定半年延迟，pacing 与采用滞后不是同一变量。新增 Longbridge 逐图梳理来源；不新增图片，不改整体逻辑图和结尾主结论。
