@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" role="img" aria-labelledby="title desc">
+<title id="title">阿申布伦纳的两条研发反馈</title><desc id="desc">算法反馈：更强的模型帮助改进算法、训练和实验，同样硬件支持更高能力，再反馈到下一代模型。物理反馈：设想从2028年起，AI参与芯片设计和机器人建设，扩大实际算力，再反馈到模型能力。后一条为预测，前一条仅有早期信号，不表示完整RSI已经实现。</desc>
+<rect width="1280" height="1024" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18" text-anchor="middle">
+<text x="640" y="78" font-size="54" font-weight="700">两条研发反馈</text>
+<rect x="410" y="120" width="460" height="104" rx="16" fill="#e8e8e1" stroke="#9a9d99" stroke-width="2"/>
+<text x="640" y="187" font-size="50" font-weight="700">更强的模型</text>
+<path d="M510 238V255H335V302" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M321 286L335 308L349 286" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+<path d="M770 238V255H945V302" fill="none" stroke="#c96442" stroke-width="5" stroke-dasharray="11 9"/>
+<path d="M931 286L945 308L959 286" fill="none" stroke="#c96442" stroke-width="5" stroke-linejoin="round"/>
+<text x="335" y="363" font-size="49" font-weight="700" fill="#245bb4">算法反馈</text>
+<text x="335" y="410" font-size="39" fill="#4f5967">已有早期信号</text>
+<text x="945" y="363" font-size="49" font-weight="700" fill="#a64e32">物理反馈</text>
+<text x="945" y="410" font-size="39" fill="#4f5967">2028 年起的设想</text>
+<rect x="105" y="446" width="460" height="140" rx="16" fill="#e5edf9"/>
+<text x="335" y="506" font-size="48" font-weight="600">改进算法</text>
+<text x="335" y="557" font-size="40">优化训练与实验</text>
+<rect x="715" y="446" width="460" height="140" rx="16" fill="#f0d8cd"/>
+<text x="945" y="506" font-size="48" font-weight="600">AI 设计芯片</text>
+<text x="945" y="557" font-size="40">机器人参与建设</text>
+<path d="M335 599V635" stroke="#2563eb" stroke-width="5"/>
+<path d="M321 622L335 642L349 622" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+<path d="M945 599V635" stroke="#c96442" stroke-width="5" stroke-dasharray="11 9"/>
+<path d="M931 622L945 642L959 622" fill="none" stroke="#c96442" stroke-width="5" stroke-linejoin="round"/>
+<rect x="105" y="660" width="460" height="140" rx="16" fill="#dce6f3"/>
+<text x="335" y="720" font-size="48" font-weight="600">提高算力效率</text>
+<text x="335" y="771" font-size="40">同样硬件，更强能力</text>
+<rect x="715" y="660" width="460" height="140" rx="16" fill="#f0d8cd"/>
+<text x="945" y="720" font-size="48" font-weight="600">扩大实际算力</text>
+<text x="945" y="771" font-size="40">芯片、工厂、数据中心</text>
+<path d="M91 730H43V172H390" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+<path d="M375 158L397 172L375 186" fill="none" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+<path d="M1189 730H1237V172H890" fill="none" stroke="#c96442" stroke-width="5" stroke-dasharray="12 9" stroke-linejoin="round"/>
+<path d="M905 158L883 172L905 186" fill="none" stroke="#c96442" stroke-width="5" stroke-linejoin="round"/>
+<path d="M70 861H1210" stroke="#c4c8cc" stroke-width="2"/>
+<text x="640" y="920" font-size="40" fill="#4f5967">算法反馈不等于完整自主研发；</text>
+<text x="640" y="973" font-size="40" fill="#4f5967">物理反馈仍取决于制造、建设与资源约束。</text>
+</g>
+</svg>
