@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">用量与支出并不同步</title><desc id="desc">OpenRouter 2026年11月26日报告，以1月5日当周为1，付费Token用量约44倍，总支出约7.6倍，平均Token价格下降约83%。横条从共同零点按相对倍率绘制，不展示中间时间走势。</desc>
+<rect width="1280" height="720" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18">
+<text x="72" y="90" font-size="64" font-weight="700">用量 ≠ 支出</text>
+<text x="72" y="150" font-size="36" fill="#4f5967">OpenRouter 付费样本 · 2026 年</text>
+<text x="72" y="205" font-size="34" fill="#4f5967">以 1 月 5 日当周为 1</text>
+<path d="M72 235H1208" stroke="#c4c8cc" stroke-width="2"/>
+<text x="72" y="304" font-size="49" font-weight="600">Token 用量</text>
+<text x="448" y="304" font-size="56" font-weight="700" fill="#245bb4">44×</text>
+<rect x="72" y="329" width="1120" height="75" rx="6" fill="#b8ccec"/>
+<rect x="72" y="329" width="12" height="75" fill="#2563eb"/>
+<text x="72" y="478" font-size="49" font-weight="600">总支出</text>
+<text x="448" y="478" font-size="56" font-weight="700" fill="#a64e32">7.6×</text>
+<rect x="72" y="502" width="193.4545" height="75" rx="6" fill="#efb19c"/>
+<rect x="72" y="502" width="12" height="75" fill="#c96442"/>
+<path d="M72 611H1208" stroke="#c4c8cc" stroke-width="2"/>
+<text x="72" y="670" font-size="40" font-weight="600">平均 Token 单价约 −83%</text>
+<text x="1208" y="670" font-size="33" text-anchor="end" fill="#4f5967">2026-11-26 报告</text>
+</g></svg>
