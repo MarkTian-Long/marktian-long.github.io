@@ -110,7 +110,7 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/acceleration-cond
 
 这项判断需要区分两个同时发生的过程。[Epoch AI 2026 年 9 月研究](https://epoch.ai/publications/the-plunging-price-of-thought)在选定的五类评测上估计，自 2023 年以来达到同等表现的最低推理价格平均每季度下降约 47%。[OECD 的文本模型质量调整价格研究](https://www.oecd.org/en/publications/artificial-intelligence-markets_d531d73f-en/full-report.html)也显示，2024 年 1 月至 2026 年 4 月价格指数下降近 80%。这些数据衡量已有能力的取得成本，不代表复杂任务的全流程成本按照同一比例下降。新能力如果释放了更长任务、更大工作量和更高价值的需求，客户仍可能增加总预算。
 
-已有工作的价格降低，也可能把效率收益留给客户，而不变成供应商新增收入。[OpenRouter 11 月 26 日的付费使用报告](https://openrouter.ai/blog/insights/is-jevons-paradox-holding/)：以 2026 年 1 月初一周为基期，Token 量约为年初的 44 倍，总支出约为 7.6 倍，平均 Token 价格下降约 83%；从 10 月初到报告时点，支出增长已明显放缓。用量增长远快于支出增长。若合格产出也随用量增加，客户可能用相近的预算获得更多工作；而如果复杂任务消耗更多 Token、上下文或审核资源，实际单位工作成本还要另算。
+已有工作的价格降低，也可能把效率收益留给客户，而不变成供应商新增收入。据[OpenRouter 11 月 26 日的付费使用报告](https://openrouter.ai/blog/insights/is-jevons-paradox-holding/)，以 2026 年 1 月初一周为基期，Token 量约为年初的 44 倍，总支出约为 7.6 倍，平均 Token 价格下降约 83%；从 10 月初到报告时点，支出增长已明显放缓。用量增长远快于支出增长。若合格产出也随用量增加，客户可能用相近的预算获得更多工作；而如果复杂任务消耗更多 Token、上下文或审核资源，实际单位工作成本还要另算。
 
 OpenRouter 报告还按季度计算了用量和平均价格的对数变化之比，从年初约 5.4—5.5 降至三季度约 1.6、四季度截至 11 月 16 日约 1.2。报告本身也提示，历史上曾在模型更新之间出现类似放缓。样本只包含该平台付费流量，排除免费模型、使用自有密钥等用量，而且模型组合和需求同时改变。这不构成因果意义上的全行业需求价格弹性，却足以否定一种机械外推：Token 越多，模型公司收入就必然按同一倍数增长。
 
