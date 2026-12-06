@@ -74,12 +74,13 @@ test('Actual draft: exact isolated preview plus desktop/mobile light/dark QA', {
         const tables=[...document.querySelectorAll('.post-body table')].map(t=>({width:t.clientWidth,wrapper:t.parentElement.clientWidth,scroll:t.parentElement.scrollWidth}));
         return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,imgNatural:[img.naturalWidth,img.naturalHeight],imgBox:[b.width,b.height],figureBox:[f.width,f.height],tables,refCount:document.querySelectorAll('.reference-list a').length,tag:document.querySelector('#post-tags').innerText};
       });
+      console.log('B2B_LAYOUT '+JSON.stringify({viewport:v.name,theme,metrics}));
+      await shot(page,v.name+'-'+theme+'-opening');
       assert.equal(metrics.imgNatural[0],1280);
       assert.ok(metrics.imgBox[0]<=v.width);
       assert.ok(metrics.scrollWidth<=v.width+1,'page horizontal overflow');
       assert.equal(metrics.refCount,12);
       assert.equal(errs.length,0,errs.join('; '));
-      await shot(page,v.name+'-'+theme+'-opening');
       const reference=page.locator('.reference-toggle');
       assert.equal(await reference.getAttribute('aria-expanded'),'false');
       await reference.scrollIntoViewIfNeeded();await reference.focus();await page.keyboard.press('Enter');
