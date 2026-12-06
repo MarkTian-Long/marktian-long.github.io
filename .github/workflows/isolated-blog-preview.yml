@@ -64,7 +64,16 @@ jobs:
                     await figures.nth(i).evaluate(el=>el.decode());
                     const metrics=await figures.nth(i).evaluate(el=>({naturalWidth:el.naturalWidth,width:el.getBoundingClientRect().width,viewport:innerWidth,page:document.documentElement.scrollWidth}));
                     console.log(JSON.stringify({device,theme,figure:i+1,...metrics}));
-                    assert.ok(metrics.naturalWidth>0&&metrics.width<=metrics.viewport+1,JSON.stringify(metrics));
+                    const layout=await figures.nth(i).evaluate(el=>{const f=el.closest('figure'),r=f.getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,scrollWidth:f.scrollWidth,clientWidth:f.clientWidth,overflowX:getComputedStyle(f).overflowX,viewport:innerWidth,page:document.documentElement.scrollWidth}});
+                    console.log(JSON.stringify({device,theme,figure:i+1,layout}));
+                    assert.ok(metrics.naturalWidth>0 && layout.width<=layout.viewport+1 && layout.page<=layout.viewport+1,JSON.stringify(layout));
+                    if(metrics.width>layout.viewport+1){
+                      assert.ok(device==='mobile'&&['auto','scroll'].includes(layout.overflowX)&&layout.scrollWidth>layout.clientWidth,JSON.stringify(layout));
+                      const moved=await figures.nth(i).evaluate(el=>{const f=el.closest('figure');f.scrollLeft=f.scrollWidth-f.clientWidth;return f.scrollLeft});
+                      assert.ok(moved>0,'figure must be horizontally scrollable');
+                      await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'-right.png'});
+                      await figures.nth(i).evaluate(el=>el.closest('figure').scrollLeft=0);
+                    }
                     await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'.png'});
                   }
                   await page.evaluate(()=>scrollTo(0,0));
