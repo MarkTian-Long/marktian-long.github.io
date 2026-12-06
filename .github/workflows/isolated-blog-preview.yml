@@ -1,0 +1,103 @@
+name: Isolated blog preview verification
+on:
+  push:
+    branches: [review-build-ai-acceleration-outlook]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci
+        working-directory: scripts
+      - name: Build official isolated candidate
+        run: |
+          mkdir -p build/preview-evidence
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/check.json
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md --write --out build/candidate-site/blog-preview/ai-acceleration-outlook > build/preview-evidence/build.json
+          node scripts/check-blog-opening-image.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/opening-image.json
+          cp build/candidate-site/blog-preview/ai-acceleration-outlook/tools/blog/previews/ai-acceleration-outlook.html build/preview-evidence/preview.html
+          sha256sum build/preview-evidence/preview.html
+      - name: Install Chromium
+        working-directory: scripts
+        run: npx playwright install --with-deps chromium
+      - name: Actual candidate browser checks
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/candidate-site/blog-preview/ai-acceleration-outlook >/tmp/blog-preview-server.log 2>&1 &
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium } = require('./scripts/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const records=[];
+            try {
+              for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]) {
+                for (const theme of ['light','dark']) {
+                  const page = await browser.newPage({viewport, colorScheme:theme});
+                  const localErrors=[];
+                  page.on('pageerror', e=>localErrors.push(e.message));
+                  page.on('response', r=>{if(r.url().startsWith('http://127.0.0.1:8765/')&&r.status()>=400)localErrors.push(r.status()+' '+r.url())});
+                  await page.addInitScript(t=>localStorage.setItem('blog_theme',t==='dark'?'dark':''),theme);
+                  await page.goto('http://127.0.0.1:8765/tools/blog/previews/ai-acceleration-outlook.html',{waitUntil:'networkidle'});
+                  await page.locator('.post-body').waitFor();
+                  assert.match(await page.title(),/当智能开始扩张自身供给/);
+                  assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+                  assert.equal(await page.locator('body').getAttribute('data-theme'),theme);
+                  const figures=page.locator('.post-body figure img');
+                  assert.equal(await figures.count(),3);
+                  for(let i=0;i<3;i++) {
+                    await figures.nth(i).scrollIntoViewIfNeeded();
+                    await figures.nth(i).evaluate(el=>el.decode());
+                    assert.ok(await figures.nth(i).evaluate(el=>el.naturalWidth>0&&el.getBoundingClientRect().width<=window.innerWidth+1));
+                    await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'.png'});
+                  }
+                  await page.evaluate(()=>scrollTo(0,0));
+                  await page.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-header.png'});
+                  assert.ok(await page.locator('#post-tags .tag').count()>=2);
+                  const ref=page.locator('.reference-toggle').first();
+                  await ref.scrollIntoViewIfNeeded();
+                  await ref.click();
+                  assert.equal(await ref.getAttribute('aria-expanded'),'true');
+                  await ref.click();
+                  const link=page.locator('.top-bar .review-map-link');
+                  await link.click();
+                  const dialog=page.locator('.review-map-dialog[open]');
+                  await dialog.waitFor();
+                  await dialog.locator('img').evaluate(el=>el.decode());
+                  await dialog.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-review.png'});
+                  await dialog.locator('[data-zoom]').click();
+                  assert.equal(await dialog.locator('[data-zoom]').getAttribute('aria-pressed'),'true');
+                  await dialog.locator('[data-close]').click();
+                  assert.equal(await page.locator('.review-map-dialog[open]').count(),0);
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  assert.deepEqual(localErrors,[]);
+                  records.push({device,theme,viewport,figures:3,referenceDisclosure:true,reviewMap:true,overflow:false,errors:localErrors});
+                  await page.close();
+                }
+              }
+            } finally {await browser.close()}
+            fs.writeFileSync('build/preview-evidence/browser.json', JSON.stringify(records,null,2));
+            console.log(JSON.stringify(records));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Export generated preview and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-preview-evidence
+          path: build/preview-evidence/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Generated preview transfer
+        run: |
+          node -e "const fs=require('fs');const s=fs.readFileSync('build/preview-evidence/preview.html').toString('base64');for(let i=0;i<s.length;i+=3000)console.log('PREVIEW_CHUNK_'+(i/3000)+':'+s.slice(i,i+3000));console.log('PREVIEW_END:'+s.length)"
