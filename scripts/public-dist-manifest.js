@@ -48,6 +48,7 @@ const PUBLIC_FILES = [
   'assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg',
   'assets/images/blog/ai-acceleration-outlook/acceleration-conditions.svg',
   'assets/images/blog/ai-acceleration-outlook/usage-spend-divergence.svg',
+  'assets/images/blog/ai-acceleration-outlook/knowledge-review.svg',
   'assets/images/blog/ai-chat-vs-other-interfaces/interaction-surfaces.svg',
   'assets/images/blog/ai-chat-vs-other-interfaces/title-style-action-cycle.svg',
   'assets/images/blog/agent-scale-git-infrastructure/agent-parallel-development.webp',
