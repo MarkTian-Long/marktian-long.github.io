@@ -48,7 +48,7 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/acceleration-cond
 | 开放模型将更难与前沿竞争 | [Epoch 2026 年 5 月研究](https://epoch.ai/data-insights/open-closed-eci-gap)观察到最强开放权重模型平均落后约四个月 | 持久、巨大的技术鸿沟这一推论受到挑战；不代表原文较弱的措辞已被完全证伪 |
 | 2025—2026 年超过许多大学毕业生、2027 年达到 AI 研究员级能力，随后出现智能爆炸 | [Epoch 的真实工作评估](https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work)所测模型并未普遍达到员工直接发表的标准；[METR](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)及实验室数据支持研发辅助加速 | 部分前置条件成立；完整岗位能力与核心时间表尚未兑现 |
 
-国家级动员也是其 2024 年判断的一部分。[美国能源部 Genesis Mission 一周年材料](https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission-one-year)显示，国家科研平台与计算资源合作已经推进，但这和国家接管或独占 AGI 研发并不是一回事。同样，2028 年和 2030 年的巨型集群还没有到原预测期限。
+2028 年和 2030 年的巨型集群则还没有到原预测期限。
 
 到这里，历史记录给出的信号并不平均。他在算力、Agent 和研发组织变化这些与技术供给直接相关的问题上，判断有较强的现实支持；商业规模的兑现进度则更复杂，对技术终局的核心预测还没有走到检验期限。基金盈亏属于另一种结果，不能给这些不同预测统一打分。
 
@@ -58,9 +58,9 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/acceleration-cond
 
 ### 两条研发反馈为什么会改变生产能力
 
-在[腾讯科技转载的股东信图表《The Two Loops of RSI》](https://www.huxiu.com/article/4909287.html)中，阿申布伦纳区分了两条相互关联的研发反馈。第一条是算法层：AI 参与算法改进、训练优化和实验，使同样的硬件产生更强的模型，进而帮助下一轮研发。第二条是他设想从 2028 年起出现的物理层反馈：AI 参与芯片设计、半导体工厂和数据中心建设，机器人参与建设与维护，使实际算力供给也能更快扩大。算法反馈已有早期信号，物理反馈还受到设备、材料、施工和资本约束。图中分别呈现这两条路径。
+[腾讯科技的报道及所附《The Two Loops of RSI》](https://www.huxiu.com/article/4909287.html)呈现了阿申布伦纳设想的两条相互关联的研发反馈。第一条是算法层：AI 参与算法改进、训练优化和实验，使同样的硬件产生更强的模型，进而帮助下一轮研发。第二条是他设想从 2028 年起出现的物理层反馈：AI 参与芯片设计、半导体工厂和数据中心建设，机器人参与建设与维护，使实际算力供给也能更快扩大。算法反馈已有早期信号，物理反馈还受到设备、材料、施工和资本约束。图中分别呈现这两条路径。
 
-![两条研发反馈：更强模型可能通过改进算法提高算力效率，也可能通过参与芯片设计和机器人建设扩大实际算力供给；两条路径的证据成熟度不同](../../assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg "据腾讯科技 2026 年 11 月 29 日报道所附 Situational Awareness LP《The Two Loops of RSI》自绘。算法反馈已有早期信号，物理反馈是阿申布伦纳对 2028 年起的预测；两条路径均不代表完整 RSI 已获验证。")
+![两条研发反馈：更强模型可能通过改进算法提高算力效率，也可能通过参与芯片设计和机器人建设扩大实际算力供给；两条路径的证据成熟度不同](../../assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg "据腾讯科技 2026 年 11 月 29 日报道所附《The Two Loops of RSI》及相关说明自绘。算法反馈已有早期信号，物理反馈是阿申布伦纳对 2028 年起的预测；两条路径均不代表完整 RSI 已获验证。")
 
 这种反馈不是 AI 首次创造的机制。[计算机历史博物馆的 EDA 史料](https://www.computerhistory.org/siliconengine/computer-aided-design-tools-developed-for-ics/)记录了用计算机辅助集成电路设计、检查和仿真的历史，[Google DeepMind 的 AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)也给出了较近的例子：AI 在可评价的算法和工程任务中寻找改进，包括芯片设计与 AI 训练相关优化。区别在于，如果同一种可扩展的智能不仅提供工具，还能参与假设、实验、分析和系统重构，它就有机会同时改变更多研发投入的效率。但有反馈不等于反馈会无限增强。[Bloom 等人对研究生产率的研究](https://jenni.uchicago.edu/econ341/readings/Bloom_Jones_VanReenen_etal_2020_AER_v110_n4.pdf)估计，1971 至 2014 年维持摩尔定律所需的研究投入不断增加，相应研究生产率明显下降。技术成果持续增长，可以和寻找新成果越来越困难同时存在。
 
@@ -250,7 +250,6 @@ OpenRouter 报告还按季度计算了用量和平均价格的对数变化之比
 
 ### 官方与历史资料
 
-- [美国能源部：Genesis Mission One Year](https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission-one-year)
 - [Computer History Museum：Computer-Aided Design Tools Developed for ICs](https://www.computerhistory.org/siliconengine/computer-aided-design-tools-developed-for-ics/)
 
 ### 已发表研究
