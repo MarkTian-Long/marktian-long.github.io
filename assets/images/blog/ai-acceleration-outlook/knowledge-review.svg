@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" role="img" aria-labelledby="title desc">
+<title id="title">从技术加速到价值归属</title><desc id="desc">历史预测回测用于校准而非证明新预测。研发反馈可能扩大智能供给，进而同时扩大新任务和使用深度、加快竞争追赶和供给替代。客户实际采用付费与竞争条件共同决定回报；需要比较创新、追赶、采用、回收四种速度。</desc>
+<rect width="1280" height="1024" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18" text-anchor="middle">
+<text x="640" y="78" font-size="60" font-weight="700">从技术加速到价值归属</text>
+<path d="M64 111H1216" stroke="#c4c8cc" stroke-width="2"/>
+<text x="640" y="169" font-size="48" font-weight="700">预测回测：校准技术假设</text>
+<text x="640" y="219" font-size="42" fill="#4f5967">历史命中不代表新预测成立</text>
+<path d="M640 235V266" stroke="#66778a" stroke-width="5" stroke-dasharray="9 7"/>
+<path d="M626 255L640 275L654 255" stroke="#66778a" stroke-width="5" fill="none"/>
+<rect x="195" y="284" width="890" height="136" rx="18" fill="#e5edf9"/>
+<text x="640" y="340" font-size="54" font-weight="700">智能供给可能提速</text>
+<text x="640" y="392" font-size="42">算法反馈；物理反馈尚待验证</text>
+<path d="M640 434V457H335V486M640 457H945V486" stroke="#66778a" stroke-width="5" fill="none"/>
+<path d="M321 476L335 496L349 476M931 476L945 496L959 476" stroke="#66778a" stroke-width="5" fill="none"/>
+<rect x="64" y="510" width="542" height="200" rx="18" fill="#e5edf9"/>
+<rect x="674" y="510" width="542" height="200" rx="18" fill="#f0d8cd"/>
+<text x="335" y="570" font-size="52" font-weight="700" fill="#245bb4">需求扩张</text>
+<text x="335" y="625" font-size="44">新任务 · 使用加深</text>
+<text x="335" y="678" font-size="42">检验采用、价格与付费</text>
+<text x="945" y="570" font-size="52" font-weight="700" fill="#a64e32">竞争条件变化</text>
+<text x="945" y="625" font-size="44">追赶 · 扩产 · 在位适应</text>
+<text x="945" y="678" font-size="42">优势可能强化或折旧</text>
+<path d="M335 724V746H640M945 724V746H640V769" stroke="#66778a" stroke-width="5" fill="none"/>
+<path d="M626 758L640 778L654 758" stroke="#66778a" stroke-width="5" fill="none"/>
+<rect x="64" y="794" width="1152" height="168" rx="18" fill="#e8e8e1"/>
+<text x="640" y="850" font-size="50" font-weight="700">回报能否持续？</text>
+<text x="640" y="902" font-size="46">创新 · 追赶 · 采用 · 回收</text>
+<text x="640" y="947" font-size="40" fill="#4f5967">在差异被替代前取得足够回报</text>
+<text x="640" y="1000" font-size="34" fill="#4f5967">箭头表示待检验的论证关系，不代表必然因果。</text>
+</g></svg>

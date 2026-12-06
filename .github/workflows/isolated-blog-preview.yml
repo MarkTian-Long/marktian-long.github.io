@@ -1,36 +1,130 @@
-name: Verify deployed blog preview
+name: Isolated blog preview verification
 on:
   push:
     branches: [review-build-ai-acceleration-outlook]
 permissions:
   contents: read
 jobs:
-  online:
+  candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Verify updated public page and four figures
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+      - run: npm ci
+        working-directory: scripts
+      - name: Build official isolated candidate
         run: |
-          set -eu
-          url=https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html
-          expected=eb20edf53255d83934d99b5f0b9f140772db0e8d7442699bba697938ab2b840b
-          found=0
-          for attempt in $(seq 1 18); do
-            if curl -fsSL --max-time 10 "$url" -o /tmp/preview.html && echo "$expected  /tmp/preview.html" | sha256sum -c -; then
-              found=1
-              break
-            fi
-            sleep 5
-          done
-          test "$found" = 1
-          grep -q 'noindex' /tmp/preview.html
-          root=https://marktian-long.github.io/assets/images/blog/ai-acceleration-outlook
-          curl -fsSL --max-time 15 "$root/opening-forecast.svg" -o /tmp/opening-forecast.svg
-          curl -fsSL --max-time 15 "$root/rd-feedback-loops.svg" -o /tmp/rd-feedback-loops.svg
-          curl -fsSL --max-time 15 "$root/usage-spend-divergence.svg" -o /tmp/usage-spend-divergence.svg
-          curl -fsSL --max-time 15 "$root/acceleration-conditions.svg" -o /tmp/acceleration-conditions.svg
-          echo '12b58ea8b7a352a5d74437c813e27c11ff2cad296fc9699f5240e9ba3ad134ba  /tmp/opening-forecast.svg' | sha256sum -c -
-          echo '0eba04c46692a143d52531cc05a215f760fb8d79e553cdedd5cf65b84e0e6580  /tmp/rd-feedback-loops.svg' | sha256sum -c -
-          echo 'c6efe4501eb5047fdc6c2a330c39dbaded591a8c71d5f7dab10d2026c8f46b1a  /tmp/usage-spend-divergence.svg' | sha256sum -c -
-          echo 'd7c1e321c63521aef7d1b5e0765cb975e79eac60c1897fb69bc1e211a57d5abf  /tmp/acceleration-conditions.svg' | sha256sum -c -
-          echo "LIVE_PREVIEW_OK $url"
+          mkdir -p build/preview-evidence
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/check.json
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md --write --out build/candidate-site/blog-preview/ai-acceleration-outlook > build/preview-evidence/build.json
+          node scripts/check-blog-opening-image.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/opening-image.json
+          cp build/candidate-site/blog-preview/ai-acceleration-outlook/tools/blog/previews/ai-acceleration-outlook.html build/preview-evidence/preview.html
+          sha256sum build/preview-evidence/preview.html
+      - name: Install Chromium and Chinese fonts
+        working-directory: scripts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npx playwright install --with-deps chromium
+      - name: Actual candidate browser checks
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/candidate-site/blog-preview/ai-acceleration-outlook >/tmp/blog-preview-server.log 2>&1 &
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium } = require('./scripts/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const records=[];
+            try {
+              for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]) {
+                for (const theme of ['light','dark']) {
+                  const page = await browser.newPage({viewport, colorScheme:theme});
+                  const localErrors=[];
+                  page.on('pageerror', e=>localErrors.push(e.message));
+                  page.on('response', r=>{if(r.url().startsWith('http://127.0.0.1:8765/')&&r.status()>=400)localErrors.push(r.status()+' '+r.url())});
+                  await page.addInitScript(t=>localStorage.setItem('blog_theme',t==='dark'?'dark':''),theme);
+                  await page.goto('http://127.0.0.1:8765/tools/blog/previews/ai-acceleration-outlook.html',{waitUntil:'networkidle'});
+                  await page.locator('.post-body').waitFor();
+                  assert.match(await page.title(),/当智能开始扩张自身供给/);
+                  assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+                  assert.equal(await page.locator('body').getAttribute('data-theme'),theme);
+                  await page.evaluate(()=>document.fonts.ready);
+                  const figures=page.locator('.post-body figure img');
+                  assert.equal(await figures.count(),4);
+                  for(let i=0;i<4;i++) {
+                    await figures.nth(i).scrollIntoViewIfNeeded();
+                    await figures.nth(i).evaluate(el=>el.decode());
+                    const metrics=await figures.nth(i).evaluate(el=>({naturalWidth:el.naturalWidth,width:el.getBoundingClientRect().width,viewport:innerWidth,page:document.documentElement.scrollWidth}));
+                    console.log(JSON.stringify({device,theme,figure:i+1,...metrics}));
+                    const layout=await figures.nth(i).evaluate(el=>{const f=el.closest('figure'),r=f.getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,scrollWidth:f.scrollWidth,clientWidth:f.clientWidth,overflowX:getComputedStyle(f).overflowX,viewport:innerWidth,page:document.documentElement.scrollWidth}});
+                    console.log(JSON.stringify({device,theme,figure:i+1,layout}));
+                    assert.ok(metrics.naturalWidth>0 && layout.width<=layout.viewport+1 && layout.page<=layout.viewport+1,JSON.stringify(layout));
+                    if(metrics.width>layout.viewport+1){
+                      assert.ok(device==='mobile'&&['auto','scroll'].includes(layout.overflowX)&&layout.scrollWidth>layout.clientWidth,JSON.stringify(layout));
+                      const moved=await figures.nth(i).evaluate(el=>{const f=el.closest('figure');f.scrollLeft=f.scrollWidth-f.clientWidth;return f.scrollLeft});
+                      assert.ok(moved>0,'figure must be horizontally scrollable');
+                      await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'-right.png'});
+                      await figures.nth(i).evaluate(el=>el.closest('figure').scrollLeft=0);
+                    }
+                    await figures.nth(i).locator('..').screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'.png'});
+                  }
+                  const ending=page.locator('.post-body p strong').filter({hasText:'企业能否持续获得经济回报'});
+                  assert.equal(await ending.count(),1);
+                  assert.ok(await ending.evaluate(el=>Number(getComputedStyle(el).fontWeight)>=600));
+                  const tables=page.locator('.post-body .blog-table');
+                  assert.equal(await tables.count(),6);
+                  for(let ti=0;ti<await tables.count();ti++){
+                    const table=tables.nth(ti); await table.scrollIntoViewIfNeeded();
+                    const box=await table.evaluate(el=>({width:el.getBoundingClientRect().width,viewport:innerWidth,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+                    assert.ok(box.width<=box.viewport+1,JSON.stringify(box));
+                    await table.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-table-'+(ti+1)+'.png'});
+                  }
+                  await page.evaluate(()=>scrollTo(0,0));
+                  await page.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-header.png'});
+                  assert.ok(await page.locator('#post-tags .tag').count()>=2);
+                  const ref=page.locator('.reference-toggle').first();
+                  await ref.scrollIntoViewIfNeeded();
+                  await ref.click();
+                  assert.equal(await ref.getAttribute('aria-expanded'),'true');
+                  await ref.click();
+                  const link=page.locator('.top-bar .review-map-link');
+                  assert.match(await link.getAttribute('href'),/knowledge-review\.svg$/);
+                  await link.click();
+                  const dialog=page.locator('.review-map-dialog[open]');
+                  await dialog.waitFor();
+                  await dialog.locator('img').evaluate(el=>el.decode());
+                  await dialog.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-review.png'});
+                  await dialog.locator('[data-zoom]').click();
+                  assert.equal(await dialog.locator('[data-zoom]').getAttribute('aria-pressed'),'true');
+                  await dialog.locator('[data-close]').click();
+                  assert.equal(await page.locator('.review-map-dialog[open]').count(),0);
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  assert.deepEqual(localErrors,[]);
+                  records.push({device,theme,viewport,figures:4,referenceDisclosure:true,reviewMap:true,overflow:false,errors:localErrors});
+                  await page.close();
+                }
+              }
+            } finally {await browser.close()}
+            fs.writeFileSync('build/preview-evidence/browser.json', JSON.stringify(records,null,2));
+            console.log(JSON.stringify(records));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Export generated preview and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-preview-evidence
+          path: build/preview-evidence/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Generated preview transfer
+        run: |
+          node -e "const fs=require('fs');const s=fs.readFileSync('build/preview-evidence/preview.html').toString('base64');for(let i=0;i<s.length;i+=3000)console.log('PREVIEW_CHUNK_'+(i/3000)+':'+s.slice(i,i+3000));console.log('PREVIEW_END:'+s.length)"
