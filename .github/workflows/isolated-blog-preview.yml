@@ -120,6 +120,22 @@ jobs:
           path: build/preview-evidence/
           retention-days: 1
           if-no-files-found: error
+      - name: Verify deployed preview matches candidate
+        run: |
+          set -eu
+          url=https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html
+          expected=ce94175b2745279f744d12919fded946260aef7196f276867814167ac65acf31
+          ok=0
+          for attempt in $(seq 1 18); do
+            if curl -fsSL --max-time 10 "$url" -o /tmp/live.html && echo "$expected  /tmp/live.html" | sha256sum -c -; then ok=1; break; fi
+            sleep 5
+          done
+          test "$ok" = 1
+          grep -q 'noindex' /tmp/live.html
+          grep -q 'Figure 23' /tmp/live.html
+          grep -q 'Figure 24' /tmp/live.html
+          grep -q 'Figure 34' /tmp/live.html
+          echo "LIVE_PREVIEW_OK $url"
       - name: Generated preview transfer
         run: |
           node -e "const fs=require('fs');const s=fs.readFileSync('build/preview-evidence/preview.html').toString('base64');for(let i=0;i<s.length;i+=3000)console.log('PREVIEW_CHUNK_'+(i/3000)+':'+s.slice(i,i+3000));console.log('PREVIEW_END:'+s.length)"
