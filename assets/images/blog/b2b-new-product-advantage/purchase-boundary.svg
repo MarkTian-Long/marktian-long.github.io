@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#faf9f5"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18">
+<text x="64" y="86" font-size="54" font-weight="700">同一客户任务，两种购买决定</text>
+<path d="M64 118H1216" stroke="#d7d5cb" stroke-width="2"/>
+<g font-size="44" font-weight="600"><text x="64" y="226" fill="#525b67">现状</text><text x="64" y="408">方案 A</text><text x="64" y="590">方案 B</text></g>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="5" fill="none">
+<path d="M520 211H560m-15-10 15 10-15 10M884 211h63m-15-10 15 10-15 10" stroke="#919ba5"/>
+<path d="M884 393h63m-15-10 15 10-15 10" stroke="#c96442"/>
+<path d="M520 575H560m-15-10 15 10-15 10M884 575h63m-15-10 15 10-15 10" stroke="#919ba5"/>
+</g>
+<g stroke-width="2">
+<rect x="262" y="153" width="258" height="116" rx="12" fill="#e9e9e2" stroke="#b3b8bd"/>
+<rect x="574" y="153" width="310" height="116" rx="12" fill="#faf9f5" stroke="#c96442" stroke-width="4" stroke-dasharray="12 8"/>
+<rect x="262" y="335" width="622" height="116" rx="12" fill="#f0dfd5" stroke="#c96442" stroke-width="3"/>
+<rect x="262" y="517" width="258" height="116" rx="12" fill="#e9e9e2" stroke="#b3b8bd"/>
+<rect x="574" y="517" width="310" height="116" rx="12" fill="#f0dfd5" stroke="#c96442" stroke-width="3"/>
+</g>
+<g font-size="48" text-anchor="middle" font-weight="600">
+<text x="391" y="228">原系统</text><text x="729" y="228" fill="#9f452b">人工补查</text>
+<text x="573" y="410" fill="#9f452b">整体替换</text>
+<text x="391" y="592">原系统</text><text x="729" y="592" fill="#9f452b">新增检查</text>
+</g>
+<g text-anchor="middle" font-size="44" font-weight="600">
+<text x="1090" y="227" fill="#525b67">现有结果</text><text x="1090" y="409">待验收</text><text x="1090" y="591">待验收</text>
+</g>
+<path d="M64 302H1216M64 484H1216" stroke="#d7d5cb" stroke-width="2" stroke-dasharray="8 10"/>
+</g>
+</svg>
