@@ -3,29 +3,35 @@
 <desc id="desc">两条等比例时间线。均在第0个月投入120，第2个月开始采用，每月净贡献20，原预计第8个月回收。上方第10个月被替代，已回收；下方第5个月被替代，仅收回60。</desc>
 <rect width="1280" height="720" fill="#faf9f5"/>
 <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#080c18">
-<text x="68" y="78" font-size="56" font-weight="700">同样的投入，不同的回收窗口</text>
+<text x="68" y="77" font-size="56" font-weight="700">同样的投入，不同的回收窗口</text>
 <text x="68" y="137" font-size="39" fill="#4f5967">假设投入 120，采用后每月净贡献 20</text>
 <path d="M68 172H1212" stroke="#c4c8cc" stroke-width="2"/>
-<text x="68" y="231" font-size="48" font-weight="700">差异维持 10 个月：已回收</text>
-<rect x="68" y="274" width="228" height="30" rx="8" fill="#d7d9d6"/>
-<rect x="296" y="274" width="912" height="30" rx="8" fill="#b8ccec"/>
-<path d="M980 252V327" stroke="#2563eb" stroke-width="7"/>
-<path d="M296 253V327M1208 253V327" stroke="#4f5967" stroke-width="4"/>
-<text x="68" y="359" font-size="40">投入</text>
-<text x="296" y="359" font-size="40" text-anchor="middle">2月采用</text>
-<text x="980" y="359" font-size="43" font-weight="700" text-anchor="middle" fill="#245bb4">8月回收</text>
-<text x="1208" y="359" font-size="40" text-anchor="end">10月替代</text>
-<path d="M68 395H1212" stroke="#c4c8cc" stroke-width="2"/>
-<text x="68" y="454" font-size="48" font-weight="700">差异维持 5 个月：未回收</text>
-<rect x="68" y="497" width="228" height="30" rx="8" fill="#d7d9d6"/>
-<rect x="296" y="497" width="342" height="30" rx="8" fill="#efb19c"/>
-<path d="M638 497H980" stroke="#b7b9b7" stroke-width="4" stroke-dasharray="13 10"/>
-<path d="M296 476V550M638 476V550" stroke="#4f5967" stroke-width="4"/>
-<path d="M980 476V550" stroke="#999f9f" stroke-width="4" stroke-dasharray="9 7"/>
-<text x="68" y="588" font-size="40">投入</text>
-<text x="296" y="588" font-size="40" text-anchor="middle">2月采用</text>
-<text x="638" y="588" font-size="43" font-weight="700" text-anchor="middle" fill="#a64e32">5月替代</text>
-<text x="980" y="588" font-size="40" text-anchor="middle" fill="#4f5967">预计8月回收</text>
-<text x="68" y="671" font-size="40" fill="#4f5967">第二种情景仅收回 60 / 120；时间轴为假设算例。</text>
+<text x="68" y="228" font-size="48" font-weight="700">第 10 个月被替代：已回收</text>
+<rect x="68" y="258" width="228" height="30" rx="8" fill="#d7d9d6"/>
+<rect x="296" y="258" width="912" height="30" rx="8" fill="#b8ccec"/>
+<path d="M980 241V304" stroke="#2563eb" stroke-width="7"/>
+<path d="M296 241V304M1208 241V304" stroke="#4f5967" stroke-width="4"/>
+<text x="68" y="338" font-size="40">投入</text>
+<text x="296" y="338" font-size="42" text-anchor="middle">采用</text>
+<text x="296" y="381" font-size="38" text-anchor="middle" fill="#4f5967">第2月</text>
+<text x="980" y="338" font-size="44" font-weight="700" text-anchor="middle" fill="#245bb4">回收</text>
+<text x="980" y="381" font-size="38" text-anchor="middle" fill="#4f5967">第8月</text>
+<text x="1208" y="338" font-size="42" text-anchor="end">替代</text>
+<text x="1208" y="381" font-size="38" text-anchor="end" fill="#4f5967">第10月</text>
+<path d="M68 404H1212" stroke="#c4c8cc" stroke-width="2"/>
+<text x="68" y="462" font-size="48" font-weight="700">第 5 个月被替代：未回收</text>
+<rect x="68" y="491" width="228" height="30" rx="8" fill="#d7d9d6"/>
+<rect x="296" y="491" width="342" height="30" rx="8" fill="#efb19c"/>
+<path d="M638 506H980" stroke="#b7b9b7" stroke-width="4" stroke-dasharray="13 10"/>
+<path d="M296 474V537M638 474V537" stroke="#4f5967" stroke-width="4"/>
+<path d="M980 474V537" stroke="#999f9f" stroke-width="4" stroke-dasharray="9 7"/>
+<text x="68" y="571" font-size="40">投入</text>
+<text x="296" y="571" font-size="42" text-anchor="middle">采用</text>
+<text x="296" y="614" font-size="38" text-anchor="middle" fill="#4f5967">第2月</text>
+<text x="638" y="571" font-size="44" font-weight="700" text-anchor="middle" fill="#a64e32">替代</text>
+<text x="638" y="614" font-size="38" text-anchor="middle" fill="#4f5967">第5月</text>
+<text x="980" y="571" font-size="40" text-anchor="middle" fill="#4f5967">原预计回收</text>
+<text x="980" y="614" font-size="38" text-anchor="middle" fill="#4f5967">第8月</text>
+<text x="68" y="678" font-size="40" fill="#4f5967">第二种情景仅收回 60 / 120；假设算例。</text>
 </g>
 </svg>
