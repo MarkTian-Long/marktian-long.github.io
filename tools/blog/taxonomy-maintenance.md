@@ -61,6 +61,10 @@ node --test scripts/taxonomy-health.test.js
 
 每条问题至少保留：ID、首次发现/最后核验日期、对象与证据、当前判断、已做操作、验收依据、下一步或重开条件。需要延期才填写目标日期；没有人实际承诺的日期只称计划，不冒充业务承诺。修复必须能说明改了什么，以及原问题如何不再成立；合并提交或统计变少本身不算关闭依据。
 
+## 修复进行中（非周期巡检）
+
+- **2026-12-07 手工修复推进（PR 创建时间 09:18:59 +08:00）**：以 main@`dec64b13139bf3e8375fc809d571e39a985ae1a0` 为输入，当前 taxonomy blob `915df20eb258ae808853ba3cde2c51e2fa62e837`、完整索引 58 篇／blob `050a910ae7c2067b8879873dce818f40d94d1948`。已创建[草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16)，隔离分支 `fix/tax-009-011-label-repair-20261207`：提议 revision 7 的窄义「价值捕获」topic，给 `ai-innovation-value-capture` 补 topic 并移除同名 concept，严格 Markdown 与运行索引同步；给 `openclaw-brand-creation` 在产品设计之外增 Agent topic，保留竞争判断。改动仅在 PR 分支，**尚未合并、未部署、不能记为已修复**。已完整读取58条 metadata，分支上执行独立只读等价核查（分类/标签合法性、去重、数量0或4、concept 精确重复），定向复核相应发布 HTML 与价值捕获 Markdown；原始 `check-taxonomy-health.js`、`check-blog-taxonomy.js`、`taxonomy-health.test.js`、`audit-taxonomy-impact.js` 未在本地运行（github.com DNS 无法解析，缺完整克隆），历史推荐回放、正式线上页与完整 CI 待复核。TAX-009 既有集中度 accepted 判断不变，新增漏标修复待合并后验收；TAX-011 保持 pending_decision，作者仍须确认定义及 Agent 交易/市场格局候选的取舍。TAX-008 不变。不调整定时巡检 last/next 日期，不另建任务。
+
 ## 最近检查
 
 - **2026-12-07 周期巡检及月初语义复核（北京时间 2026-12-07 07:58 启动；执行端时钟实测 07:58:43 +08:00）**：默认分支 main 输入 [`93923f1f69cae0299c10c38a834c0329838bf165`](https://github.com/MarkTian-Long/marktian-long.github.io/commit/93923f1f69cae0299c10c38a834c0329838bf165)，taxonomy semantic revision 6／blob `915df20eb258ae808853ba3cde2c51e2fa62e837`，完整发布索引 **58 篇**／blob `050a910ae7c2067b8879873dce818f40d94d1948`；与11-30成功巡检输入 `72ba90f9992e816af609fa44103c6d3f1cdd22f1` 同一词典和索引 blob。Git compare ahead 41、behind 0，18个变化路径，无 docs/blog 发布源稿或 tools/blog/posts 正式 HTML 变化、无新增/删除/修改索引记录；两篇草稿/预览 ai-acceleration-outlook、b2b-new-product-advantage 不计入发布索引，未授权正式发布。承接上轮51份源稿/58份HTML路径核查，不冒称本轮重读全库。
@@ -207,6 +211,8 @@ node --test scripts/taxonomy-health.test.js
 
 - 2026-12-07 月初复核：21/58成员及词义不变，保留accepted集中度判断及原重开条件。OpenClaw旧文（blob `8be659d1313bddf2090671bedb7c47de49910dfb`）对自主跨App执行、工具/状态、权限取舍与平台原生替代有实质论证，Agent可能提供独立主题聚合价值；建议作者复核现有竞争判断、产品设计之外是否追加第三项Agent，未判定必须补标，不以占比抑制补标，保留既有集中度fingerprint历史。
 
+- **2026-12-07 手工推进（未合并）**：[草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 在独立分支给 OpenClaw 增补 `Agent` 话题，保留产品设计与竞争判断，正文 agentic harness、跨 App 工具执行、状态/权限和 OS 替代的原始证据不变。旧集中度 accepted 判断及重开条件不变；须 PR CI、发布索引与线上生效确认后才能记作修复落地。
+
 ### TAX-010｜历史影响审查的可用性迁移与证据边界
 
 - 首次发现／最后核验：2026-11-22；状态：`closed`（实现提交 `2a0d20e`、55 项定向测试及完整 CI run `45036585033` 已核验）。
@@ -222,5 +228,5 @@ node --test scripts/taxonomy-health.test.js
 - 2026-11-30 新证据：agent-business-value-measurement 明确区别创造与捕获、直接引用原文，并在价值兑现章节区分实际经济回报和潜在产能；concepts 已含「价值捕获」。它是候选话题的边界例，主线为部署后的结果归因与增量投资而非交易价值分配；暂不改标，建议在12-07月初抽查一并明确候选词是否涵盖经营兑现，与原文正例、Agent交易文及 SaaS买与建反例比较。
 - 2026-12-07 月初复核：建议以主体可持续保留的经济回报形成/分配机制为窄定义，原文正例、Agent交易及Agent市场格局为强候选；业务价值衡量、SaaS买建/护城河、FDE、影视产业、SpaceX估值为相邻反例或边界，不因ROI/竞争/收入字样补标。详细逐篇依据见最近检查；作者未确认，不启用词条。
 - 下一步：作者确认候选定义与正反例、逐篇迁移及Agent交易文3项现有标注的取舍；不以尚未多发文章作为暂缓的唯一理由。若启用同名 topic，价值捕获文 concepts 中的精确同名项须同步移除，余下五项仍合规。本轮不改词典与文章。
-
+- **2026-12-07 手工推进（未合并）**：[草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 已在独立分支提出 active `价值捕获` topic（拟 semantic revision 7）并为明确正例 `ai-innovation-value-capture` 修改严格 Markdown/索引，删除重名 concept。未批量迁移强候选 `market-landscape-2026`、`agentic-commerce-transaction-control`，也未将业务 ROI 等反例硬补；作者尚须确认新定义、强候选取舍与正式合并。完整源码 Node audit、推荐回放、CI 与发布验收未完成，状态继续 `pending_decision`，不得记为 resolved/closed。
 
