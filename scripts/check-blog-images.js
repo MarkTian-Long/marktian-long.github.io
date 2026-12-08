@@ -306,7 +306,7 @@ async function validateBlogImageAsset({ rootDir, imagePath }) {
     ? isValidSourcePreservingRaster(image.width, image.height)
     : image.width === profile.width && allowedHeights.includes(image.height);
   if (!validDimensions) {
-    throw new Error(`Blog image dimensions do not match the ${extension} profile: ${imagePath}`);
+    throw new Error(`Blog image dimensions must be ${profile.width} x ${allowedHeights.join(' or ')}${extension === '.webp' ? ' or a valid source-preserving ratio' : ''}: ${imagePath}`);
   }
   try {
     await sharp(bytes, { failOn: 'warning' }).stats();
