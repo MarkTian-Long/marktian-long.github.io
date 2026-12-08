@@ -144,7 +144,7 @@ test('all later images still receive path, text, and dimension validation', () =
   for (const overrides of [
     { src: 'https://example.com/untrusted.webp' },
     { src: `assets/images/blog/${slug}/../other.webp` },
-    { width: 1200 },
+    { width: 1200, height: 500 },
     { alt: '' },
     { caption: '' },
   ]) {
@@ -170,7 +170,7 @@ test('inline images stay local, descriptive, bounded, and fully described', () =
     [[inline('new-post', 'image-1')], /new-post.*descriptive.*filename/i],
     [[inline('new-post', 'Context-Loop')], /new-post.*inline.*path/i],
     [[inline('new-post', 'context-loop', { width: 1200, height: 500 })], /new-post.*source-preserving/i],
-    [[inline('new-post', 'context-loop', { height: 630 })], /new-post.*1280.*720/i],
+    [[inline('new-post', 'context-loop', { height: 630 })], /new-post.*source-preserving/i],
     [[inline('new-post', 'context-loop', { alt: ' ' })], /new-post.*inline.*alt/i],
     [[inline('new-post', 'context-loop', { alt: 'Context ] loop' })], /inline.*alt.*Markdown/i],
     [[inline('new-post', 'context-loop', { alt: 'Context\nloop' })], /inline.*alt.*Markdown/i],
@@ -197,7 +197,7 @@ test('inline WebP supports standard, 4:3, and source-preserving dimensions', () 
   }
 });
 
-test('extended-height diagrams are allowed only for static SVG, not raster images', () => {
+test('extended-height diagrams allow tall SVG and source-preserving raster within bounds', () => {
   const slug = 'tall-flow';
   const tallSvg = inline(slug, 'decision-flow', {
     src: `assets/images/blog/${slug}/decision-flow.svg`,
@@ -208,10 +208,8 @@ test('extended-height diagrams are allowed only for static SVG, not raster image
     () => validateImageContract(metadata([post(slug, { inline: [{ ...tallSvg, height: 1200 }] })])),
     /1280.*720.*1024/,
   );
-  assert.throws(
-    () => validateImageContract(metadata([post(slug, { inline: [inline(slug, 'context-loop', { height: 1024 })] })])),
-    /1280.*720/,
-  );
+  assert.doesNotThrow(() => validateImageContract(metadata([post(slug, { inline: [inline(slug, 'context-loop', { height: 1024 })] })])));
+  assert.throws(() => validateImageContract(metadata([post(slug, { inline: [inline(slug, 'context-loop', { height: 1601 })] })])), /source-preserving/);
 });
 test('image paths cannot be duplicated within or across posts', () => {
   const repeatedInline = inline('new-post');
