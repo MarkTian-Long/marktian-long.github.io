@@ -27,7 +27,7 @@ GitHub 是 Blog Project 的唯一长期真源。ChatGPT Project Source、已安�
 - **研究、收敛与大纲**：[SOP](blog-sop.md)；taxonomy、研究待办、历史 metadata 和 Series Brief 按 SOP 的读取顺序进入。
 - **认知增量反馈与验收方法**：[认知规范](blog-cognitive-review-spec.md)。
 - **正文审校**：GitHub 当前 `.agents/skills/blog-human-writing/SKILL.md` 与对应 reference；终审执行 [Checklist](blog-review-checklist.md)。
-- **图片与图表**：[图表规范](blog-charts-spec.md)、[视觉规范](../VISUAL_GUIDE.md)；决定使用生成式图片时读取项目专用 [Prompt Skill](../../../.agents/skills/blog-image-prompting/SKILL.md)，按 [生图工作流](../IMAGE_GENERATION_WORKFLOW.md)执行，并逐张通过 [图片验收清单](../IMAGE_REVIEW_CHECKLIST.md)。
+- **图片与图表**：[图表规范](blog-charts-spec.md)、[视觉规范](../VISUAL_GUIDE.md)；写作会话先锁定正文与必要图意，生成式图片默认交独立绘画会话。绘画阶段读取 [Prompt Skill](../../../.agents/skills/blog-image-prompting/SKILL.md)，按 [生图工作流](../IMAGE_GENERATION_WORKFLOW.md)执行，并逐张通过 [图片验收清单](../IMAGE_REVIEW_CHECKLIST.md)。
 - **网页预览与同稿发布切换**：[预览规范](blog-preview-release-spec.md)；模板、metadata 与生成器契约查 [Writing Guide](../WRITING_GUIDE.md)。
 - **正式发布执行**：最新 `blog-taxonomy.json`、[Writing Guide](../WRITING_GUIDE.md) 和 GitHub 当前 `.agents/skills/publish-blog/SKILL.md`。
 
