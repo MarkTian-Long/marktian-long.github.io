@@ -65,13 +65,13 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 代码、实验、研究产出和能力进步有不同的分母。阿申布伦纳也认为，50 倍代码可能只带来约 2 倍实验；其信中算法提速 2—3 倍、综合硬件后整体提速 1.5—2 倍，属于模型估计。
 
-阿申布伦纳在[2027 年技术进步情景图](https://www.huxiu.com/article/4909287.html)中，以 2024 年全年的能力进步量为一个单位，给出三个预测分位。这里的中位数是 3.0，意味着他预计 2027 年一年能完成相当于三个 2024 年的能力进步。
+阿申布伦纳在[2027 年技术进步情景图（腾讯科技，东方财富刊载）](https://finance.eastmoney.com/a/202611293942463380.html)中，以 2024 年全年的能力进步量为一个单位，给出三个预测分位。这里的中位数是 3.0，意味着他预计 2027 年一年能完成相当于三个 2024 年的能力进步。
 
-![股东信对2027年技术进步的预测：第20、50、80百分位分别为1.8、3.0、6.2个2024等效进步年。](../../assets/images/blog/ai-acceleration-outlook/progress-2027-scenarios.svg "据腾讯科技报道所附 SALP《AI Progress in 2027: Three Scenarios》自绘（报道 PDF 第5页）。情景针对 Anthropic 内部前沿模型，以 2024 年全年能力指数增量为 1；仅呈现原图标注的预测分位，不重建历史点或曲线。")
+![SALP 原图：Anthropic 内部前沿模型 ECI 历史散点与 2027 年三条预测曲线，P20、P50、P80 分别对应 1.8、3.0、6.2 个 2024 等效进步年。](../../assets/images/blog/ai-acceleration-outlook/progress-2027-source.webp "Situational Awareness LP, AI Progress in 2027: Three Scenarios；腾讯科技报道经东方财富刊载，保留原图坐标、历史散点、三条预测虚线与图注。预测针对 Anthropic 内部前沿模型，并非实测。")
 
-预测区间很宽，研发完全自动化的时间表又依赖另一项假设。[报道中的研发自动化外推图](https://www.huxiu.com/article/4909287.html)预计 2027 年 11 月约 95% 的模型研发任务达到 AL5。
+预测区间很宽，研发完全自动化的时间表又依赖另一项假设。[报道中的研发自动化外推图](https://finance.eastmoney.com/a/202611293942463380.html)预计 2027 年 11 月约 95% 的模型研发任务达到 AL5。
 
-![截至2026年8月尚无任务被评为AL5；SALP假设2027年6月50%、11月95%的模型研发任务达到AL5，并非实测。](../../assets/images/blog/ai-acceleration-outlook/rd-automation-projection.svg "据腾讯科技报道所附 SALP《Model R&D Automation, Extrapolated》自绘（报道 PDF 第6页）。AL5 是假设而非拟合；只呈现原图标注的预测节点，不重建曲线。")
+![SALP 原图：Anthropic 研发任务 AL1 至 AL5 的自动化比例与逻辑曲线；观测截至 2026 年 8 月，AL5 橙色虚线为假设，2027 年 6 月 50%、11 月 95%。](../../assets/images/blog/ai-acceleration-outlook/rd-automation-source.webp "Situational Awareness LP, Model R&D Automation, Extrapolated；腾讯科技报道经东方财富刊载。原图 AL5 为假设而非拟合，尚无任务被评为 AL5；虚线不能视为实际自动化比例。")
 
 [Anthropic 研发自动化指数](https://www.anthropic.com/institute/measuring-pace-of-ai-development)截至 8 月约 26% 被测任务属于 AI 主导、人监督的 AL4，完全自主的 AL5 尚无被评级任务。OpenAI 报告的 2—4 小时、4—8 小时任务自主成功率分别由 23% 到 46%、13% 到 35%；这说明能力边界正在移动，却不能验证 95% 的外推。此前[RSI 文章](https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html)已区分研发正反馈与完整研究自主权。
 
@@ -87,7 +87,11 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 ### 需求不再只是增加用户数
 
-阿申布伦纳认为市场低估了 AI 能力提升可能带来的收入增长。他将 OpenAI 与 Anthropic 的合计年化收入和 Epoch Capabilities Index（ECI）历史数据拟合，再把市场对两家 2027 年末合计收入的预期代入曲线，反推这个收入水平对应多大的能力进步。
+阿申布伦纳认为市场低估了 AI 能力提升可能带来的收入增长。他把 OpenAI 与 Anthropic 的合计年化收入和已发布最佳模型的 Epoch Capabilities Index（ECI）历史数据拟合，再把两家 2027 年末合计收入的买方预期（2000 亿—3000 亿美元）映射到曲线。下图是[股东信 Figure 23 的公开媒体刊载版本](https://longbridge.com/en/news/307199676)。
+
+![SALP Figure 23 原图：横轴为已发布最佳模型的 ECI，纵轴为 OpenAI 与 Anthropic 合计年化收入（对数轴）。灰色市场预期 2000 亿—3000 亿美元，对应 0.3—0.6 进步年；蓝色虚线为不计采用滞后的外推。](../../assets/images/blog/ai-acceleration-outlook/lab-revenue-fit-source.webp "Situational Awareness LP, Lab Revenue by Years of Progress, No Lag（Figure 23）；华尔街见闻逐图分析经 Longbridge 刊载。纵轴为合计年化收入对数尺度，实线是历史拟合，虚线为预测，不计采用滞后。")
+
+灰色带是市场收入预期，蓝色虚线是作者延伸历史拟合得到的预测。把灰色带对应的位置读回横轴，就得到相应的技术进步量。
 
 举个假设例子：如果 2024 年能力指数从 100 涨到 120，那么 2024 年的进步量就是 20 点。市场收入预期在他的拟合模型中只对应增加 6—12 点（2024 年进步量的 30%—60%），而他预测 2027 年会增加 60 点（2024 年的三倍）。这就是 0.3—0.6 与 3 个“2024 等效进步年”的区别；例子中的指数仅用于解释，并非原始数据。
 
@@ -211,6 +215,7 @@ AI 的特殊性在于，它可能同时改变下一代技术的生产方式，�
 ### 2026 年股东信公开转述与媒体报道
 
 - [腾讯科技，2026-11-29：爆仓的“AI股神”写了一封167页的长信（虎嗅转载）](https://www.huxiu.com/article/4909287.html)
+- [腾讯科技同文，东方财富刊载（2026-11-29，完整来源图表）](https://finance.eastmoney.com/a/202611293942463380.html)
 - [JP Caparas，2026-11-28：股东信核查（阅信者分析，非原信）](https://news.sulat.com/2026/11/28/situational-awareness-letter/)
 - [Longbridge：66 Charts from Situational Awareness Partners' Letter，2026-11-30（逐图梳理，二手资料）](https://longbridge.com/en/news/307199676)
 - [Refine：Situational Awareness LP Q3 2026 Letter（产品方的审阅案例，非同行评审）](https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter)

@@ -1,13 +1,13 @@
-name: Retrieve publicly reproduced source charts for editorial review
+name: Isolated blog preview verification
 on:
   push:
     branches: [review-build-ai-acceleration-revenue-clarification]
 permissions:
   contents: read
 jobs:
-  source:
+  candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,46 +19,146 @@ jobs:
           cache-dependency-path: scripts/package-lock.json
       - run: npm ci
         working-directory: scripts
-      - name: Retrieve only selected publicly displayed charts
+      - name: Obtain and normalize three selected publicly reported original figures
         run: |
           set -eu
           mkdir -p build/source-chart-review
-          curl -fSL --max-time 30 --retry 1 'https://wpimg-wscn.awtmt.com/e7400a0b-f67b-46c9-b98e-48bec9135bb1.png' -o build/source-chart-review/progress.png
-          curl -fSL --max-time 30 --retry 1 'https://wpimg-wscn.awtmt.com/8d884377-0fe4-44b2-a1cd-eb627ee38275.png' -o build/source-chart-review/automation.png
-          curl -fSL --max-time 30 --retry 1 'https://wpimg-wscn.awtmt.com/48475e0e-8423-4082-911a-304af7e33747.png' -o build/source-chart-review/revenue.png
+          curl -fSL --retry 1 --max-time 30 'https://np-newspic.dfcfw.com/download/D22126932053272498176_w1080h815.jpg' -o build/source-chart-review/progress-2027-source.png
+          curl -fSL --retry 1 --max-time 30 'https://np-newspic.dfcfw.com/download/D22126932054140719104_w1080h732.jpg' -o build/source-chart-review/rd-automation-source.png
+          curl -fSL --retry 1 --max-time 30 'https://wpimg-wscn.awtmt.com/48475e0e-8423-4082-911a-304af7e33747.png' -o build/source-chart-review/lab-revenue-fit-source.png
           node <<'JS'
-          const fs=require('node:fs'),sharp=require('./scripts/node_modules/sharp'),crypto=require('node:crypto');
+          const fs=require('node:fs'),sharp=require('./scripts/node_modules/sharp');
           (async()=>{
-            for (const name of ['progress','automation','revenue']) {
-              const src='build/source-chart-review/'+name+'.png', meta=await sharp(src).metadata();
-              console.log(JSON.stringify({name,width:meta.width,height:meta.height,format:meta.format}));
-              const height=meta.height/meta.width>0.60?960:720;
-              const fit=Math.min(1280/meta.width,height/meta.height,1);
-              const w=Math.floor(meta.width*fit),h=Math.floor(meta.height*fit);
-              // Keep every original pixel region. White padding, no crop, no redraw, no enlargement.
-              const padded=await sharp(src).rotate().resize(w,h,{fit:'inside',withoutEnlargement:true}).flatten({background:'#ffffff'}).extend({left:Math.floor((1280-w)/2),right:Math.ceil((1280-w)/2),top:Math.floor((height-h)/2),bottom:Math.ceil((height-h)/2),background:'#ffffff'}).png().toBuffer();
+            for (const name of ["progress-2027-source","rd-automation-source","lab-revenue-fit-source"]){
+              const src='build/source-chart-review/'+name+'.png';
+              const meta=await sharp(src).metadata();
+              const height=960,ratio=Math.min(1280/meta.width,height/meta.height,1),width=Math.floor(meta.width*ratio),h=Math.floor(meta.height*ratio);
+              const padded=await sharp(src).rotate().resize(width,h,{fit:'inside',withoutEnlargement:true}).flatten({background:'#ffffff'}).extend({left:Math.floor((1280-width)/2),right:Math.ceil((1280-width)/2),top:Math.floor((height-h)/2),bottom:Math.ceil((height-h)/2),background:'#ffffff'}).png().toBuffer();
               fs.writeFileSync('build/source-chart-review/'+name+'-padded.png',padded);
-              const out='build/source-chart-review/'+name+'.webp';
-              let buf=await sharp(padded).webp({quality:94,effort:6}).toBuffer();
-              if(buf.length>250*1024)buf=await sharp(padded).webp({quality:88,effort:6}).toBuffer();
-              if(buf.length>250*1024)throw Error('asset too large '+name);
-              fs.writeFileSync(out,buf);
-              const sha=crypto.createHash('sha256').update(buf).digest('hex');
-              console.log(JSON.stringify({name,width:1280,height,bytes:buf.length,sha256:sha,contentWidth:w,contentHeight:h}));
+              let out=await sharp(padded).webp({lossless:true,effort:6}).toBuffer();
+              if(out.length>250*1024)out=await sharp(padded).webp({quality:94,effort:6}).toBuffer();
+              if(out.length>250*1024)throw Error('asset too large '+name);
+              fs.writeFileSync('assets/images/blog/ai-acceleration-outlook/'+name+'.webp',out);
+              console.log(JSON.stringify({name,originalWidth:meta.width,originalHeight:meta.height,contentWidth:width,contentHeight:h,bytes:out.length,outputWidth:1280,outputHeight:height}));
             }
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
-      - uses: actions/upload-artifact@v4
+      - name: Build official isolated candidate
+        run: |
+          mkdir -p build/preview-evidence
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/check.json
+          node tools/blog/build-preview.js --source drafts/blog/ai-acceleration-outlook.md --write --out build/candidate-site/blog-preview/ai-acceleration-outlook > build/preview-evidence/build.json
+          node scripts/check-blog-opening-image.js --source drafts/blog/ai-acceleration-outlook.md > build/preview-evidence/opening-image.json
+          cp build/candidate-site/blog-preview/ai-acceleration-outlook/tools/blog/previews/ai-acceleration-outlook.html build/preview-evidence/preview.html
+          cp build/source-chart-review/* build/preview-evidence/
+          cp assets/images/blog/ai-acceleration-outlook/progress-2027-source.webp build/preview-evidence/
+          cp assets/images/blog/ai-acceleration-outlook/rd-automation-source.webp build/preview-evidence/
+          cp assets/images/blog/ai-acceleration-outlook/lab-revenue-fit-source.webp build/preview-evidence/
+          sha256sum build/preview-evidence/preview.html
+      - name: Install Chromium and Chinese fonts
+        working-directory: scripts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          npx playwright install --with-deps chromium
+      - name: Actual candidate browser checks
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/candidate-site/blog-preview/ai-acceleration-outlook >/tmp/blog-preview-server.log 2>&1 &
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const { chromium } = require('./scripts/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const records=[];
+            try {
+              for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]) {
+                for (const theme of ['light','dark']) {
+                  const page = await browser.newPage({viewport, colorScheme:theme});
+                  const errors=[];
+                  page.on('pageerror', e=>errors.push(e.message));
+                  page.on('response', r=>{if(r.url().startsWith('http://127.0.0.1:8765/')&&r.status()>=400)errors.push(r.status()+' '+r.url())});
+                  await page.addInitScript(t=>localStorage.setItem('blog_theme',t==='dark'?'dark':''),theme);
+                  await page.goto('http://127.0.0.1:8765/tools/blog/previews/ai-acceleration-outlook.html',{waitUntil:'networkidle'});
+                  await page.locator('.post-body').waitFor();
+                  await page.evaluate(()=>document.fonts.ready);
+                  assert.match(await page.title(),/当智能开始扩张自身供给/);
+                  assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+                  assert.equal(await page.locator('body').getAttribute('data-theme'),theme);
+                  const figures=page.locator('.post-body figure img');
+                  assert.equal(await figures.count(),7);
+                  for(let i=0;i<7;i++){
+                    await figures.nth(i).scrollIntoViewIfNeeded();
+                    await figures.nth(i).evaluate(el=>el.decode());
+                    const metrics=await figures.nth(i).evaluate(el=>({naturalWidth:el.naturalWidth,width:el.getBoundingClientRect().width,viewport:innerWidth}));
+                    assert.ok(metrics.naturalWidth>0,JSON.stringify(metrics));
+                    const figure=figures.nth(i).locator('..');
+                    const layout=await figure.evaluate(el=>({width:el.getBoundingClientRect().width,viewport:innerWidth,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,overflowX:getComputedStyle(el).overflowX,page:document.documentElement.scrollWidth}));
+                    assert.ok(layout.width<=layout.viewport+1&&layout.page<=layout.viewport+1,JSON.stringify(layout));
+                    if(metrics.width>layout.viewport+1){
+                      assert.ok(device==='mobile'&&['auto','scroll'].includes(layout.overflowX)&&layout.scrollWidth>layout.clientWidth,JSON.stringify(layout));
+                      await figure.evaluate(el=>el.scrollLeft=el.scrollWidth-el.clientWidth);
+                      await figure.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'-right.png'});
+                      await figure.evaluate(el=>el.scrollLeft=0);
+                    }
+                    await figure.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-figure-'+(i+1)+'.png'});
+                  }
+                  const tables=page.locator('.post-body .blog-table');
+                  assert.equal(await tables.count(),7);
+                  for(let ti=0;ti<7;ti++){
+                    await tables.nth(ti).scrollIntoViewIfNeeded();
+                    await tables.nth(ti).screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-table-'+(ti+1)+'.png'});
+                  }
+                  const conclusion=page.locator('.post-body p').filter({hasText:'企业能否持续获得经济回报'});
+                  assert.equal(await conclusion.count(),1);
+                  assert.ok(await conclusion.locator('strong').count()>0,'final conclusion must be bold');
+                  const ref=page.locator('.reference-toggle').first();
+                  await ref.scrollIntoViewIfNeeded();
+                  await ref.click();
+                  assert.equal(await ref.getAttribute('aria-expanded'),'true');
+                  await ref.click();
+                  const link=page.locator('.top-bar .review-map-link');
+                  await link.click();
+                  const dialog=page.locator('.review-map-dialog[open]');
+                  await dialog.waitFor();
+                  await dialog.locator('img').evaluate(el=>el.decode());
+                  await dialog.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-review.png'});
+                  await dialog.locator('[data-zoom]').click();
+                  assert.equal(await dialog.locator('[data-zoom]').getAttribute('aria-pressed'),'true');
+                  await dialog.locator('[data-close]').click();
+                  assert.equal(await page.locator('.review-map-dialog[open]').count(),0);
+                  await page.evaluate(()=>scrollTo(0,0));
+                  await page.screenshot({path:'build/preview-evidence/'+device+'-'+theme+'-header.png'});
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  assert.deepEqual(errors,[]);
+                  records.push({device,theme,figures:7,tables:7,boldConclusion:true,referenceDisclosure:true,reviewMap:true,overflow:false,errors});
+                  await page.close();
+                }
+              }
+            } finally {await browser.close()}
+            fs.writeFileSync('build/preview-evidence/browser.json',JSON.stringify(records,null,2));
+            console.log(JSON.stringify(records));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Export generated preview and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: selected-source-chart-review
-          path: build/source-chart-review/
+          name: revenue-clarification-preview-evidence
+          path: build/preview-evidence/
           retention-days: 1
-      - name: Transfer selected normalized chart bytes
+          if-no-files-found: error
+      - name: Generated preview transfer
+        run: |
+          node -e "const fs=require('fs');const s=fs.readFileSync('build/preview-evidence/preview.html').toString('base64');for(let i=0;i<s.length;i+=3000)console.log('PREVIEW_CHUNK_'+(i/3000)+':'+s.slice(i,i+3000));console.log('PREVIEW_END:'+s.length)"
+
+      - name: Transfer normalized source assets
         run: |
           node <<'JS'
-          const fs=require('node:fs');
-          for(const name of ['progress','automation','revenue']){
-            const s=fs.readFileSync('build/source-chart-review/'+name+'.webp').toString('base64');
+          const fs=require('node:fs'),crypto=require('node:crypto');
+          for(const name of ["progress-2027-source","rd-automation-source","lab-revenue-fit-source"]){
+            const buf=fs.readFileSync('assets/images/blog/ai-acceleration-outlook/'+name+'.webp'),s=buf.toString('base64');
+            console.log('SOURCE_SHA256_'+name+':'+crypto.createHash('sha256').update(buf).digest('hex'));
             for(let i=0;i<s.length;i+=3000)console.log('SOURCE_'+name+'_CHUNK_'+(i/3000)+':'+s.slice(i,i+3000));
             console.log('SOURCE_'+name+'_END:'+s.length);
           }
