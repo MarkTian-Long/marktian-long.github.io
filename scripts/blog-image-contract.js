@@ -97,16 +97,20 @@ function validateReviewMap(slug, review) {
   validateImageDescription(slug, review, label);
 }
 
+function isValidSourcePreservingRaster(width, height) {
+  const aspect = width / height;
+  return width >= INLINE_SOURCE_MIN_WIDTH && width <= INLINE_WIDTH
+    && height >= INLINE_SOURCE_MIN_HEIGHT && height <= INLINE_SOURCE_MAX_HEIGHT
+    && aspect >= INLINE_SOURCE_MIN_ASPECT && aspect <= INLINE_SOURCE_MAX_ASPECT;
+}
+
 function validateInlineImage(post, image, paths, label = `Post ${post.slug} inline image`) {
   assertPlainObject(image, label);
   assertExactKeys(image, ['src', 'alt', 'caption', 'width', 'height'], label);
   validateImageDescription(post.slug, image, label);
   const isSvg = image.src.endsWith('.svg');
   const validSvg = image.width === INLINE_WIDTH && [INLINE_HEIGHT, INLINE_TALL_SVG_HEIGHT].includes(image.height);
-  const aspect = image.width / image.height;
-  const validRaster = image.width >= INLINE_SOURCE_MIN_WIDTH && image.width <= INLINE_WIDTH
-    && image.height >= INLINE_SOURCE_MIN_HEIGHT && image.height <= INLINE_SOURCE_MAX_HEIGHT
-    && aspect >= INLINE_SOURCE_MIN_ASPECT && aspect <= INLINE_SOURCE_MAX_ASPECT;
+  const validRaster = isValidSourcePreservingRaster(image.width, image.height);
   if ((isSvg && !validSvg) || (!isSvg && !validRaster)) {
     const expected = isSvg
       ? `${INLINE_WIDTH} x ${INLINE_HEIGHT} or ${INLINE_WIDTH} x ${INLINE_TALL_SVG_HEIGHT}`
@@ -213,6 +217,7 @@ module.exports = {
   INLINE_4_3_WEBP_HEIGHT,
   MAX_INLINE_IMAGES,
   validateImageContract,
+  isValidSourcePreservingRaster,
   validateReviewMap,
   collectPostImagePaths,
   resolvePostCover,

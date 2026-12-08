@@ -413,6 +413,20 @@ test('noindex draft preview assets are verified without publishing metadata', as
   );
 });
 
+test('asset validation accepts source-preserving WebP dimensions in metadata and rendered HTML', async () => {
+  const rootDir = fixtureRoot();
+  const slug = 'source-chart-post';
+  const coverInput = await createInput(rootDir, 'cover.png');
+  await prepareBlogImage({ rootDir, slug, role: 'cover', inputPath: coverInput });
+  const sourceInput = await createInput(rootDir, 'source-chart.png', 809, 637);
+  const prepared = await prepareBlogImage({ rootDir, slug, role: 'inline', name: 'source-chart', inputPath: sourceInput, aspect: 'source' });
+  const visuals = coverVisual(slug);
+  visuals.inline = [{ ...inlineVisual(slug, 'source-chart'), width: prepared.width, height: prepared.height }];
+  await writeMetadata(rootDir, metadata(slug, visuals));
+  writePostHtml(rootDir, slug, visuals);
+  assert.deepEqual(await validateBlogImages({ rootDir }), { declared: 2, checked: 2 });
+});
+
 test('asset validation rejects wrong dimensions, format, and byte budget', async () => {
   const wrongSizeRoot = fixtureRoot();
   const wrongSizePath = path.join(wrongSizeRoot, 'assets', 'images', 'blog', 'sample-post', 'cover.jpg');

@@ -13,11 +13,12 @@ const {
   collectPostImagePaths,
   INLINE_TALL_SVG_HEIGHT,
   INLINE_4_3_WEBP_HEIGHT,
+  isValidSourcePreservingRaster,
 } = require('./blog-image-contract');
 
 const PROFILE_BY_EXTENSION = Object.freeze({
   '.jpg': Object.freeze({ width: 1200, height: 630, format: 'jpeg', maxBytes: 350 * 1024, label: '350 KB' }),
-  '.webp': Object.freeze({ width: 1280, height: 720, extraHeights: Object.freeze([INLINE_4_3_WEBP_HEIGHT]), format: 'webp', maxBytes: 250 * 1024, label: '250 KB' }),
+  '.webp': Object.freeze({ width: 1280, height: 720, extraHeights: Object.freeze([INLINE_4_3_WEBP_HEIGHT]), sourceAspect: true, format: 'webp', maxBytes: 250 * 1024, label: '250 KB' }),
   '.svg': Object.freeze({ width: 1280, height: 720, extraHeights: Object.freeze([INLINE_TALL_SVG_HEIGHT]), format: 'svg', maxBytes: 250 * 1024, label: '250 KB' }),
 });
 
@@ -253,15 +254,20 @@ function collectDraftPreviewImagePaths(rootDir, previewPaths = PUBLIC_FILES.filt
       if (imageSlug !== slug || !alt.trim() || !caption.trim() || alt.length > 160 || caption.length > 160) {
         throw new Error('Invalid or cross-article draft preview image: ' + imagePath);
       }
-      const heights = imagePath.endsWith('.svg') ? [720, INLINE_TALL_SVG_HEIGHT] : [720, INLINE_4_3_WEBP_HEIGHT];
-      const hasFigure = heights.some(height => {
-        const expected = '<figure class="post-figure">\n'
-          + '  <img src="../../../' + imagePath + '" alt="' + escapeHtml(alt)
-          + '" width="1280" height="' + height + '" loading="lazy" decoding="async" />\n'
-          + '  <figcaption>' + escapeHtml(caption) + '</figcaption>\n'
-          + '</figure>';
-        return html.includes(expected);
-      });
+      const figurePrefix = '<figure class="post-figure">\n'
+        + '  <img src="../../../' + imagePath + '" alt="' + escapeHtml(alt) + '"';
+      const figureStart = html.indexOf(figurePrefix);
+      const tagEnd = figureStart < 0 ? -1 : html.indexOf(' />', figureStart);
+      const imageTag = tagEnd < 0 ? '' : html.slice(figureStart, tagEnd + 3);
+      const dimensions = /width="(\d+)" height="(\d+)"/.exec(imageTag);
+      const width = dimensions ? Number(dimensions[1]) : 0;
+      const height = dimensions ? Number(dimensions[2]) : 0;
+      const validDimensions = imagePath.endsWith('.svg')
+        ? width === 1280 && [720, INLINE_TALL_SVG_HEIGHT].includes(height)
+        : isValidSourcePreservingRaster(width, height);
+      const expectedCaption = '\n  <figcaption>' + escapeHtml(caption) + '</figcaption>\n</figure>';
+      const hasFigure = figureStart >= 0 && tagEnd >= 0 && validDimensions
+        && html.slice(tagEnd + 3, tagEnd + 3 + expectedCaption.length) === expectedCaption;
       if (!hasFigure) throw new Error('Draft preview image does not match Markdown: ' + imagePath);
       currentImages.add(imagePath);
       images.add(imagePath);
@@ -296,8 +302,11 @@ async function validateBlogImageAsset({ rootDir, imagePath }) {
     throw new Error(`Blog image format must be ${profile.format}: ${imagePath} (found ${image.format})`);
   }
   const allowedHeights = [profile.height, ...(profile.extraHeights || [])];
-  if (image.width !== profile.width || !allowedHeights.includes(image.height)) {
-    throw new Error(`Blog image dimensions must be ${profile.width} x ${allowedHeights.join(' or ')}: ${imagePath}`);
+  const validDimensions = extension === '.webp' && profile.sourceAspect
+    ? isValidSourcePreservingRaster(image.width, image.height)
+    : image.width === profile.width && allowedHeights.includes(image.height);
+  if (!validDimensions) {
+    throw new Error(`Blog image dimensions do not match the ${extension} profile: ${imagePath}`);
   }
   try {
     await sharp(bytes, { failOn: 'warning' }).stats();
