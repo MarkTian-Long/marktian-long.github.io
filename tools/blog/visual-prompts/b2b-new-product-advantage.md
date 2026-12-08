@@ -39,3 +39,7 @@ Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening
 ## 预览候选验收
 
 正式模板候选构建通过，预览 HTML SHA-256 为 `db67f694b1dcce0269e862f467503e3c854419cd5e45f542229d5739f1c14214`。Chromium 实测 1280px 桌面、390px 手机，深浅主题四组合均通过；首图按 700px／354px 显示，认知回顾入口按需加载，打开、缩放与关闭通过。主 agent 复核了手机首图和回顾弹层截图。
+
+## 线上验收
+
+GitHub Pages [部署 #912](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/48096045108) 通过，对应提交 `942ef755750be17e9fed642f887396ad231a38b9`。稳定 noindex 预览返回 HTTP 200，线上 HTML、两张图片和共享运行时/链接样式的字节与候选一致，草稿未进入正式 metadata、RSS 或 sitemap。线上 Chromium 四视图无报错，认知回顾按需加载、放大、恢复适屏、关闭及焦点恢复通过。人工查看了实际线上桌面首图和手机回顾弹层截图。
