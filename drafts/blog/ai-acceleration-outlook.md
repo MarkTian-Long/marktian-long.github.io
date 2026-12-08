@@ -65,7 +65,15 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 代码、实验、研究产出和能力进步有不同的分母。阿申布伦纳也认为，50 倍代码可能只带来约 2 倍实验；其信中算法提速 2—3 倍、综合硬件后整体提速 1.5—2 倍，属于模型估计。
 
-据[报道所附技术进步情景图](https://www.huxiu.com/article/4909287.html)，2027 年第 20、50、80 百分位分别为 1.8、3.0、6.2 个 2024 等效年；2027 年 11 月约 95% 研发任务完全自动化的预测依赖假设曲线。[Anthropic 研发自动化指数](https://www.anthropic.com/institute/measuring-pace-of-ai-development)截至 8 月约 26% 被测任务属于 AI 主导、人监督的 AL4，完全自主的 AL5 尚无观测任务。OpenAI 报告的 2—4 小时、4—8 小时任务自主成功率分别由 23% 到 46%、13% 到 35%；这不能验证 95% 外推。此前[RSI 文章](https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html)已区分研发正反馈与完整研究自主权。
+阿申布伦纳在[2027 年技术进步情景图](https://www.huxiu.com/article/4909287.html)中，以 2024 年全年的能力进步量为一个单位，给出三个预测分位。这里的中位数是 3.0，意味着他预计 2027 年一年能完成相当于三个 2024 年的能力进步。
+
+![股东信对2027年技术进步的预测：第20、50、80百分位分别为1.8、3.0、6.2个2024等效进步年。](../../assets/images/blog/ai-acceleration-outlook/progress-2027-scenarios.svg "据腾讯科技报道所附 SALP《AI Progress in 2027: Three Scenarios》自绘（报道 PDF 第5页）。情景针对 Anthropic 内部前沿模型，以 2024 年全年能力指数增量为 1；仅呈现原图标注的预测分位，不重建历史点或曲线。")
+
+预测区间很宽，研发完全自动化的时间表又依赖另一项假设。[报道中的研发自动化外推图](https://www.huxiu.com/article/4909287.html)预计 2027 年 11 月约 95% 的模型研发任务达到 AL5。
+
+![截至2026年8月尚无任务被评为AL5；SALP假设2027年6月50%、11月95%的模型研发任务达到AL5，并非实测。](../../assets/images/blog/ai-acceleration-outlook/rd-automation-projection.svg "据腾讯科技报道所附 SALP《Model R&D Automation, Extrapolated》自绘（报道 PDF 第6页）。AL5 是假设而非拟合；只呈现原图标注的预测节点，不重建曲线。")
+
+[Anthropic 研发自动化指数](https://www.anthropic.com/institute/measuring-pace-of-ai-development)截至 8 月约 26% 被测任务属于 AI 主导、人监督的 AL4，完全自主的 AL5 尚无被评级任务。OpenAI 报告的 2—4 小时、4—8 小时任务自主成功率分别由 23% 到 46%、13% 到 35%；这说明能力边界正在移动，却不能验证 95% 的外推。此前[RSI 文章](https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html)已区分研发正反馈与完整研究自主权。
 
 ### 行业整体进步更快，领先者就一定领先更久吗？
 
@@ -79,9 +87,12 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 ### 需求不再只是增加用户数
 
-收入推演先要分清单家与合计两种口径。[腾讯科技报道](https://www.huxiu.com/article/4909287.html)中的 1200 亿—2000 亿美元，是买方对 Anthropic 单家公司 2027 年末年化收入的估计；股东信 Figure 23 则把 OpenAI 与 Anthropic 的合计年化收入和 Epoch Capabilities Index（ECI）历史数据拟合，再将买方对两家合计收入的预期映射到曲线上。阿申布伦纳据此反推，市场预期隐含的 2027 年技术进步只有 0.3—0.6 个“2024 等效进步年”。这不是买方明确声明的技术假设，也不是从 Anthropic 单家 1200 亿—2000 亿美元直接换算出来的结果。一个“进步年”指能力指数增加 2024 年全年的幅度，不是日历时间。
+阿申布伦纳认为市场低估了 AI 能力提升可能带来的收入增长。他将 OpenAI 与 Anthropic 的合计年化收入和 Epoch Capabilities Index（ECI）历史数据拟合，再把市场对两家 2027 年末合计收入的预期代入曲线，反推这个收入水平对应多大的能力进步。
 
-这条拟合又分为两种模型，不能把结果混成一个预测：
+举个假设例子：如果 2024 年能力指数从 100 涨到 120，那么 2024 年的进步量就是 20 点。市场收入预期在他的拟合模型中只对应增加 6—12 点（2024 年进步量的 30%—60%），而他预测 2027 年会增加 60 点（2024 年的三倍）。这就是 0.3—0.6 与 3 个“2024 等效进步年”的区别；例子中的指数仅用于解释，并非原始数据。
+
+**但市场预计收入较低，不一定是低估了技术进步。** 也可能是预计客户采用较慢、价格下降或付费需求有限。仅凭收入预测，无法区分技术进步量与商业转化速度。股东信因此另设采用过程模型；[腾讯科技报道](https://www.huxiu.com/article/4909287.html)所述的 1200 亿—2000 亿美元则是 Anthropic 单家买方预期，不能直接与两家合计的反推混用。
+
 
 | 原信模型 | 口径与假设 | 2027 年末年化收入运行率 |
 |---|---|---|
@@ -89,7 +100,7 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 | Figure 24：加入采用过程 | 两家合计；实际收入向能力所对应的潜在收入水平收敛，半衰期约半年 | 三年进步的中心情景约 2 万亿美元 |
 | Figure 34：pacing 情景 | Anthropic 单家；买方预期为 1200 亿—2000 亿美元 | 基金情景：强 pacing 约 4200 亿、pacing 约 7800 亿、无 pacing 约 1.2 万亿美元 |
 
-Figure 23 的 6.3 万亿美元是没有采用滞后的外推；Figure 24 把收入追赶潜在市场的过程纳入模型，半年是半衰期，不是固定等半年才开始增长。Figure 34 又是 Anthropic 单家模型，其中 pacing 指技术进步被主动放慢，不等于客户采用滞后。[Longbridge 对原信图表的逐图梳理](https://longbridge.com/en/news/307199676)也将这几张图分开解释。所有数字都是作者的年化收入运行率模型情景，不是已实现收入或独立验证的市场规模。
+Figure 24 的半年半衰期意味着：若能力所对应的潜在收入水平保持不变，每过半年，实际收入与该水平的差距在模型中缩小约一半，而不是等半年才开始增长。Figure 34 的 pacing 是主动放慢技术进步，和采用滞后不同。[Longbridge 逐图梳理](https://longbridge.com/en/news/307199676)与[Refine 的公开阅信核查](https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter)均可对照这些假设。表中数字是基金的情景预测，不是实际收入或独立验证的市场规模。
 
 所以，这里的关键不是把“三年技术进步”乘到收入上，而是检验能力提升能否打开更多可付费任务、客户能否及时采用，以及价格和竞争会怎样改变最终收入。阿申布伦纳提出两条需求扩张路径：
 
@@ -103,7 +114,7 @@ Figure 23 的 6.3 万亿美元是没有采用滞后的外推；Figure 24 把收�
 | 高强度使用的现实信号 | 规模与口径 |
 |---|---|
 | [OpenAI 内部研发](https://openai.com/index/research-acceleration-jagged-frontier/) | 每研究员每天 5.7 个 Agent-days，部分训练团队约 8 个；按 8 小时运行计算，不等于等效员工。10 月标价折算日支出中位数 2400 美元、P90 约 23000 美元，并非外部客户付款 |
-| [基金 Claude 支出图](https://www.huxiu.com/article/4909287.html) | 过去 30 天支出折年：10 月 30 日约 2300 万、11 月 18 日约 1800 万美元，属于基金整体短期支出 |
+| [基金自报 Claude 支出](https://www.huxiu.com/article/4909287.html) | 过去 30 天支出折年：10 月 30 日约 2300 万、11 月 18 日约 1800 万美元，属于基金整体短期支出 |
 | [Anthropic 客户披露](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm) | 截至 9 月末，过去 12 个月贡献至少 10 万美元收入的客户逾 11,900 家，前一年逾 950 家；约 250 家达 1000 万美元。企业客户不是独立研究员 |
 
 数字产能并不能直接出售给所有客户。[OECD 的 25 个组织访谈](https://www.oecd.org/en/publications/agentic-ai-in-organisations_1257a26f-en.html)显示，实践仍集中在可验证、可逆或有监督检查点的任务。[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)涉及的权限、协调与专业责任，会影响可委托的真实任务量；[Agent 业务价值测量](https://marktian-long.github.io/tools/blog/posts/agent-business-value-measurement.html)中的合格交付与实际付款，则决定市场是否真正扩大。
@@ -118,7 +129,6 @@ Figure 23 的 6.3 万亿美元是没有采用滞后的外推；Figure 24 把收�
 
 10 月初以来，平台支出基本持平，用量仍增长。报告计算的用量与价格对数变化之比从 Q1/Q2 的 5.4/5.5 降至 Q3 的 1.6、Q4 截至 11 月 16 日的 1.2。模型组合、需求和价格共同变化，下一轮能力突破也可能重新推动支出，不能外推为整个市场的因果弹性。
 
-万亿美元收入还高度依赖采用时间。[Refine 的公开阅信核查](https://www.refine.ink/blog/situational-awareness-lp-q3-2026-letter)转述了同一技术进步假设下的不同情景：不考虑采用滞后约 6.3 万亿美元，加入约半年滞后则约 2 万亿美元。这是信中模型情景，并非独立复算的估计。
 
 ### 万亿美元收入又不等于万亿美元价值
 
