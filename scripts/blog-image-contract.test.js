@@ -169,7 +169,7 @@ test('inline images stay local, descriptive, bounded, and fully described', () =
     [[inline('new-post', 'context-loop', { src: 'assets/images/blog/new-post/context-loop.jpg' })], /new-post.*inline.*path/i],
     [[inline('new-post', 'image-1')], /new-post.*descriptive.*filename/i],
     [[inline('new-post', 'Context-Loop')], /new-post.*inline.*path/i],
-    [[inline('new-post', 'context-loop', { width: 1200 })], /new-post.*1280.*720/i],
+    [[inline('new-post', 'context-loop', { width: 1200, height: 500 })], /new-post.*source-preserving/i],
     [[inline('new-post', 'context-loop', { height: 630 })], /new-post.*1280.*720/i],
     [[inline('new-post', 'context-loop', { alt: ' ' })], /new-post.*inline.*alt/i],
     [[inline('new-post', 'context-loop', { alt: 'Context ] loop' })], /inline.*alt.*Markdown/i],

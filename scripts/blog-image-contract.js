@@ -11,7 +11,7 @@ const INLINE_SOURCE_MIN_WIDTH = 640;
 const INLINE_SOURCE_MIN_HEIGHT = 360;
 const INLINE_SOURCE_MAX_HEIGHT = 1600;
 const INLINE_SOURCE_MIN_ASPECT = 0.6;
-const INLINE_SOURCE_MAX_ASPECT = 2.2;
+const INLINE_SOURCE_MAX_ASPECT = 1.8;
 // Editorial guidance lives in VISUAL_GUIDE.md, not a publishing quota.
 // Preserve this export for consumers while removing the numeric hard cap.
 const MAX_INLINE_IMAGES = Number.POSITIVE_INFINITY;
