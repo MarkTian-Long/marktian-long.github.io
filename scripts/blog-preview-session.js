@@ -147,7 +147,7 @@ async function verifyView(browser, {origin, report, dir, viewport, theme}) {
       }
     }
     let references=null;
-    if(await page.locator('#references').count()){
+    if(await page.locator('.post-body h2').filter({hasText:/^参考资料/}).count()){
       const entry=page.locator('.reference-toggle');
       await entry.waitFor({state:'visible'});
       assert.equal(await entry.getAttribute('aria-expanded'),'false');
@@ -158,7 +158,9 @@ async function verifyView(browser, {origin, report, dir, viewport, theme}) {
       assert.ok(references>0);
       if(theme==='light')screens.push(await saveScreenshot(page,dir,prefix+'-references'));
       await entry.click();assert.equal(await entry.getAttribute('aria-expanded'),'false');
-      await page.evaluate(()=>{location.hash='references';});
+      const headingId=await entry.evaluate(e=>e.closest('h2').id);
+      assert.ok(headingId,'Reference heading must have an anchor');
+      await page.evaluate(id=>{location.hash=id;},headingId);
       await page.waitForFunction(()=>document.querySelector('.reference-toggle')?.getAttribute('aria-expanded')==='true');
     }
     let review=false;
@@ -188,7 +190,7 @@ async function verifyView(browser, {origin, report, dir, viewport, theme}) {
 
 async function runPreviewSession(options) {
   validateOptions(options);
-  const rootDir=path.resolve(options.rootDir||process.cwd());
+  const rootDir=path.resolve(options.rootDir||path.join(__dirname,'..'));
   const dir=safeRepositoryPath(rootDir,options.evidenceDir,{allowMissing:true,directory:true});
   assertEmptyOutput(dir);
   const report=await buildPreview({rootDir,sourcePath:options.sourcePath,mode:options.mode==='candidate'?'write':'check',
