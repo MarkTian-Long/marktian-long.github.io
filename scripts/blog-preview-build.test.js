@@ -268,3 +268,18 @@ test('standalone opening checker validates the draft without needing a published
   assert.equal(report.images[0].alt, '开篇对象与问题关系');
   assert.equal(report.images[0].caption, '开篇对象帮助读者理解本文的问题。');
 });
+
+test('drawing handoff deferral passes only the recorded draft source check, not the default full preview', (t) => {
+  const {draftOpeningImageArgs}=require('./check-blog-release');
+  const root=fixture(t,quote);
+  const reviewPath='drafts/blog/reviews/'+slug+'.md';
+  put(root,reviewPath,'# 正文审查\nopening-image-pending: 作者独立绘画，当前正文稿首图待交接。\n');
+  const args=draftOpeningImageArgs(root,sourcePath);
+  const sourceCheck=cli(root,args.slice(1),args[0]);
+  assert.equal(sourceCheck.status,0,sourceCheck.stderr);
+  const report=JSON.parse(sourceCheck.stdout);
+  assert.equal(report.openingImage.present,false);
+  assert.equal(report.openingImage.exception.kind,'author-review');
+  assert.equal(report.openingImage.exception.authorizationVerified,false);
+  assert.notEqual(cli(root,['--source',sourcePath]).status,0,'Full preview must not silently inherit temporary source deferral');
+});

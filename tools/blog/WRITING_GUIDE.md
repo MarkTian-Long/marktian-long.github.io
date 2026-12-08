@@ -467,6 +467,8 @@ node tools/blog/build-preview.js --source drafts/blog/your-slug.md --write --out
 
 **数据与输出：** `build-preview.js` 从唯一 draft 派生候选 metadata，从真实图片读取尺寸，并复用正式 `buildPage()`、图片契约与公开文件精确白名单。候选 HTML 位于输出根下 `tools/blog/previews/<slug>.html`；共享资源保持正式相对路径，正式 `posts-meta.json` 在源仓库和候选站均不加入草稿。源稿、图源、正式索引及搜索资产保持原样，检查结果和源稿/图片哈希以 JSON 构建报告输出，不创建另一份长期 metadata。`generate-post.js --candidate` 仍是依赖正式 metadata 的旧生成模式，不作为新稿预览入口。
 
+候选构建与真实浏览器/线上同源验证统一使用[预览规范的通用验证入口](governance/blog-preview-release-spec.md#统一预览验证入口候选与线上)，复用上述生成器，不再为单篇重复写测试。独立绘画待交接的内稿延期记录仅作用于 source CI，格式与范围见同节；完整预览与发布门禁不自动继承该例外。
+
 **首图门禁：** 构建器默认调用 `scripts/check-blog-opening-image.js`，核对第一正文块、独立图片语法、同篇实际资产及派生登记。作者明确首图例外或规则生效前已完整预览的文章，按 [预览规范](governance/blog-preview-release-spec.md) 提供本篇既有证据和具体理由；没有无理由跳过开关。该检查不证明图片语义、许可判断或实际视觉效果合格。
 
 隔离候选与离线渲染用于公开授权前的内部构建、验收，不默认作为首次完整审阅的交付，也不自动创建下载附件；用户明确要求离线交付时，图片与运行时可打包为离线派生物，但不能改变页面 DOM、内容、图文位置和交互语义。

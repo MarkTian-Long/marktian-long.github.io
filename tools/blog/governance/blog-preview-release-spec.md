@@ -1,6 +1,6 @@
 # 发布级图文预览与确认后发布
 
-版本：2.3｜更新：2026-12-08
+版本：2.4｜更新：2026-12-08
 
 本文件是 Blog SOP 的阶段补充：管理写作前授权后、内部成稿与审校完成后的首次完整图文预览、同稿迭代，以及作者明确批准后的正式发布切换；不要求先确认一份纯文字全文。阶段顺序与授权关口由 SOP 路由，认知反馈方法、写作、事实、图表语义、图片制作和网站发布契约仍分别由现有规范维护。
 
@@ -50,6 +50,21 @@ node tools/blog/build-preview.js --source drafts/blog/<slug>.md --write --out bu
 ```
 
 第一条只检查；第二条在不存在或为空的候选子目录生成 `tools/blog/previews/<slug>.html`；两条命令均向标准输出打印 JSON 构建证据。构建器按公开文件精确白名单复制共享资源，只叠加本篇预览和明确引用的图片；候选中的正式 metadata 也不增加草稿。拒绝输出到正式目录、符号链接逃逸及覆盖未知文件。原位迭代继续维护同一源稿和稳定公开地址；内部候选输出目录不承担长期版本管理。
+
+### 统一预览验证入口（候选与线上）
+
+以下已在仓库现有只读 PR CI 上用真实已授权预览和隔离 fixture 验证，复用正式生成器而非另写模板；运行依赖仍为 scripts 的 npm ci 和 Chromium。路径参数以仓库根为准，候选目录与证据目录须为空或尚不存在：
+
+```sh
+node scripts/blog-preview-session.js --source drafts/blog/<slug>.md --out build/candidate-site/blog-preview/<slug> --evidence build/blog-preview-evidence/<slug>-candidate
+node scripts/blog-preview-session.js --mode online --source drafts/blog/<slug>.md --evidence build/blog-preview-evidence/<slug>-online
+```
+
+第一条生成隔离候选并执行实际 Chromium 桌面 1280px／移动 390px、浅／深主题检查；输出 report.json 与截图，记录正文／图源／HTML／共享资源哈希、章节和表格的实际布局、首图适屏、参考资料和认知回顾（配置时）交互。第二条在已部署后重新从当前稿推导预期 HTML，校验线上 HTTP 200、HTML／图源／共享运行时／链接样式字节、正式 metadata／RSS／sitemap 排除及同样浏览器检查，不自动发布或修改 GitHub。自动化成功仍须查看实际证据并判断内容与视觉质量。
+
+本地不可用时可由既有只读 PR CI 在隔离验证分支调用同一命令，不复制文章专属实现；临时调用测试文件不合入主分支。仅对**作者已批准公开且可安全出现在公共日志**的产物使用可选 `--emit-approved`，按 BLOG_PREVIEW_PAYLOAD 的键、分块序号和总数恢复 HTML/截图，核对构建报告哈希及源稿/图源/运行时当前版本后，由现有 GitHub 写入与 Pages 授权路径部署。实际已验证日志 HTML 分块回收与仓库同一 HTML 字节一致；该接口不自动写仓库、触发部署或授予发布授权。未授权前不输出正文载荷到公共日志。错误保留实际失败记录，不为催动 CI 重复提交。
+
+**正文先行的源稿检查。** 作者已安排独立绘画、首图待交接时，可在该篇现有 `drafts/blog/reviews/<slug>.md` 留一条独立的 `opening-image-pending: 具体且非敏感的延期原因` 记录。focused source CI 只为该篇内稿读取此记录并核对所有实际图源；缺记录、重复记录或无效记录仍拒绝。普通完整预览命令不会继承该临时延期，正式发布也不得将其当永久豁免；首图交接后删除该行，按正常首图检查放行。确需提前进行正文审阅时按作者明确指定交付形式，不能假称完整图文通过。
 
 首图检查可单独运行 `node scripts/check-blog-opening-image.js --source drafts/blog/<slug>.md`。它只接受正文中真实使用的独立图片，核对第一正文块、同篇路径、alt/caption、尺寸、格式和完整解码；代码示例、OG 图和正文中段图片不能冒充首图。
 
@@ -103,6 +118,7 @@ node --test scripts/blog-release-equivalence.test.js
 
 ## 版本记录
 
+- 2.4（2026-12-08）：加入经过真实稿候选与线上 CI 验证的参数化只读 runner，明确证据输出、授权后载荷回收、内部稿首图延期记录及严格完整预览边界。
 - 2.3（2026-12-08）：正文与绘画会话分工、提前独立征询预览授权；本地受限时主动切换现有授权的只读远端验证路径，防止重复触发与公开日志泄露；不改变完整图文或正式发布门禁。
 
 - 2.2（2026-11-29）：明确认知回顾的预览/发布同源、按需入口与页面门；首个试点实现完成并验证前不声称支持新登记字段。
