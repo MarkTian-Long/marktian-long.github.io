@@ -147,6 +147,23 @@ test('inline 4:3 preparation preserves a selected tall editorial composition', a
   });
 });
 
+test('source-preserving inline preparation keeps native aspect and never upscales or pads', async () => {
+  const rootDir = fixtureRoot();
+  const inputPath = await createInput(rootDir, 'source-chart.png', 809, 637);
+  const result = await prepareBlogImage({ rootDir, slug: 'sample-post', role: 'inline', name: 'source-chart', inputPath, aspect: 'source' });
+  const image = await sharp(result.outputPath).metadata();
+  assert.deepEqual({ width: image.width, height: image.height, format: image.format }, { width: 809, height: 637, format: 'webp' });
+  assert.ok(result.bytes <= 250 * 1024);
+  assert.deepEqual(parsePrepareArgs(['--slug','sample-post','--role','inline','--name','source-chart','--input','candidate.png','--aspect','source']), {
+    slug:'sample-post', role:'inline', name:'source-chart', inputPath:'candidate.png', aspect:'source',
+  });
+  const wideRoot = fixtureRoot();
+  const wideInput = await createInput(wideRoot, 'wide-chart.png', 1600, 1000);
+  const wide = await prepareBlogImage({ rootDir: wideRoot, slug: 'sample-post', role: 'inline', name: 'wide-chart', inputPath: wideInput, aspect: 'source' });
+  const wideImage = await sharp(wide.outputPath).metadata();
+  assert.deepEqual({ width: wideImage.width, height: wideImage.height }, { width: 1280, height: 800 });
+});
+
 test('preparation rejects unsafe arguments, undersized inputs, and overwrites', async () => {
   const rootDir = fixtureRoot();
   const inputPath = await createInput(rootDir);

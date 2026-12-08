@@ -185,11 +185,16 @@ test('inline images stay local, descriptive, bounded, and fully described', () =
   }
 });
 
-test('inline WebP may preserve an editorial 4:3 composition without cropping', () => {
-  const slug = 'four-three-image';
-  const illustration = inline(slug, 'agent-workload-shift', { height: 960 });
-  assert.doesNotThrow(() => validateImageContract(metadata([post(slug, { inline: [illustration] })])));
-  assert.throws(() => validateImageContract(metadata([post(slug, { inline: [{ ...illustration, height: 900 }] })])), /1280.*720.*960/i);
+test('inline WebP supports standard, 4:3, and source-preserving dimensions', () => {
+  const slug = 'source-chart';
+  for (const [width, height] of [[1280, 720], [1280, 960], [1080, 815], [1080, 732], [809, 637]]) {
+    const image = inline(slug, 'chart-' + width + '-' + height, { width, height });
+    assert.doesNotThrow(() => validateImageContract(metadata([post(slug, { inline: [image] })])), `${width}x${height}`);
+  }
+  for (const [width, height] of [[639, 500], [1280, 1601], [1280, 300], [1280, 2500]]) {
+    const image = inline(slug, 'bad-' + width + '-' + height, { width, height });
+    assert.throws(() => validateImageContract(metadata([post(slug, { inline: [image] })])), `${width}x${height}`);
+  }
 });
 
 test('extended-height diagrams are allowed only for static SVG, not raster images', () => {

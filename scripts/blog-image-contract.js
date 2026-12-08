@@ -7,6 +7,11 @@ const INLINE_WIDTH = 1280;
 const INLINE_HEIGHT = 720;
 const INLINE_TALL_SVG_HEIGHT = 1024;
 const INLINE_4_3_WEBP_HEIGHT = 960;
+const INLINE_SOURCE_MIN_WIDTH = 640;
+const INLINE_SOURCE_MIN_HEIGHT = 360;
+const INLINE_SOURCE_MAX_HEIGHT = 1600;
+const INLINE_SOURCE_MIN_ASPECT = 0.6;
+const INLINE_SOURCE_MAX_ASPECT = 2.2;
 // Editorial guidance lives in VISUAL_GUIDE.md, not a publishing quota.
 // Preserve this export for consumers while removing the numeric hard cap.
 const MAX_INLINE_IMAGES = Number.POSITIVE_INFINITY;
@@ -97,11 +102,15 @@ function validateInlineImage(post, image, paths, label = `Post ${post.slug} inli
   assertExactKeys(image, ['src', 'alt', 'caption', 'width', 'height'], label);
   validateImageDescription(post.slug, image, label);
   const isSvg = image.src.endsWith('.svg');
-  const validHeights = isSvg ? [INLINE_HEIGHT, INLINE_TALL_SVG_HEIGHT] : [INLINE_HEIGHT, INLINE_4_3_WEBP_HEIGHT];
-  if (image.width !== INLINE_WIDTH || !validHeights.includes(image.height)) {
+  const validSvg = image.width === INLINE_WIDTH && [INLINE_HEIGHT, INLINE_TALL_SVG_HEIGHT].includes(image.height);
+  const aspect = image.width / image.height;
+  const validRaster = image.width >= INLINE_SOURCE_MIN_WIDTH && image.width <= INLINE_WIDTH
+    && image.height >= INLINE_SOURCE_MIN_HEIGHT && image.height <= INLINE_SOURCE_MAX_HEIGHT
+    && aspect >= INLINE_SOURCE_MIN_ASPECT && aspect <= INLINE_SOURCE_MAX_ASPECT;
+  if ((isSvg && !validSvg) || (!isSvg && !validRaster)) {
     const expected = isSvg
       ? `${INLINE_WIDTH} x ${INLINE_HEIGHT} or ${INLINE_WIDTH} x ${INLINE_TALL_SVG_HEIGHT}`
-      : `${INLINE_WIDTH} x ${INLINE_HEIGHT} or ${INLINE_WIDTH} x ${INLINE_4_3_WEBP_HEIGHT}`;
+      : `source-preserving WebP between ${INLINE_SOURCE_MIN_WIDTH}-${INLINE_WIDTH} px wide, ${INLINE_SOURCE_MIN_HEIGHT}-${INLINE_SOURCE_MAX_HEIGHT} px high, aspect ${INLINE_SOURCE_MIN_ASPECT}-${INLINE_SOURCE_MAX_ASPECT}`;
     throw new Error(`${label} dimensions must be ${expected}`);
   }
   registerPath(paths, image.src);

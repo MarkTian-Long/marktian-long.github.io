@@ -30,6 +30,15 @@ const INLINE_4_3_PROFILE = Object.freeze({
   height: 960,
 });
 
+const INLINE_SOURCE_PROFILE = Object.freeze({
+  width: 1280,
+  extension: '.webp',
+  format: 'webp',
+  maxBytes: 250 * 1024,
+  qualities: [96, 94, 92, 90, 88],
+  encode: (image, quality) => image.webp({ quality, effort: 6 }),
+});
+
 const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function assertSafeSegment(value, label) {
@@ -68,12 +77,13 @@ async function prepareBlogImage({
   if (!Object.hasOwn(PROFILES, role)) throw new Error(`role must be one of: ${Object.keys(PROFILES).join(', ')}`);
   if (role === 'inline') assertSafeSegment(name, 'inline name');
   if (role === 'cover' && name !== undefined) throw new Error('cover does not accept an inline name');
-  if (aspect !== undefined && (role !== 'inline' || aspect !== '4:3')) {
-    throw new Error('aspect may only be 4:3 for inline blog images');
+  if (aspect !== undefined && (role !== 'inline' || !['4:3', 'source'].includes(aspect))) {
+    throw new Error('aspect may only be 4:3 or source for inline blog images');
   }
   if (typeof inputPath !== 'string' || !inputPath.trim()) throw new Error('input path is required');
 
-  const profile = role === 'inline' && aspect === '4:3' ? INLINE_4_3_PROFILE : PROFILES[role];
+  const preserveSourceAspect = role === 'inline' && aspect === 'source';
+  const profile = preserveSourceAspect ? INLINE_SOURCE_PROFILE : role === 'inline' && aspect === '4:3' ? INLINE_4_3_PROFILE : PROFILES[role];
   const resolvedInput = path.isAbsolute(inputPath)
     ? path.resolve(inputPath)
     : path.resolve(rootDir, inputPath);
@@ -84,9 +94,13 @@ async function prepareBlogImage({
   const sourceMetadata = await sharp(resolvedInput).metadata();
   const sourceSize = orientedSize(sourceMetadata);
   if (!sourceSize.width || !sourceSize.height) throw new Error('Input image dimensions could not be read');
-  if (sourceSize.width < profile.width || sourceSize.height < profile.height) {
+  if (!preserveSourceAspect && (sourceSize.width < profile.width || sourceSize.height < profile.height)) {
     throw new Error(`Input image is smaller than ${profile.width} x ${profile.height}; upscaling is not allowed`);
   }
+
+  const outputSize = preserveSourceAspect
+    ? { width: Math.min(sourceSize.width, profile.width), height: Math.round(sourceSize.height * Math.min(sourceSize.width, profile.width) / sourceSize.width) }
+    : { width: profile.width, height: profile.height };
 
   const filename = role === 'cover' ? `cover${profile.extension}` : `${name}${profile.extension}`;
   const relativePath = path.posix.join('assets/images/blog', slug, filename);
@@ -95,8 +109,8 @@ async function prepareBlogImage({
 
   const base = sharp(resolvedInput)
     .rotate()
-    .resize(profile.width, profile.height, {
-      fit: 'cover',
+    .resize(outputSize.width, outputSize.height, {
+      fit: preserveSourceAspect ? 'fill' : 'cover',
       position: 'centre',
       withoutEnlargement: true,
     });
@@ -120,8 +134,8 @@ async function prepareBlogImage({
   return {
     outputPath,
     relativePath,
-    width: profile.width,
-    height: profile.height,
+    width: outputSize.width,
+    height: outputSize.height,
     format: profile.format,
     bytes: selected.buffer.length,
     quality: selected.quality,

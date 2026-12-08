@@ -445,8 +445,10 @@ Markdown 中的本地图片路径、alt 和 caption 必须与 `visuals.inline` �
    ~~~powershell
    node scripts/prepare-blog-image.js --slug your-slug --role cover --input build/blog-image-work/your-slug/candidate.png
    node scripts/prepare-blog-image.js --slug your-slug --role inline --name context-feedback-loop --input build/blog-image-work/your-slug/inline-candidate.png
+   # 来源原图/图表保留原始比例，不裁切、不补白、不放大
+   node scripts/prepare-blog-image.js --slug your-slug --role inline --name source-chart --input build/blog-image-work/your-slug/source-chart.png --aspect source
    ~~~
-   新文章的 `visuals.inline` 由发布同步命令从 Markdown 图片、实际图源尺寸和文件内容确定性派生，不手工维护重复 JSON。新文章必须至少有一张符合公开图片契约的本地正文图；已有文章同步时保留 cover，并验证 Markdown 图片与 metadata inline 登记一致。
+   `--aspect source` 会按原图比例输出，宽度上限 1280 px，不对较小来源图放大；正文位图 contract 同时接受规定范围内的 source-preserving 尺寸。新文章的 `visuals.inline` 由发布同步命令从 Markdown 图片、实际图源尺寸和文件内容确定性派生，不手工维护重复 JSON。新文章必须至少有一张符合公开图片契约的本地正文图；已有文章同步时保留 cover，并验证 Markdown 图片与 metadata inline 登记一致。
 3. 作者确认终稿并明确授权正式发布后，在仓库根目录运行：
    ~~~powershell
    node tools/blog/publish.js --slug your-slug --approved-ref <已确认稿的完整40位commit SHA> --prepare
