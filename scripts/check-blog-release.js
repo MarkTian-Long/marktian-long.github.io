@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { safeRepositoryPath } = require('./check-blog-opening-image');
 
 const SOURCE_TESTS = Object.freeze([
   'blog-image-assets.test.js',
@@ -109,6 +110,26 @@ function checksForMode(mode, { baseRef } = {}) {
   ];
 }
 
+// An explicitly recorded drawing handoff can defer the opening image in draft
+// source CI only. This is not a full preview or release exemption.
+function draftOpeningImageArgs(rootDir, sourcePath) {
+  const match=/^drafts\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/.exec(sourcePath);
+  if(!match)throw new Error('Invalid draft source: '+sourcePath);
+  const args=['scripts/check-blog-opening-image.js','--source',sourcePath];
+  const reviewPath='drafts/blog/reviews/'+match[1]+'.md';
+  let candidate;
+  try{candidate=fs.lstatSync(path.join(rootDir,reviewPath));}
+  catch(e){if(e.code==='ENOENT')return args;throw e;}
+  if(!candidate.isFile())throw new Error('Draft review record must be a regular file: '+reviewPath);
+  const text=fs.readFileSync(safeRepositoryPath(rootDir,reviewPath),'utf8');
+  const records=text.split(/\r?\n/).filter(line=>line.startsWith('opening-image-pending:'));
+  if(!records.length)return args;
+  if(records.length!==1||!/^opening-image-pending: \S.*$/.test(records[0]))throw new Error('Expected one explicit opening-image-pending reason: '+reviewPath);
+  const reason=records[0].slice('opening-image-pending: '.length);
+  if(reason!==reason.trim()||reason.length>500||/[\x00-\x1f]/.test(reason))throw new Error('Invalid opening-image-pending reason: '+reviewPath);
+  return [...args,'--opening-image-exception',reason,'--opening-image-evidence',reviewPath];
+}
+
 function runDraftOpeningImageChecks(rootDir) {
   const sources = draftSourcePaths(rootDir);
   if (!sources.length) {
@@ -117,9 +138,7 @@ function runDraftOpeningImageChecks(rootDir) {
   }
   let success = true;
   for (const sourcePath of sources) {
-    success = runNode(rootDir, 'Opening image: ' + sourcePath, [
-      'scripts/check-blog-opening-image.js', '--source', sourcePath,
-    ]) && success;
+    success = runNode(rootDir, 'Opening image: ' + sourcePath, draftOpeningImageArgs(rootDir,sourcePath)) && success;
   }
   return success;
 }
@@ -150,4 +169,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { RELEASE_TESTS, SOURCE_TESTS, checksForMode, draftSourcePaths, main, parseArgs, runChecks };
+module.exports = { RELEASE_TESTS, SOURCE_TESTS, checksForMode, draftSourcePaths, draftOpeningImageArgs, main, parseArgs, runChecks };

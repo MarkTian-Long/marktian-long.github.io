@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { RELEASE_TESTS, SOURCE_TESTS, checksForMode, draftSourcePaths, parseArgs } = require('./check-blog-release');
+const { RELEASE_TESTS, SOURCE_TESTS, checksForMode, draftSourcePaths, draftOpeningImageArgs, parseArgs } = require('./check-blog-release');
 
 test('source mode stays focused on draft and Markdown/image contracts', () => {
   assert.deepEqual(parseArgs(['--source']), { mode: 'source', baseRef: undefined });
@@ -47,4 +47,22 @@ test('draft discovery includes only direct regular Markdown files and rejects sy
   } finally {
     fs.rmSync(rootDir, { recursive: true, force: true });
   }
+});
+
+test('drawing deferral requires a single same-draft review record and affects draft checks only', () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'blog-opening-pending-'));
+  try {
+    const source='drafts/blog/one-article.md', review='drafts/blog/reviews/one-article.md';
+    fs.mkdirSync(path.join(root,'drafts/blog/reviews'),{recursive:true});
+    const basic=['scripts/check-blog-opening-image.js','--source',source];
+    assert.deepEqual(draftOpeningImageArgs(root,source),basic);
+    fs.writeFileSync(path.join(root,review),'# 正文审查\nopening-image-pending: 作者安排独立绘画，首图待交接。\n');
+    assert.deepEqual(draftOpeningImageArgs(root,source),[...basic,'--opening-image-exception','作者安排独立绘画，首图待交接。','--opening-image-evidence',review]);
+    assert.deepEqual(draftOpeningImageArgs(root,'drafts/blog/other.md'),['scripts/check-blog-opening-image.js','--source','drafts/blog/other.md']);
+    fs.appendFileSync(path.join(root,review),'opening-image-pending: 重复记录\n');
+    assert.throws(()=>draftOpeningImageArgs(root,source),/one explicit/);
+    fs.writeFileSync(path.join(root,review),'opening-image-pending:\n');
+    assert.throws(()=>draftOpeningImageArgs(root,source),/one explicit/);
+    assert.throws(()=>draftOpeningImageArgs(root,'drafts/blog/../outside.md'),/Invalid draft/);
+  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
