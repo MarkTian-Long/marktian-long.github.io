@@ -5,7 +5,7 @@ topics: []
 concepts: ["B2B 新产品战略","竞争场域选择","既有资产迁移","架构创新","采购风险","增量交付","跨客户复用"]
 share_quote: "新产品的胜算取决于能否把自身积累转化为客户愿意采购、企业能够重复交付的改善。"
 relations: [{"slug":"ai-saas-build-vs-buy","type":"builds_on"},{"slug":"ai-innovation-value-capture","type":"builds_on"},{"slug":"enterprise-agent-fde","type":"companion"}]
-review_map: {"src":"assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg","alt":"同一客户任务：现有系统加人工补查，与整体替换原系统、保留原系统并新增专业检查两种候选方案对照","caption":"本文自绘的假设任务对照。新产品可以争取替换整套系统，也可以只承接尚未解决的检查；后者仍须证明独立价值、接入可行及后续交付成本。"}
+review_map: {"src":"assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp","alt":"同一工台上，陶土色模块补进既有轨道，黄铜量具检查接缝，旁边的模具制出第二块同形模块。","caption":"概念插画。先找客户愿意付费解决的缺口，在同一质量门槛下验收改善，再判断哪些积累能用于下一次交付。"}
 ---
 
 # B 端软件做新产品，如何判断自己的胜算？
@@ -14,7 +14,7 @@ review_map: {"src":"assets/images/blog/b2b-new-product-advantage/purchase-bounda
 
 ---
 
-![同一客户任务：现有系统加人工补查，与整体替换原系统、保留原系统并新增专业检查两种候选方案对照](../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg "本文自绘的假设任务对照。新产品可以争取替换整套系统，也可以只承接尚未解决的检查；后者仍须证明独立价值、接入可行及后续交付成本。")
+![原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。](../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.webp "假设任务示意。整体替换和新增专项检查都是面向同一客户任务、尚待验收的采购方案。")
 
 最近负责的一款 AI 质检产品完成了一期开发，接下来需要考虑商业化。和领导讨论时，有一个问题比产品功能本身更难回答：客户已经可以购买成熟的质检产品，我们应该凭什么说服他们选择一款新产品？
 
