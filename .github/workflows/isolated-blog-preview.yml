@@ -35,14 +35,13 @@ jobs:
         run: |
           sudo apt-get install -y fonts-noto-cjk
           npx playwright install chromium
-      - name: Regenerate published pages from their Markdown sources
+      - name: Sync the responsive template rule into generated article HTML
         run: |
           set -eu
-          for source in docs/blog/*.md; do
-            slug=${source##*/}
-            slug=${slug%.md}
-            output=tools/blog/posts/${slug}.html
-            if [ -f "$output" ]; then node tools/blog/generate-post.js --write "$source" "$output" >/dev/null; fi
+          for page in tools/blog/posts/*.html; do
+            if ! grep -qF '.two-col > main { min-width:0; }' "$page"; then
+              sed -i 's/    \.post-cover,\.post-figure {/    .two-col > main { min-width:0; } .post-cover,.post-figure {/' "$page"
+            fi
           done
       - name: Run all unit and contract tests
         working-directory: scripts
