@@ -1,6 +1,6 @@
 # Visual Prompt Packet
 
-版本：1.3｜更新：2026-11-29
+版本：1.4｜更新：2026-12-08
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
@@ -16,7 +16,7 @@
 - This Prompt Packet:
 - Current preview URL:
 - Packet status: Draft / In progress / Complete
-- Session mode: One clean new session per article; sequential one-image-at-a-time.
+- Execution mode: One isolated agent per independent image, concurrent when possible. Record any isolated sequential fallback.
 - Existing hero / source assets to retain:
 - Shared visual anchor (2–4 invariants only):
   - Medium/material:
@@ -65,4 +65,4 @@
 
 ## Image 02 — <asset-name>
 
-Copy the Image 01 block for another independent image task. Keep all image blocks in this one Packet, but never send the entire Packet to image_gen. The same new article session handles each block sequentially; only the active block is used for the current generation.
+Copy the Image 01 block for another independent image task. Keep all image blocks in this one Packet, but never send the entire Packet to image_gen. The coordinator owns the Packet. Each isolated image agent uses only its assigned block and returns results to the coordinator.
