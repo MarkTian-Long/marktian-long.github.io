@@ -14,7 +14,7 @@ review_map: {"src":"assets/images/blog/b2b-new-product-advantage/cognitive-recal
 
 ---
 
-![原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。](../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.webp "假设任务示意。整体替换和新增专项检查都是面向同一客户任务、尚待验收的采购方案。")
+![原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。](../../assets/images/blog/b2b-new-product-advantage/purchase-boundary.webp "假设任务示意。两种方案都待验收。只新增检查时，仍须证明它有独立价值、接得进现有流程，后续交付成本也可控。")
 
 最近负责的一款 AI 质检产品完成了一期开发，接下来需要考虑商业化。和领导讨论时，有一个问题比产品功能本身更难回答：客户已经可以购买成熟的质检产品，我们应该凭什么说服他们选择一款新产品？
 

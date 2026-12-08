@@ -20,7 +20,7 @@ Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening
 - 结果：一次通过，1672×941 PNG；按项目脚本规范化为 `assets/images/blog/b2b-new-product-advantage/purchase-boundary.webp`，1280×720，75842 字节，SHA-256 `160eb629489e716db1c937aa700e181590e5efb4f91510dd98e9bba59c7254da`。
 - 验收：两种方案同等突出，末端均为空白清单，原系统与局部新增模块可区分。354px 缩略图实查通过；图注明确假设和待验收状态。
 - Alt：原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。
-- Caption：假设任务示意。整体替换和新增专项检查都是面向同一客户任务、尚待验收的采购方案。
+- Caption：假设任务示意。两种方案都待验收。只新增检查时，仍须证明它有独立价值、接得进现有流程，后续交付成本也可控。
 
 ## review-cognitive-recall
 
@@ -38,4 +38,4 @@ Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening
 
 ## 预览候选验收
 
-正式模板候选构建通过，预览 HTML SHA-256 为 `69aef1513d485e74bd7fb7f44e12d04da316e4724962bc1753662053df1cd474`。Chromium 实测 1280px 桌面、390px 手机，深浅主题四组合均通过；首图按 700px／354px 显示，认知回顾入口按需加载，打开、缩放与关闭通过。主 agent 复核了手机首图和回顾弹层截图。
+正式模板候选构建通过，预览 HTML SHA-256 为 `db67f694b1dcce0269e862f467503e3c854419cd5e45f542229d5739f1c14214`。Chromium 实测 1280px 桌面、390px 手机，深浅主题四组合均通过；首图按 700px／354px 显示，认知回顾入口按需加载，打开、缩放与关闭通过。主 agent 复核了手机首图和回顾弹层截图。
