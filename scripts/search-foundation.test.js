@@ -800,3 +800,13 @@ test('generate-post CLI produces centralized SEO metadata without changing URL s
   assert.doesNotMatch(html, /posts\/posts\//);
   assert.match(html, /<body\b/);
 });
+test('site-config declares each top-level configuration key once', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'site-config.js'), 'utf8');
+  // The configuration uses two-space indentation for top-level literal keys.
+  // Reading the source is essential: require() silently overwrites duplicate keys.
+  const keys = Array.from(
+    source.matchAll(/^  (?:([A-Za-z_$][\w$]*)|["']([A-Za-z_$][\w$]*)["'])\s*:/gm),
+    match => match[1] || match[2]
+  );
+  assert.deepEqual(keys.sort(), Object.keys(require('./site-config')).sort());
+});
