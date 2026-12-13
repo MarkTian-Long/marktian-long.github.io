@@ -29,7 +29,9 @@ for(const [i,slug] of slugs.entries()){
   const img=figure.locator('img');
   if(!/parallel-work|buyer-access|evidence-pair|knowledge-review/.test(await img.getAttribute('src')))continue;
   await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());
-  assert.ok(await figure.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'figure overflow');
+  if(w===390&&(await img.getAttribute('src')).endsWith('.svg')){
+   assert.ok(await figure.evaluate(el=>{el.scrollLeft=el.scrollWidth;const ok=el.scrollLeft>0&&el.scrollLeft+el.clientWidth>=el.scrollWidth-1;el.scrollLeft=0;return ok}),'detail SVG must scroll to the right edge inside the figure');
+  }else assert.ok(await figure.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'figure overflow');
   const shot=await figure.screenshot();
   pieces.push(await sharp(shot).resize(330).png().toBuffer());
  }
