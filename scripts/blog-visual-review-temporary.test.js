@@ -3,7 +3,7 @@ const test=require('node:test'), assert=require('node:assert/strict'),fs=require
 const {runPreviewSession}=require('./blog-preview-session');
 const {chromium}=require('@playwright/test');
 const {createStaticServer}=require('./equivalence/servers');
-const mode='candidate';
+const mode='online';
 const rootDir=path.resolve(__dirname,'..');
 const slugs=['ai-acceleration-outlook'];
 const hashes=['06c5b68dfd221bf7b57f4c2540befc75c77dfcf1846c054b1e1d72d931785402'];
