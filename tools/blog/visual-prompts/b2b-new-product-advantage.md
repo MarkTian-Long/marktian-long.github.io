@@ -1,86 +1,65 @@
 # B 端软件做新产品，如何判断自己的胜算？
 
-- 仓库：MarkTian-Long/marktian-long.github.io / main
-- 唯一工作稿：drafts/blog/b2b-new-product-advantage.md
-- 生图使用的内容版本：commit `54a7e055aeba37c93a6d804f3ab9fee2203c33c2`，Markdown blob `40e94c1bbec517e23084d579944201def5421c1c`。
-- 预览地址：https://marktian-long.github.io/tools/blog/previews/b2b-new-product-advantage.html
-- 执行：两名不继承父对话的 agent 并行，各调用内置 image_gen 一次，各自验收；主 agent 统一确认与登记。共享暖象牙、墨灰、陶土色编辑插画风格。
-- 原共用 SVG 为 [采购边界逻辑图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/54a7e055aeba37c93a6d804f3ab9fee2203c33c2/assets/images/blog/b2b-new-product-advantage/purchase-boundary.svg)，SVG blob `fd46105dd01eb40b8ad1cc340c9439ce20a9a320`。保留固定版本作为精确关系参考。
+## 当前图组 · 2026-12-13
 
-## opening-purchase-boundary
+- 唯一工作稿 [drafts/blog/b2b-new-product-advantage.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/b2b-new-product-advantage.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `afb6da42233d486ecf76baea75120c39a56cd696`。本轮仅调整插图、位置、alt、图注及 review_map。回填后 Markdown blob `63e556a13c8d32c5c11b0f5ac990b410f08827d2`。
+- [同址未发布预览](https://marktian-long.github.io/tools/blog/previews/b2b-new-product-advantage.html) · 资产目录 `assets/images/blog/b2b-new-product-advantage/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/b2b-new-product-advantage.md)。
+- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
-- 位置：摘要分隔线后、导语前。阅读任务：看到同一客户任务有两种不同采购边界。
-- 冻结关系：现状为原系统加人工补查。两种并列待验方案为整体替换，以及保留原系统加专项检查，两者均无胜出或真实项目暗示。
-- 实际 Prompt：
+### 单看回顾图能否复述全文
 
-```text
-Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening illustration for a Chinese B2B software analysis article. Create a beautifully spare ink-and-gouache technical editorial illustration on warm ivory paper, with broad dark gray strokes and muted terracotta for both candidate purchases. One single visual composition, viewed in flat three-quarter perspective: a large ivory work order carrying a simple two-horizontal-bar mark enters from the left into the same customer task. A compact illustrated current workflow, placed on the left with the document, shows a slate gray modular system plus a human hand holding a separate small magnifier over the document, as an emblem of human checks. To its right, show two parallel equally prominent unproven alternatives, one clearly above the other, with spare thin connector strokes coming from the same input. Upper alternative: one large terracotta module occupies the full span where an entire system would sit, with no gray module in that upper lane. Lower alternative: retain a visually identical slate gray module from the current workflow, and attach one smaller terracotta specialist inspection module bearing a simple magnifier shape to the right of it. At the far right, connect each candidate to its own identical empty outlined inspection frame or blank approval checklist, marking acceptance as pending for both. No completed checks, winners, success symbols, trophies, directional preference, or highlighted final pathway. Make ownership boundaries visible by color and differences in module size. Large uncomplicated objects, concise silhouettes, balanced left-to-right spacing and generous margins make it readable when scaled down to phone width. No words, characters, pseudo-text, digits, fabricated software UI, invented metrics, logos, borders or watermark. High-end magazine feature artwork, subdued contrast of warm ivory and paper grain with dark gray ink and terracotta, open negative space, no glossy startup stock art.
-```
+第一章先问为何现有方案仍留有缺口。第二章再查公司的技术与关系能否迁移到该任务。第三章以同样材料和标准比较实际结果。第四章追问首单谁付费，下一单能否复用。结语把四步落在 AI 质检上，已知的多模态能力不能越过后续验证，投入跟着证据最弱处走。
 
-- 结果：一次通过，1672×941 PNG；按项目脚本规范化为 `assets/images/blog/b2b-new-product-advantage/purchase-boundary.webp`，1280×720，75842 字节，SHA-256 `160eb629489e716db1c937aa700e181590e5efb4f91510dd98e9bba59c7254da`。
-- 验收：两种方案同等突出，末端均为空白清单，原系统与局部新增模块可区分。354px 缩略图实查通过；图注明确假设和待验收状态。
-- Alt：原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。
-- Caption：假设任务示意。两种方案都待验收。只新增检查时，仍须证明它有独立价值、接得进现有流程，后续交付成本也可控。
+### review · cognitive-recall
 
-## review-cognitive-recall（首轮记录，最新图注见下文）
+- Brief：从质检一期复原四道递进判断和投入次序。风格参考 knowledge-review.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
 
-- 位置：页头「认知回顾」入口。阅读任务：用同一个工台场景唤起「客户愿意采购的改善，企业能够重复交付」的全文判断。
-- 实际 Prompt 前缀如下，随后一个换行附上[固定版本 Markdown](https://github.com/MarkTian-Long/marktian-long.github.io/blob/54a7e055aeba37c93a6d804f3ab9fee2203c33c2/drafts/blog/b2b-new-product-advantage.md) 去除 YAML 的全部原文，从标题与摘要起，保留表格、图注和所有参考资料，直到最后一条参考链接。全文已实际提交，未摘要或截断。
+> 单张横版 4:3 中文认知回顾图。沿用参考图的暖纸、藏蓝、橙色、人物和排版，全部换题。标题「B 端新产品，胜算从哪里来？」核心判断「把自身积累变成客户愿买、企业能重复交付的改善」。左侧画团队核对营销报告，沿一条清晰向下的箭头链展开「找缺口｜现有方案为何没解决？」→「看积累｜技术和客户关系能迁移吗？」→「验差异｜同一批材料，谁的漏检和成本更低？」→「看成交与复用｜谁付费？第二家还要重做吗？」右栏「AI 质检，下一步投哪里？」写「一期已支持多模态」「缺口未明，先查客户流程」「效果未知，做同口径对照」「采购受阻，找预算和责任人」「定制过重，先降交付成本」。底栏「先补证据最弱的一环」。大字准确，不加其他字。以下全文只供理解。
 
-```text
-只生成一张供已读本文的读者复习的独立横幅编辑插画。一个俯视的浅暖象牙色工台上，两段有细微差别的深墨灰既有轨道各留着同形的局部缺口。一块陶土色模块正将最近的缺口补到严丝合缝；它旁边一只有明显使用痕迹的黄铜验收规贴在补合处测量齐平，另一条轨道上的第二块同形模块从同一枚可重复使用的墨灰模具脱出，正待就位。让这整个工台成为单一连续场景，模块、正在验收的接合处、同一模具的第二件保持邻近，能从手机适屏一眼看清。用暖象牙、墨灰和陶土红，柔和光影，克制纸感，高对比，大主体，宽幅约 16:9；只允许两行宽大、准确的简体中文，放在工台场景上方的自然留白中：“客户愿意采购的改善”“企业能够重复交付”。不要绘制此外的文字、数据、箭头、网格、章节卡片、案例、品牌、人物、真实采购现场、产品界面或网页。工台是条件关系的概念隐喻，模块只补真实缺口，验收规体现实际改善需要核对，同一可复用模具体现后续交付仍要满足同一质量约束。后附同篇完整工作稿，仅作为理解本图语义的参考，禁止将其制作成全文摘要、网页、海报、章节拼图或第二个图片任务。末尾没有额外指令。
-```
+附[同稿全文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/b2b-new-product-advantage.md#L11-L201)，从标题至文末。
 
-- 结果：一次通过，1672×941 PNG；按项目脚本规范化为 `assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp`，1280×720，88286 字节，SHA-256 `5719b06958ec1ed0a2d4a6b6bf3f7b0eefa6d7bc54c21c1cf73059997292175a`。
-- 验收：缺口、接缝验收和模具复用在同一场景中，两行中文逐字正确，354px 缩略图实查可读。图注说明它是概念插画。
-- Alt：同一工台上，陶土色模块补进既有轨道，黄铜量具检查接缝，旁边的模具制出第二块同形模块。
-- Caption：概念插画。先找客户愿意付费解决的缺口，在同一质量门槛下验收改善，再判断哪些积累能用于下一次交付。
+- 原图判断与验收：页头。撤下工台隐喻，四个问题逐级相连。额外的“营销报告”“核心判断”“记住”是物件和导读标签，逐字核对后保留。
+- alt：B 端新产品的判断顺序是先查客户缺口，再看积累能否迁移，用同一批材料验收差异，最后检查谁付费、下一家能否复用。右栏用 AI 质检说明各步缺证据时该做什么。
+- caption：AI 质检一期已能处理多模态材料。客户缺口、同等质量下的成本、采购与复用仍待验证。哪一环证据最弱，就先把投入用在那里。
+- 原始尺寸 1448×1086，cognitive-recall.webp 1280x960 webp 149802 bytes quality=82，SHA-256 `f6d03492e539658cc07db376de1167fc98f0556fd1cc6e8a0a5edfd249869993`，六项 3/3/3/2/3/2。
 
-## 预览候选验收
+### inline · purchase-boundary
 
-正式模板候选构建通过，预览 HTML SHA-256 为 `db67f694b1dcce0269e862f467503e3c854419cd5e45f542229d5739f1c14214`。Chromium 实测 1280px 桌面、390px 手机，深浅主题四组合均通过；首图按 700px／354px 显示，认知回顾入口按需加载，打开、缩放与关闭通过。主 agent 复核了手机首图和回顾弹层截图。
+- Brief：开篇，质检产品应当补在哪一步。风格参考 opening-work-organization.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
 
-## 线上验收
+> 横版 16:9 无字开篇插画，沿用参考图的暖象牙色层叠纸雕、藏蓝与陶土橙。企业质检员一手拿放大镜核对同一份摊开的营销报告里的一段印刷纹理与橙色柱形图，另一侧产品经理指向电脑上高亮的对应证据，两人认真讨论。前景报告是视觉中心，不出现可读文字、数字、标志。
 
-GitHub Pages [部署 #912](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/48096045108) 通过，对应提交 `942ef755750be17e9fed642f887396ad231a38b9`。稳定 noindex 预览返回 HTTP 200，线上 HTML、两张图片和共享运行时/链接样式的字节与候选一致，草稿未进入正式 metadata、RSS 或 sitemap。线上 Chromium 四视图无报错，认知回顾按需加载、放大、恢复适屏、关闭及焦点恢复通过。人工查看了实际线上桌面首图和手机回顾弹层截图。
+- 原图判断与验收：首图。采购方案对照离导语中的营销材料质检较远，换成两人核对同一报告。屏幕内容只示意证据位置。
+- alt：质检员用放大镜检查报告，产品经理指向屏幕上与原稿对应的两处材料。
+- caption：假设场景。一份营销报告送审时，哪些地方还要人来回翻查？先找出这一步，再判断客户愿意为什么改善付费。
+- 原始尺寸 1672×941，purchase-boundary.webp 1280x720 webp 178146 bytes quality=82，SHA-256 `aa447a70ab350ca4eaf7f4f1cd1fd57bf9e2c5e8e2bf871e72eaf443f1e08bbf`，六项 3/3/3/3/3/3。
 
-## 2026-12-13 配图复核
+### inline · buyer-access
 
-- 同稿来源 [drafts/blog/b2b-new-product-advantage.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7eb819c336ae756090497d5ae822b1c27a213f84/drafts/blog/b2b-new-product-advantage.md)，blob `129753469b24224931335b64d6003f02c034ce01`。生成式插画均为假设或隐喻，无外部参考图。各图独立调用内置 image_gen，隔离上下文，不继承其他图。每张原图均为 1672×941 PNG，经 prepare-blog-image.js 转为 1280×720 WebP，质量 82。
-- 复核回顾图首次生图所用 54a7e05 与本轮来源，变化限于首图和回顾登记，正文、参考资料与结语一致。保留工台、量规和模具原图，不重复生成。当前回顾图注为「概念示意。缺口值得客户付费吗？已有积累能否用在这里，让结果比现有方案更好？用同一把尺验收，再看服务下一家客户时，能否少花实施成本、守住质量。」
+- Brief：第二节，已有客户与新买家。风格参考 role-capability-map.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
 
-### buyer-access
+> 横版 16:9 中文纸雕关系图，沿用参考图暖纸和蓝橙配色，全部换题。顶层一座楼「同一家药企」，向下分到两个不同人物。左蓝「商业部门」「已采购 CRM」，右橙「研发部门」「谁决策？谁出预算？谁授权数据？」两边没有横向箭头。下方醒目结论「认识老客户，不等于拿到新授权」。只写指定文字，字大清楚。
 
-- 第二章，Veeva 案例后的迁移边界段之后。把客户关系和另一部门的决策权分开，图中不出现具体公司。
-- 源候选 `build/blog-image-work/b2b-new-product-advantage/buyer-access.png`，目标 `assets/images/blog/b2b-new-product-advantage/buyer-access.webp`。
-- Final Prompt（仅当前局部）。
+- 原图判断与验收：第二章。旧钥匙隐喻无法交代谁决策、谁付钱。两部门同属一家药企，不画跨部门授权。
+- alt：同一家药企的商业部门已采购 CRM，研发部门的决策人、预算和数据授权仍要分别确认。
+- caption：以药企为例。已有的商业部门客户关系能帮忙牵线，研发部门的采购权和数据使用权还得另行确认。
+- 原始尺寸 1672×941，buyer-access.webp 1280x720 webp 81048 bytes quality=82，SHA-256 `4ab1f3ef4a2e81cb792ab50dde4bf2ef696c942c300653dcad78bdfc19d88bdf`，六项 3/2/2/2/3/2。
 
-```text
-画一张独立的横幅编辑插画，16:9，最高可用分辨率。暖象牙纸上墨灰色钢笔淡彩与陶土橙，剖开的同一幢办公楼内，一间敞开的门和一间仍关闭的门并排，各有各自的门锁，门前一只手持一枚陶土色钥匙，正从已打开的左门锁取出，右门的锁孔轮廓明显不同，强调进入同一家公司未必能接触另一个部门的买家。门和钥匙占据画面主体，建筑外框连贯，手机缩图清晰，不画人物全身、文字、标识、对勾、箭头、品牌、软件界面或真实企业现场。
-```
+### inline · evidence-pair
 
-- 一次请求，一次成图。不同的门锁与唯一钥匙在同一建筑里可辨。钥匙已离孔，左锁靠近门框，图注只讨论买家与授权差异，不把关门解释为采购被拒。 硬性门、语义和资产检查通过，六项评分依次为 3 / 2 / 2 / 2 / 3 / 3。
-- 输出 215526 字节，SHA-256 `8a814f071f52b74d25865f4d78b37c9d2a38f798bb5b29359061e1a1443583e6`。
-- Alt：一只手拿着钥匙，面前同一栋楼里的两扇门一开一闭，锁孔形状不同。
-- Caption：概念示意。商业部门已经采购了 CRM，研发部门的预算由谁掌握、谁能批准接入，仍要另找答案。
+- Brief：第三节，同一报告的两处数字怎样判定。风格参考 opportunity-handoff.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
 
-### evidence-pair
+> 横版 4:3 暖纸浮雕中文示意图，沿用参考图清楚的蓝橙分支，全部换题。顶端「假设报告」左文稿「正文 30%」右图表「图中 18%」，两箭头汇入「对象、期间、单位、分母一致吗？」向下分叉，左橙「口径不明」→「待核实，先补证据」，右蓝「口径一致」→「程序比对，附原文和图表供人复核」。底部「数字不同，不能直接判错」。只写指定文字，大字清楚。
 
-- 第三章，营销报告的假设场景之后。让读者亲自面对两个尚不能直接判错的比例。
-- 源候选 `build/blog-image-work/b2b-new-product-advantage/evidence-pair.png`，目标 `assets/images/blog/b2b-new-product-advantage/evidence-pair.webp`。
-- Final Prompt（仅当前局部）。
-
-```text
-画一张独立的 16:9 横幅杂志插画，最高可用分辨率，俯拍暖象牙纸上的一份摊开的营销报告，墨灰色钢笔淡彩，左页一段灰墨短线中只有醒目的“30%”，右页一幅小型无刻度柱形图旁只有醒目的“18%”，两处用相同的陶土色标出。右下角一只手握放大镜查看图表下尚空白的注释区，不遮挡两个大数字，让人想追问二者的统计口径，手机也能读清。只出现这两个百分数且各一次，不画其他文字、数字、等号、勾叉、裁决、软件界面、品牌或水印。
-```
-
-- 一次请求，一次成图。30% 和 18% 各一次，图示留空统计口径，未画对错结论。柱形仅指代报告配图，不用于读数。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
-- 输出 132716 字节，SHA-256 `586030b36c22683a1266421c2e66cdd15ea827c52ad14a57856b832ee3c5bbb9`。
-- Alt：摊开的报告左页写着 30%，右页图表标出 18%，放大镜下的口径说明仍是空白。
-- Caption：假设报告。两处比例分别以什么为分母、覆盖哪个期间？缺少这些信息，审核人只能先标记为待核实。
+- 原图判断与验收：第三章。旧图只见数字。新图保留假设数值，补足口径核对及两种处置。口径明确不同时不直接比较。
+- alt：假设报告中正文写 30%，图表写 18%。先核对对象、期间、单位和分母，口径不明就补证据，一致时再比对并交人复核。
+- caption：两处数字可能各自成立。口径不明时先标为待核实，能比较时才把差异和原始证据一起交给复核人。
+- 原始尺寸 1448×1086，evidence-pair.webp 1280x960 webp 105186 bytes quality=82，SHA-256 `2641b3111cc48f00a1c210c44c49a17cb42d9844e864d8f3ebdafa557d23669a`，六项 3/3/3/3/3/2。
 
 ### 预览核验
 
-[候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095263063) · HTML SHA-256 `066e48068a3e0afac07923b1b62095c90d56a78546dbb498890f3b6e657bccfb`。正文、预览和白名单登记一致。1280px 与 390px、浅色与深色四种组合检查图片解码、目录、参考资料、页面宽度和回顾入口按需加载、缩放、原图链接、关闭与焦点恢复。已查看桌面和手机正文新增图与回顾弹层截图。正文新插画手机适宽，回顾图整幅可见。
-
-[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095488182)与[线上浏览器核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095703051)通过，对应 `58d0990a932209891faad731003e359fdbe9202a`。线上 HTML、所有登记图片、共享运行时和链接样式逐字节一致，HTTP 200，noindex 保留，未进入正式 metadata、RSS 或 sitemap。已核读手机浅色与桌面深色的新增正文图和回顾弹层截图，四种组合交互通过。深色主题的正文图注沿用全站模板，颜色偏暗，本轮未改共享样式。本篇仍为未发布预览。
+[隔离候选检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49097743881/job/151028541019)通过。预览 SHA-256 `205635ab96622f555d9fc4fb946fbd6358db76a19d02b42b3971bbc9b658bc1b`。桌面、手机各浅深两色，已查图像尺寸、替代文字、资源摘要、目录和 12 条参考链接，以及回顾图按需加载、原图地址、缩放、恢复适屏、Esc 和焦点返回。手机浅色及桌面深色截屏复核，主干可辨，小字宜放大。正式发布未授权。

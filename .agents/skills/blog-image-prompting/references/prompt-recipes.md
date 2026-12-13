@@ -1,6 +1,6 @@
 # Blog Image Prompt Recipes
 
-版本：1.4｜更新：2026-11-29
+版本：1.5｜更新：2026-12-13
 
 这些模板只服务于独立图片资产。每篇文章先在 tools/blog/visual-prompts/<slug>.md 保存逐图 Brief 和 Final Prompt；一个新会话负责同篇所有图片，按队列顺序一图一调用；实际调用只取当前图片块，不把整个文件或文章全文交给模型。
 
@@ -82,7 +82,7 @@ Keep these visual invariants: [2–4 items].
 ## 8a. Knowledge review map / 认知回顾图（仅已规划的 review 任务）
 
 ~~~text
-Create one standalone knowledge-review map for a returning reader, using the supplied complete article as source, while preserving the approved conclusion and locked relationships: [one core question and conclusion], [essential scene / relations], [decision criteria only if central; qualifiers if needed].
+Create one standalone knowledge-review map from the supplied complete article. Show [question and qualified conclusion], [how each essential finding leads to the next], [parallel paths, their shared constraint or decision, if applicable], [what the reader can test or do]. Keep decisive limits visible. A reader must be able to explain the argument without the caption. A metaphor, slogan or list of headings alone fails.
 Build one recognizable scene or contrast from the article that leads into a coherent reasoning or decision structure, using short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
 ~~~
 

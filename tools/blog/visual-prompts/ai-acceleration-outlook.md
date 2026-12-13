@@ -1,14 +1,92 @@
 # 当智能开始扩张自身供给，价值会流向哪里？｜视觉制作记录
 
-- slug: ai-acceleration-outlook
-- repository: MarkTian-Long/marktian-long.github.io / main
-- 唯一工作稿: drafts/blog/ai-acceleration-outlook.md
-- planned preview: tools/blog/previews/ai-acceleration-outlook.html（已获同址预览授权，未正式发布）
-- 共用视觉：暖米白 #faf9f5、深海军蓝 #080c18、陶土橙、支撑蓝；不伪造事实。
+## 当前图组 · 2026-12-13
 
-## opening-forecast
+- 唯一工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
+- [同址未发布预览](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
+- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
-- 位置：摘要分隔线后、无编号导语前。
+### 单看回顾图能否复述全文
+
+第一章只用旧预测校准技术假设。第二章 AI 参与研发可能扩大供给，算法与物理证据强弱不同。第三章客户可委托的任务和付费可能增加，第四章竞争者也可能追赶或扩产。两者并行，共同决定付费差异可以存在多久。第五章用创新、追赶、采用、回收四种速度判断企业能否在被替代前收回投入。用量不等于利润。
+
+### 原图逐项复核
+
+- opening-forecast.svg 从开篇移至第一章回测表前，保留训练集群与设施汇总的口径差异。
+- progress-2027-source.webp 保留历史观测和三条预测。rd-automation-source.webp 保留实线、假设虚线及时间界线。lab-revenue-fit-source.webp 保留对数轴、市场预期和无采用滞后的外推。三张都是被讨论的证据，未修改。沿用既有使用依据与限制。
+- usage-spend-divergence.svg 保留同基期倍数。acceleration-conditions.svg 保留两种假设的月份、回收进度和替代窗口。其余更替见下方各块。原[研发反馈图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg)和[论证图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/assets/images/blog/ai-acceleration-outlook/knowledge-review.svg)保留为历史可编辑逻辑源。
+
+### review · knowledge-review
+
+- Brief：从预测回测，经研发反馈和需求竞争双分支，汇合为回报窗口。风格参考 knowledge-review.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
+
+> 单张横版 4:3 中文认知回顾图。沿用参考图暖纸、藏蓝、橙色和人物排版，全部换题。标题「智能供给提速，价值留在哪里？」核心判断「持续创造客户愿意付费的差异，在被替代前收回投入」。左侧以研究员、芯片和机房串起向下箭头「回测旧预测｜算力规模接近，时间表待验证」→「AI 参与研发｜算法提效已有信号，扩产仍有约束」→「智能供给可能提速」，从此分叉并列「需求扩张？更多任务能否交付、付费？」与「竞争变化？对手也能追赶、扩产」，双箭头汇入「差异能维持到回本吗？」右栏「判断一家企业，看四种速度」依次「创新｜多久做出新差异」「追赶｜多久出现替代」「采用｜客户何时真正用上」「回收｜净回报何时覆盖投入」。底栏「用量增长不等于利润增长」。大字准确，无其他字。以下全文只供理解。
+
+附[同稿全文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md#L11-L274)，从标题至文末，因原文超长度上限，移除 Markdown 链接地址与包裹符，保留文本、图注、表格及文末来源。
+
+- 原图判断与验收：页头。撤下帆船图，展示回测、供给、两支检验与四种速度。“研究员”“芯片”“机房”“记住”为画面标签。追赶和扩产以问句表达，贴合本篇尚待检验的竞争条件。
+- alt：旧预测只校准技术假设。AI 参与研发可能加快智能供给，既让客户能委托更多工作，也让对手更快追赶。两条路径汇合到同一问题，创新、追赶、采用和回收的速度能否让企业在差异被替代前收回投入？
+- caption：算力规模接近早期预测，不能据此推定收入或利润。客户采用和付费决定回报何时开始，追赶与替代决定窗口有多长，持续创新可能延长这个窗口。
+- 原始尺寸 1448×1086，knowledge-review.webp 1280x960 webp 156090 bytes quality=82，SHA-256 `dbcc383f9990ea3a07d9270f5c9c23130de34bdea26873f70906031464d30af5`，六项 3/3/3/2/3/2。
+
+### inline · supply-opening
+
+- Brief：开篇，从模型参与研发进入供给问题。风格参考 opening-work-organization.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
+
+> 横版 16:9 无字开篇插画，沿用参考图暖纸雕、深蓝与陶土橙。近处研究员与芯片工程师共同核对屏幕上的神经网络图形和桌上的芯片设计图，窗后机房一排排服务器延向远处。用一条细橙色纸带把屏幕、芯片与机房连起来，表现智能参与下一代算力研发的设想。无字、无数字、无标志。
+
+- 原图判断与验收：新增首图。把技术和产业问题放回研究场景。纸带表示设想，不作工程进度或真实现场证据。
+- alt：研究人员核对模型结构与芯片图纸，橙色纸带从屏幕经过芯片延伸到机房。
+- caption：概念示意。AI 能帮研究者改进算法，也可能参与芯片设计。从设计图走到真正可用的算力，还要经过制造和建设。
+- 原始尺寸 1672×941，supply-opening.webp 1280x720 webp 178460 bytes quality=82，SHA-256 `4f3f8e475489bc3c549226ade1d3e51df65ac5e536ee9d9d0c8b3229cf872ca3`，六项 3/3/3/3/3/3。
+
+### inline · rd-feedback-loops
+
+- Brief：第二章，两条研发路径各自怎样改变算力供给。风格参考 opportunity-handoff.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
+
+> 横版 4:3 中文纸雕机制图，取参考图暖纸、蓝橙和箭头风格，全部换题。顶端「AI 参与研发」向下分两路。左蓝配实验屏幕「算法反馈｜已有早期信号」→「改进训练与实验」→「同样算力，能力更强」。右橙配芯片和机房「物理反馈｜2028 年起的设想」→「设计芯片、参与建设」→「可能增加实际算力」。两路汇到「可能支持下一代模型」。底栏「研发辅助不等于自主研发，扩产仍受制造和电力约束」。只写指定文字，字大清楚。
+
+- 原图判断与验收：第二章。原 SVG 需要在窄屏横向读两路。改成双列同时可见的概念图。算法与物理均可能支持下一代模型，未画成已经闭合的自主循环。依据仍为[腾讯科技报道](https://www.huxiu.com/article/4909287.html)和同稿正文。
+- alt：AI 参与研发可能通过改进训练和实验提高算力效率，也可能通过芯片设计和设施建设扩大实际算力。后者仍是有条件的设想。
+- caption：据腾讯科技报道所附《The Two Loops of RSI》整理。算法提效已有早期信号，物理反馈是阿申布伦纳对 2028 年起的设想。两者都不足以证明 AI 已能自主完成研发。
+- 原始尺寸 1448×1086，rd-feedback-loops.webp 1280x960 webp 128974 bytes quality=82，SHA-256 `dd27a949a82ee3e0e52a8e215f4e4759435f5c173ca67519cf175e4d2e9001fd`，六项 3/3/2/2/3/2。
+
+### inline · parallel-work
+
+- Brief：第三章，单客用量与合格交付。风格参考 opportunity-handoff.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
+
+> 横版 4:3 中文纸雕关系图，只取参考图的暖纸、蓝橙和箭头风格。画「一个客户」委托「管理 Agent」，向下分出三个并行的文件夹「查资料」「做分析」「写报告」，汇入由人把关的「权限与质量复核」，再分向橙色「待补证据」和蓝色「合格交付」。底栏「并行任务增加，客户会为多少成果付费？」只写指定文字，大字清晰。
+
+- 原图判断与验收：第三章。传送带只表现排队。改为客户委托、管理、并行、复核与交付。“委托”为连接词，三项工作属说明性举例。
+- alt：管理 Agent 协调查资料、做分析、写报告三项工作，经过权限和质量复核后，部分材料仍需补证，合格成果才能交付。
+- caption：假设一个客户同时委托多项工作。若权限受限或复核跟不上，增加的可能只是待审稿。市场能扩大多少，还要看客户实际为多少合格成果付款。
+- 原始尺寸 1448×1086，parallel-work.webp 1280x960 webp 112644 bytes quality=82，SHA-256 `18fc8ba0256623a2745f88460c52cc018d75eed91dedee734973ea881b596f50`，六项 3/3/3/2/3/2。
+
+### inline · inspection-value
+
+- Brief：第五章，用 AI 质检案例判断模型升级对产品差异的两种影响。风格参考 role-capability-map.webp（multi-agent-work-organization，仅取视觉语言）。
+- Final Prompt
+
+> 横版 16:9 中文纸雕对照图，沿用参考图的暖纸、藏蓝和陶土橙，全部换题。顶端「模型升级，AI 质检的优势还在吗？」一份待检查的报告向下分为两种可能。左橙「靠提示词补短板」配便笺，「模型改进后，差异可能消失」。右蓝「把业务规则、权限和复核接起来」配审核员，「更强模型可能降低交付成本」。底栏「同等质量和责任下，客户自建和采购谁更划算？」只写指定文字，字大清晰。
+
+- 原图判断与验收：第五章质检案例之后。旧 knowledge-review.svg 和新页头图重复，改成模型升级的两种后果。“待检查的报告”标识比较对象。没有把成本下降画成实测。
+- alt：模型升级可能消除依靠提示词弥补的差异，也可能让已经接入业务规则、权限与复核的质检产品降低交付成本。
+- caption：以 AI 质检为例。模型升级后，客户自建也可能变便宜。要在相同质量、范围和责任下重新比较，才知道哪些差异还值得付费。
+- 原始尺寸 1672×941，inspection-value.webp 1280x720 webp 112172 bytes quality=82，SHA-256 `ab89a893bc81be745696a8eabfe899b1119312debeb51dedb671196b1c31cc6e`，六项 3/3/2/2/3/2。
+
+### 预览核验
+
+[隔离候选检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49097743881/job/151028541019)通过。预览 SHA-256 `ec1ac0a2ee3f3a611b57c019bd0520d789db4de1069023be3eef17ad3fb93b82`。桌面、手机各浅深两色，已查图像尺寸、替代文字、资源摘要、目录和 39 条参考链接，以及回顾图按需加载、原图地址、缩放、恢复适屏、Esc 和焦点返回。手机浅色及桌面深色截屏复核，主干可辨，小字宜放大。正式发布未授权。
+
+## 保留资产的来源与制作依据
+
+### opening-forecast
+
+- 位置：第一章回测表前。
 - Brief：为历史预测可信度提供量级入口，不把整个数据中心与单一训练集群写成同口径实测。
 - 来源：https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/ 与 https://epoch.ai/data/ai-data-centers/directory/colossus-2 。
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/opening-forecast.svg
@@ -17,19 +95,7 @@
 - Final Prompt：不适用；确定性真实数值比较，0 次生图。1280×720，项目自制。
 - 2026-12-06：复核新导语仍以同一历史量级作为阅读入口，保留原图（blob 47270efc7d70f6a2b3b5e7e46b2bd1aff7c4f666）。重新用相同字节（Git blob SHA 一致）渲染 720px 和 340px，实际查看 340px 图，数值、对象及不同口径限定可读，无裁切；页面复核仍待验。
 
-## rd-feedback-loops
-
-- 位置：第二章“两条研发反馈为什么会改变生产能力”的信件机制说明之后。
-- Brief：把被引用的两种反馈关系就近呈现，读者不必跳出文章理解机制；算法与物理反馈分开标识，预测边界不得丢失。
-- 来源：腾讯科技 2026-11-29 报道第一节所附《The Two Loops of RSI》（上传的同文 PDF 第 3 页图、第 4 页图注及正文）；https://www.huxiu.com/article/4909287.html。本轮重开报告并实际查看该图。JP Caparas 的公开核查 https://news.sulat.com/2026/11/28/situational-awareness-letter/ 明确原信标记保密；未取得可核实的二次转载许可，原图不截图、下载入仓或热链展示。第 3 页图未能单独确认绘制者或直接出自原信，出处按实际所见的报道标注。按可核验的概念关系自行绘制独立 SVG，并在正文保留原图所在来源页链接；不冒充原信原图。
-- 逻辑源：共同节点“更强的模型”；蓝色算法反馈：模型辅助改进算法与训练/实验→提高算力效率→可能形成更强模型；橙色虚线物理反馈：AI 参与芯片设计与机器人建设→可能扩大实际算力→更强模型（2028 起的设想）。蓝色实线仅表示有早期信号的机制，不表示完整闭环已证实。箭头表达条件性反馈，非精确速率。制造、建设、实验等约束保留。
-- 源图/目标资产：assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg
-- alt：两条研发反馈：更强模型可能通过改进算法提高算力效率，也可能通过参与芯片设计和机器人建设扩大实际算力供给；两条路径的证据成熟度不同
-- caption：据腾讯科技 2026 年 11 月 29 日报道所附《The Two Loops of RSI》及相关说明自绘。算法反馈已有早期信号，物理反馈是阿申布伦纳对 2028 年起的预测；两条路径均不代表完整 RSI 已获验证。
-- Final Prompt：不适用；本次是对来源关系的确定性解释图，自制 SVG，0 次生图，不模仿原图具体构图；1280×1024，沿用同篇颜色字体。依据来源图事实关系，而非生成式重构证据。
-- 2026-12-06 单图检查：本地 CairoSVG 720px 和 340px 渲染，实际查看 340px 图；两路径、箭头、共同节点与现实/预测区分可读，无裁切；对应 Git blob SHA 为 bbd96726f52392a0b7d1d375b7fa452a98400e54。页面中的图注、布局和交互仍待实际候选检查。其他来源情景图保留图题及准确出处，不把所有被引用的图一律复制入正文。
-
-## progress-2027-source
+### progress-2027-source
 
 - 位置：第二章技术／自动化预测。
 - Brief：正文直接解读来源图，保留媒体公开刊载的原图全部可见区域、轴、散点、曲线、标题及图注，不重绘。
@@ -40,7 +106,7 @@
 - caption：Situational Awareness LP, AI Progress in 2027: Three Scenarios；腾讯科技报道经东方财富刊载，保留原图坐标、历史散点、三条预测虚线与图注。预测针对 Anthropic 内部前沿模型，并非实测。
 - Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
 
-## rd-automation-source
+### rd-automation-source
 
 - 位置：第二章技术／自动化预测。
 - Brief：正文直接解读来源图，保留媒体公开刊载的原图全部可见区域、轴、散点、曲线、标题及图注，不重绘。
@@ -51,7 +117,7 @@
 - caption：Situational Awareness LP, Model R&D Automation, Extrapolated；腾讯科技报道经东方财富刊载。原图 AL5 为假设而非拟合，尚无任务被评为 AL5；虚线不能视为实际自动化比例。
 - Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
 
-## lab-revenue-fit-source
+### lab-revenue-fit-source
 
 - 位置：第三章收入推演。
 - Brief：正文直接解读来源图，保留媒体公开刊载的原图全部可见区域、轴、散点、曲线、标题及图注，不重绘。
@@ -62,7 +128,7 @@
 - caption：Situational Awareness LP, Lab Revenue by Years of Progress, No Lag（Figure 23）；华尔街见闻逐图分析经 Longbridge 刊载。纵轴为合计年化收入对数尺度，实线是历史拟合，虚线为预测，不计采用滞后。
 - Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
 
-## usage-spend-divergence
+### usage-spend-divergence
 
 - 位置：第三章智能价格与支出部分，替代原稿关于 44 倍、7.6 倍、83% 的重复数字段落。
 - Brief：同基线相对倍率的实证对照，显示用量增长不等同支出增长。两条从零起算的横条按 44:7.6 比例绘制，单价下降 83% 为单独标注，不伪造中间曲线或因果。
@@ -73,7 +139,7 @@
 - Final Prompt：不适用；确定性量级对照 SVG，0 次生图。1280×720，项目自绘；不复制原始曲线和具体图形。
 - 单图验收：本地同字节 CairoSVG 实测 700、800、354px；查看 700px/354px，关键数字、起点、两条长度比例和价格标注清楚，无重叠。预览使用既有图内横滑时关键数字位于左侧。源图 blob 1d61011fc86d0b4cb6edf428d188e2c28de46fb4。完整页面回归待完成。
 
-## acceleration-conditions
+### acceleration-conditions
 
 - 位置：第四章“从优势的强度，转向优势能够持续多久”算例之后。
 - Brief：同一投入、采用与单位净贡献，比较不同替代时间下回收结果；此为精确数值示意，不是行业实测或真实投资预测。
@@ -83,90 +149,3 @@
 - caption：假设算例，非实际企业数据。均投入 120、采用后每月增加净现金贡献 20，差异被替代后新增贡献停止；暂不计折现、残值与追加研发。AI 可能加快创新，也可能加快替代；采用、追赶和回收的相对速度决定这次投入能否收回。
 - Final Prompt：不适用；假设数值和同尺度时间关系须准确，采用静态 SVG 排版；不请求模型生成数字或时间轴。0 次生图。1280×720，项目自制。
 - 迭代：2026-12-06 新主线获确认后，原“能力—数字产能—经济结果”两道条件图不再承担核心判断；同路径重绘为上述回收窗口对照。旧图只保留 Git 历史，不与新图并行。将月份与事件分两行，去除可能的标签碰撞。修订图已用 CairoSVG 渲染 720px 与 340px，实际查看 340px；时间轴比例、两情景区分、节点与未兑现回收虚线可读，无截断。图源 blob 应为 5cd20be9d42dfdd3f0ff94d6f0a56c97126f69bf。实际页面验收待完成。
-
-## 原认知回顾（现用于第五章）
-
-- 2026-12-06：作者要求用流程图理清整体逻辑与递进；原回顾复用的是第四章回收窗口图，范围较窄。本轮改为独立全篇关系图，原图保留在第四章；不增加正文配图。
-- 正文绑定 blob：35bba092f834c4a4fa43affc881687b55d0d204b。
-- Brief：预测回测校准技术假设（认识论关系、虚线），研发反馈可能加快供给；供给同时作用于新任务/使用深度和追赶/扩产/在位适应；需求与竞争条件共同决定回报，比较创新、追赶、采用、回收。不是章节目录，不把历史命中当成后续因果或把技术进步当成利润保证。
-- 源图/目标资产：assets/images/blog/ai-acceleration-outlook/knowledge-review.svg
-- alt：预测回测校准技术假设；研发反馈可能加快智能供给，进而同时扩大需求并改变竞争条件；真实采用、价格、付费与追赶、扩产、在位企业适应共同影响回报，需比较创新、追赶、采用和回收的速度。
-- caption：本文论证关系自绘。预测回测只用于校准可信度，研发提速、需求扩张与竞争变化均为有条件的机制；核心判断是差异化收益能否在被替代前覆盖投入。
-- Final Prompt：不适用；按用户此前暂缓生成式图的指示，以确定性 SVG 精确表达逻辑。1280×1024，项目自绘，0 次生图。
-- 单图检查：核读图中 2 条并行分支、合流与虚线校准关系；CairoSVG 实际渲染并查看 700px、354px，两种尺寸标题、关键判断、关系箭头可读，未见裁切或重叠；blob 83d688b158d8ab447b3774620a665aad2c09d7cb。硬性/语义/单图阅读与资产门通过，页面交互另验。
-
-## 边界
-
-作者于 2026-12-06 明确要求预览网址，并允许暂缓生成式图片。本次保留已有三张自制精确 SVG，以同源 noindex 预览交付，不追加生图，不进入正式索引。隔离候选构建及四视口交互检查已通过（Actions 47622114894），手机 SVG 使用既有图内横滑；CI 中文字形渲染存在环境限制，中文图源单图视觉检查见前文。Pages 部署 47622546079 与公网访问核验 47622763470 均成功；线上 HTML 与候选字节一致、三张 SVG 可访问、noindex 存在。稳定预览已交付，待作者审阅；不代表正式发布。
-
-## 本轮阅读密度迭代
-
-- 作者要求精简文字并以结论图表呈现。保留三张既有图及原回顾图，新增一张真实用量/支出量级对照图；五章主线与预测条件不变。原有公开预览授权沿用，无正式发布授权。正文可见字符（去链接地址、图片及参考资料）12978→6573；段落正文字符 11061→4574；37 个参考链接、4 图、6 表。
-- 精简版 [候选构建与四视口检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624573741)、[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624834110)、[公网字节核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47624964001) 均通过；四图和 HTML 同源，未增加生成式图。CI 截图中文缺字限制仍保留；新增 SVG 已本地核读。预览维持原地址。
-
-## 本轮逻辑与重点可读性迭代
-
-收入推演按报告第7页补足反推逻辑、等效年口径、单家/合计范围；第五章最后的全文主结论显式加粗。四张正文图、六张表及37个参考链接保持，主线不变；认知回顾更新为上述独立流程图，同址预览授权沿用。
-- 本轮回顾图与结尾加粗的 [候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47625892584)、[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626075988)、[公网核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47626175752) 均通过；HTML 与回顾图线上字节一致。新回顾图已本地核读，CI 中文截图完整人工阅读限制仍保留。
-
-## 本轮收入推演口径校准
-
-- 作者指出 1200—2000 亿美元与 0.3—0.6 进步年之间的原表述难以理解。复核腾讯科技报道与公开逐图梳理后，正文拆开 Anthropic 单家买方估计、两家实验室合计 ECI—收入拟合、无采用滞后 Figure 23、半年半衰期 Figure 24，以及 Anthropic 单家 pacing Figure 34。明确 0.3—0.6 是作者对两家合计买方收入预期的模型反推，不是买方明示假设，也不能直接由 Anthropic 单家收入数字换算；2024 等效进步年不是日历时间。半年半衰期不是固定半年延迟，pacing 与采用滞后不是同一变量。新增 Longbridge 逐图梳理来源；不新增图片，不改整体逻辑图和结尾主结论。
-
-
-## 收入模型澄清回归记录
-
-- 候选构建 Actions 47669493201 成功。正文 SHA 与当前 main 源稿一致；候选 HTML SHA256 ce94175b2745279f744d12919fded946260aef7196f276867814167ac65acf31。桌面/移动、浅/深主题四组合均通过；4 图、7 表、结尾加粗、38 条参考链接、认知回顾交互通过，未见整页横向溢出或浏览器错误。候选 HTML 将按同一预览路径更新；未正式发布。
-
-- 收入推演修订候选与线上检查：Actions 47669493201、部署 47670832919、线上核验 47671014851 全部通过。HTML SHA256 ce94175b2745279f744d12919fded946260aef7196f276867814167ac65acf31；四视口、4 图、7 表、加粗结论及认知回顾交互均通过。原预览 URL 不变，noindex 保留，未正式发布。
-
-## 来源原图优先与收入推演可读性修订（2026-12-08）
-
-作者指出简化重绘可能丢失原图信息，要求尽可能直接使用来源图；停止此前两张简化 SVG 候选，改选公开媒体原图 3 张，收入模型的解释补 Figure 23。按上文个案说明进行有限评论引用，不宣称有授权或零法律风险。不复制报告全文、图集，不使用未公开的完整原信。保留原有四张正文图和认知回顾，七张正文图、七表、39 个唯一参考链接；假设指数例子和替代解释保留，核心结论不变。隔离候选及四视口检查已通过，线上部署待验。
-
-- 原图实测：progress-2027-source.webp 原图1080×815，成品107616B，blob 6af2c1df100627306c120c6ff1053964ed4b875c；rd-automation-source.webp 原图1080×732，成品100922B，blob c5c03756e7dc62a31a061bc615f5146edea29b1b；lab-revenue-fit-source.webp 原图809×637，成品92306B，blob 7e7abb33f128f2658c8666052962d8ff330a65e1。三图均为1280×960留白规范化，不放大、不裁切、不重绘，桌面与手机实际页面截图核读，数据和坐标无丢失；移动端密集原图细字需放大，正文保留关键数字，CI 中文字体仍有显示限制。[候选及四视口检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47957911531) 通过，7图7表、回顾交互、结尾加粗、参考折叠、无整页溢出；HTML SHA256 867b4aaa4463750a4d1c5f9af4351e40f684d2ea4b9aec39e02f6c97f4827425。
-
-- **原图版线上验收（2026-12-08）。** 主分支 [5c563b6](https://github.com/MarkTian-Long/marktian-long.github.io/commit/5c563b60cea7bbc86238ae0f3dbe2fa97a89747a) 的 [全站检查及 Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47958478584) 通过；[实际公网核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47958583348) 成功，线上 HTML 和三张新增媒体原图 SHA256 与候选完全一致，noindex 保留。有限评论引用的使用依据、未确认授权、保密性质导致的风险及移动端细字需放大等边界不变。原预览网址已更新，未正式发布。
-
-## 2026-12-13 配图复核
-
-- 同稿来源 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7eb819c336ae756090497d5ae822b1c27a213f84/drafts/blog/ai-acceleration-outlook.md)，blob `47c949460407a604f6688a13e633cbae3f16407b`。生成式插画均为假设或隐喻，无外部参考图。各图独立调用内置 image_gen，隔离上下文，不继承其他图。每张原图均为 1672×941 PNG，经 prepare-blog-image.js 转为 1280×720 WebP，质量 82。
-- [同址预览](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html)已获原文预览授权。上一轮绑定较早正文的 knowledge-review.svg 改在第五章开头解释技术假设、需求和竞争的推理关系，手机可在图内横滑。新的 knowledge-review.webp 只在回顾入口加载。三幅来源图及其余精确图均保留。
-
-### parallel-work
-
-- 第三章 HPMA 段后、现实信号表前。把一个客户同时调度多项工作和结果待检验的关系具体化。
-- 源候选 `build/blog-image-work/ai-acceleration-outlook/parallel-work.png`，目标 `assets/images/blog/ai-acceleration-outlook/parallel-work.webp`。
-- Final Prompt（仅当前局部）。
-
-```text
-绘制一张独立横幅编辑插画，16:9，最高可用分辨率，暖米白纸、深海军蓝钢笔线条、灰蓝水粉和少量陶土橙。一个连续的俯视场景，左侧一只手把一份橙色任务夹交给一台紧凑的深蓝分拣机，数条并行的小传送带各自承载不同进度的蓝色工作稿，在右侧同一张亮着台灯的复核桌前排队，桌面有待查文稿和一枚放大镜，强调一个人可同时委托多项工作，结果仍需验收。主体大，路径简洁，手机可辨，无人形机器人、文字、数字、箭头、对勾、钱币、品牌、界面或网页，不暗示固定并发数或合格比例。
-```
-
-- 一次请求，一次成图。同一委托分成并行工作稿，右侧等待复核。传送带数量无定量含义，图中没有合格或支付承诺。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
-- 输出 173044 字节，SHA-256 `46ee0dd983cdf6634e56eeac660cca4ba97473b3ee4b2bfde02e549e823fc5e1`。
-- Alt：一个任务夹送入分拣机，多条传送带把不同的工作稿送到同一张复核桌前。
-- Caption：概念示意。一个客户可以同时委托多项工作。若复核跟不上，桌上积累的可能只是待审稿，能交付的成果未必同步增加。
-
-### knowledge-review
-
-- 页头认知回顾。让读者想起供给提速可能既打开需求又加快追赶，只有在差异消失前兑现足够回报才可能收回投入。原精确关系图用于第五章回看推理。
-- 源候选 `build/blog-image-work/ai-acceleration-outlook/knowledge-review.png`，目标 `assets/images/blog/ai-acceleration-outlook/knowledge-review.webp`。
-- Final Prompt 后加一个换行并实际附上上述固定稿从一级标题到参考资料末尾的全部原文，排除 YAML，保留表格、图注和链接。
-
-```text
-只创作一张独立的 16:9 横幅编辑插画，最高可用分辨率，暖米白纸、深海军蓝、灰蓝与陶土橙的丝网版画。把智能供给提速画成同一股强劲海风，吹满前方橙帆船和紧随其后的蓝帆船的帆，二者向右驶向同一座尚有距离的客户码头，码头上有人等着接货，领先船载着货箱，谁也还没抵达；用船距和到岸距离让人想起创新、追赶、客户采用与回收的竞速。上方留白只写一句醒目且准确的简体中文“被追上之前，能收回投入吗？”，缩小仍可读；禁止其他字、数字、箭头、赢家、奖杯、数据图、章节卡片或网页。下附同篇完整正文仅用来理解这一判断，不要画全文摘要。
-```
-
-- 原样 19,942 字符请求被服务拒绝（HTTP 400 input_too_large），未产生图片。重试使用同一操作指令，所附原文仅去掉 Markdown 链接地址及链接标记，保留全文、图像替代文字、图注、表格与所有来源名称，图像行写作【alt｜caption】，合计 12549 字符。
-
-- 两次请求，一次成图。两船同向借风，领先船带货但尚未到岸，中文问句逐字核对通过。码头代指客户采用，是否回收仍取决于实际付费和成本。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
-- 输出 191238 字节，SHA-256 `5b8caaf1dafda69e7753e60fd5a8d0592e2068b8a61363cc420ba355289898d4`。
-- Alt：同一股风推动两艘帆船驶向等候接货的码头，橙帆船载货领先，蓝帆船紧随其后。图中文字为“被追上之前，能收回投入吗？”
-- Caption：概念示意。AI 可能让新能力更快面世，也让对手更快追上。客户何时采用、愿付多少钱，决定优势消失前的净回报能否覆盖投入。连续创新还可能延长这段时间。
-
-### 预览核验
-
-[候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095263063) · HTML SHA-256 `91dad9dff320bdcf2ae58ac7ae33574bcb1b916f728b42132c222101ff364b48`。正文、预览和白名单登记一致。1280px 与 390px、浅色与深色四种组合检查图片解码、目录、参考资料、页面宽度和回顾入口按需加载、缩放、原图链接、关闭与焦点恢复。已查看桌面和手机正文新增图与回顾弹层截图。正文新插画手机适宽，回顾图整幅可见。原关系图为细节 SVG，手机需在图内横滑，已验证可达右侧边界。
-
-[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095488182)与[线上浏览器核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095703051)通过，对应 `58d0990a932209891faad731003e359fdbe9202a`。线上 HTML、所有登记图片、共享运行时和链接样式逐字节一致，HTTP 200，noindex 保留，未进入正式 metadata、RSS 或 sitemap。已核读手机浅色与桌面深色的新增正文图和回顾弹层截图，四种组合交互通过。深色主题的正文图注沿用全站模板，颜色偏暗，本轮未改共享样式。本篇仍为未发布预览。
