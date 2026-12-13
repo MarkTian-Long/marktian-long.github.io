@@ -168,3 +168,5 @@
 ### 预览核验
 
 [候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095263063) · HTML SHA-256 `91dad9dff320bdcf2ae58ac7ae33574bcb1b916f728b42132c222101ff364b48`。正文、预览和白名单登记一致。1280px 与 390px、浅色与深色四种组合检查图片解码、目录、参考资料、页面宽度和回顾入口按需加载、缩放、原图链接、关闭与焦点恢复。已查看桌面和手机正文新增图与回顾弹层截图。正文新插画手机适宽，回顾图整幅可见。原关系图为细节 SVG，手机需在图内横滑，已验证可达右侧边界。
+
+[Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095488182)与[线上浏览器核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095703051)通过，对应 `58d0990a932209891faad731003e359fdbe9202a`。线上 HTML、所有登记图片、共享运行时和链接样式逐字节一致，HTTP 200，noindex 保留，未进入正式 metadata、RSS 或 sitemap。已核读手机浅色与桌面深色的新增正文图和回顾弹层截图，四种组合交互通过。深色主题的正文图注沿用全站模板，颜色偏暗，本轮未改共享样式。本篇仍为未发布预览。
