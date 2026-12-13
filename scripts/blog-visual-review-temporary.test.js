@@ -3,7 +3,7 @@ const test=require('node:test'), assert=require('node:assert/strict'),fs=require
 const {runPreviewSession}=require('./blog-preview-session');
 const {chromium}=require('@playwright/test');
 const {createStaticServer}=require('./equivalence/servers');
-const mode='candidate';
+const mode='online';
 const rootDir=path.resolve(__dirname,'..');
 const slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
 const hashes=["066e48068a3e0afac07923b1b62095c90d56a78546dbb498890f3b6e657bccfb","91dad9dff320bdcf2ae58ac7ae33574bcb1b916f728b42132c222101ff364b48"];
@@ -15,6 +15,7 @@ for(const [i,slug] of slugs.entries()){
  assert.ok(r.automationPassed);assert.equal(r.previewSha256,hashes[i]);assert.equal(r.views.length,4);
  assert.ok(r.views.every(v=>v.references===[12,39][i]&&v.review&&v.errors.length===0));
  console.log('RESULTCHECK',slug,r.previewSha256,mode,r.views.map(v=>[v.theme,v.viewport,v.metrics.opening.width,v.review,v.references]));
+ assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(rootDir,r.previewPath))).digest('hex'),r.previewSha256);
  const pieces=[];
  const local=outputDir?createStaticServer({rootDir:path.resolve(rootDir,outputDir),label:'preview'}):null;
  if(local) await new Promise(res=>local.listen(0,'127.0.0.1',res));
@@ -23,6 +24,7 @@ for(const [i,slug] of slugs.entries()){
  try {
  for(const w of [390,1280]){
  const page=await browser.newPage({viewport:{width:w,height:844}});
+ if(w===1280)await page.addInitScript(()=>localStorage.setItem('blog_theme','dark'));
  await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(url).origin?route.continue():route.abort());
  await page.goto(url+'?v='+r.previewSha256.slice(0,16));
  for(const figure of await page.locator('.post-figure').all()){
@@ -32,8 +34,9 @@ for(const [i,slug] of slugs.entries()){
   if(w===390&&(await img.getAttribute('src')).endsWith('.svg')){
    assert.ok(await figure.evaluate(el=>{el.scrollLeft=el.scrollWidth;const ok=el.scrollLeft>0&&el.scrollLeft+el.clientWidth>=el.scrollWidth-1;el.scrollLeft=0;return ok}),'detail SVG must scroll to the right edge inside the figure');
   }else assert.ok(await figure.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'figure overflow');
+  if(w===390&&(await img.getAttribute('src')).endsWith('.svg'))await figure.evaluate(el=>el.scrollLeft=el.scrollWidth);
   const shot=await figure.screenshot();
-  pieces.push(await sharp(shot).resize(330).png().toBuffer());
+  pieces.push(await sharp(shot).resize(330,530,{fit:'inside'}).png().toBuffer());
  }
  await page.locator('.review-map-link').click();
  const dialog=page.locator('.review-map-dialog');await dialog.locator('img').evaluate(el=>el.decode());
