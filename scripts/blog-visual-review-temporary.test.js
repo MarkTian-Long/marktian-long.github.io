@@ -3,7 +3,7 @@ const test=require('node:test'), assert=require('node:assert/strict'),fs=require
 const {runPreviewSession}=require('./blog-preview-session');
 const {chromium}=require('@playwright/test');
 const {createStaticServer}=require('./equivalence/servers');
-const mode='candidate';
+const mode='online';
 const rootDir=path.resolve(__dirname,'..');
 const slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
 const hashes=["205635ab96622f555d9fc4fb946fbd6358db76a19d02b42b3971bbc9b658bc1b","ec1ac0a2ee3f3a611b57c019bd0520d789db4de1069023be3eef17ad3fb93b82"];
@@ -41,15 +41,15 @@ for(const [i,slug] of slugs.entries()){
   await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());
   assert.ok(await figure.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'figure overflow');
   const shot=await figure.screenshot();
-  pieces.push(await sharp(shot).resize(330,530,{fit:'inside'}).png().toBuffer());
+  pieces.push(await sharp(shot).resize(330,365,{fit:'inside'}).png().toBuffer());
  }
  await page.locator('.review-map-link').click();
  const dialog=page.locator('.review-map-dialog');await dialog.locator('img').evaluate(el=>el.decode());
- pieces.push(await sharp(await dialog.screenshot()).resize(330,540,{fit:'inside'}).png().toBuffer());
+ pieces.push(await sharp(await dialog.locator('img').screenshot()).resize(330,310,{fit:'inside'}).png().toBuffer());
  await page.close();
  }
  const rows=pieces.length/2;assert.equal(rows,i?5:4);
- const canvas=await sharp({create:{width:660,height:rows*550,channels:3,background:'#ffffff'}}).composite(pieces.map((input,k)=>({input,left:330*Math.floor(k/rows),top:k%rows*550}))).jpeg({quality:65}).toBuffer();
+ const canvas=await sharp({create:{width:660,height:rows*370,channels:3,background:'#ffffff'}}).composite(pieces.map((input,k)=>({input,left:330*Math.floor(k/rows),top:k%rows*370}))).jpeg({quality:65}).toBuffer();
  const split=canvas.toString('base64').match(/.{1,1800}/g);
  split.forEach((v,k)=>console.log('BLOGSHOT'+i+'_'+k+'_'+split.length+'_'+v+'|'));
  }finally{await browser.close();if(local)local.close();}
