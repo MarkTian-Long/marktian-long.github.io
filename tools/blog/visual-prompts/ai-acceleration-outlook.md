@@ -2,7 +2,7 @@
 
 ## 当前图组 · 2026-12-13
 
-- 唯一工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
+- 唯一工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。上一轮插画回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
 - [同址未发布预览](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
 - 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
@@ -78,13 +78,17 @@
 - caption：以 AI 质检为例。模型升级后，客户自建也可能变便宜。要在相同质量、范围和责任下重新比较，才知道哪些差异还值得付费。
 - 原始尺寸 1672×941，inspection-value.webp 1280x720 webp 112172 bytes quality=82，SHA-256 `ab89a893bc81be745696a8eabfe899b1119312debeb51dedb671196b1c31cc6e`，六项 3/3/2/2/3/2。
 
-### 预览核验
+### 上一轮插画预览核验
 
 [隔离候选检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49097743881/job/151028541019)通过。预览 SHA-256 `ec1ac0a2ee3f3a611b57c019bd0520d789db4de1069023be3eef17ad3fb93b82`。桌面、手机各浅深两色，已查图像尺寸、替代文字、资源摘要、目录和 39 条参考链接，以及回顾图按需加载、原图地址、缩放、恢复适屏、Esc 和焦点返回。手机浅色及桌面深色截屏复核，主干可辨，小字宜放大。正式发布未授权。
 
 **同址线上回归** · [Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49098024245)对应 `006858403447314ddc6213330f0714dc8e201509`。[线上浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49098248496/job/151030151323)通过。1280×900、390×844 各浅深两色核对 HTML、全部图片解码和尺寸、目录、参考资料、回顾图按需加载与交互、正式索引隔离。新图逐一比对线上 SHA-256。另复看手机浅色与桌面深色正文和回顾图截图，构图与候选一致。适屏看推理主干，次级文字可放大。深色正文图注沿用站点默认样式，反差较低。
 
-## 保留资产的来源与制作依据
+## 定量图与来源图优化 · 2026-12-13
+
+- 基线 [同稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/eb994d18ec94e2b21c845e4341685d95df666647/drafts/blog/ai-acceleration-outlook.md)，本轮工作稿 blob `6162aba05e1bb96e7d874827e8d6f3618f09e7ac`。仅修改图源、图注、替代文字和页面显示规则。首图、正文编辑插图与回顾图沿用已验收版本。定量图采用自包含 SVG，来源图展示既有像素，均无需生图。
+- 展示登记见 [figure-layouts.json](../data/figure-layouts.json)。手机适屏只适用于本轮三张自绘图。三张来源 WebP 和文件尺寸不变，按原画布记录上下、左右各收起的纯白补边。原生脚注手机适屏较小，可用浏览器放大。深浅主题图注提高对比。
+- [隔离候选 Chromium 检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49100663895/job/151037786225)通过。HTML SHA-256 `06c5b68dfd221bf7b57f4c2540befc75c77dfcf1846c054b1e1d72d931785402`。1280×900 与 390×844 各深浅主题，核对 39 条参考链接、目录、所有图像和回顾图交互。另查看桌面深色与手机浅色六图截图，核对月份、数值、横条比例、证据边界和图注间距。第 5 月与第 10 月替代两种情景能同屏比较。收入图的有效画布宽 820 px，桌面显示 700 px，低于建议的 1.25 倍采样比，保留来源像素并实测，无补画或虚增分辨率。
 
 ### opening-forecast
 
@@ -93,9 +97,9 @@
 - 来源：https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/ 与 https://epoch.ai/data/ai-data-centers/directory/colossus-2 。
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/opening-forecast.svg
 - alt：2024 年预测的 2026 年最大训练集群约 100 万 H100 等效算力，与 2026 年 Colossus 2 整个数据中心约 147.5 万 H100 等效算力的量级对照
-- caption：据阿申布伦纳 2024 年预测表及 Epoch AI 2026 年 11 月 23 日设施估算自绘。两者数量级接近，但设施汇总并不等于单一同步训练集群。
+- caption：据阿申布伦纳 2024 年预测表及 Epoch AI 2026 年 11 月 23 日设施估算自绘。两者只比较数量级，不能据此计算预测误差。
+- 本轮核验：对照单一训练集群预测和设施汇总估算，取消比例条，不将两者当作同口径验证。 SHA-256 `ef0068d212c868948e01f4e35238554765341bfc051bcbf76449d0d4f211811d`。
 - Final Prompt：不适用；确定性真实数值比较，0 次生图。1280×720，项目自制。
-- 2026-12-06：复核新导语仍以同一历史量级作为阅读入口，保留原图（blob 47270efc7d70f6a2b3b5e7e46b2bd1aff7c4f666）。重新用相同字节（Git blob SHA 一致）渲染 720px 和 340px，实际查看 340px 图，数值、对象及不同口径限定可读，无裁切；页面复核仍待验。
 
 ### progress-2027-source
 
@@ -106,7 +110,8 @@
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/progress-2027-source.webp
 - alt：SALP 原图：Anthropic 内部前沿模型 ECI 历史散点与 2027 年三条预测曲线，P20、P50、P80 分别对应 1.8、3.0、6.2 个 2024 等效进步年。
 - caption：Situational Awareness LP, AI Progress in 2027: Three Scenarios；腾讯科技报道经东方财富刊载，保留原图坐标、历史散点、三条预测虚线与图注。预测针对 Anthropic 内部前沿模型，并非实测。
-- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
+- 本轮核验：上下各 72 px，左右各 100 px。有效画布 1080×816，保留三条虚线的末端标注。 SHA-256 `bbbebcb299c14ba8da714c042ff33ecb046d91de48fcc3e4c245d91a149f13a0`。
+- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。保留原始图内信息，实际页面检查见本节。
 
 ### rd-automation-source
 
@@ -117,7 +122,8 @@
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/rd-automation-source.webp
 - alt：SALP 原图：Anthropic 研发任务 AL1 至 AL5 的自动化比例与逻辑曲线；观测截至 2026 年 8 月，AL5 橙色虚线为假设，2027 年 6 月 50%、11 月 95%。
 - caption：Situational Awareness LP, Model R&D Automation, Extrapolated；腾讯科技报道经东方财富刊载。原图 AL5 为假设而非拟合，尚无任务被评为 AL5；虚线不能视为实际自动化比例。
-- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
+- 本轮核验：上下各 114 px，左右各 100 px。有效画布 1080×732，保留观察期及 AL5 假设。 SHA-256 `d08b49b970f91cdd73cd1f84a138e7d5ddf886736d08b4b9af7534029feb1192`。
+- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。保留原始图内信息，实际页面检查见本节。
 
 ### lab-revenue-fit-source
 
@@ -128,7 +134,8 @@
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/lab-revenue-fit-source.webp
 - alt：SALP Figure 23 原图：横轴为已发布最佳模型的 ECI，纵轴为 OpenAI 与 Anthropic 合计年化收入（对数轴）。灰色市场预期 2000 亿—3000 亿美元，对应 0.3—0.6 进步年；蓝色虚线为不计采用滞后的外推。
 - caption：Situational Awareness LP, Lab Revenue by Years of Progress, No Lag（Figure 23）；华尔街见闻逐图分析经 Longbridge 刊载。纵轴为合计年化收入对数尺度，实线是历史拟合，虚线为预测，不计采用滞后。
-- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。原图质量及页面验收待实测。
+- 本轮核验：上下各 156 px，左右各 230 px。有效画布 820×648，保留对数轴、灰带和图注。 SHA-256 `42920660965c6467bf9ef3bcb2e13a3d41922a7b234ed48a5f9bf4e09eb967d8`。
+- Final Prompt：不适用；原始媒体图仅做无裁切留白、色彩/编码规范化，0 次生图，不放大低清源。保留原始图内信息，实际页面检查见本节。
 
 ### usage-spend-divergence
 
@@ -138,16 +145,16 @@
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/usage-spend-divergence.svg
 - alt：OpenRouter 2026 年付费样本中，Token 用量约为年初的 44 倍、总支出约为 7.6 倍，平均 Token 单价下降约 83%；横条按同一相对倍率比例绘制。
 - caption：据 OpenRouter 2026 年 11 月 26 日报告，以 1 月 5 日当周为 1，自绘两项指数的量级对照。样本仅包含平台付费流量，不含免费模型、自带密钥、转售及内部账户；不代表全行业或因果价格弹性。
+- 本轮核验：同一零点，实长 1144 和 197.6，比例为 44:7.6。单价变化单独呈现。 SHA-256 `272455b865ced58873f7cc1c74730aac64f2f533d41e347f1a786fffbf3c98fc`。
 - Final Prompt：不适用；确定性量级对照 SVG，0 次生图。1280×720，项目自绘；不复制原始曲线和具体图形。
-- 单图验收：本地同字节 CairoSVG 实测 700、800、354px；查看 700px/354px，关键数字、起点、两条长度比例和价格标注清楚，无重叠。预览使用既有图内横滑时关键数字位于左侧。源图 blob 1d61011fc86d0b4cb6edf428d188e2c28de46fb4。完整页面回归待完成。
 
 ### acceleration-conditions
 
 - 位置：第四章“从优势的强度，转向优势能够持续多久”算例之后。
 - Brief：同一投入、采用与单位净贡献，比较不同替代时间下回收结果；此为精确数值示意，不是行业实测或真实投资预测。
-- 逻辑源：t0 投入 120；t2 采用；每月净现金贡献 20；t8 为累计 120 的回收点。情景 A t10 替代，已回收；情景 B t5 替代，累计 60，新增净贡献停止；虚线只表示未兑现的原预计回收时间。相同时间轴每月 114px；采用之前为灰、有效贡献窗口为实色。
+- 逻辑源：t0 投入 120；t2 采用；每月净现金贡献 20；t8 为累计 120 的回收点。情景 A t10 替代，累计 160，超出 40；情景 B t5 替代，累计 60，新增净贡献停止；虚线只表示未兑现的原预计回收时间。相同时间轴每月 112px；采用之前为灰、有效贡献窗口为实色。
 - 源图/目标资产：assets/images/blog/ai-acceleration-outlook/acceleration-conditions.svg
-- alt：两种假设回收窗口：采用均在第 2 个月开始，原预计第 8 个月回收投入；差异在第 10 个月被替代时可以回收，在第 5 个月被替代时不能回收
-- caption：假设算例，非实际企业数据。均投入 120、采用后每月增加净现金贡献 20，差异被替代后新增贡献停止；暂不计折现、残值与追加研发。AI 可能加快创新，也可能加快替代；采用、追赶和回收的相对速度决定这次投入能否收回。
+- alt：第 2 月开始采用，第 8 月回本。若第 10 月被替代，累计净贡献 160，超过投入 40。若第 5 月被替代，累计净贡献 60，尚差 60。
+- caption：假设算例。第 2 月到第 5 月只有 3 个月的净贡献，虚线标出离回本还差的 3 个月。算例不计折现、残值和追加研发。
+- 本轮核验：每月 112 px。采用期分别为 8 个月和 3 个月，净贡献 160 和 60。虚线仅标示欠缺的 3 个月。 SHA-256 `820f332cc112903732598c8eecaa360d36f7a711002199f3f27782b81e36cf44`。
 - Final Prompt：不适用；假设数值和同尺度时间关系须准确，采用静态 SVG 排版；不请求模型生成数字或时间轴。0 次生图。1280×720，项目自制。
-- 迭代：2026-12-06 新主线获确认后，原“能力—数字产能—经济结果”两道条件图不再承担核心判断；同路径重绘为上述回收窗口对照。旧图只保留 Git 历史，不与新图并行。将月份与事件分两行，去除可能的标签碰撞。修订图已用 CairoSVG 渲染 720px 与 340px，实际查看 340px；时间轴比例、两情景区分、节点与未兑现回收虚线可读，无截断。图源 blob 应为 5cd20be9d42dfdd3f0ff94d6f0a56c97126f69bf。实际页面验收待完成。
