@@ -89,6 +89,7 @@
 - 基线 [同稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/eb994d18ec94e2b21c845e4341685d95df666647/drafts/blog/ai-acceleration-outlook.md)，本轮工作稿 blob `6162aba05e1bb96e7d874827e8d6f3618f09e7ac`。仅修改图源、图注、替代文字和页面显示规则。首图、正文编辑插图与回顾图沿用已验收版本。定量图采用自包含 SVG，来源图展示既有像素，均无需生图。
 - 展示登记见 [figure-layouts.json](../data/figure-layouts.json)。手机适屏只适用于本轮三张自绘图。三张来源 WebP 和文件尺寸不变，按原画布记录上下、左右各收起的纯白补边。原生脚注手机适屏较小，可用浏览器放大。深浅主题图注提高对比。
 - [隔离候选 Chromium 检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49100663895/job/151037786225)通过。HTML SHA-256 `06c5b68dfd221bf7b57f4c2540befc75c77dfcf1846c054b1e1d72d931785402`。1280×900 与 390×844 各深浅主题，核对 39 条参考链接、目录、所有图像和回顾图交互。另查看桌面深色与手机浅色六图截图，核对月份、数值、横条比例、证据边界和图注间距。第 5 月与第 10 月替代两种情景能同屏比较。收入图的有效画布宽 820 px，桌面显示 700 px，低于建议的 1.25 倍采样比，保留来源像素并实测，无补画或虚增分辨率。
+- [Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49100907232)对应 `f02e4374c9072c7601d90dc8b7d3cc714f738d4f`。[同址线上检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49101152976/job/151039355686)通过。线上 HTML 和六张图的 SHA-256 均与候选一致。两种宽度共 12 组图面和图注位置核对一致，线上与候选的六图截图合成结果逐字节相同。仅更新预览，未正式发布。
 
 ### opening-forecast
 
