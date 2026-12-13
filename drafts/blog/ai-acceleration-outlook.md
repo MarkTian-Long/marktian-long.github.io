@@ -5,7 +5,7 @@ topics: []
 concepts: ["AI 研发自加速","持久化多 Agent","数字产能","智能供给","价值捕获","竞争优势有效期","预测校准"]
 share_quote: "技术进步可以加快优势的形成，也可以加快优势的消失；真正值得判断的是企业能否在不断变化的差异中持续获得足以覆盖投入的回报。"
 relations: [{"slug":"ai-innovation-value-capture","type":"builds_on"},{"slug":"ai-rd-self-acceleration-rsi","type":"builds_on"},{"slug":"ai-industry-history-mechanisms","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.svg","alt":"预测回测校准技术假设；研发反馈可能加快智能供给，进而同时扩大需求并改变竞争条件；真实采用、价格、付费与追赶、扩产、在位企业适应共同影响回报，需比较创新、追赶、采用和回收的速度。","caption":"本文论证关系自绘。预测回测只用于校准可信度，研发提速、需求扩张与竞争变化均为有条件的机制；核心判断是差异化收益能否在被替代前覆盖投入。"}
+review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.webp","alt":"同一股风推动两艘帆船驶向等候接货的码头，橙帆船载货领先，蓝帆船紧随其后。图中文字为“被追上之前，能收回投入吗？”","caption":"概念示意。AI 可能让新能力更快面世，也让对手更快追上。客户何时采用、愿付多少钱，决定优势消失前的净回报能否覆盖投入。连续创新还可能延长这段时间。"}
 ---
 
 # 当智能开始扩张自身供给，价值会流向哪里？
@@ -115,6 +115,8 @@ Figure 24 的半年半衰期意味着：若能力所对应的潜在收入水平�
 
 高度持久化多智能体系统（Highly Persistent Multi-Agent，HPMA）是第二条路径的载体：管理 Agent 协调大量执行 Agent，跨数天或数周持续推进工作。一个客户可能不再只购买软件席位，而是购买可调度的数字产能。
 
+![一个任务夹送入分拣机，多条传送带把不同的工作稿送到同一张复核桌前。](../../assets/images/blog/ai-acceleration-outlook/parallel-work.webp "概念示意。一个客户可以同时委托多项工作。若复核跟不上，桌上积累的可能只是待审稿，能交付的成果未必同步增加。")
+
 | 高强度使用的现实信号 | 规模与口径 |
 |---|---|
 | [OpenAI 内部研发](https://openai.com/index/research-acceleration-jagged-frontier/) | 每研究员每天 5.7 个 Agent-days，部分训练团队约 8 个；按 8 小时运行计算，不等于等效员工。10 月标价折算日支出中位数 2400 美元、P90 约 23000 美元，并非外部客户付款 |
@@ -186,6 +188,8 @@ Agent 可以替用户选择模型和服务，却仍需要关键业务状态、�
 ## 五、怎样判断价值会留在哪里？
 
 回到新信，技术方向的部分验证提高了相关机制的可信度，却不能代替后续商业条件的验证。
+
+![预测回测校准技术假设；研发反馈可能加快智能供给，进而同时扩大需求并改变竞争条件；真实采用、价格、付费与追赶、扩产、在位企业适应共同影响回报，需比较创新、追赶、采用和回收的速度。](../../assets/images/blog/ai-acceleration-outlook/knowledge-review.svg "本文论证关系自绘。历史回测只能校准技术假设。供给提速之后，需求与竞争可能同时变化，两条路径都要检验。")
 
 | 新预测 | 现阶段评价 | 需要继续观察 |
 |---|---|---|
