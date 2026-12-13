@@ -22,7 +22,7 @@ Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening
 - Alt：原系统与人工补查完成同一客户任务，两种待验收方案分别是整体替换，以及保留原系统并增加专项检查。
 - Caption：假设任务示意。两种方案都待验收。只新增检查时，仍须证明它有独立价值、接得进现有流程，后续交付成本也可控。
 
-## review-cognitive-recall
+## review-cognitive-recall（首轮记录，最新图注见下文）
 
 - 位置：页头「认知回顾」入口。阅读任务：用同一个工台场景唤起「客户愿意采购的改善，企业能够重复交付」的全文判断。
 - 实际 Prompt 前缀如下，随后一个换行附上[固定版本 Markdown](https://github.com/MarkTian-Long/marktian-long.github.io/blob/54a7e055aeba37c93a6d804f3ab9fee2203c33c2/drafts/blog/b2b-new-product-advantage.md) 去除 YAML 的全部原文，从标题与摘要起，保留表格、图注和所有参考资料，直到最后一条参考链接。全文已实际提交，未摘要或截断。
@@ -43,3 +43,42 @@ Use case: illustration-story. Asset: standalone landscape 16:9 editorial opening
 ## 线上验收
 
 GitHub Pages [部署 #912](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/48096045108) 通过，对应提交 `942ef755750be17e9fed642f887396ad231a38b9`。稳定 noindex 预览返回 HTTP 200，线上 HTML、两张图片和共享运行时/链接样式的字节与候选一致，草稿未进入正式 metadata、RSS 或 sitemap。线上 Chromium 四视图无报错，认知回顾按需加载、放大、恢复适屏、关闭及焦点恢复通过。人工查看了实际线上桌面首图和手机回顾弹层截图。
+
+## 2026-12-13 配图复核
+
+- 同稿来源 [drafts/blog/b2b-new-product-advantage.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7eb819c336ae756090497d5ae822b1c27a213f84/drafts/blog/b2b-new-product-advantage.md)，blob `129753469b24224931335b64d6003f02c034ce01`。生成式插画均为假设或隐喻，无外部参考图。各图独立调用内置 image_gen，隔离上下文，不继承其他图。每张原图均为 1672×941 PNG，经 prepare-blog-image.js 转为 1280×720 WebP，质量 82。
+- 复核回顾图首次生图所用 54a7e05 与本轮来源，变化限于首图和回顾登记，正文、参考资料与结语一致。保留工台、量规和模具原图，不重复生成。当前回顾图注为「概念示意。缺口值得客户付费吗？已有积累能否用在这里，让结果比现有方案更好？用同一把尺验收，再看服务下一家客户时，能否少花实施成本、守住质量。」
+
+### buyer-access
+
+- 第二章，Veeva 案例后的迁移边界段之后。把客户关系和另一部门的决策权分开，图中不出现具体公司。
+- 源候选 `build/blog-image-work/b2b-new-product-advantage/buyer-access.png`，目标 `assets/images/blog/b2b-new-product-advantage/buyer-access.webp`。
+- Final Prompt（仅当前局部）。
+
+```text
+画一张独立的横幅编辑插画，16:9，最高可用分辨率。暖象牙纸上墨灰色钢笔淡彩与陶土橙，剖开的同一幢办公楼内，一间敞开的门和一间仍关闭的门并排，各有各自的门锁，门前一只手持一枚陶土色钥匙，正从已打开的左门锁取出，右门的锁孔轮廓明显不同，强调进入同一家公司未必能接触另一个部门的买家。门和钥匙占据画面主体，建筑外框连贯，手机缩图清晰，不画人物全身、文字、标识、对勾、箭头、品牌、软件界面或真实企业现场。
+```
+
+- 一次请求，一次成图。不同的门锁与唯一钥匙在同一建筑里可辨。钥匙已离孔，左锁靠近门框，图注只讨论买家与授权差异，不把关门解释为采购被拒。 硬性门、语义和资产检查通过，六项评分依次为 3 / 2 / 2 / 2 / 3 / 3。
+- 输出 215526 字节，SHA-256 `8a814f071f52b74d25865f4d78b37c9d2a38f798bb5b29359061e1a1443583e6`。
+- Alt：一只手拿着钥匙，面前同一栋楼里的两扇门一开一闭，锁孔形状不同。
+- Caption：概念示意。商业部门已经采购了 CRM，研发部门的预算由谁掌握、谁能批准接入，仍要另找答案。
+
+### evidence-pair
+
+- 第三章，营销报告的假设场景之后。让读者亲自面对两个尚不能直接判错的比例。
+- 源候选 `build/blog-image-work/b2b-new-product-advantage/evidence-pair.png`，目标 `assets/images/blog/b2b-new-product-advantage/evidence-pair.webp`。
+- Final Prompt（仅当前局部）。
+
+```text
+画一张独立的 16:9 横幅杂志插画，最高可用分辨率，俯拍暖象牙纸上的一份摊开的营销报告，墨灰色钢笔淡彩，左页一段灰墨短线中只有醒目的“30%”，右页一幅小型无刻度柱形图旁只有醒目的“18%”，两处用相同的陶土色标出。右下角一只手握放大镜查看图表下尚空白的注释区，不遮挡两个大数字，让人想追问二者的统计口径，手机也能读清。只出现这两个百分数且各一次，不画其他文字、数字、等号、勾叉、裁决、软件界面、品牌或水印。
+```
+
+- 一次请求，一次成图。30% 和 18% 各一次，图示留空统计口径，未画对错结论。柱形仅指代报告配图，不用于读数。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
+- 输出 132716 字节，SHA-256 `586030b36c22683a1266421c2e66cdd15ea827c52ad14a57856b832ee3c5bbb9`。
+- Alt：摊开的报告左页写着 30%，右页图表标出 18%，放大镜下的口径说明仍是空白。
+- Caption：假设报告。两处比例分别以什么为分母、覆盖哪个期间？缺少这些信息，审核人只能先标记为待核实。
+
+### 预览核验
+
+[候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095263063) · HTML SHA-256 `066e48068a3e0afac07923b1b62095c90d56a78546dbb498890f3b6e657bccfb`。正文、预览和白名单登记一致。1280px 与 390px、浅色与深色四种组合检查图片解码、目录、参考资料、页面宽度和回顾入口按需加载、缩放、原图链接、关闭与焦点恢复。已查看桌面和手机正文新增图与回顾弹层截图。正文新插画手机适宽，回顾图整幅可见。

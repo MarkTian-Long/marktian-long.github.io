@@ -3,7 +3,7 @@
 - slug: ai-acceleration-outlook
 - repository: MarkTian-Long/marktian-long.github.io / main
 - 唯一工作稿: drafts/blog/ai-acceleration-outlook.md
-- planned preview: tools/blog/previews/ai-acceleration-outlook.html（首次公开部署未获授权）
+- planned preview: tools/blog/previews/ai-acceleration-outlook.html（已获同址预览授权，未正式发布）
 - 共用视觉：暖米白 #faf9f5、深海军蓝 #080c18、陶土橙、支撑蓝；不伪造事实。
 
 ## opening-forecast
@@ -84,7 +84,7 @@
 - Final Prompt：不适用；假设数值和同尺度时间关系须准确，采用静态 SVG 排版；不请求模型生成数字或时间轴。0 次生图。1280×720，项目自制。
 - 迭代：2026-12-06 新主线获确认后，原“能力—数字产能—经济结果”两道条件图不再承担核心判断；同路径重绘为上述回收窗口对照。旧图只保留 Git 历史，不与新图并行。将月份与事件分两行，去除可能的标签碰撞。修订图已用 CairoSVG 渲染 720px 与 340px，实际查看 340px；时间轴比例、两情景区分、节点与未兑现回收虚线可读，无截断。图源 blob 应为 5cd20be9d42dfdd3f0ff94d6f0a56c97126f69bf。实际页面验收待完成。
 
-## 认知回顾
+## 原认知回顾（现用于第五章）
 
 - 2026-12-06：作者要求用流程图理清整体逻辑与递进；原回顾复用的是第四章回收窗口图，范围较窄。本轮改为独立全篇关系图，原图保留在第四章；不增加正文配图。
 - 正文绑定 blob：35bba092f834c4a4fa43affc881687b55d0d204b。
@@ -127,3 +127,44 @@
 - 原图实测：progress-2027-source.webp 原图1080×815，成品107616B，blob 6af2c1df100627306c120c6ff1053964ed4b875c；rd-automation-source.webp 原图1080×732，成品100922B，blob c5c03756e7dc62a31a061bc615f5146edea29b1b；lab-revenue-fit-source.webp 原图809×637，成品92306B，blob 7e7abb33f128f2658c8666052962d8ff330a65e1。三图均为1280×960留白规范化，不放大、不裁切、不重绘，桌面与手机实际页面截图核读，数据和坐标无丢失；移动端密集原图细字需放大，正文保留关键数字，CI 中文字体仍有显示限制。[候选及四视口检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47957911531) 通过，7图7表、回顾交互、结尾加粗、参考折叠、无整页溢出；HTML SHA256 867b4aaa4463750a4d1c5f9af4351e40f684d2ea4b9aec39e02f6c97f4827425。
 
 - **原图版线上验收（2026-12-08）。** 主分支 [5c563b6](https://github.com/MarkTian-Long/marktian-long.github.io/commit/5c563b60cea7bbc86238ae0f3dbe2fa97a89747a) 的 [全站检查及 Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47958478584) 通过；[实际公网核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47958583348) 成功，线上 HTML 和三张新增媒体原图 SHA256 与候选完全一致，noindex 保留。有限评论引用的使用依据、未确认授权、保密性质导致的风险及移动端细字需放大等边界不变。原预览网址已更新，未正式发布。
+
+## 2026-12-13 配图复核
+
+- 同稿来源 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7eb819c336ae756090497d5ae822b1c27a213f84/drafts/blog/ai-acceleration-outlook.md)，blob `47c949460407a604f6688a13e633cbae3f16407b`。生成式插画均为假设或隐喻，无外部参考图。各图独立调用内置 image_gen，隔离上下文，不继承其他图。每张原图均为 1672×941 PNG，经 prepare-blog-image.js 转为 1280×720 WebP，质量 82。
+- [同址预览](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html)已获原文预览授权。上一轮绑定较早正文的 knowledge-review.svg 改在第五章开头解释技术假设、需求和竞争的推理关系，手机可在图内横滑。新的 knowledge-review.webp 只在回顾入口加载。三幅来源图及其余精确图均保留。
+
+### parallel-work
+
+- 第三章 HPMA 段后、现实信号表前。把一个客户同时调度多项工作和结果待检验的关系具体化。
+- 源候选 `build/blog-image-work/ai-acceleration-outlook/parallel-work.png`，目标 `assets/images/blog/ai-acceleration-outlook/parallel-work.webp`。
+- Final Prompt（仅当前局部）。
+
+```text
+绘制一张独立横幅编辑插画，16:9，最高可用分辨率，暖米白纸、深海军蓝钢笔线条、灰蓝水粉和少量陶土橙。一个连续的俯视场景，左侧一只手把一份橙色任务夹交给一台紧凑的深蓝分拣机，数条并行的小传送带各自承载不同进度的蓝色工作稿，在右侧同一张亮着台灯的复核桌前排队，桌面有待查文稿和一枚放大镜，强调一个人可同时委托多项工作，结果仍需验收。主体大，路径简洁，手机可辨，无人形机器人、文字、数字、箭头、对勾、钱币、品牌、界面或网页，不暗示固定并发数或合格比例。
+```
+
+- 一次请求，一次成图。同一委托分成并行工作稿，右侧等待复核。传送带数量无定量含义，图中没有合格或支付承诺。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
+- 输出 173044 字节，SHA-256 `46ee0dd983cdf6634e56eeac660cca4ba97473b3ee4b2bfde02e549e823fc5e1`。
+- Alt：一个任务夹送入分拣机，多条传送带把不同的工作稿送到同一张复核桌前。
+- Caption：概念示意。一个客户可以同时委托多项工作。若复核跟不上，桌上积累的可能只是待审稿，能交付的成果未必同步增加。
+
+### knowledge-review
+
+- 页头认知回顾。让读者想起供给提速可能既打开需求又加快追赶，只有在差异消失前兑现足够回报才可能收回投入。原精确关系图用于第五章回看推理。
+- 源候选 `build/blog-image-work/ai-acceleration-outlook/knowledge-review.png`，目标 `assets/images/blog/ai-acceleration-outlook/knowledge-review.webp`。
+- Final Prompt 后加一个换行并实际附上上述固定稿从一级标题到参考资料末尾的全部原文，排除 YAML，保留表格、图注和链接。
+
+```text
+只创作一张独立的 16:9 横幅编辑插画，最高可用分辨率，暖米白纸、深海军蓝、灰蓝与陶土橙的丝网版画。把智能供给提速画成同一股强劲海风，吹满前方橙帆船和紧随其后的蓝帆船的帆，二者向右驶向同一座尚有距离的客户码头，码头上有人等着接货，领先船载着货箱，谁也还没抵达；用船距和到岸距离让人想起创新、追赶、客户采用与回收的竞速。上方留白只写一句醒目且准确的简体中文“被追上之前，能收回投入吗？”，缩小仍可读；禁止其他字、数字、箭头、赢家、奖杯、数据图、章节卡片或网页。下附同篇完整正文仅用来理解这一判断，不要画全文摘要。
+```
+
+- 原样 19,942 字符请求被服务拒绝（HTTP 400 input_too_large），未产生图片。重试使用同一操作指令，所附原文仅去掉 Markdown 链接地址及链接标记，保留全文、图像替代文字、图注、表格与所有来源名称，图像行写作【alt｜caption】，合计 12549 字符。
+
+- 两次请求，一次成图。两船同向借风，领先船带货但尚未到岸，中文问句逐字核对通过。码头代指客户采用，是否回收仍取决于实际付费和成本。 硬性门、语义和资产检查通过，六项评分依次为 3 / 3 / 3 / 3 / 3 / 3。
+- 输出 191238 字节，SHA-256 `5b8caaf1dafda69e7753e60fd5a8d0592e2068b8a61363cc420ba355289898d4`。
+- Alt：同一股风推动两艘帆船驶向等候接货的码头，橙帆船载货领先，蓝帆船紧随其后。图中文字为“被追上之前，能收回投入吗？”
+- Caption：概念示意。AI 可能让新能力更快面世，也让对手更快追上。客户何时采用、愿付多少钱，决定优势消失前的净回报能否覆盖投入。连续创新还可能延长这段时间。
+
+### 预览核验
+
+[候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49095263063) · HTML SHA-256 `91dad9dff320bdcf2ae58ac7ae33574bcb1b916f728b42132c222101ff364b48`。正文、预览和白名单登记一致。1280px 与 390px、浅色与深色四种组合检查图片解码、目录、参考资料、页面宽度和回顾入口按需加载、缩放、原图链接、关闭与焦点恢复。已查看桌面和手机正文新增图与回顾弹层截图。正文新插画手机适宽，回顾图整幅可见。原关系图为细节 SVG，手机需在图内横滑，已验证可达右侧边界。
