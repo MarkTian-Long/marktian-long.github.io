@@ -1,0 +1,29 @@
+{
+  "assets/images/blog/ai-acceleration-outlook/acceleration-conditions.svg": {
+    "fit": true
+  },
+  "assets/images/blog/ai-acceleration-outlook/opening-forecast.svg": {
+    "fit": true
+  },
+  "assets/images/blog/ai-acceleration-outlook/usage-spend-divergence.svg": {
+    "fit": true
+  },
+  "assets/images/blog/ai-acceleration-outlook/lab-revenue-fit-source.webp": {
+    "inset": [
+      156,
+      230
+    ]
+  },
+  "assets/images/blog/ai-acceleration-outlook/rd-automation-source.webp": {
+    "inset": [
+      114,
+      100
+    ]
+  },
+  "assets/images/blog/ai-acceleration-outlook/progress-2027-source.webp": {
+    "inset": [
+      72,
+      100
+    ]
+  }
+}

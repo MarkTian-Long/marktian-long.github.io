@@ -238,9 +238,47 @@ function renderReviewLink(slug, { src, alt, caption }) {
   return `<a class="review-map-link" href="../../../${src}" data-review-alt="${escapeHtml(alt)}" data-review-caption="${escapeHtml(caption)}">认知回顾</a>`;
 }
 
+// Article-specific sizing is opt-in. Inset is measured on the original canvas
+// in pixels [vertical, horizontal]. Never resample or alter a cited figure.
+function figureStyles(images) {
+  const layouts = require('./data/figure-layouts.json');
+  const rules = [];
+  for (const { src, width, height } of images || []) {
+    if (!Object.hasOwn(layouts, src)) continue;
+    const layout = layouts[src];
+    const img = 'img[src$="/' + src + '"]';
+    const selector = '.post-body figure.post-figure > ' + img;
+    if (layout.fit === true && src.endsWith('.svg')) {
+      // Override the detail diagram minimum only for verified mobile layouts.
+      rules.push(selector + ' { min-width:0; max-width:100%; }');
+      continue;
+    }
+    const inset = layout.inset;
+    if (!src.endsWith('.webp') || !Array.isArray(inset) || inset.length !== 2 ||
+        !inset.every(v => Number.isInteger(v) && v >= 0) ||
+        inset[0] * 2 >= height || inset[1] * 2 >= width) {
+      throw new Error('Invalid figure inset: ' + src);
+    }
+    const [y, x] = inset;
+    const visible = width - 2 * x;
+    const pct = (n, d) => (100 * n / d).toFixed(6) + '%';
+    // Percentage margins use the column width, including on the vertical axis.
+    // Clip the bottom padding as well, so it cannot paint over the caption.
+    const parent = '.post-body figure.post-figure:has(> ' + img + ')';
+    rules.push(parent + ' { display:flow-root; overflow:clip; }',
+      parent + ' > img { border:0; border-radius:0; max-width:none; width:' + pct(width, visible)
+      + '; margin:' + pct(-y, visible) + ' ' + pct(-x, visible)
+      + '; clip-path:inset(' + pct(y, height) + ' ' + pct(x, width) + '); }');
+  }
+  if (!rules.length) return '';
+  rules.push('.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }');
+  return '<style>\n' + rules.join('\n') + '\n</style>\n';
+}
+
 function buildPage(template, markdown, metadata, sourceRepoPath, { preview = false } = {}) {
   const rendered = renderMarkdown(markdown, metadata, sourceRepoPath);
-  let page = template;
+  const extraStyles = figureStyles(metadata.visuals?.inline);
+  let page = extraStyles ? template.replace('</head>', () => extraStyles + '</head>') : template;
   if (!/<script src="\.\.\/article-runtime\.js"><\/script>/.test(page)) {
     page = page.replace(/<body([^>]*)>/, '<body$1>\n  <script src="../article-runtime.js"></script>');
   }
