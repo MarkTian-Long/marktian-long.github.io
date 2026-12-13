@@ -5,7 +5,7 @@ topics: []
 concepts: ["AI 研发自加速","持久化多 Agent","数字产能","智能供给","价值捕获","竞争优势有效期","预测校准"]
 share_quote: "技术进步可以加快优势的形成，也可以加快优势的消失；真正值得判断的是企业能否在不断变化的差异中持续获得足以覆盖投入的回报。"
 relations: [{"slug":"ai-innovation-value-capture","type":"builds_on"},{"slug":"ai-rd-self-acceleration-rsi","type":"builds_on"},{"slug":"ai-industry-history-mechanisms","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.webp","alt":"同一股风推动两艘帆船驶向等候接货的码头，橙帆船载货领先，蓝帆船紧随其后。图中文字为“被追上之前，能收回投入吗？”","caption":"概念示意。AI 可能让新能力更快面世，也让对手更快追上。客户何时采用、愿付多少钱，决定优势消失前的净回报能否覆盖投入。连续创新还可能延长这段时间。"}
+review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.webp","alt":"旧预测只校准技术假设。AI 参与研发可能加快智能供给，既让客户能委托更多工作，也让对手更快追赶。两条路径汇合到同一问题，创新、追赶、采用和回收的速度能否让企业在差异被替代前收回投入？","caption":"算力规模接近早期预测，不能据此推定收入或利润。客户采用和付费决定回报何时开始，追赶与替代决定窗口有多长，持续创新可能延长这个窗口。"}
 ---
 
 # 当智能开始扩张自身供给，价值会流向哪里？
@@ -14,7 +14,7 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 ---
 
-![2024 年预测的 2026 年最大训练集群约 100 万 H100 等效算力，与 2026 年 Colossus 2 整个数据中心约 147.5 万 H100 等效算力的量级对照](../../assets/images/blog/ai-acceleration-outlook/opening-forecast.svg "据阿申布伦纳 2024 年预测表及 Epoch AI 2026 年 11 月 23 日设施估算自绘。两者数量级接近，但设施汇总并不等于单一同步训练集群。")
+![研究人员核对模型结构与芯片图纸，橙色纸带从屏幕经过芯片延伸到机房。](../../assets/images/blog/ai-acceleration-outlook/supply-opening.webp "概念示意。AI 能帮研究者改进算法，也可能参与芯片设计。从设计图走到真正可用的算力，还要经过制造和建设。")
 
 2024 年 6 月，前 OpenAI 研究员利奥波德·阿申布伦纳（Leopold Aschenbrenner）[预测](https://situational-awareness.ai/racing-to-the-trillion-dollar-cluster/)，到 2026 年大型训练集群可能达到百万 H100 等效算力、约 1 GW。两年多后，[Epoch AI 对 Colossus 2 数据中心的估算](https://epoch.ai/data/ai-data-centers/directory/colossus-2)已达到约 147.5 万 H100 等效算力。设施总量与单一训练集群口径不同，但数量级接近。
 
@@ -31,6 +31,8 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 [Epoch AI 2022 年的研究](https://epoch.ai/publications/compute-trends)早已记录训练算力高速增长。其增量不是发现这条趋势，而是把多个增长因素与研发反馈、资本动员组合成有时间节点的推演。
 
 ### 两年后，哪些判断得到了支持？
+
+![2024 年预测的 2026 年最大训练集群约 100 万 H100 等效算力，与 2026 年 Colossus 2 整个数据中心约 147.5 万 H100 等效算力的量级对照](../../assets/images/blog/ai-acceleration-outlook/opening-forecast.svg "据阿申布伦纳 2024 年预测表及 Epoch AI 2026 年 11 月 23 日设施估算自绘。两者数量级接近，但设施汇总并不等于单一同步训练集群。")
 
 | 2024 年预测或假设 | 截至 2026 年 11 月的对照 | 判断 |
 |---|---|---|
@@ -50,7 +52,7 @@ review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.
 
 新信在软件与物理两个层面提出研发反馈：前者通过算法、训练与实验改进提高已有算力的效率，后者设想从 2028 年起通过芯片设计、机器人及设施建设扩大实际算力供给。[报道所附《The Two Loops of RSI》](https://www.huxiu.com/article/4909287.html)呈现了这两条路径。
 
-![两条研发反馈：更强模型可能通过改进算法提高算力效率，也可能通过参与芯片设计和机器人建设扩大实际算力供给；两条路径的证据成熟度不同](../../assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg "据腾讯科技 2026 年 11 月 29 日报道所附《The Two Loops of RSI》及相关说明自绘。算法反馈已有早期信号，物理反馈是阿申布伦纳对 2028 年起的预测；两条路径均不代表完整 RSI 已获验证。")
+![AI 参与研发可能通过改进训练和实验提高算力效率，也可能通过芯片设计和设施建设扩大实际算力。后者仍是有条件的设想。](../../assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.webp "据腾讯科技报道所附《The Two Loops of RSI》整理。算法提效已有早期信号，物理反馈是阿申布伦纳对 2028 年起的设想。两者都不足以证明 AI 已能自主完成研发。")
 
 技术反哺技术并非首次发生：[计算机辅助集成电路设计](https://www.computerhistory.org/siliconengine/computer-aided-design-tools-developed-for-ics/)已有历史先例，[AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)也展示了 AI 在可评价的工程与算法任务中的改进。但[Bloom 等人的研究](https://jenni.uchicago.edu/econ341/readings/Bloom_Jones_VanReenen_etal_2020_AER_v110_n4.pdf)发现维持摩尔定律所需研究投入长期增加。AI 的潜在差异在于能同时参与更多创新环节，反馈能否持续增强仍需检验。
 
@@ -115,7 +117,7 @@ Figure 24 的半年半衰期意味着：若能力所对应的潜在收入水平�
 
 高度持久化多智能体系统（Highly Persistent Multi-Agent，HPMA）是第二条路径的载体：管理 Agent 协调大量执行 Agent，跨数天或数周持续推进工作。一个客户可能不再只购买软件席位，而是购买可调度的数字产能。
 
-![一个任务夹送入分拣机，多条传送带把不同的工作稿送到同一张复核桌前。](../../assets/images/blog/ai-acceleration-outlook/parallel-work.webp "概念示意。一个客户可以同时委托多项工作。若复核跟不上，桌上积累的可能只是待审稿，能交付的成果未必同步增加。")
+![管理 Agent 协调查资料、做分析、写报告三项工作，经过权限和质量复核后，部分材料仍需补证，合格成果才能交付。](../../assets/images/blog/ai-acceleration-outlook/parallel-work.webp "假设一个客户同时委托多项工作。若权限受限或复核跟不上，增加的可能只是待审稿。市场能扩大多少，还要看客户实际为多少合格成果付款。")
 
 | 高强度使用的现实信号 | 规模与口径 |
 |---|---|
@@ -189,8 +191,6 @@ Agent 可以替用户选择模型和服务，却仍需要关键业务状态、�
 
 回到新信，技术方向的部分验证提高了相关机制的可信度，却不能代替后续商业条件的验证。
 
-![预测回测校准技术假设；研发反馈可能加快智能供给，进而同时扩大需求并改变竞争条件；真实采用、价格、付费与追赶、扩产、在位企业适应共同影响回报，需比较创新、追赶、采用和回收的速度。](../../assets/images/blog/ai-acceleration-outlook/knowledge-review.svg "本文论证关系自绘。历史回测只能校准技术假设。供给提速之后，需求与竞争可能同时变化，两条路径都要检验。")
-
 | 新预测 | 现阶段评价 | 需要继续观察 |
 |---|---|---|
 | 研发继续自加速 | 较强现实信号，持续复利未证 | 同口径进步速率、有效实验 |
@@ -203,6 +203,8 @@ Agent 可以替用户选择模型和服务，却仍需要关键业务状态、�
 | 大量企业优势与资产价值折旧 | 值得检验，终局未知 | 可信替代、在位适应和净回报 |
 
 对 AI Builder，可以把这些观察落实到四种速度：新能力形成、竞争者追赶、客户采用和投入回收。例如，一项 AI 质检产品若主要靠复杂提示词补偿当前模型缺陷，下一代模型可能快速抹平差异；若它能组织真实业务对象、规则、权限、人工裁决和持续反馈，使更强模型更经济地满足验收要求，则可能随模型升级增值。但客户可迁移的数据不当然属于服务商的护城河。判断投入时，应在相同质量、范围和责任下比较客户自建与采购，衡量采用前后的净贡献及替代风险。
+
+![模型升级可能消除依靠提示词弥补的差异，也可能让已经接入业务规则、权限与复核的质检产品降低交付成本。](../../assets/images/blog/ai-acceleration-outlook/inspection-value.webp "以 AI 质检为例。模型升级后，客户自建也可能变便宜。要在相同质量、范围和责任下重新比较，才知道哪些差异还值得付费。")
 
 基金自身的经历也说明路径的重要性。据[报道](https://www.huxiu.com/article/4909287.html)，其 7 月月度回撤 67%、三季度净亏损 65%；约 1.6 倍多头和 1 倍空头的配置未能实现预期对冲，导致平仓、减持和风控重建。技术终局即使正确，投资或产品也可能在兑现之前承受不住持续成本。因此，可逆试验与长期资源承诺需要分别判断。
 
