@@ -82,6 +82,8 @@
 
 [隔离候选检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49097743881/job/151028541019)通过。预览 SHA-256 `ec1ac0a2ee3f3a611b57c019bd0520d789db4de1069023be3eef17ad3fb93b82`。桌面、手机各浅深两色，已查图像尺寸、替代文字、资源摘要、目录和 39 条参考链接，以及回顾图按需加载、原图地址、缩放、恢复适屏、Esc 和焦点返回。手机浅色及桌面深色截屏复核，主干可辨，小字宜放大。正式发布未授权。
 
+**同址线上回归** · [Pages 部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49098024245)对应 `006858403447314ddc6213330f0714dc8e201509`。[线上浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49098248496/job/151030151323)通过。1280×900、390×844 各浅深两色核对 HTML、全部图片解码和尺寸、目录、参考资料、回顾图按需加载与交互、正式索引隔离。新图逐一比对线上 SHA-256。另复看手机浅色与桌面深色正文和回顾图截图，构图与候选一致。适屏看推理主干，次级文字可放大。深色正文图注沿用站点默认样式，反差较低。
+
 ## 保留资产的来源与制作依据
 
 ### opening-forecast
