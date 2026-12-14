@@ -4,7 +4,7 @@ tags: ["决策框架"]
 topics: []
 concepts: ["B2B 新产品战略","竞争场域选择","既有资产迁移","架构创新","采购风险","增量交付","跨客户复用"]
 share_quote: "新产品的胜算取决于能否把自身积累转化为客户愿意采购、企业能够重复交付的改善。"
-relations: [{"slug":"ai-saas-build-vs-buy","type":"builds_on"},{"slug":"ai-innovation-value-capture","type":"builds_on"},{"slug":"enterprise-agent-fde","type":"companion"}]
+relations: [{"slug":"enterprise-agent-fde","type":"companion"}]
 review_map: {"src":"assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp","alt":"B 端新产品的判断顺序是先查客户缺口，再看积累能否迁移，用同一批材料验收差异，最后检查谁付费、下一家能否复用。右栏用 AI 质检说明各步缺证据时该做什么。","caption":"AI 质检一期已能处理多模态材料。客户缺口、同等质量下的成本、采购与复用仍待验证。哪一环证据最弱，就先把投入用在那里。"}
 ---
 
