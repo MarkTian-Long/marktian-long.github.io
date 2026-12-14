@@ -5,6 +5,18 @@
     <link>https://marktian-long.github.io/tools/blog/</link>
     <description>Leo Liu 关于 AI 技术、产品、商业、行业与实践的长期思考。</description>
     <item>
+      <title>当智能开始扩张自身供给，价值会流向哪里？</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html</guid>
+      <description>AI 参与自身研发，可能同时加快新能力的形成、新需求的出现和旧优势的替代。真正决定产业价值归属的，不只是技术进步有多快，而是各方能否持续创造可付费的差异，以及在这些差异被追赶或替代之前获得足够的回报。</description>
+    </item>
+    <item>
+      <title>B 端软件做新产品，如何判断自己的胜算？</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/b2b-new-product-advantage.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/b2b-new-product-advantage.html</guid>
+      <description>新产品不一定要在成熟厂商的全部功能上胜出。软件企业需要先找到客户值得付费的缺口，再判断自己的积累能否改变它的成因、产品差异能否跨过采购门槛，以及一次交付能否成为下一次交付的基础。</description>
+    </item>
+    <item>
       <title>企业 Agent 产品，应该围绕谁来组织工作？</title>
       <link>https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html</guid>
@@ -111,18 +123,6 @@
       <link>https://marktian-long.github.io/tools/blog/posts/enterprise-ai-wiki.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/enterprise-ai-wiki.html</guid>
       <description>Wiki 并不是知识库或 RAG 的替代品。更值得关注的变化是：当 AI 开始长期参与工作，知识产品除了让模型“找到资料”，还开始尝试管理已经形成的知识怎样被确认、更新和继续复用，而今天不同产品口中的 Wiki，远不是同一种东西。</description>
-    </item>
-    <item>
-      <title>我为什么开始给自己搭 Harness？</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/personal-harness.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/personal-harness.html</guid>
-      <description>当 AI 成为长期协作者，真正值得积累的不只是 Prompt，而是你和 AI 一起工作的方式。Personal Harness 试图解决的，是怎样把 Context、Memory、工具、方法和反馈组织起来，让 AI 越来越理解真实的工作环境，而人越来越少需要重复解释、整理和操作。</description>
-    </item>
-    <item>
-      <title>当人和 AI 都在改变，“对齐”还能一次完成吗？</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/alignment-under-change.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/alignment-under-change.html</guid>
-      <description>过去谈 AI Alignment，往往隐含着一个静态假设：人提供目标，AI 学会这个目标。但当 AI 开始长期记忆、持续适应甚至修改自身的 Harness，而人也会在长期互动中被 AI 影响，对齐越来越不像一个训练完成就结束的问题，更像一个持续治理过程：什么可以变，什么不该轻易变，以及一次变化什么时候有资格长期留下来。</description>
     </item>
   </channel>
 </rss>

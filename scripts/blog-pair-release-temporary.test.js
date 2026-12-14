@@ -2,9 +2,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),test=require('node:test'),cp=require('node:child_process'),z=require('node:zlib'),crypto=require('node:crypto');
 const {chromium}=require('@playwright/test'),sharp=require('sharp');
 const {createStaticServer}=require('./equivalence/servers');
-const APPROVED='ef8014880b7d93c3d09825a32ec39fd14e0f9bfc', slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
+const APPROVED='0aaa5b542f552afec4cbf1c5ec62e63d7f8fbec2', slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
 const root=path.resolve(__dirname,'..'),site='https://marktian-long.github.io';
-const online=false;
+const online=true;
 const env={...process.env};delete env.NODE_TEST_CONTEXT;
 function run(cwd,cmd,args){
  const result=cp.spawnSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:32*1024*1024,env});
@@ -13,60 +13,10 @@ function run(cwd,cmd,args){
  return result.stdout.trim();
 }
 function emit(name,b){const arr=b.toString('base64').match(/.{1,1600}/g);arr.forEach((v,i)=>console.log('PAIRDATA_'+name+'_'+i+'_'+arr.length+'_'+v+'|'))}
-function prepare(){
- const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'blog-candidate-'));
- const git=(...args)=>run(tmp,'git',args);
- git('init','-q');
- const local=cp.spawnSync('git',['cat-file','-e',APPROVED+'^{commit}'],{cwd:root}).status===0;
- git('fetch','--no-tags','--depth=1',local?root:'https://github.com/MarkTian-Long/marktian-long.github.io.git',APPROVED);
- git('checkout','--detach','-q',APPROVED);
- fs.cpSync(path.join(root,'scripts/node_modules'),path.join(tmp,'scripts/node_modules'),{recursive:true,verbatimSymlinks:true});
- console.log('PAIRBASE',git('rev-parse','HEAD'),git('status','--short','--branch'));
- const fixes=['scripts/blog-summary-contract.test.js','tools/blog/publish.js'];
- for(const file of fixes)fs.copyFileSync(path.join(root,file),path.join(tmp,file));
- git('add','--',...fixes);
- git('-c','user.name=Local release check','-c','user.email=local@invalid.example','commit','-qm','Validate release tooling');
- const baseline=git('rev-parse','HEAD');
- for(const slug of slugs){
-   const args=['tools/blog/publish.js','--slug',slug,'--approved-ref',APPROVED,'--prepare','--date','2026.12'];
-   run(tmp,process.execPath,[...args,'--dry-run']);
-   const report=run(tmp,process.execPath,args);
-   console.log('PAIRRELEASE',slug,report.slice(-700));
-   git('add','-A','--','drafts/blog/'+slug+'.md','docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html','tools/blog/previews/'+slug+'.html','tools/blog/data/posts-meta.json','sitemap.xml','feed.xml','llms.txt');
-   git('diff','--cached','--check');
-   console.log('PAIRSTAT',git('diff','--cached','--stat'));
-   git('-c','user.name=Local release check','-c','user.email=local@invalid.example','commit','-qm','Test '+slug+' in isolated checkout');
-   assert.equal(git('status','--porcelain'),'');
- }
- const manifest='scripts/public-dist-manifest.js', mf=path.join(tmp,manifest);
- const original=fs.readFileSync(mf,'utf8');
- const updated=original.split('\n').filter(l=>!slugs.some(s=>l.includes('assets/images/blog/'+s+'/'))).join('\n');
- assert.equal(original.split('\n').length-updated.split('\n').length,15);
- fs.writeFileSync(mf,updated);
- const registry=require(mf),published=registry.listBlogImages(tmp);
- const before=original.split('\n').filter(l=>slugs.some(s=>l.includes('assets/images/blog/'+s+'/'))).map(x=>x.split("'")[1]);
- for(const asset of before)assert.ok(published.includes(asset),asset);
- run(tmp,process.execPath,['scripts/build-public-dist.js','--out','build/public-dist-pair']);
- run(tmp,process.execPath,['scripts/check-public-dist.js','--out','build/public-dist-pair']);
- git('add',manifest);git('diff','--cached','--check');
- const files=git('diff','--no-renames','--name-only',baseline).split('\n');
- const pack={};
- for(const name of files){
-  assert.ok(slugs.some(s=>['drafts/blog/'+s+'.md','docs/blog/'+s+'.md','tools/blog/posts/'+s+'.html','tools/blog/previews/'+s+'.html'].includes(name))||['tools/blog/data/posts-meta.json','feed.xml','sitemap.xml','llms.txt',manifest].includes(name),name);
-  const file=path.join(tmp,name);
-  pack[name]=fs.existsSync(file)?fs.readFileSync(file,'utf8'):null;
- }
- for(const slug of slugs){
-  assert.equal(pack['drafts/blog/'+slug+'.md'],null);
-  assert.equal(pack['docs/blog/'+slug+'.md'],fs.readFileSync(path.join(root,'drafts/blog/'+slug+'.md'),'utf8'));
- }
- emit('ARTIFACTS',z.gzipSync(JSON.stringify(pack)));
- return {tmp,folder:path.join(tmp,'build/public-dist-pair')}
-}
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 test('Verify both authorized releases in isolated browser sessions',{timeout:550000},async()=>{
- const {tmp,folder}=online?{tmp:root,folder:root}:prepare();
- const server=online?null:createStaticServer({rootDir:folder,label:'pair'});
+ const tmp=root;
+ const server=null;
  if(server)await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const origin=online?site:'http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({headless:true});
@@ -82,10 +32,10 @@ test('Verify both authorized releases in isolated browser sessions',{timeout:550
  const meta=JSON.parse(await get('tools/blog/data/posts-meta.json')).posts;
  assert.deepEqual(meta.slice(0,2).map(p=>p.slug),slugs.slice().reverse());
  const rss=await get('feed.xml'),map=await get('sitemap.xml');
- assert.ok(rss.indexOf(slugs[1])<rss.indexOf(slugs[0]));
+ await get('llms.txt');assert.ok(rss.indexOf(slugs[1])<rss.indexOf(slugs[0]));
  const archive=origin+'/tools/blog/index.html';
  await page.goto(archive);
- const pieces=[];
+ const pieces=[],maps=[];
  for(const [i,slug] of slugs.entries()){
    const p=meta.find(it=>it.slug===slug),url=origin+'/tools/blog/'+p.url;
    assert.equal(p.date,'2026.12');assert.ok(map.includes('/tools/blog/'+p.url));assert.ok(rss.includes('/tools/blog/'+p.url));
@@ -93,6 +43,9 @@ test('Verify both authorized releases in isolated browser sessions',{timeout:550
    await link.waitFor({state:'visible'});assert.equal((await link.innerText()).trim(),p.title);
    assert.equal((await link.locator('xpath=ancestor::div[contains(@class,"year-group")]/div[@class="year-label"]').innerText()).trim(),'2026 · 12');
    assert.equal((await link.locator('xpath=ancestor::article').locator('.post-category').innerText()).trim(),p.category);
+   const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+   await popup.waitForLoadState('domcontentloaded');assert.equal(popup.url(),url);
+   assert.equal((await popup.locator('h1.post-title').innerText()).trim(),p.title);await popup.close();
    console.log('PAIRARCHIVE',slug,p.date,p.category,p.title);
  }
  pieces.push(await sharp(await page.locator('#archiveRoot .year-group').first().screenshot()).resize({width:400,height:290,fit:'inside'}).png().toBuffer());
@@ -131,7 +84,12 @@ test('Verify both authorized releases in isolated browser sessions',{timeout:550
     }
     await v.locator('.reference-toggle').click();assert.equal(await v.locator('.reference-list a').count(),[12,39][i]);
     await v.evaluate(()=>window.scrollTo(0,0));await v.locator('.review-map-link').click();
-    const diag=v.locator('.review-map-dialog');await diag.locator('img').evaluate(e=>e.decode());await diag.locator('[data-zoom]').click();await v.keyboard.press('Escape');await diag.waitFor({state:'hidden'});
+    const diag=v.locator('.review-map-dialog');await diag.locator('img').evaluate(e=>e.decode());if(theme==='light'&&width===1280){
+      const mapImg=diag.locator('img');
+      assert.deepEqual(await mapImg.evaluate(e=>[e.naturalWidth,e.naturalHeight]),[p.visuals.review.width,p.visuals.review.height]);
+      maps.push(await sharp(await mapImg.screenshot()).resize({width:660,height:550,fit:'inside'}).png().toBuffer());
+     }
+     await diag.locator('[data-zoom]').click();await v.keyboard.press('Escape');await diag.waitFor({state:'hidden'});
     assert.equal(errors.length,0);
     if(width===390&&theme==='light'){
       await v.route('**/'+p.visuals.inline[0].src,r=>r.abort());await v.reload();
@@ -142,6 +100,7 @@ test('Verify both authorized releases in isolated browser sessions',{timeout:550
     console.log('PAIRBROWSER',slug,width,theme,'pass');await v.close();
    }
  }
+ emit('MAPS',await sharp({create:{width:1320,height:550,channels:3,background:'#ffffff'}}).composite(maps.map((input,k)=>({input,left:k*660,top:0}))).jpeg({quality:82}).toBuffer());
  emit('SHOTS',await sharp({create:{width:1200,height:1160,channels:3,background:'#ffffff'}}).composite(pieces.map((input,k)=>({input,left:k===0?0:((k-1)%3)*400,top:k===0?0:296+Math.floor((k-1)/3)*430}))).jpeg({quality:78}).toBuffer());
  }finally{await browser.close();if(server)server.close()}
 });
