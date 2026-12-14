@@ -213,6 +213,8 @@ function prepareRelease(options, rootDir = path.resolve(__dirname, '../..')) {
     '--slug',
     options.slug,
   ], 'Verify approved source and image equivalence');
+  // Let repository policy inspect these new paths without staging their contents.
+  runGit(['add', '--intent-to-add', '--', plan.docRelative, plan.htmlRelative], rootDir);
   runNode(rootDir, ['scripts/check-blog-release.js', '--release'], 'Run focused blog release checks');
   runNode(rootDir, ['scripts/build-public-dist.js', '--out', buildOutput], 'Build isolated public artifact');
   runNode(rootDir, ['scripts/check-public-dist.js', '--out', buildOutput], 'Smoke-check public artifact');
