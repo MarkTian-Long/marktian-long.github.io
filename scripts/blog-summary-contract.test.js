@@ -97,10 +97,27 @@ test('personal-harness summary is shared by metadata, article header, homepage d
   }).summary, sourceSummary);
   assert.match(fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8'), /p\.summary/);
   assert.match(fs.readFileSync(path.join(rootDir, 'tools/blog/index.html'), 'utf8'), /p\.summary/);
-  assert.match(fs.readFileSync(path.join(rootDir, 'feed.xml'), 'utf8'), new RegExp(sourceSummary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  // A fixed example ages out of the live feed. Exercise its RSS summary independently.
+  const { buildRss } = require('./search-foundation');
+  const fixture = cheerio.load(buildRss(require('./site-config'), [personalPost]), { xmlMode: true });
+  assert.equal(fixture('item > description').text(), sourceSummary);
   assert.match(html, new RegExp(`name="description" content="${sourceSummary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   assert.match(html, new RegExp(`property="og:description" content="${sourceSummary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   assert.match(html, new RegExp(`name="twitter:description" content="${sourceSummary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   assert.match(html, new RegExp(`"description":"${sourceSummary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   assert.equal(personalPost.share_quote, '真正的 AI 杠杆，不只是让一次任务做得更快，而是让每一次合作，都能成为下一次合作的起点。');
+});
+
+test('live RSS items match the current publication window, links and summaries in order', () => {
+  const config = require('./site-config');
+  const { articleUrl } = require('./search-foundation');
+  const posts = require('../tools/blog/data/posts-meta.json').posts.slice(0, config.blog.feedLimit || 20);
+  const rss = cheerio.load(fs.readFileSync(path.join(rootDir, 'feed.xml'), 'utf8'), { xmlMode: true });
+  const items = rss('channel > item');
+  assert.equal(items.length, posts.length);
+  posts.forEach((post, i) => {
+    const item = items.eq(i);
+    assert.equal(item.children('link').text(), articleUrl(config, post));
+    assert.equal(item.children('description').text(), post.summary);
+  });
 });

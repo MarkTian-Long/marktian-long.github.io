@@ -22,20 +22,15 @@ function prepare(){
  git('checkout','--detach','-q',APPROVED);
  fs.cpSync(path.join(root,'scripts/node_modules'),path.join(tmp,'scripts/node_modules'),{recursive:true,verbatimSymlinks:true});
  console.log('PAIRBASE',git('rev-parse','HEAD'),git('status','--short','--branch'));
+ const fixes=['scripts/blog-summary-contract.test.js','tools/blog/publish.js'];
+ for(const file of fixes)fs.copyFileSync(path.join(root,file),path.join(tmp,file));
+ git('add','--',...fixes);
+ git('-c','user.name=Local release check','-c','user.email=local@invalid.example','commit','-qm','Validate release tooling');
+ const baseline=git('rev-parse','HEAD');
  for(const slug of slugs){
    const args=['tools/blog/publish.js','--slug',slug,'--approved-ref',APPROVED,'--prepare','--date','2026.12'];
    run(tmp,process.execPath,[...args,'--dry-run']);
-   const prep=cp.spawnSync(process.execPath,args,{cwd:tmp,env,encoding:'utf8',maxBuffer:32*1024*1024});
-   let report=prep.stdout+'\n'+prep.stderr;
-   if(prep.status!==0){
-     assert.ok(report.includes('未分类或未暂存的新文件: docs/blog/'+slug+'.md')&&report.includes('未分类或未暂存的新文件: tools/blog/posts/'+slug+'.html')&&report.includes('Repository policy check failed: 2 error(s).'),report.slice(-1200));
-     git('add','--','docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html');
-     run(tmp,process.execPath,['scripts/check-blog-release-equivalence.js','--approved-ref',APPROVED,'--slug',slug]);
-     run(tmp,process.execPath,['scripts/check-blog-release.js','--release']);
-     const out='build/public-dist-'+slug;
-     run(tmp,process.execPath,['scripts/build-public-dist.js','--out',out]);
-     report=run(tmp,process.execPath,['scripts/check-public-dist.js','--out',out]);
-   }
+   const report=run(tmp,process.execPath,args);
    console.log('PAIRRELEASE',slug,report.slice(-700));
    git('add','-A','--','drafts/blog/'+slug+'.md','docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html','tools/blog/previews/'+slug+'.html','tools/blog/data/posts-meta.json','sitemap.xml','feed.xml','llms.txt');
    git('diff','--cached','--check');
@@ -54,7 +49,7 @@ function prepare(){
  run(tmp,process.execPath,['scripts/build-public-dist.js','--out','build/public-dist-pair']);
  run(tmp,process.execPath,['scripts/check-public-dist.js','--out','build/public-dist-pair']);
  git('add',manifest);git('diff','--cached','--check');
- const files=git('diff','--no-renames','--name-only',APPROVED).split('\n');
+ const files=git('diff','--no-renames','--name-only',baseline).split('\n');
  const pack={};
  for(const name of files){
   assert.ok(slugs.some(s=>['drafts/blog/'+s+'.md','docs/blog/'+s+'.md','tools/blog/posts/'+s+'.html','tools/blog/previews/'+s+'.html'].includes(name))||['tools/blog/data/posts-meta.json','feed.xml','sitemap.xml','llms.txt',manifest].includes(name),name);
