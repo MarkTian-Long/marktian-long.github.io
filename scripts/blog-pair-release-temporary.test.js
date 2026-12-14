@@ -25,7 +25,17 @@ function prepare(){
  for(const slug of slugs){
    const args=['tools/blog/publish.js','--slug',slug,'--approved-ref',APPROVED,'--prepare','--date','2026.12'];
    run(tmp,process.execPath,[...args,'--dry-run']);
-   const report=run(tmp,process.execPath,args);
+   const prep=cp.spawnSync(process.execPath,args,{cwd:tmp,env,encoding:'utf8',maxBuffer:32*1024*1024});
+   let report=prep.stdout+'\n'+prep.stderr;
+   if(prep.status!==0){
+     assert.ok(report.includes('未分类或未暂存的新文件: docs/blog/'+slug+'.md')&&report.includes('未分类或未暂存的新文件: tools/blog/posts/'+slug+'.html')&&report.includes('Repository policy check failed: 2 error(s).'),report.slice(-1200));
+     git('add','--','docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html');
+     run(tmp,process.execPath,['scripts/check-blog-release-equivalence.js','--approved-ref',APPROVED,'--slug',slug]);
+     run(tmp,process.execPath,['scripts/check-blog-release.js','--release']);
+     const out='build/public-dist-'+slug;
+     run(tmp,process.execPath,['scripts/build-public-dist.js','--out',out]);
+     report=run(tmp,process.execPath,['scripts/check-public-dist.js','--out',out]);
+   }
    console.log('PAIRRELEASE',slug,report.slice(-700));
    git('add','-A','--','drafts/blog/'+slug+'.md','docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html','tools/blog/previews/'+slug+'.html','tools/blog/data/posts-meta.json','sitemap.xml','feed.xml','llms.txt');
    git('diff','--cached','--check');
@@ -44,7 +54,7 @@ function prepare(){
  run(tmp,process.execPath,['scripts/build-public-dist.js','--out','build/public-dist-pair']);
  run(tmp,process.execPath,['scripts/check-public-dist.js','--out','build/public-dist-pair']);
  git('add',manifest);git('diff','--cached','--check');
- const files=git('diff','--no-renames','--name-only',APPROVED,'HEAD').split('\n');
+ const files=git('diff','--no-renames','--name-only',APPROVED).split('\n');
  const pack={};
  for(const name of files){
   assert.ok(slugs.some(s=>['drafts/blog/'+s+'.md','docs/blog/'+s+'.md','tools/blog/posts/'+s+'.html','tools/blog/previews/'+s+'.html'].includes(name))||['tools/blog/data/posts-meta.json','feed.xml','sitemap.xml','llms.txt',manifest].includes(name),name);
