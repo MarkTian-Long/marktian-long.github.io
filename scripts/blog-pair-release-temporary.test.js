@@ -2,14 +2,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),test=require('node:test'),cp=require('node:child_process'),z=require('node:zlib'),crypto=require('node:crypto');
 const {chromium}=require('@playwright/test'),sharp=require('sharp');
 const {createStaticServer}=require('./equivalence/servers');
-const APPROVED='57c29891595efef0d0c5e207dcfbd8c5fe8e164e', slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
+const APPROVED='ef8014880b7d93c3d09825a32ec39fd14e0f9bfc', slugs=["b2b-new-product-advantage","ai-acceleration-outlook"];
 const root=path.resolve(__dirname,'..'),site='https://marktian-long.github.io';
 const online=false;
 const env={...process.env};delete env.NODE_TEST_CONTEXT;
 function run(cwd,cmd,args){
  const result=cp.spawnSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:32*1024*1024,env});
  const out=(result.stdout||'')+'\n'+(result.stderr||'');
- if(result.status!==0){console.log('PAIRFAIL',cmd,args, out.split('\n').filter(x=>/error|fail|not ok|✖|exception/i.test(x)).slice(-25).join('\n').slice(-2800),out.slice(-1800));throw Error(String(result.error||cmd+' '+args.join(' ')))}
+ if(result.status!==0){console.log('PAIRFAIL',cmd,args, out.split('\n').filter(x=>/error|fail|not ok|✖|exception/i.test(x)).slice(-25).join('\n').slice(-2800),out.slice(-2400));throw Error(String(result.error||cmd+' '+args.join(' ')))}
  return result.stdout.trim();
 }
 function emit(name,b){const arr=b.toString('base64').match(/.{1,1600}/g);arr.forEach((v,i)=>console.log('PAIRDATA_'+name+'_'+i+'_'+arr.length+'_'+v+'|'))}
@@ -33,10 +33,21 @@ function prepare(){
    git('-c','user.name=Local release check','-c','user.email=local@invalid.example','commit','-qm','Test '+slug+' in isolated checkout');
    assert.equal(git('status','--porcelain'),'');
  }
+ const manifest='scripts/public-dist-manifest.js', mf=path.join(tmp,manifest);
+ const original=fs.readFileSync(mf,'utf8');
+ const updated=original.split('\n').filter(l=>!slugs.some(s=>l.includes('assets/images/blog/'+s+'/'))).join('\n');
+ assert.equal(original.split('\n').length-updated.split('\n').length,15);
+ fs.writeFileSync(mf,updated);
+ const registry=require(mf),published=registry.listBlogImages(tmp);
+ const before=original.split('\n').filter(l=>slugs.some(s=>l.includes('assets/images/blog/'+s+'/'))).map(x=>x.split("'")[1]);
+ for(const asset of before)assert.ok(published.includes(asset),asset);
+ run(tmp,process.execPath,['scripts/build-public-dist.js','--out','build/public-dist-pair']);
+ run(tmp,process.execPath,['scripts/check-public-dist.js','--out','build/public-dist-pair']);
+ git('add',manifest);git('diff','--cached','--check');
  const files=git('diff','--no-renames','--name-only',APPROVED,'HEAD').split('\n');
  const pack={};
  for(const name of files){
-  assert.ok(slugs.some(s=>['drafts/blog/'+s+'.md','docs/blog/'+s+'.md','tools/blog/posts/'+s+'.html','tools/blog/previews/'+s+'.html'].includes(name))||['tools/blog/data/posts-meta.json','feed.xml','sitemap.xml','llms.txt'].includes(name),name);
+  assert.ok(slugs.some(s=>['drafts/blog/'+s+'.md','docs/blog/'+s+'.md','tools/blog/posts/'+s+'.html','tools/blog/previews/'+s+'.html'].includes(name))||['tools/blog/data/posts-meta.json','feed.xml','sitemap.xml','llms.txt',manifest].includes(name),name);
   const file=path.join(tmp,name);
   pack[name]=fs.existsSync(file)?fs.readFileSync(file,'utf8'):null;
  }
@@ -45,7 +56,7 @@ function prepare(){
   assert.equal(pack['docs/blog/'+slug+'.md'],fs.readFileSync(path.join(root,'drafts/blog/'+slug+'.md'),'utf8'));
  }
  emit('ARTIFACTS',z.gzipSync(JSON.stringify(pack)));
- return {tmp,folder:path.join(tmp,'build/public-dist-'+slugs[1])}
+ return {tmp,folder:path.join(tmp,'build/public-dist-pair')}
 }
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 test('Verify both authorized releases in isolated browser sessions',{timeout:550000},async()=>{
@@ -55,7 +66,7 @@ test('Verify both authorized releases in isolated browser sessions',{timeout:550
  const origin=online?site:'http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({headless:true});
  try{
- const page=await browser.newPage({viewport:{width:1280,height:900}});page.setDefaultTimeout(12000);
+ const page=await browser.newPage({viewport:{width:1280,height:900}});page.setDefaultTimeout(8000);
  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const get=async p=>{
    const res=await page.request.get(origin+'/'+p+'?v='+APPROVED.slice(0,12));
