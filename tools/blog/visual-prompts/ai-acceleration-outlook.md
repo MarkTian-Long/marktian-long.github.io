@@ -1,9 +1,14 @@
 # 当智能开始扩张自身供给，价值会流向哪里？｜视觉制作记录
 
-## 当前图组 · 2026-12-13
+## 正式图组 · 2026-12-14
 
-- 唯一工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。上一轮插画回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
-- [同址未发布预览](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
+- [正式文章](https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html) · [唯一正式源稿](../../../docs/blog/ai-acceleration-outlook.md) · [发布提交](https://github.com/MarkTian-Long/marktian-long.github.io/commit/0aaa5b542f552afec4cbf1c5ec62e63d7f8fbec2)。确认稿 `ef8014880b7d93c3d09825a32ec39fd14e0f9bfc`，仅收窄推荐关系，图文及图片字节通过同稿检查。
+- [线上浏览器核验](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49315319717)：桌面 1280、手机 390，明暗主题。核对 10 张文内图及 1 张回顾图的公开内容与展示，核对图片尺寸和文内图替代文本，检查回顾图缩放、关闭和首图加载失败的替代文本。
+
+### 制作依据 · 2026-12-13
+
+- 当时工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。上一轮插画回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
+- [原预览入口，现跳转正式页](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
 - 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
 ### 单看回顾图能否复述全文
