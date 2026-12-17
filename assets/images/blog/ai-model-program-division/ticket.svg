@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>同一条消息，两种返回值</title>
+<desc>根据 TypeSafe 客服教学案例自制。左边只存最终队列，右边分别保留客户的两项陈述。</desc>
+<rect width="1280" height="720" rx="32" fill="#f6f2e9"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" fill="#233d3b">
+<path d="M110 60h1060q24 0 24 24v110q0 24-24 24H245l-54 36v-36h-81q-24 0-24-24V84q0-24 24-24" fill="#173f42"/>
+<text x="640" y="158" fill="#fffaf0" font-size="53" font-weight="bold">这笔扣款我没同意，请把钱退给我。</text>
+<path d="M640 218v60H337v47M640 278h303v47" fill="none" stroke="#57716d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M322 317h30l-15 20zM928 317h30l-15 20z" fill="#57716d"/>
+<rect x="62" y="344" width="550" height="312" rx="24" fill="#fffdf8" stroke="#d1c9b9" stroke-width="3"/>
+<rect x="668" y="344" width="550" height="312" rx="24" fill="#fffdf8" stroke="#d1c9b9" stroke-width="3"/>
+<g font-size="42" font-weight="bold"><text x="337" y="419">只返回去向</text><text x="943" y="419">分别返回两项判断</text></g>
+<rect x="107" y="488" width="460" height="106" rx="18" fill="#f6e4d6"/>
+<rect x="705" y="457" width="476" height="76" rx="16" fill="#dbece5"/><rect x="705" y="547" width="476" height="76" rx="16" fill="#dbece5"/>
+<g font-size="42"><text x="337" y="557" fill="#904520">异常扣款调查</text><text x="943" y="511">报告未授权扣款</text><text x="943" y="601">要求退款</text></g></g></svg>
