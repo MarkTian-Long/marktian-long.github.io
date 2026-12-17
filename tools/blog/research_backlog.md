@@ -55,7 +55,7 @@
 
 **已发布文章与在途系列，不重复新建卡。** 产业史系列 02《[技术最领先的人，为什么不一定拿走最大的价值？](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)》已于 2026-11-08 正式发布，正式 Markdown 在 [`docs/blog/ai-innovation-value-capture.md`](../../docs/blog/ai-innovation-value-capture.md)；不再把旧 Brief 的“优先启动候选”或已失效 draft 路径当成当前状态。02 的 Multiply Labs 商业模式后续证据见[价值捕获补证](#series-value-capture-multiply-labs-20261209)；系列 03／04／05 的本轮证据见[系列分支补证](#series-evidence-20261107)，规划归属仍在原 Brief。多模态—视频—世界模型系列已结项，不自动补第六篇。
 
-已发布主题的后续证据：[企业 Agent 基础设施与交付经济性](#blog-fde-infrastructure-20261215)；[多交互方式的参与、委托与状态](#br-20261113-02)；[金融 POC 的严格通过及重复验证](#blog-poc-strict-acceptance-20261215)；[行业本体产品化与效果验证：Databricks 金融上下文引擎](#blog-ontology-industry-context-20261211)；[技术消亡度与 AI 产品功能生命周期](#blog-tech-obsolescence-product-lifecycle-20261204)；[记忆与 Harness 优化：Dreaming、Harness²、AGL-SKILL／Amazon、RegretBench、MemCtrl](#blog-memory-dreaming-20261107)；[AI 编程采用与招聘结构：Raymond／Dillon 研究](#blog-ai-coding-labor-20261126)；[企业模型 API 数据安全：Together AI 已证泄露事件](#blog-api-data-security-together-20261122)；[企业 Agent 治理：Control Room、持久化 Agent、供应链与后台访问、AISI／DecepEval](#blog-control-room-20261110)；[Skills 治理：Databricks Genie One](#blog-skill-governance-20261116)；[硬件验证与生产设计后续：BTTF、OpenAI × AMD](#blog-hardware-eda-20261116)。教育效果的反证归[产业史系列 04](#series-evidence-20261107)，不另立卡。
+已发布主题的后续证据：[Harbor 评测工具、独立判断与收费](#blog-agent-evals-harbor-20261217)；[企业 Agent 基础设施与交付经济性](#blog-fde-infrastructure-20261215)；[多交互方式的参与、委托与状态](#br-20261113-02)；[金融 POC 的严格通过及重复验证](#blog-poc-strict-acceptance-20261215)；[行业本体产品化与效果验证：Databricks 金融上下文引擎](#blog-ontology-industry-context-20261211)；[技术消亡度与 AI 产品功能生命周期](#blog-tech-obsolescence-product-lifecycle-20261204)；[记忆与 Harness 优化：Dreaming、Harness²、AGL-SKILL／Amazon、RegretBench、MemCtrl](#blog-memory-dreaming-20261107)；[AI 编程采用与招聘结构：Raymond／Dillon 研究](#blog-ai-coding-labor-20261126)；[企业模型 API 数据安全：Together AI 已证泄露事件](#blog-api-data-security-together-20261122)；[企业 Agent 治理：Control Room、持久化 Agent、供应链与后台访问、AISI／DecepEval](#blog-control-room-20261110)；[Skills 治理：Databricks Genie One](#blog-skill-governance-20261116)；[硬件验证与生产设计后续：BTTF、OpenAI × AMD](#blog-hardware-eda-20261116)。教育效果的反证归[产业史系列 04](#series-evidence-20261107)，不另立卡。
 
 **11/07 三篇来稿归位。** AI 写作与 AGI／研究选择两篇进入[系列 04 的材料](#series-evidence-20261107)；Persom 进入[既有 Memory／Harness 后续证据](#blog-memory-dreaming-20261107)，并由持续委托和成功任务指标两卡交叉引用。不增加独立 BR 卡，不把来源观点改成作者立场，不改变文章排期。正文依据为用户上传的完整 PDF；原文链接按用户提供的对应关系保留，本轮微信原站读取受限，不将 PDF 阅读说成在线全文核验。
 
@@ -1441,6 +1441,23 @@ SCRM 提供的候选积累包括相关客户接触、授权业务上下文、任
 
 “Agent 而不是文件”的研究由 [BR-20261009-01](#br-20261009-01)独立维护；Personal Agent 只是长期场景的对照，不再维护一份同名聚合候选。
 
+<a id="blog-agent-evals-harbor-20261217"></a>
+
+### 已发表评测主题后续研究｜用同一套工具跑评测，谁来决定什么算做好？
+
+**2026-12-17 核验，作者确认收录 Follow Builders 的 Harbor 材料。** [《模型跑出了测量边界，评测体系跟不上了》](posts/ai-benchmark-failure.html)写到，大厂自建评测会挤压独立第三方的空间，建立评测基础设施的人也可能掌握能力定义权。Harbor 提醒我们区分谁定标准、谁执行测试、谁决定公开什么。客户可以自己出题、制定验收规则、选择公布哪些结果，同时请第三方提供跨模型可复用的运行环境。平台仍能通过默认任务集和计分方法影响比较结果，影响有多大取决于用户能否改写和复核。旧文关于选择性披露的担忧仍然成立，涉及第三方生存空间的概括需要限定角色。
+
+<details>
+<summary>Harbor 的实际使用、Manifest 的收费方式与独立性边界</summary>
+
+- **先有使用，后有这次商业发布。** [OpenAI 在 2025-11-19 的测试说明](https://openai.com/index/gpt-5-1-codex-max/)已写明用 Codex CLI 在 Harbor 中跑 Terminal-Bench 2.0。[Anthropic 于 2026-01-09 在附录介绍 Harbor](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)，说明可将公开基准和自定义评测放在一起运行。两项都早于 5 月旧文，前者证明具体使用，后者是框架介绍。依据 [Harbor 任务文档](https://docs.harborframework.com/tasks/overview)，任务作者可以指定指令、环境和验证逻辑。使用相同格式仍能执行不同的验收规则。
+- **12 月的新信息。** [Latent Space 12/15 访谈及节目说明](https://latent.space/p/harbor/)中，Manifest 联合创始人 Alex Shaw 介绍把团队对好结果的判断写进验证规则，再共享任务、对照运行结果（06:46、26:00、34:36）。节目披露种子轮融资 6,000 万美元，录制时每周约 500 万亿、发布时超 600 万亿 token 为团队对开源框架处理量的估计（54:14）。主持人 swyx 披露天使投资关系（53:22），[a16z 的投资说明](https://a16z.com/announcement/investing-in-manifest/)也是利益相关方材料。已核节目说明、章节和相关文字转录，未复听全程。无法从融资或开源用量推算付费客户数、托管份额或收入。
+- **谁付什么钱。** 12/17 所见 [Harbor Hub Alpha 价目表](https://hub.harborframework.com/pricing)列出开发者版月费 0 美元、团队版每月 200 美元，另计用量，两档分别含每月 50、100 美元额度。沙箱按资源用量计费。由 Hub 结算的推理按供应商成本加收 8%，自带密钥时免这项加价。用户可以采用框架而不购买托管，也可以购买执行资源而不外包验收决定。标价无法证明成交、续费或利润。
+
+</details>
+
+**拆题建议与重访条件。** 值得单独研究“企业自己定验收标准，还愿意为哪些 Agent 评测服务持续付费？”先比较同一任务下自研工具、开源自托管、购买托管服务三种方案中设计任务、维护环境、并发运行和复核争议的成本，核对谁能改规则、复现及披露结果。若能低成本迁出，开源普及可能主要让用户受益。若出现具名客户续费、转自建、迁移成本或独立复核改变结论的材料，优先复查原判断。关联[价值捕获](posts/ai-innovation-value-capture.html)与[业务价值核算](#br-20261010-01)，不重复泛讲基准失效。是否另立研究卡由作者决定，证据只在本处保存一份。
+
 <a id="blog-fde-infrastructure-20261215"></a>
 
 ### 已发表企业 Agent／FDE 主题后续证据：把部署前的依赖准备纳入交付经济性
@@ -1675,6 +1692,7 @@ SCRM 提供的候选积累包括相关客户接触、授权业务上下文、任
 
 | 日期 | 决策／变化 | 原因与去向 |
 |---|---|---|
+| 2026-12-17 | Follow Builders 评测材料收录 | [Harbor／Manifest](#blog-agent-evals-harbor-20261217)归评测旧文后续证据。区分规则制定、运行服务与结果披露，保留服务商能否持续收费的独立问题，尚未另立卡。 |
 | 2026-12-17 | BR-20261107-01 转入单篇写作前认知反馈 | 作者在完整四章大纲后回复“继续”，按原结构与技术分类推进。补充规则变化与证据变化的区别、模型对人类决策的间接影响。反馈与正文授权待确认，预览和发布未授权。28 ID，8 可进大纲、8 待补证、11 已转入、1 已归档。 |
 | 2026-12-15 | BR-20261107-01 恢复软件如何使用模型的原始问题，整合四章大纲 | 作者指出文档例证影响过大，认可恢复软件构成的方向。核节目说明与局部转录、Jev 官方接口和客服示例、Meta 论文官方正文及方法选择反证。结合 60 篇 metadata 和相关正式 HTML，比对规则变化后能否复用判断、调查自由是否同时改变业务决定权。文档输入只作局部例证。维持可进大纲，未将方向认可扩大为完整大纲确认或写作授权。无新 ID，不改其他卡、正文或预览。 |
 | 2026-12-15 | 用户确认 AIHOT Blog 候选 2、3、4、5 | BR-20261114-01 原位补 Perplexity 158 项任务协作实验（53.1%／3.32 美元 vs Neon 53.0%／6.32 美元、角色反转 33.5%）及 398 项任务路由评价偏差，非商业利润证据；归[企业 Agent／FDE 旧文后续](#blog-fde-infrastructure-20261215)的 14/15 工程师观察、七项依赖及日／韩经销渠道；BR-20261113-02 补 Skydive、Chat/Work 合并、Gemini Agent、Claude Widgets 一手产品条件，并依据正式 HTML、60 篇 metadata 与 11/28 发布记录纠正总览残留预览状态和卡头状态名称，仍计已转入；[金融 POC 旧文后续](#blog-poc-strict-acceptance-20261215)补 ATLAS 17 模型、100 任务×3 次、严格通过及重复稳定性（73.6% vs 29.3%，非生产错误率，领先区间含零）。核当前 SOP v87、维护规范 v1.6 与相关正式文章，28 ID／9 可进大纲／8 待补证／10 已转入／1 已归档不变。未复现实验、审计经营或实测产品；未入库本日候选 1 或前日未确认材料，不改正文、metadata、已确认大纲、Series、排期及发布。 |
