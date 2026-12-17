@@ -3,6 +3,8 @@ const path = require('node:path');
 const { collectPostImagePaths, validateImageContract } = require('./blog-image-contract');
 
 const PUBLIC_FILES = [
+  'tools/blog/previews/ai-model-program-division.html',
+  'assets/images/blog/ai-model-program-division/ticket.svg',
   'index.html',
   'robots.txt',
   'sitemap.xml',
