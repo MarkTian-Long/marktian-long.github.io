@@ -1,7 +1,7 @@
-# GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验
+# GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片
 
 MarkTian-Long/marktian-long.github.io · main · 2026-12-18
-唯一稿 drafts/blog/gpt-6-3-astra.md。绘画起点 Markdown blob 4e0459e3bea15ac2c9f6b2c54d2b532b0a526468，原稿 ea2ef6714499729996fcd47a1d0b87e6f70b910d。当前稿 blob 47e155c63020e3fa5563ed7a7b76311f24b307a4，正文补证和表达修订未改变图意。仅用于正文的局部编辑插画，独立无历史生成，每图一轮，必要时一次有针对性的修正。无参考图、无文字、无实测或新闻画面。使用同一调色板和丝网版画语言。制作记录不进入 public-dist。
+唯一稿 drafts/blog/gpt-6-3-astra.md。绘画起点 Markdown blob 4e0459e3bea15ac2c9f6b2c54d2b532b0a526468，原稿 ea2ef6714499729996fcd47a1d0b87e6f70b910d。当前稿 blob 14563c9412430b632e6ca096a50ec4b22959d869，正文补证和表达修订未改变图意。仅用于正文的局部编辑插画，独立无历史生成，每图一轮，必要时一次有针对性的修正。无参考图、无文字、无实测或新闻画面。使用同一调色板和丝网版画语言。制作记录不进入 public-dist。
 
 ## pen.webp
 
