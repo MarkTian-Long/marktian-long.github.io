@@ -1,34 +1,34 @@
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
 
 MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 2026-12-18
-- 唯一稿 `drafts/blog/ai-model-program-division.md`，本轮起点 c70396ceb657165e1a4bdc336dbb1af2af2599c9，blob 64070068a6d283a21e42949c44612324b069af06。
-- 记录 `tools/blog/visual-prompts/ai-model-program-division.md`，预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
-- Complete。每张图启用全新无历史 agent，不传其他图。每图初始一次，必要时一次定向修订。手工纸雕、暖白与深青配朱橙、左上侧光。均为概念隐喻，无参考图，无生成文字、数据、界面或现场。回顾由正文三问表承担。
+- 唯一工作稿 `drafts/blog/ai-model-program-division.md`，图文修订固定 commit 4140da6b29d7a32392ca24b8d0884d111549f3e0，blob 53bfc3e014737f48a7ab18685cf43e0e6496e76b。记录 `tools/blog/visual-prompts/ai-model-program-division.md`。预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
+- In progress。无历史独立会话，各图只传本块指令，不传旧候选。暖白纸、深青线、橙色强调、丝网印刷。每图一次初始，按需一次定向修订。概念示意，不作实测或截图。
+- 上轮 two-intents.webp、ticket.svg、selected-window.webp 依次替换。旧图脱离文字后无法独立说明权力差异、改规则的后果和挑日期的风险。旧记录及资产可从 cf30337af8b51b09ae219439fad501c869809f0e 回溯。
 
-## Image 01 — two-intents
-- Accepted · inline · 摘要分隔线后。原 `assets/images/blog/ai-model-program-division/ticket.svg` 移到第一章解释信息丢失处，首图突出一单两诉，避免提前给答案。目标 `assets/images/blog/ai-model-program-division/two-intents.webp`。
-- 一张工单上同时保留两项诉求。两个标记不能分为两张工单。
-- Final Prompt / Actual Prompt echo（逐字一致）
+## Image 01 — one-word-ten-minutes
 
-> 生成一幅独立横版 16:9 编辑插画，近景俯视一只敞开的深青色纸质信封，从中伸出唯一一张象牙白客服工单，工单上并排夹着两枚醒目的大号纸质标记，一枚朱橙色带硬币和回转箭头的浮雕图标表示请求退款，一枚深青色带盾牌和问号的浮雕图标表示质疑扣款授权。两枚标记同等醒目，明确附着在同一张纸上，主体略斜横贯画面中央，四周留足裁切余量；手工分层纸雕，微露纸纤维，左上方暖光投下真实短阴影，浅米白工作台，克制、利落。除指定的图形符号外无任何文字数字，禁止品牌、人物、界面、网页、拼贴或流程图。
+- Ready · 开篇，比较返回值和实际后果。目标 assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp。
+- Final Prompt / 实际回显
 
+> 制作一张独立中文横版16:9编辑插画。顶部大标题“AI 做得多，就能决定更多吗？” 左半边客服工作台，一张工单从终端沿短箭头落入收件盘，标题“客服分单”，醒目的结果“一个词，直接派单”。右半边实验分析师工作台，多份查询记录汇集成放大镜下的一条线索，标题“实验排查”，结果“查了十分钟，仍待核实”。两个并列场景互不相连。暖白底、深青墨线、橘红重点、细腻丝网印刷质感，成熟简洁的杂志插画。指定中文逐字准确醒目，除此无字、无数字、无品牌、无网页，内容四周留足安全边距。
 
-- 2026-12-18，image_gen，独立无历史会话，调用一次，未传参考图。原图 1672×941 PNG，以 prepare-blog-image.js 转为 1280×720 WebP，质量 82，130078 B。SHA-256 `93ea4c2b8c9cf0332630ba72fca3f5e0277db900aa0362ede58e64d7aea396f1`。
-- 同一张纸、两枚独立图标，信封下缘自然出画，主体未裁切。 硬性门、语义和资产通过，无串图，无需修订。任务、层级、构图、表现、一致性、尺度 3/3/2/3/3/3。通过候选网页显示门，Accept。
-- 登记 同一张工单上夹着退款和质疑扣款授权两枚标记。 图注为“客户发来一条消息，提出了两件事。AI 生成概念示意。”
+## Image 02 — ticket-replay
 
-## Image 02 — selected-window
-- Accepted · inline · 第四章解释事后挑选七天之后。新增 `assets/images/blog/ai-model-program-division/selected-window.webp`。
-- 被挑出的七天与原本存在的其他日期同框。只说明选择，不表示真实实验数值。
-- Final Prompt / Actual Prompt echo（逐字一致）
+- Ready · 第二章，同一调查工单在原定义下补统计退款，必须保留原文或已有判断。目标 assets/images/blog/ai-model-program-division/ticket-replay.webp。
+- Final Prompt / 实际回显
 
-> 生成独立横版 16:9 编辑插画，俯视一张平铺的无字纸日历，暖白纸面上四排整齐的正方形日期格，每排恰好七格，细深青色格线清晰。一个有厚度的朱橙色空心长方形纸框只圈中完整的一排七格，框外其他日期格仍然清楚可见，视觉重点是从许多天里只挑这一周。手工分层纸雕，有纸纤维和左上暖光形成的短投影，深青色桌面，居中完整构图，四周留白，无文字、数字、图表数据、人物、品牌、网页或多图拼贴。
+> 画一张16:9独立中文编辑图解，暖白底、深青墨线、橘红重点、丝网印刷质感。顶部大字“这笔扣款我没同意，请退款”，其下居中“同样先送调查”，从这里分成左右两条清楚的向下路径。左边一张单据写“只存调查队列”，向下箭头指向“要重读原文”。右边两张叠放的单据写“另存退款诉求”，向下箭头指向“可直接统计”。两列之间的横向留白带放一个共同问题“后来要统计退款诉求呢？” 严格保持两列对应，不交叉。只含指定六句中文，字号足够大，手机可读，无数字、品牌、网页和多余文字。四边安全留白。
 
-- 2026-12-18，image_gen，独立无历史会话，调用一次，未传参考图。原图 1672×941 PNG，以 prepare-blog-image.js 转为 1280×720 WebP，质量 82，97094 B。SHA-256 `d30cf379f34b1e1138a10d20228e7a82bd743cd30f677c1e5148a8079ecd0ebf`。
-- 日历四行各七格，橙框中为第三排。格略宽于高，无影响阅读的偏差，不作数据证据。 硬性门、语义和资产通过，无串图，无需修订。任务、层级、构图、表现、一致性、尺度 3/3/2/2/3/3。通过候选网页显示门，Accept。
-- 登记 四排日期格中，橙色纸框只圈出了其中一周，框外的日期仍然可见。 图注为“只看框里这一周，你能知道它是怎么被选中的吗？AI 生成概念示意，格数不代表某次实验的实际周期。”
+## Image 03 — same-week
 
-## 当前工作稿与核验
+- Ready · 第四章，对照排查与事后挑选的不同用途。目标 assets/images/blog/ai-model-program-division/same-week.webp。
+- Final Prompt / 实际回显
 
-- 修订后 Markdown blob `976c63396cb90a8408508252ffb69b4e8392c2dc`。原 SVG 保留在第一章，说明两种返回方式，说明文字同步区分返回和存储。
-- [隔离候选浏览器检查](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/50230508360)。1280 与 390 像素、明暗主题，首图与正文图解码、尺寸和替代文本，三问表及参考资料检查。线上核验单独记录于本次交付。
+> 独立横版16:9中文编辑插画。标题“同样挑七天，用途不同”。左右并排两张真实纸质日历的概念插画，均用橙框标出一排无字日期格。左边配放大镜和两张重叠记录，上方标“排查异常”，下方大字“追查重复计数”。右边配报告和红色停止手势，上方标“事后挑好结果”，下方大字“不能替代原定周期”。两边独立情境，无相连箭头。暖白纸、深青墨线、朱橙重点、细腻丝网印刷，醒目的简体中文。仅指定五句文字，不画具体数值、折线、品牌、人物、网页。四周留安全边距。
+
+## Image 04 — model-program-recall
+
+- Ready · 右上角 review_map。第一、二章工单变更检验旧信息，第二章模型升级后重测拆分，第三章规则稳定时把检查写回程序，第四章区分探索和正式依据。箭头指向接手者。首轮在以下指令后接两个换行及固定稿 H1 至参考资料末尾原文，不含 frontmatter，保留图片行及表格。。目标 assets/images/blog/ai-model-program-division/model-program-recall.webp。
+- Final Prompt / 实际回显
+
+> 生成一张独立的中文认知回顾图，横向4:3，主题“模型和程序怎样分工？”以同一座工作台的双向交接为中心，左边“模型”右边“程序”。一条从程序向模型的左向箭头标注“模型变强，重测后减少拆分”，另一条从模型向程序的右向箭头标注“规则稳定，把检查写进程序”。上沿一条工单作为判断起点，写“改规则时，旧判断够用吗？”及“定义变了，重读原文”。下沿画一份实验报告，写“模型可以选路，程序核对依据”及“探索结果不替代原计划”。底部醒目落点“查到哪一步 ≠ 能改变什么”。严格按指定方向与文字绘制，字号大，深青墨线、暖白纸、橘红重点、手绘丝网印刷；只要以上文字，不要章节海报、目录、网页、虚构数据或品牌。以下全文仅供理解，勿抄入图内。
