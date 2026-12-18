@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+<title id="t">写一个“二”，手要走三段</title>
+<desc id="d">两横均向右书写，笔尖与纸面摩擦。第一横末尾提笔向左下方移到第二横起点，这段虚线所示的动作不留墨迹，也没有笔尖与纸的摩擦声。</desc>
+<path fill="#faf7ef" d="M0 0H1280V720H0Z"/>
+<path fill="#17263a" d="M0 0H1280V146H0Z"/>
+<g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#17263a">
+<text x="640" y="94" fill="#fffaf0" text-anchor="middle" font-size="60" font-weight="bold">写一个“二”，手要走三段</text>
+<rect x="58" y="196" width="474" height="474" rx="6" fill="#fffef9" stroke="#d7cdbb" stroke-width="4"/>
+<path d="M295 196V670M58 433H532" fill="none" stroke="#d7cdbb" stroke-width="3" stroke-dasharray="10 12"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M412 324L136 521" stroke="#b7411c" stroke-width="12" stroke-dasharray="17 24"/>
+<path d="M144 473L127 527L185 532" stroke="#b7411c" stroke-width="12"/>
+<path d="M171 298H419M113 572H477" stroke="#187366" stroke-width="34"/>
+<path d="M296 286L311 298L296 310M296 560L311 572L296 584" stroke="#fffef9" stroke-width="7"/>
+</g>
+<path d="M645 273V593" stroke="#c4c7bb" stroke-width="5"/>
+<g fill="#187366"><circle cx="645" cy="266" r="41"/><circle cx="645" cy="600" r="41"/></g>
+<circle cx="645" cy="433" r="41" fill="#b7411c"/>
+<g fill="#fffef9" text-anchor="middle" font-size="48" font-weight="bold">
+<text x="645" y="284">1</text><text x="645" y="451">2</text><text x="645" y="618">3</text>
+</g>
+<g fill="#136659" font-size="55" font-weight="bold">
+<text x="726" y="250">向右写第一横</text>
+<text x="726" y="417" fill="#a53718">提笔移向左下</text>
+<text x="726" y="584">向右写第二横</text>
+</g>
+<g font-size="49">
+<text x="726" y="317">笔尖摩擦纸面</text>
+<text x="726" y="484">摩擦声中断</text>
+<text x="726" y="651">摩擦声再次响起</text>
+</g>
+</g>
+</svg>

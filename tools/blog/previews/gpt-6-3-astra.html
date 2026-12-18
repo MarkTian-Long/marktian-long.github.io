@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <!--
 status:  unpublished-preview
-title:   GPT-6.3 Astra 到底强在哪？从看笔杆猜字，到帮数学家接着证明
+title:   GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验
 tags:    []
 slug:    gpt-6-3-astra
-summary: 我跟同事试了两件事。给 GPT-6.3 Astra 看打过码的内容，再让它从视频里认出手写的数字、中文和英文，都有成功的例子。更让我好奇的是，手头这些线索用完了，它还能做什么？从一幅古画、一块电路板到一道数学难题，答案藏在它自己动手试的那几步里。
+summary: 我和同事试过让 GPT-6.3 Astra 猜打码内容、从视频里认手写字，都有成功的例子。可更值得琢磨的，是它给自己搭了一座简易的金门大桥。为什么有时只花 0.60 美元试镜头，有时又舍得花五十多美元拍一遍？看懂这笔账，再看 AI 怎么参与科学研究，就知道为什么下一次该试什么，有时比算得快更重要。
 category: 技术
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GPT-6.3 Astra 到底强在哪？从看笔杆猜字，到帮数学家接着证明 — Leo 的思考碎片</title>
+  <title>GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验 — Leo 的思考碎片</title>
 <!-- search-foundation:start -->
-<meta name="description" content="我跟同事试了两件事。给 GPT-6.3 Astra 看打过码的内容，再让它从视频里认出手写的数字、中文和英文，都有成功的例子。更让我好奇的是，手头这些线索用完了，它还能做什么？从一幅古画、一块电路板到一道数学难题，答案藏在它自己动手试的那几步里。" />
+<meta name="description" content="我和同事试过让 GPT-6.3 Astra 猜打码内容、从视频里认手写字，都有成功的例子。可更值得琢磨的，是它给自己搭了一座简易的金门大桥。为什么有时只花 0.60 美元试镜头，有时又舍得花五十多美元拍一遍？看懂这笔账，再看 AI 怎么参与科学研究，就知道为什么下一次该试什么，有时比算得快更重要。" />
 <link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
-<meta property="og:title" content="GPT-6.3 Astra 到底强在哪？从看笔杆猜字，到帮数学家接着证明" />
-<meta property="og:description" content="我跟同事试了两件事。给 GPT-6.3 Astra 看打过码的内容，再让它从视频里认出手写的数字、中文和英文，都有成功的例子。更让我好奇的是，手头这些线索用完了，它还能做什么？从一幅古画、一块电路板到一道数学难题，答案藏在它自己动手试的那几步里。" />
+<meta property="og:title" content="GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验" />
+<meta property="og:description" content="我和同事试过让 GPT-6.3 Astra 猜打码内容、从视频里认手写字，都有成功的例子。可更值得琢磨的，是它给自己搭了一座简易的金门大桥。为什么有时只花 0.60 美元试镜头，有时又舍得花五十多美元拍一遍？看懂这笔账，再看 AI 怎么参与科学研究，就知道为什么下一次该试什么，有时比算得快更重要。" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="GPT-6.3 Astra 到底强在哪？从看笔杆猜字，到帮数学家接着证明" />
-<meta name="twitter:description" content="我跟同事试了两件事。给 GPT-6.3 Astra 看打过码的内容，再让它从视频里认出手写的数字、中文和英文，都有成功的例子。更让我好奇的是，手头这些线索用完了，它还能做什么？从一幅古画、一块电路板到一道数学难题，答案藏在它自己动手试的那几步里。" />
+<meta name="twitter:title" content="GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验" />
+<meta name="twitter:description" content="我和同事试过让 GPT-6.3 Astra 猜打码内容、从视频里认手写字，都有成功的例子。可更值得琢磨的，是它给自己搭了一座简易的金门大桥。为什么有时只花 0.60 美元试镜头，有时又舍得花五十多美元拍一遍？看懂这笔账，再看 AI 怎么参与科学研究，就知道为什么下一次该试什么，有时比算得快更重要。" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
 <!-- search-foundation:end -->
@@ -51,6 +51,8 @@ category: 技术
     @media (max-width: 800px) { .top-bar { top: 8px; } }
   </style>
 <style>
+.post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/pen-lift.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/render-spend.svg"] { min-width:0; max-width:100%; }
 .post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/contact.svg"] { min-width:0; max-width:100%; }
 .post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
 </style>
@@ -61,124 +63,176 @@ category: 技术
   <div class="page-outer">
     <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a></div>
     <div class="two-col">
-      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-1"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-1">一、没拍到笔尖，录像里还剩下什么？</a></div><ul class="toc-sublist" id="toc-section-1" hidden><li><a href="#section-2">有时候，最有用的声音写不进字幕</a></li><li><a href="#section-3">猜对一次，能说明多少？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">二、如果真能走进《清明上河图》，从桥底往上看会是什么样？</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">导演说镜头太晃，得把整座桥重做一遍吗？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-6"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-6">三、给 AI 一整天，它会拿来做什么？</a></div><ul class="toc-sublist" id="toc-section-6" hidden><li><a href="#section-7">从选择推理强度，到给出截止时间</a></li><li><a href="#section-8">让它去改另一套 AI 的训练程序呢？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-9"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-9">四、有些事情，等不起 AI 慢慢想</a></div><ul class="toc-sublist" id="toc-section-9" hidden><li><a href="#section-10">一笔写下去，谁来管力气？</a></li><li><a href="#section-11">我之前把硬件说得太笼统了</a></li><li><a href="#section-12">换上 6.3，机械臂就干得更快了吗？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-13"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-13">五、能帮数学家推进证明，为什么交一份 Excel 还会出错？</a></div><ul class="toc-sublist" id="toc-section-13" hidden><li><a href="#section-14">换一张交卷标准</a></li><li><a href="#section-15">Jack Clark 的预测，明年可以怎么看？</a></li></ul></li><li><a href="#section-16">参考资料</a></li></ul></nav></aside>
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-1"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-1">一、没拍到笔尖，录像里还剩下什么？</a></div><ul class="toc-sublist" id="toc-section-1" hidden><li><a href="#section-2">一小时录像，到底该抽多少帧？</a></li><li><a href="#section-3">猜对一次，能说明多少？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">二、想换个机位，为什么 AI 会先写一段代码？</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">一次只改一个地方</a></li><li><a href="#section-6">哪些主意是人出的？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-7"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-7">三、六张画面能不能替一整部电影把关？</a></div><ul class="toc-sublist" id="toc-section-7" hidden><li><a href="#section-8">一张 154.27 美元的账单</a></li><li><a href="#section-9">给 AI 一整天，到底买到了什么？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-10"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-10">四、有些事情，等不起 AI 慢慢想</a></div><ul class="toc-sublist" id="toc-section-10" hidden><li><a href="#section-11">一笔写下去，谁来管力气？</a></li><li><a href="#section-12">我之前把硬件说得太笼统了</a></li><li><a href="#section-13">换上 6.3，机械臂就干得更快了吗？</a></li><li><a href="#section-14">还有谁负责把衬衫塞回去？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-15"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-15">五、机器给出一个意外答案，谁能看出它的价值？</a></div><ul class="toc-sublist" id="toc-section-15" hidden><li><a href="#section-16">已经有两个球面，怎么找到第三个？</a></li><li><a href="#section-17">交了三份估值表，哪份可以用？</a></li><li><a href="#section-18">Jack Clark 为什么把时间往前拨了一年？</a></li><li><a href="#section-19">如果机器不同意标准答案呢？</a></li></ul></li><li><a href="#section-20">参考资料</a></li></ul></nav></aside>
       <main>
-        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">模型能力</span><span class="tag">Agent</span></span></div><h1 class="post-title">GPT-6.3 Astra 到底强在哪？从看笔杆猜字，到帮数学家接着证明</h1><p class="post-summary">我跟同事试了两件事。给 GPT-6.3 Astra 看打过码的内容，再让它从视频里认出手写的数字、中文和英文，都有成功的例子。更让我好奇的是，手头这些线索用完了，它还能做什么？从一幅古画、一块电路板到一道数学难题，答案藏在它自己动手试的那几步里。</p></header>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">模型能力</span><span class="tag">Agent</span></span></div><h1 class="post-title">GPT-6.3 Astra 到底强在哪？当 AI 开始自己设计实验</h1><p class="post-summary">我和同事试过让 GPT-6.3 Astra 猜打码内容、从视频里认手写字，都有成功的例子。可更值得琢磨的，是它给自己搭了一座简易的金门大桥。为什么有时只花 0.60 美元试镜头，有时又舍得花五十多美元拍一遍？看懂这笔账，再看 AI 怎么参与科学研究，就知道为什么下一次该试什么，有时比算得快更重要。</p></header>
         <hr class="divider" />
         <div class="post-body"><figure class="post-figure">
-  <img src="../../../assets/images/blog/gpt-6-3-astra/hidden-pen.svg" alt="取景框里只见手与移动的笔杆，下方以声波示意书写声，笔尖和字迹都在画面之外。" width="1280" height="720" loading="lazy" decoding="async" />
-  <figcaption>笔尖没有入镜，笔杆的运动和落笔声仍能留下线索。图为原理示意，非实测录像或波形。</figcaption>
+  <img src="../../../assets/images/blog/gpt-6-3-astra/pen.webp" alt="一只握笔的手在遮挡物后方书写，能看到笔杆上端，看不见笔尖和纸上的字。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>只看握笔的手，你能读出纸上的字吗？情境插画，非实测画面。</figcaption>
 </figure>
 <p>拿一支笔，随手写几个字。现在把纸挡住，只让旁边的人看你握笔的手和露在外面的半截笔杆。他能猜到几个？</p>
 <p><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的记者拍了一段约十秒的视频</a>，笔尖和字迹都没有入镜。GPT-6.3 Astra 花了 31 分钟，给出了四个字，“第一财经”。</p>
 <p><a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 的记者也试了一次</a>。他们写的是“We are TVBS”，模型看了四分多钟，交出来一句“I LOVE YOU”。</p>
-<p>我跟同事也试了。我们用视频让它识别手写内容，数字、中文、英文都成功过。还试了让它猜打过码的内容，也猜对了。凭我们这几次体验，我说不出它十次能对几次。如果一个人看十秒钟都猜不出来，给他半个小时，他能拿来做什么？</p>
-<p>沿着这个问题看下去，会碰到一个有趣的分岔。看录像，半小时可以拿来找漏掉的细节。做动画，半小时够模型自己搭一次试验，拍一段原先根本不存在的录像。</p>
+<p>我和同事也试了。从视频里识别手写的数字、中文和英文，都成功过。让它猜打过码的内容，也猜对了。凭这几次体验，我说不出它十次能对几次。</p>
+<p>不过还有一个细节值得追问。十秒钟的录像，给它半小时，能多看见什么？</p>
 <h2 id="section-1">一、没拍到笔尖，录像里还剩下什么？</h2>
 <p><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的报道</a>提到，模型分析了 299 帧画面，记录笔杆的角度、移动方向和停顿，还注意到了摩擦声和轻敲声。为什么连声音都值得听？</p>
 <p>想象你写一个“二”。第一横从左往右写完，手要回到左边，才能写下面那一横。如果把手的移动全都连起来，纸上就多了一条斜线。要猜出纸上留下了哪些笔画，得先分清笔什么时候在纸上，什么时候在空中。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/pen-lift.svg" alt="两道实线向右，第一横末尾的虚线斜向左下，表示提笔移到第二横的起点。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>写了两笔，手走了三段。图中假设能听清笔尖在纸上的摩擦声，未使用实测音轨。</figcaption>
+</figure>
 <p>这时，一小段突然消失的摩擦声就可能派上用场。至于在记者那段录像里，声音究竟帮了多少忙，还得拿同一段视频，静音再试才知道。</p>
-<h3 id="section-2">有时候，最有用的声音写不进字幕</h3>
-<p>过去把一小时的视频交给模型分析，一种省事的办法是把人说的话转成文字，隔一段时间截一张图。用它整理一场访谈的主要观点，很合适。可要是你关心两个人有没有同时开口、画面里的动作和声音差了多久，做完这一步，最有用的证据可能已经被删掉了。</p>
-<p><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">两年前的 GPT-4o</a> 就能直接处理声音。这次值得看的是，<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Astra 把听声音、看连续动作和回头复查放进了同一个任务</a>。相邻画面有很多相同的部分，可以合在一起编码，减少逐张处理的开销。模型还可以挑出值得细看的几秒钟，要求多取一些画面，或把声音单独再听一次。</p>
-<p><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">开发文档里的网球演示</a>很适合自己点开试试。把采样频率调低，球第一次弹地恰好落在两张图之间。把这几秒放大看，约 1.92 秒能看到球落地，约 2.02 秒能听到声音。只看一条时间线，很容易把两件事当成同一个时刻。</p>
-<p>OpenAI 还让 6.3 根据一段从发球者身后拍摄的合成视频，结合击球声、球员和球的位置变化，画出俯视球路。那个角度根本没有架摄影机。场地边线可以帮助判断远近，落点又把球的位置限制在地面上。球飞在半空中时，单个画面里的一个点却可能对应远近不同的许多位置。<a href="https://openaccess.thecvf.com/content/CVPR2025W/CVSPORTS/papers/Ponglertnapakorn_Where_Is_The_Ball_3D_Ball_Trajectory_Estimation_From_2D_CVPRW_2025_paper.pdf" target="_blank" rel="noopener noreferrer">从单个机位估计三维球路</a>，原本就要处理这种歧义。拿这张图讲解一次回合很直观。要靠它判定压线与否，还缺少跟实测落点的误差对照。</p>
+<h3 id="section-2">一小时录像，到底该抽多少帧？</h3>
+<p>假设你正在做一款会议助手。最常见的需求是找出会上作了哪些决定。把录音转成文字，再把演示文稿换页的地方截下来，已经能省掉大部分回看的时间。</p>
+<p>有一天用户想知道，客户第一次听到报价时，是马上就回答了，还是沉默了几秒，等销售补了一句“价格还可以谈”才开口？</p>
+<p>如果转写系统删掉了停顿，整理时又把两个人同时说话的部分排成了先后两句，光看会议纪要，可能连客户是在回应原价还是折后价都分不清。再强的推理模型，拿到的也只有一份整理过的记录。</p>
+<p>过去设计这种产品，有一件很费劲的事。做系统的人得提前猜到用户将来会问什么，才能决定今天哪些信息可以扔掉。</p>
+<p><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">GPT-4o</a> 两年前就能直接处理音频。这次 <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 披露的 6.3 视频能力</a>里，有三个细节值得放在一起看。</p>
+<p>声音可以像文字一样，直接变成模型能处理的一串数据单元，叫作 token。这样，摩擦声、语气、停顿都有机会参与判断。相邻画面里，桌子和背景可能几乎没动，多帧放在一起编码，能比逐张处理少用一些 token。这让模型有机会先看得广一些。</p>
+<p>最后一步最有意思。模型可以在看过一遍以后，自己决定回到哪几秒，用多高的帧率再看一次，也可以单独重听那段声音。</p>
+<p><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频接口文档里的网球示例</a>很直观。球第一次弹地，恰好落在前后两张采样画面之间。把这段重新取出来，约 1.92 秒能看到球落地，约 2.02 秒能听到声音。如果只想知道谁赢了这分球，或许没必要在意这十分之一秒。要给慢动作回放标出触地那一帧，差别就大了。</p>
+<p>假如一小时录像每秒取一帧，一共是 3,600 帧。全程每秒取 30 帧，就有 108,000 帧。如果先粗看，只挑十处各两秒的片段按每秒 30 帧重读，第二遍总共只需再取 600 帧。这是按假设算的画面数，实际费用还取决于分辨率、压缩和音频。</p>
+<p><strong>同样是抽帧，最重要的变化是，拿到问题之后，还有机会重新决定哪些画面值得看。</strong></p>
+<p>这会改变会议助手的设计。可以继续用转写稿快速定位报价，在权限允许的范围内保留回到原录音的入口。要是只存了纪要，下游模型再聪明也补不回来。反过来，粗看的时候要是压根没发现异常，模型也未必知道该回哪里复查。</p>
 <h3 id="section-3">猜对一次，能说明多少？</h3>
 <p><a href="https://www.jinse.com.cn/.cn/blockchain/3742439.html" target="_blank" rel="noopener noreferrer">卡兹克做打码测试时</a>，请同事在一个他没加入的群里发了两条消息。按他的记录，他自己事先也不知道原文，模型给出的结果和原文一致。同一篇文章里，也有头像和账号信息没猜出来的例子。</p>
 <p><a href="https://www.yicai.com/news/103495834.html" target="_blank" rel="noopener noreferrer">第一财经的另一次测试</a>更有意思。第一张聊天截图，模型试了三次都给不出可靠原文。记者又发了一张保留部分文字的截图。模型猜出了其中大部分内容，接着回头分析第一张，四条消息里除了一个模型名称，其他内容也基本对上了。</p>
 <p>第一张图没有变，第二次看它时，模型已经多看过一段相关材料。这里没有严格的对照，我们无法单独算出上下文的贡献。但以后如果看到一张“打码前后完全吻合”的对比图，不妨多看一眼前面的对话。</p>
-<p>再换成摇骰盅。网上有人把这叫作预测点数，其实录像拍完时，骰子已经停了。<a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 那次测试</a>，模型报了 5，揭开是 1。即使它能把每一次碰撞声都标出来，也得回答一个问题。会不会有两种不同的翻滚过程，听着差不多，最后朝上的却是不同的面？</p>
-<p><strong>一段录像能留下多少线索，拍完就定了。自己搭起一个场景，模型却可以移动摄影机，拍一张原来没有的照片，检查自己刚才的判断。</strong></p>
-<h2 id="section-4">二、如果真能走进《清明上河图》，从桥底往上看会是什么样？</h2>
+<p><a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 的骰盅测试</a>里，骰子早就停了，模型报了 5，揭开是 1。给它更多时间，也得看录像里有没有留下足以区分这两种结果的线索。</p>
+<p>录像拍完了，想回到当时换个角度看看，已经来不及。可要是场景是模型自己搭的呢？</p>
+<h2 id="section-4">二、想换个机位，为什么 AI 会先写一段代码？</h2>
 <p><a href="https://www.woshipm.com/ai/6509377.html" target="_blank" rel="noopener noreferrer">卡兹克给 GPT-6.3 Astra 的第一版要求</a>里，有两处很有意思。他希望这幅画可以换机位拍摄。画面里还不要出现人，但得让人感觉刚才有人在这里生活过。</p>
 <p>要是只交一张图，把沿街的铺面画好，窗子背后涂暗一点，也许就够了。摄影机一转，穿过门口再回头看，桌子离灶台多远、窗户开在哪面墙上、外面的光从哪里照进来，全都得有个交代。</p>
 <p>Astra 用的是 Blender，一套三维制作软件。它可以写程序摆放物体、设置材质和光源，再指定摄影机沿着什么路线移动。每一帧画面都由软件根据当时的场景和机位计算出来。这个过程叫渲染。</p>
 <p>卡兹克记录了一处很小的修改。看过早饭铺的试渲染后，模型觉得面条排得太整齐，案板上也少了手掌推开面粉的痕迹。</p>
 <p>这几乎是那句“刚才有人生活过”最具体的解释。给模型一条创作要求，它需要自己决定画面上究竟缺了哪一样东西。换个任务，如果要做的是一份经得起考证的北宋生活史资料，案板上的手印再传神，也得另外找史料。</p>
-<p><a href="https://xzhishu.com/tweets/00f8136c-5661-4870-ab5d-2b9848dc9640" target="_blank" rel="noopener noreferrer">后来发布的一版</a>里，虹桥上已经挤满了人。按创作者披露，成片一分钟，有 375 个角色，制作花了 24 小时。两版连要不要人都改了，拿成片比较，算不出多给几个小时能换来多大进步。倒是有一个问题，可以通过另一部作品看得很清楚。</p>
-<h3 id="section-5">导演说镜头太晃，得把整座桥重做一遍吗？</h3>
+<p><a href="https://xzhishu.com/tweets/00f8136c-5661-4870-ab5d-2b9848dc9640" target="_blank" rel="noopener noreferrer">后来发布的一版</a>里，虹桥上已经挤满了人。按创作者披露，成片一分钟，有 375 个角色，制作花了 24 小时。要让镜头在这么多角色之间穿行一分钟，场景里有一样东西特别值钱，走远了再回来，那间早饭铺还在原来的位置。</p>
+<h3 id="section-5">一次只改一个地方</h3>
 <p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 团队用 6.3 做了一段金门大桥的飞越镜头</a>。他们想把时间定在 1936 年，大桥还在施工，两边桥面尚未合拢。Astra 查找施工照片和工程资料，写 Python 脚本布置钢结构、地形、船只、施工人员和摄影机。</p>
-<p>第一版出来，创作者觉得摄影机太晃了。模型原本特意加了这种晃动，想模仿手持摄影的感觉。</p>
-<p>这时，做出一份三维工程的好处就显出来了。桥可以原封不动，单改摄影机。甚至连调镜头时用的桥，都不必是最后成片里那座精细的桥。</p>
-<p>Astra 把 299 MB 的工程简化到 9.7 MB，保留摄影机。用这份简化场景试一次全程运镜，大约五分钟就能看完渲染结果。它还试过飞得更低、更快，从钢架中穿过去。创作者看完，还是选了原来的路径，再把晃动去掉。</p>
-<p>编程能力就这样用到了拍片上。<strong>导演只想调一调镜头，模型给自己搭了一座专门用来试镜头的简易桥。</strong></p>
-<h2 id="section-6">三、给 AI 一整天，它会拿来做什么？</h2>
-<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">同一支片子</a>还有个问题。几张画面里，水面上出现了奇怪的条纹。</p>
-<p>这次简化场景就不合适了。要看清水面哪里出了毛病，得保留细节。Astra 从全片挑出六帧，按 4K 渲染，让另外几个 AI 助手（Agent）找出看起来不真实的地方。改完，再渲染同样的六帧。项目团队说，整个试片过程做了 15 轮，其间把条纹追到了构成水面的网格上。</p>
-<p>看看这两次试验分别省掉了什么。</p>
-<div class="blog-table"><table><thead><tr><th>想弄清的问题</th><th>必须保留什么</th><th>暂时省掉什么</th></tr></thead><tbody><tr><td>水面为什么有条纹</td><td>局部细节和相同机位</td><td>其余一千多帧</td></tr><tr><td>镜头飞得顺不顺</td><td>完整时间和摄影机路径</td><td>大部分场景细节</td></tr></tbody></table></div>
-<p>如果每改一次就把 1440 帧全部按最终质量输出，光等待就够久了。按 Pixa 的记录，最后一轮完整渲染用了 16 张显卡，仍花了两小时零两分钟。<strong>给定一段时间，模型能从几次尝试中学到东西，很大程度上取决于它会不会设计一次便宜而有用的检查。</strong></p>
-<h3 id="section-7">从选择推理强度，到给出截止时间</h3>
-<p><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">6.3 的持续推理模式</a>让这种选择更直接。平时给模型选一个较高的推理档位，是鼓励它在问题上多花一些推理计算。持续模式则给它一个截止时间和看时钟的工具，由它安排多次尝试、调用工具和检查结果。API 这次给出的时间窗口是 24 小时，可以提前做完，也可能到点还没解决。</p>
-<p>比如程序跑到一半卡住了。现在有两个选择。可以把整套程序重跑一遍，四十分钟后看它会不会卡在同一个地方。也可以花十分钟写个小测试，只复现那几行可疑代码。后者如果能复现，接下来一小时就有机会试好几种修复办法。这个假设和金门大桥的六帧试片有个共同点，先把每次检查的成本降下来。Pixa 没说明他们启用了哪种推理模式。</p>
-<h3 id="section-8">让它去改另一套 AI 的训练程序呢？</h3>
-<p><a href="https://deploymentsafety.openai.com/gpt-6-3-astra/internal-research-debugging" target="_blank" rel="noopener noreferrer">OpenAI 在系统卡里披露了一项小模型实验</a>。给 Agent 两小时开发时间和一张 H100 显卡，让它修改训练程序、调参数，目标是让一个小语言模型尽快达到指定的预测质量。</p>
-<p>按这项内部测试，6.2 写出的程序平均节省了基线训练时间的 42.87%，6.3 节省了 89.43%。这里计时的是改好的训练程序。前面找方案花掉的开发时间另算，更不能照这个比例估算训练下一代 GPT 要花多少钱。</p>
-<p>紧挨着的另一项实验问，能不能通过后续训练，让已有模型在指定测试上更接近参照模型？6.3 平均缩小了 73.22% 的差距，6.2 是 74.79%。让程序更快达到已知目标，和把模型最终能达到的水平再往上推，差别在这里就显出来了。</p>
-<p>换成同一个 6.3，只改工作模式，<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 也看到了两个方向的变化</a>。从最高固定档切到持续推理，修改代码库的评测得分从 45 升到 48，科学计算测试却从 83% 降到 79%。各项实验沿用自己的时限，并没有全跑满一天。至少在这些任务上，延长工作时间没有带来普遍收益。</p>
-<p><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic 联合创始人、研究院负责人 Jack Clark</a> 最近提了一个更大的问题。按 <a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">12 月 15 日 Sky News 的访谈</a>和<a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in" target="_blank" rel="noopener noreferrer">节目整理</a>，他预计 2027 年 AI 进展给人的感觉会有今年的十倍那么快。他尤其看好科学和机器人，觉得这两个领域正在出现一些熟悉的迹象，像极了之前的编程。</p>
-<p>这是他对整个行业的预测。他没有给“快十倍”指定一把尺子，也没在替 6.3 做评测。倒是他选的这两个领域，刚好可以拿来考一考前面那座桥给我们的启发。程序写错了，跑一遍就有机会看到报错。机器人把笔压弯了再报错，还来得及吗？</p>
-<h2 id="section-9">四、有些事情，等不起 AI 慢慢想</h2>
+<p>想象现在导演要把镜头向左挪两米。近处的钢梁可能挡住远处的船，原先被遮住的塔柱会露出一截。要是一帧一帧改画面，每一处遮挡都得重新处理。在 Blender 里，改完摄影机的位置，软件会根据场景中物体的坐标，重新算出每个机位能看见什么。</p>
+<p>这也是编程能力可以带到拍片里的原因。有了程序，修改要求可以落实到几个具体的参数上。桥塔、钢梁、镜头路径可以分别保存，哪部分改坏了，可以单独退回去。至于那艘船在 1936 年究竟有没有停在那里，渲染得再逼真也回答不了，得回到档案照片里找。</p>
+<h3 id="section-6">哪些主意是人出的？</h3>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 公开了最初的提示词</a>。创作者在里面提前写明，做最终渲染之前，先给我看一遍低分辨率的完整飞行镜头，再看几张 4K 静帧。等我反馈以后，再出成片。</p>
+<p>所以，先试片再花大钱渲染，这个主意来自人。接下来才轮到模型作判断。挑哪几张？看什么？如果画面有毛病，改了之后怎样确定有用？</p>
+<p>第一版成片出来后，创作者觉得镜头太晃。Astra 原本特意加了这种晃动，想模仿手持摄影的感觉。要把镜头调顺，它给自己做了一份很特别的道具。</p>
+<p>它把 299 MB 的场景精简到 9.7 MB，保留摄影机。用这座简易桥，按 480 × 270 的分辨率飞完全程，渲染大约要五分钟，花约 0.60 美元。它还试过飞得更低、更快，从钢架中穿过去。创作者看完，还是选了原来的路径，再把晃动去掉。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/bridge.webp" alt="施工中的悬索桥从简化的几何结构过渡到精细的钢架与海面。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>试镜头时，水面可以很粗糙。要查水纹，情况就反过来了。根据制作过程绘制的概念图，非 Pixa 成片。</figcaption>
+</figure>
+<h2 id="section-7">三、六张画面能不能替一整部电影把关？</h2>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">更早的一轮试片</a>里，水面上出现了奇怪的条纹。要找这个毛病，把水面简化掉，问题也跟着消失了。</p>
+<p>这一次，Astra 保留了细节，只从全片挑六帧，按 4K 渲染。它让另一批 AI 助手检查哪些地方看起来不像真的，修改场景，再渲染同样的六帧。团队记录了 15 轮这样的试验，期间把条纹追到了构成水面的网格上。</p>
+<p>每次都看同样六帧，这个选择挺讲究。如果改完以后随便换个角度，条纹没了，可能只是光照变了。固定机位、固定时刻，前后两幅画面放在一起，才比较容易看出刚才那次修改起了什么作用。</p>
+<p>不过，水面还可能一动起来就闪烁。六张静帧即使张张完美，也看不出相邻两帧之间出了什么事。团队接着又按 960 × 540 渲染了整分钟，专门看动态效果。</p>
+<p><strong>模型能把一次昂贵的尝试拆成许多便宜的小试验。最难的判断，是省掉哪些细节以后，想找的那个错误还会出现。</strong></p>
+<h3 id="section-8">一张 154.27 美元的账单</h3>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">制作团队列出了全部 70 次渲染的 GPU 开销</a>。其中 15 组六帧静画，合计 4.68 美元。为修改镜头做的 21 次渲染，合计 6.31 美元。最后一次完整输出 1,440 帧，花了 58.07 美元。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/render-spend.svg" alt="渲染总费用 154.27 美元，其中两次完整 4K 输出占 108.37 美元，15 组静帧共 4.68 美元。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>据 Pixa 公布的 GPU 费用重绘。其余费用合并了早期预览、动态检查、局部修补和中止的一次渲染。未计入模型调用和人工成本。</figcaption>
+</figure>
+<p>十五轮静帧加三轮镜头修改，花了约十一美元。假如其中任何一次检查能让团队少做一次五十多美元的完整输出，光算渲染费就值了。团队没有同时再做一部跳过试片的电影，所以究竟省了多少，没人知道。</p>
+<p>这里还有个容易误会的地方。最终成片用了两小时零两分钟，背后有 Pixa 调度的 16 张显卡。按作者在自己笔记本上抽测五帧推算，同样的完整渲染得花约 56 小时。模型能决定先看哪里，云端机器决定它多久能看到。把同一个模型搬回那台笔记本，给足一天，可能连一遍完整的结果都等不到。</p>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">制作记录的末尾</a>还藏着一次只花了七美分的失败。Blender 连续两次在同一帧崩溃。Pixa 保留已经完成的画面，把出错帧的编号和日志末尾几行发给 Astra。模型换掉了场景里模拟雾气的那部分。想象一下，同样的故障，如果工具只回一句“渲染失败”，模型连该从哪一秒开始查都不知道。</p>
+<h3 id="section-9">给 AI 一整天，到底买到了什么？</h3>
+<p><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">6.3 的持续推理模式</a>给模型一个截止时间和一只能查的钟。平常把推理强度调高，是希望模型多花些计算来解题。给出截止时间，模型还能据此安排一次要等多久的工具调用，留出多少时间改错。API 提供 24 小时的窗口，允许提前结束。Pixa 没有披露这部片子用的是哪个档位。</p>
+<p>假设离交片还有三小时，完整渲染要两小时。花五分钟查镜头，发现问题还有机会改。要是再开一轮两小时的完整试片，等结果回来，连重出成片的时间都没了。能读钟是一回事，知道这次该做多大的试验，又是另一回事。</p>
+<p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 给同一个 6.3 换了推理模式</a>。同一项科学计算测试里，6.2 得了 78%，6.3 在最高固定档拿到 83%。看上去是一次进步。如果把 6.3 切到持续推理，分数又回到 79%。反过来，代码库修改得分从 45 升到了 48。各项沿用自己的时限，没有全部跑满一天。</p>
+<p>只拿 78% 和 79% 比，可能低估了换模型带来的改善。只拿 78% 和 83% 比，又很容易顺手推断，多给它时间还能更好。<strong>换模型和换工作方式，是两次不同的实验。</strong></p>
+<p>做 AI 产品时，可以把任务日志里的两次尝试放在一起看。第一次为什么失败？第二次改了什么？如果两次之间只多了一段模型对自己答案的评论，和多了一张能看出水纹的图，花出去的五分钟，价值可能差得很远。</p>
+<p><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic 联合创始人 Jack Clark</a> 在 <a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">12 月 15 日接受 Sky News 采访</a>时，预测 2027 年的 AI 进展给人的感觉，会有今年的十倍那么快。<a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript" target="_blank" rel="noopener noreferrer">紧接着他点了两个领域</a>，科学和机器人。他认为，AI 正在这两个地方重演编程行业经历的变化。</p>
+<p>先把十倍这个数字放到一边。代码跑坏了，通常可以回到上一个版本。金门大桥拍坏了，可以重新加载工程。机械臂把笔尖压坏了，谁来换一支笔？</p>
+<h2 id="section-10">四、有些事情，等不起 AI 慢慢想</h2>
 <p><a href="https://www.youtube.com/watch?v=suIHOhNhgao&amp;t=430s" target="_blank" rel="noopener noreferrer">OpenAI 演示 Skydive 时</a>，两个人在电脑前猜拳，让 AI 帮忙记分。<a href="https://postcutoff.com/v/openai-introducing-skydive-in-chatgpt-livestream/" target="_blank" rel="noopener noreferrer">其中还有个要求</a>，Luke 赢的时候，用 Photo Booth 拍张照。</p>
 <p>这可比看录像记分麻烦。就算最后把每一局的胜负都算对了，拍到的也可能是下一局输掉的表情。</p>
 <p><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive" target="_blank" rel="noopener noreferrer">Skydive 用的是 GPT-6.1 Terra</a>。以前模型要知道点完按钮以后发生了什么，得再要一张截图。现在桌面画面和说话声持续传过来，操作还在进行，它就能看到屏幕上的变化。<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 用同一个模型测电脑操作</a>，在 OSWorld 2.1 上，准确率相近，做一道题的时间从约 11 分钟降到了约 2 分钟。</p>
 <p>换成机械臂拿笔，画面传得再勤，等模型看完图、想好下一步、发回指令，也许还是太慢。</p>
-<h3 id="section-10">一笔写下去，谁来管力气？</h3>
+<h3 id="section-11">一笔写下去，谁来管力气？</h3>
 <p>南洋理工大学的研究者<a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener noreferrer">让机械臂拿起笔写字</a>。他们用的也是更早的模型，GPT-6 Astra。<a href="https://ntumars.github.io/ContactHarness/" target="_blank" rel="noopener noreferrer">团队报告的十次书写都成功了</a>，平均一次要 413 秒，模型平均做了 42.6 次决定。</p>
-<p>将近七分钟。摊下来大约十秒才有一次决定。如果笔尖在第一个瞬间就碰到了纸，接下来这十秒，谁来管手上的力气？</p>
-<p>诀窍就在于，模型说“再往下一点”，还有一段程序会决定它能往下走多远。</p>
+<p>平均下来，约十秒才轮到模型做一次决定。假如笔尖第一秒就碰到了纸，余下的时间里，谁来管手上的力气？</p>
 <figure class="post-figure">
   <img src="../../../assets/images/blog/gpt-6-3-astra/contact.svg" alt="模型发出一段下移指令，控制器逐步检查受力，跳过可能超限的小步，再回传参考与实测位姿。" width="1280" height="1024" loading="lazy" decoding="async" />
   <figcaption>模型做一次决定，控制器可以检查多次受力。依据 Contact Harness 执行流程绘制，落笔动作和步数仅为示意。</figcaption>
 </figure>
 <p><a href="https://github.com/NTUMARS/ContactHarness" target="_blank" rel="noopener noreferrer">这段程序</a>把动作拆成很小的步子。每走一步前，先估算照这样走下去，力会不会超过设定的软限制。可能超限就跳过这一步。等这一小段走完，程序把允许它走到哪里、它实际走到了哪里都报回去。模型再结合图像和接触信息，决定下一段怎么动。</p>
 <p><strong>模型可以花几秒钟考虑下一笔往哪写。笔尖碰到纸的那一刻，机械臂得能自己收手。</strong></p>
-<h3 id="section-11">我之前把硬件说得太笼统了</h3>
-<p><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">五月写 AI Coding 和硬件时</a>，文中讨论的是改完代码要烧进板子、接上传感器，到现场才能发现毛病。这些麻烦都在。需要修正的是，从现场排错这一步的难度，推不出 AI 在整条硬件开发流程上都难有进展。</p>
+<h3 id="section-12">我之前把硬件说得太笼统了</h3>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">五月写 AI Coding 和硬件时</a>，文中讨论的是改完代码要烧进板子、接上传感器，到现场才能发现毛病。这些麻烦都在。但拿现场排错的难度去估计整条硬件开发流程，就低估了 AI 能接手的工作。</p>
 <p><a href="https://developers.openai.com/showcase/lab-pocket-computer" target="_blank" rel="noopener noreferrer">OpenAI 展示了一台口袋电脑的电路板设计</a>。6.3 尝试把原来分布在八层上的线路重新排进六层，比较走线长度和连接不同层要打多少个孔。接着再试四层，用设计软件 KiCad 检查有没有违反布线规则。两条线挨得太近，板子还没送去生产就能查出来。至于四层板做出来能不能稳定工作，演示没给出实测答案。</p>
-<p>真到了现场呢？<a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">七月写大模型和物理世界</a>时，我已经看到，把真机测试的结果送回来，模型就有机会自己排错。最近有组研究把这个问题又往前推了一步。<strong>两边都接上真机，结果还会差多少？</strong></p>
+<p>真到了现场呢？<a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">七月写大模型和物理世界</a>时，我已经看到，把真机测试的结果送回来，模型就有机会自己排错。最近有组研究把这个问题又往前推了一步。两边都接上真机，结果还会差多少？</p>
 <p><a href="https://arxiv.org/pdf/2610.24231" target="_blank" rel="noopener noreferrer">LoopHIL 的研究者</a>让 11 款模型各做四项无线嵌入式任务。两边提示相同，都给半小时，都有硬件可用。一边完成了 44 项组合里的 24 项。另一边把仪器读数整理成模型能直接用的数据，提供专业操作知识，还能逐步独立检查做得对不对，完成了 36 项。每个组合在各自条件下只跑了一次，几样改动又是一起上的，没法给其中某一项单独记功。</p>
-<p>要估计一个硬件项目能交给 AI 做多少，可以先翻翻测试流程表。哪些错误在电脑上就查得出来？哪些得上电量？量出来以后，谁能在东西损坏之前把动作停下来？</p>
-<h3 id="section-12">换上 6.3，机械臂就干得更快了吗？</h3>
+<p>这恰好解释了一个看上去矛盾的地方。做会议助手，过早把录音整理成文字，模型可能听不出犹豫。做硬件排错，先把仪器读数整理好，反倒可能有助于模型排查。区别在于，整理之后，模型还能不能分清两种需要采取不同动作的情况。比如只报一句“测试失败”，接触不良和程序超时就混在一起了。保留测量时间和对应步骤，排查才有方向。</p>
+<h3 id="section-13">换上 6.3，机械臂就干得更快了吗？</h3>
 <p><a href="https://positronic.ro/gpt-6-3-astra-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 换了模型</a>，保留同一台 Franka 机械臂、摄像头、提示和<a href="https://positronic.ro/gpt-6-2-astra-first-on-droid" target="_blank" rel="noopener noreferrer">动作接口</a>，两代都用中档推理。6.3 用 104 秒把一件衬衫从袋子里取出来放到桌上。另有一项任务是把衬衫展开，两代都没做成。</p>
 <p>150 项任务各做一次，团队给出的可靠性估计从 6.2 的 81.5% 到了 6.3 的 83.9%，这个差距还排除不了随机波动。计时结果倒值得多看两眼。</p>
-<div class="blog-table"><table><thead><tr><th>机械臂干活时测的是什么</th><th>6.2</th><th>6.3</th></tr></thead><tbody><tr><td>模型答复一次要多久（中位数）</td><td>7.8 秒</td><td>5.6 秒</td></tr><tr><td>做一项任务平均要问几次</td><td>10.9 次</td><td>14.3 次</td></tr><tr><td>每分钟成功完成多少项</td><td>0.73 项</td><td>0.61 项</td></tr></tbody></table></div>
-<p>只看第一行，有理由升级。工厂按班次排产，最想知道的却是最后一行。中间那一行提醒我，模型每次回答得更快了，机械臂也更频繁地停下来问它下一步怎么走。</p>
-<h2 id="section-13">五、能帮数学家推进证明，为什么交一份 Excel 还会出错？</h2>
-<p>换到科学研究，有时候模型只成功一次，就足够让人忙上好一阵子。</p>
-<p>12 月 15 日，Wang 和 Zhou 上传了一篇研究丘成桐四个极小球面猜想的<a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">预印本</a>。论文第二页专门留了一段，交代人和 AI 分别做了什么。</p>
-<p>两位作者手里有一条没走完的路。他们把思路交给 GPT-6.3 Astra，让它先探索如何从两个极小球面推进到三个。你可能会奇怪，题目明明要四个，怎么先让它找第三个？</p>
-<p>这里研究的是弯曲空间里的一类封闭曲面。用肥皂膜来想象，膜上每一小块都恰好受力平衡。难处在于，你得保证用数学方法找出来的几个解确实各不相同。想象把一张纸卷成圆筒，粘起来的两条边在纸上离得最远，卷好以后却是同一条线。做构造时，得弄清哪些看起来不同的边界其实应该算在一起。</p>
-<p>据作者记录，模型沿着这条路找到了关键的一步，认出了构造中哪些边界可以视为同一个。两到三这一步走通后，GPT 继续完成了剩下的构造。这个例子里最值得学的，恰恰是研究者交出去的那一段没做完的工作。它告诉模型，沿着这条路走，眼下最需要跨过去的是哪一步。</p>
-<p><a href="https://arxiv.org/pdf/2612.20999" target="_blank" rel="noopener noreferrer">Han 两天前上传的另一篇预印本</a>走了不同的路线，也提到和 GPT-6 Astra 的讨论。几份记录放在一起，能看到研究者怎样用模型，还不能就此替数学界宣布证明已经通过检验。</p>
-<p><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 也给过一个很醒目的数学成绩</a>。在一组最初提出时尚未解决的问题上，从最高固定推理档换成每题最多一天的持续推理，内部得分从 67.3% 升到 78.5%。题目最初是开放的，不等于测试时全都没人解过。Wang 和 Zhou 也没有说他们用了持续模式。我们不知道那一步关键观察究竟花了多久。</p>
-<h3 id="section-14">换一张交卷标准</h3>
-<p>再想一份公司估值表。临下班，同事发来一封邮件，修正了明年的收入预测。你改了模型里的数字，忘记更新给老板看的结论页。现在，表里绝大多数格子都是对的。明天开会，老板会投到屏幕上的是哪一页？</p>
-<p><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 的金融测试</a>就把资料分散在几款模拟办公软件里，有些任务中途还会收到更新。100 道题，每题做三次，6.3 用最高固定推理档，按各项要求的权重计分，拿到了 73.6%。如果要求所有关键项都做对，还不能触发扣分项，300 次尝试中只有 29.3% 过关。</p>
-<p>再把三次作业按题目放回一起看。至少交对过一次的有 38 题，三次都交对的只有 21 题。差出来的 17 题，如果只把做得最好的一份拿给我看，我根本分不出来。</p>
-<p><strong>数学家可以挑出一个值得追下去的想法，接手后面的验证。把整张估值表交给 AI 的人，还得知道哪一次的结果可以直接带进会议室。</strong> 要是只请它找出改了收入预测以后还有哪几处没跟着变，同一个错误反倒成了一条很有价值的发现。</p>
-<h3 id="section-15">Jack Clark 的预测，明年可以怎么看？</h3>
-<p>据<a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">这次访谈</a>的报道，Clark 还讲到一种很有意思的分工。人搭好框架，让机器跑出结果，接下来人又得回头研究，机器到底是怎么做到的。过去大多是人想办法教机器，现在人也会从机器的产出里学东西。</p>
-<p>Clark 负责的研究院关注技术对社会的影响，这让他的选题值得留意。要判断时间表靠不靠谱，还得分开看这两个领域怎样积累进步。数学家得到一个新构造，哪怕模型下次再也想不出来，今天这条线索仍然可以写下来，交给同行慢慢查。叠衬衫的机器要是今天学会了，明天换一件软一点的衬衫又得从头教，洗衣房很难靠它多接一单生意。</p>
-<p>到了明年，可以循着这次访谈找两种后续报道。论文里那段关于 AI 的使用说明，过几个月，有没有别的研究者验证了其中的想法，甚至拿去解决另一道题？机器人演示结束，换一批物品，连续工作一个班次，把人过去帮忙的时间也算进去，每小时到底多做成几件事？</p>
-<p>第一种报道可能很快多起来，第二种还得等。一个好想法可以留下来反复用，一次做对的动作，明天还要再做一遍。</p>
-<p>回到开头那支笔。下次再试，可以临时抽几个互不相干的数字和字母，再加一个“二”，写完先把纸扣在桌上。留一份原声，一份静音，分开让模型猜，答案都记下来再把纸翻过来。</p>
-<p>多换几个人、多写几轮，除了看它猜中了几个，或许还能弄清楚，写完第一横，手往回走的那一小段安静，究竟帮了多大的忙。</p>
-<h2 id="section-16">参考资料</h2>
-<h3 id="section-17">产品文档与机构公告</h3>
-<ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 发布 GPT-6.3 Astra</a></li><li><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频理解开发指南与网球示例</a></li><li><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">OpenAI 介绍 GPT-4o</a></li><li><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">OpenAI 持续推理开发指南</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-3-astra/internal-research-debugging" target="_blank" rel="noopener noreferrer">OpenAI 系统卡中的训练优化实验</a></li><li><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 介绍 Skydive</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive" target="_blank" rel="noopener noreferrer">GPT-6.1 Terra 系统卡</a></li><li><a href="https://www.youtube.com/watch?v=suIHOhNhgao&amp;t=430s" target="_blank" rel="noopener noreferrer">Skydive 直播约第 7 分钟</a></li><li><a href="https://developers.openai.com/showcase/lab-pocket-computer" target="_blank" rel="noopener noreferrer">LAB 口袋电脑电路板设计演示</a></li><li><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic Institute 成立公告</a></li></ul>
-<h3 id="section-18">媒体实测与创作者记录</h3>
+<div class="blog-table"><table><thead><tr><th>机械臂干活时测的是什么</th><th>6.2</th><th>6.3</th></tr></thead><tbody><tr><td>模型答复一次要多久（中位数）</td><td>7.8 秒</td><td>5.6 秒</td></tr><tr><td>做一项任务平均要问几次</td><td>10.9 次</td><td>14.3 次</td></tr><tr><td>手臂每次移动距离（中位数）</td><td>20 厘米</td><td>14 厘米</td></tr><tr><td>每分钟成功完成多少项</td><td>0.73 项</td><td>0.61 项</td></tr></tbody></table></div>
+<p>6.3 每次回答得更快，手臂每次走得更短，一项任务里要问模型的次数也更多。团队测到，6.3 这组有 72% 的时间花在等模型回复上。按公开标价粗算，成功任务的平均 API 费用从约 0.37 美元涨到了 0.50 美元。</p>
+<p>假如负责这台机器的采购，只看第一行，升级很有吸引力。看完最后一行，恐怕要把两代模型放到同一批衣服面前，多做几轮。小步走有没有减少返工？多停下来看几眼，能不能换来少几次人工干预？这份测试还回答不了。</p>
+<h3 id="section-14">还有谁负责把衬衫塞回去？</h3>
+<p><a href="https://importai.substack.com/p/import-ai-463-self-improving-robots" target="_blank" rel="noopener noreferrer">Clark 在六月的一篇文章</a>里谈机器人怎样像编程助手一样自己练习，特意提了两个条件。一个是能自动判断刚才做成了没有。另一个特别容易忘，试完一次，得能把现场恢复到可以再试一次的状态。</p>
+<p>拿刚才的衬衫打个比方。第一次顺利取出来了。想比较另一种抓法，得有人把它装回袋里。塞得深一点，袖子翻到下面，第二种抓法面对的就已经是另一道题。要看改动有没有用，得安排一批难度相近的起始状态。要看能不能应付陌生衣物，又得故意换一批。</p>
+<p>现在回头看金门大桥。Astra 能在同一个机位反复检查同一片水面，靠的是它随时可以把那一秒的海浪叫回来。<strong>在这座虚拟大桥上，重新开始只要读回工程。在工厂里，重新开始本身就可能是一项需要自动化的工作。</strong></p>
+<h2 id="section-15">五、机器给出一个意外答案，谁能看出它的价值？</h2>
+<p>数学研究有一点很特别。机械臂昨天把衬衫拿出来一次，今天还得再做。数学家偶然得到一个有用的构造，只要把它写清楚，别人明天就能从那里接着往下走。</p>
+<h3 id="section-16">已经有两个球面，怎么找到第三个？</h3>
+<p><a href="https://arxiv.org/abs/2607.08631" target="_blank" rel="noopener noreferrer">今年七月，Zhichao Wang 和 Xin Zhou 的论文</a>研究了一个几何问题。先想象一张像肥皂膜一样处处受力平衡的曲面，它封闭起来，形状可以不圆，数学上称为极小球面。再想象它所处的三维空间本身也能弯曲。在论文研究的那类空间里，无论怎样改变弯曲的方式，至少能保证找到几个彼此不同的极小球面？</p>
+<p>七月的工作给出了两个。丘成桐的猜想要求四个。<a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">12 月 15 日，两人上传了一份新的预印本</a>，提出了通向四个的证明。第二页专门交代了 AI 怎么参与。</p>
+<p>他们把还没走通的思路交给 GPT-6.3 Astra，先试着从两个推进到三个。过程中出现了一个关键观察。要理解它，可以想象桌上摊着两张完全相同的湖区地图。第一张把湖水涂蓝，第二张只把陆地涂蓝。涂色的区域完全相反，沿蓝色边缘描出来的湖岸线，却一模一样。</p>
+<p>论文里也碰到了类似的事。同一张球面把空间分成两侧。按文中的构造，把两组参数同时反过来，就从选中一侧变成了选中另一侧。如果只关心中间那张面，忽略朝向，这两份描述指的就是同一个对象。</p>
+<p>认出它们相同，跟多找到一个球面有什么关系？</p>
+<p>研究者要同时考察一大批不断变化的曲面。证明里有一道难关，得控制这批曲面在参数变化到边界时，面积最大会有多大。如果两处原来看似走到了头的地方，其实可以接起来，接缝就从需要单独管的边界里消失了。</p>
+<p><a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">论文第四页的注记 3.1</a>把好处写得很具体。作者假设至多只有三个这样的球面，试着推出矛盾。把其中最小的面积记为 A，先略去很小的误差。以第四步为例，原来这部分面积的上界是 3A，现在能压到 A。球面本身没被压小。变的是证明里最难管的那部分范围。靠这个余量，再配合后面的论证，作者才有办法区分更多球面。</p>
+<p>据作者记录，从二到三的关键一步走通以后，GPT 接着完成了剩下的构造。<a href="https://github.com/xinzhou02/FourSphere" target="_blank" rel="noopener noreferrer">详细证明已经公开</a>。<a href="https://arxiv.org/pdf/2612.20999" target="_blank" rel="noopener noreferrer">Han 两天前上传的另一份预印本</a>也提出了同一结论，走的是另一条路，提到与更早的 GPT-6 Astra 讨论。这些材料能让人逐行检查推导，同行是否已经完成复核，是另一件事。</p>
+<p>就算暂时不判断整个证明，光看研究者最初交给模型的东西，也很有启发。他们已经有一套能做到两个的方法，还知道下一道坎在哪里。模型拿到这个起点以后，找出了一处可以改变原有构造的地方。人选的那个中间问题，决定了这个意外答案有没有用武之地。</p>
+<h3 id="section-17">交了三份估值表，哪份可以用？</h3>
+<p><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 做过一组金融办公测试</a>。100 道题，每题做三次。6.3 在最高固定推理档下，按各项要求加权能拿到 73.6% 的分数。要求关键项都正确、也不触发扣分项时，300 次尝试只有 29.3% 过关。38 道题至少交对过一次，只有 21 道题三次全对。</p>
+<p>差出来的 17 道题，如果每题只展示做得最好的一次，看起来跟另外 21 道没有区别。实际用的时候，谁来挑出那份做对的？</p>
+<p>还是拿一张估值表举例。临下班，同事改了明年的收入预测。请 AI 找出哪些地方还在引用旧数字，它只要揪出一处被遗漏的结论页，就帮了忙。请它直接交出明天会上要用的文件，漏掉同一页，就可能让老板照着旧结论作决定。</p>
+<p>从核对表格到交付整份文件，行业没变，验收的标准变了。<strong>同一份工作里，找出一个值得追的疑点，和替所有关键结论把关，要求就已经不同。</strong></p>
+<h3 id="section-18">Jack Clark 为什么把时间往前拨了一年？</h3>
+<p>十二月的采访里，最容易记住的是“十倍”。更值得读的是 Clark 今年写下的几次判断。他留下了一条难得的记录，让读者能看见他原先在怀疑什么，后来又被什么说动。</p>
+<p><a href="https://importai.substack.com/p/import-ai-455-automating-ai-research" target="_blank" rel="noopener noreferrer">五月，他给自己出了一个很具体的问题</a>。前沿模型什么时候能自主训练出自己的下一版？他当时估计，到 2028 年底约有六成机会。他犹豫的一点是，研究有时得靠一个违反惯常想法的主意。机器擅长做已经布置好的事，能多大程度上自己想出这样的主意？</p>
+<p><a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi" target="_blank" rel="noopener noreferrer">十月，他改了判断</a>。他把完整的递归自我改进有可能实现的年份，从更看好 2028 年，提前到了更看好 2027 年。他提到数学上的突破迹象，也引用了一项叫 TasteVal 的研究。那时 6.3 还没发布。十二月的“十倍”说的是行业进展给人的感受，跟这里谈的技术门槛是两回事。</p>
+<p><a href="https://arxiv.org/abs/2610.06824" target="_blank" rel="noopener noreferrer">TasteVal 的研究者</a>想把写代码的本事和选实验的眼光分开测。他们固定了一个负责写代码的助手。接受测试的模型扮演研究者，提出实验，等助手执行并报告结果，再决定下一轮该试什么。</p>
+<p>怎样比较两个研究者？假设达到同一分数，一位需要十小时的实验算力，另一位五小时就够了。按这篇论文的定义，后者的实验效率就是前者的两倍。同样要找出水面条纹的原因，有人每次都渲染整部片子，有人知道先盯住六帧。这就是那座桥上的实验效率。</p>
+<p>论文里有两条容易被读成同一件事的结果。这项研究早于 6.3，测了八项任务。按作者对不同时间发布的模型所作的估算，从 2025 年 12 月起，前沿模型用实验算力换取同等成绩的效率大约每三个月翻一番。换成最终得分这个指标，作者却没有观察到同样的加速转折。翻倍时间的 95% 置信区间从 1.7 到 5 个月，题目也没有公开，拿它去外推整个科研行业的速度，跨度太大。</p>
+<p>这里就是 Clark 的推断最值得讨论的地方。题目给定以后，模型越来越会挑下一次实验。往前再走一步，它能不能从一堆看似重要的问题里挑中那个值得花半年去做的？这项研究在开始前就替模型做掉了这个决定。</p>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">之前写 AI 研发自我加速</a>时，讨论过 AI 参与研发和自己推动下一代之间还隔着哪些判断。现在可以把其中一步说得更细。要看模型是否真能改善研究方式，可以固定写代码的助手，限制实验预算，专门比较它们在第一次结果不符合预期时，第二次各自选择做什么。</p>
+<h3 id="section-19">如果机器不同意标准答案呢？</h3>
+<p><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在十月给国际货币基金组织的演讲稿</a>里，还举了一个物理学的例子。研究者最初判了 AI 几道错题。找专家回来重算，才发现原来的参考解里有细微错误。专家改完，模型在那几题上的答案是对的。</p>
+<p><a href="https://arxiv.org/pdf/2610.16733" target="_blank" rel="noopener noreferrer">原论文第六页</a>确实记下了这段插曲。用的是更早的 GPT-6 Astra。论文第三页还特意说明，这批题要熟悉前沿计算方法，但并不要求提出新的物理理论。在 Clark 看来，这种表现让他对 AI 在科学研究中展现创造力的前景更乐观。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/recheck.webp" alt="研究者在工作台前对照两份不同的推演结果，用铅笔重新检查其中的分歧。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>当两个答案对不上，参考答案也值得再算一遍。情境插画，不对应具体论文作者或实验现场。</figcaption>
+</figure>
+<p>这个故事里，最容易被自动化掉的恰好是最有价值的一步。假如评测程序只负责比对最终答案，把所有不一致的结果都记成零分，然后清空过程记录，专家根本不会知道哪几道题值得回头看。反过来，模型每次答错都要请专家重算，题目一多，谁也忙不过来。</p>
+<p>设计这样的系统时，可以优先保留两份推导第一次分岔的地方。比如前十步都相同，第十一步开始，一份省略了一项，另一份保留。能不能让模型先找一个最简单的情形，让两种做法算出明显不同的结果，再请人来看这一步？这又回到了金门大桥那六帧。研究者的时间，可能比渲染费更值得省。</p>
+<p><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在同一场演讲的后半段</a>还提醒听众，只要算力够，可以同时运行很多份模型。实验设备、能复核结论的人，以及把发现带到工厂的条件，却没办法按同样速度复制。</p>
+<p>这也解释了为什么科学和机器人值得放在一起看。机器要是只会提出更多值得试的材料配方，实验室门口的队伍会排得更长。如果机器人还能操作仪器、记录结果、把设备恢复到下一次实验的起点，研究者一天之内能排除多少条走不通的路，才可能跟着变。</p>
+<p>所以，到了 2027 年，检验这次预测，可以挑一个具体问题一路追下去。一个新想法从提出到第一次得到实验检验，过去要等几周，现在要多久？省下的时间，够不够让团队在同一批设备上多试几条路？其中有没有一条，换个团队也能做出来？光看每天多了多少份研究报告，回答不了这些问题。</p>
+<p>回到开头那支笔。下次再试，可以请同事临时抽一串数字和字母，中间夹一个“二”，写完把纸扣在桌上。同一段录像，留一份原声，再做一份静音。开两个互不相干的会话，给同样的提示，先记答案，再把纸翻过来。换几个人，多写几轮。</p>
+<p>要是反复试下来，原声组和静音组差不多，开头那个关于摩擦声的解释就得打个问号。要是原声组明显更准，下一步还可以只把提笔前后那一小段静掉，看看差别还在不在。</p>
+<p>十秒钟的录像，给 AI 半小时，它也许能读出纸上写的字。要弄清它凭什么读出来，有时先得动手做一份少了半秒声音的录像。</p>
+<h2 id="section-20">参考资料</h2>
+<h3 id="section-21">产品文档与机构公告</h3>
+<ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 发布 GPT-6.3 Astra</a></li><li><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频理解开发指南与网球示例</a></li><li><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">OpenAI 介绍 GPT-4o</a></li><li><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">OpenAI 持续推理开发指南</a></li><li><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 介绍 Skydive</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive" target="_blank" rel="noopener noreferrer">GPT-6.1 Terra 系统卡</a></li><li><a href="https://www.youtube.com/watch?v=suIHOhNhgao&amp;t=430s" target="_blank" rel="noopener noreferrer">Skydive 直播约第 7 分钟</a></li><li><a href="https://developers.openai.com/showcase/lab-pocket-computer" target="_blank" rel="noopener noreferrer">LAB 口袋电脑电路板设计演示</a></li><li><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic Institute 成立公告</a></li></ul>
+<h3 id="section-22">媒体实测与创作者记录</h3>
 <ul><li><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的笔杆识字测试</a></li><li><a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 的手写与骰盅测试</a></li><li><a href="https://www.yicai.com/news/103495834.html" target="_blank" rel="noopener noreferrer">第一财经的打码追测</a></li><li><a href="https://www.jinse.com.cn/.cn/blockchain/3742439.html" target="_blank" rel="noopener noreferrer">数字生命卡兹克的打码实测（金色财经转载）</a></li><li><a href="https://www.woshipm.com/ai/6509377.html" target="_blank" rel="noopener noreferrer">数字生命卡兹克的《清明上河图》制作记录</a></li><li><a href="https://xzhishu.com/tweets/00f8136c-5661-4870-ab5d-2b9848dc9640" target="_blank" rel="noopener noreferrer">卡兹克公布后续成片与制作数据（转载）</a></li></ul>
-<h3 id="section-19">项目团队自述与代码</h3>
+<h3 id="section-23">项目团队自述与代码</h3>
 <ul><li><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 金门大桥的渲染与试片记录</a></li><li><a href="https://ntumars.github.io/ContactHarness/" target="_blank" rel="noopener noreferrer">南洋理工大学项目结果</a></li><li><a href="https://github.com/NTUMARS/ContactHarness" target="_blank" rel="noopener noreferrer">Contact Harness 执行程序说明</a></li><li><a href="https://positronic.ro/gpt-6-3-astra-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 机械臂对照实验</a></li><li><a href="https://positronic.ro/gpt-6-2-astra-first-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 动作接口说明</a></li></ul>
-<h3 id="section-20">独立评测与会议论文</h3>
-<ul><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 比较 6.3 的推理模式</a></li><li><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 的 ATLAS-Finance-AA 测试</a></li><li><a href="https://openaccess.thecvf.com/content/CVPR2025W/CVSPORTS/papers/Ponglertnapakorn_Where_Is_The_Ball_3D_Ball_Trajectory_Estimation_From_2D_CVPRW_2025_paper.pdf" target="_blank" rel="noopener noreferrer">CVPR Workshops 2025 单机位球路估计</a></li></ul>
-<h3 id="section-21">预印本（尚待同行检验）</h3>
-<ul><li><a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener noreferrer">Contact Harness 预印本</a></li><li><a href="https://arxiv.org/pdf/2610.24231" target="_blank" rel="noopener noreferrer">LoopHIL 预印本第二版表 2</a></li><li><a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">Wang 与 Zhou 预印本第 2 页</a></li><li><a href="https://arxiv.org/pdf/2612.20999" target="_blank" rel="noopener noreferrer">Han 预印本第 4 页</a></li></ul>
-<h3 id="section-22">访谈与第三方整理</h3>
-<ul><li><a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">Sky News 采访 Jack Clark</a></li><li><a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in" target="_blank" rel="noopener noreferrer">访谈整理（第三方）</a></li><li><a href="https://postcutoff.com/v/openai-introducing-skydive-in-chatgpt-livestream/" target="_blank" rel="noopener noreferrer">直播演示时间线（第三方整理）</a></li></ul>
-<h3 id="section-23">相关旧文</h3>
-<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">AI Coding 和硬件开发</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">大模型与物理世界的反馈</a></li></ul></div>
+<h3 id="section-24">独立评测</h3>
+<ul><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 比较 6.3 的推理模式</a></li><li><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 的 ATLAS-Finance-AA 测试</a></li></ul>
+<h3 id="section-25">预印本（尚待同行检验）</h3>
+<ul><li><a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener noreferrer">Contact Harness 预印本</a></li><li><a href="https://arxiv.org/pdf/2610.24231" target="_blank" rel="noopener noreferrer">LoopHIL 预印本第二版表 2</a></li><li><a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">Wang 与 Zhou 预印本第 2 至 4 页</a></li><li><a href="https://arxiv.org/pdf/2612.20999" target="_blank" rel="noopener noreferrer">Han 预印本第 4 页</a></li><li><a href="https://arxiv.org/abs/2610.06824" target="_blank" rel="noopener noreferrer">TasteVal 实验设计与算力效率</a></li><li><a href="https://arxiv.org/abs/2607.08631" target="_blank" rel="noopener noreferrer">Wang 与 Zhou 七月的两球面论文</a></li><li><a href="https://arxiv.org/pdf/2610.16733" target="_blank" rel="noopener noreferrer">TheoPhysEval 第 3、6 页</a></li></ul>
+<h3 id="section-26">作者公开材料与演讲</h3>
+<ul><li><a href="https://github.com/xinzhou02/FourSphere" target="_blank" rel="noopener noreferrer">四球面证明的详细稿与源文件</a></li><li><a href="https://importai.substack.com/p/import-ai-455-automating-ai-research" target="_blank" rel="noopener noreferrer">Clark 五月谈自主研发</a></li><li><a href="https://importai.substack.com/p/import-ai-463-self-improving-robots" target="_blank" rel="noopener noreferrer">Clark 六月谈自动评估和复位</a></li><li><a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi" target="_blank" rel="noopener noreferrer">Clark 十月修订时间判断</a></li><li><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在 IMF 的演讲稿</a></li></ul>
+<h3 id="section-27">访谈与第三方整理</h3>
+<ul><li><a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">Sky News 采访 Jack Clark</a></li><li><a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript" target="_blank" rel="noopener noreferrer">访谈开头的第三方转录</a></li><li><a href="https://postcutoff.com/v/openai-introducing-skydive-in-chatgpt-livestream/" target="_blank" rel="noopener noreferrer">直播演示时间线（第三方整理）</a></li></ul>
+<h3 id="section-28">相关旧文</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">AI 研发已经开始自我加速，但这还不是 RSI</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">AI Coding 和硬件开发</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">大模型与物理世界的反馈</a></li></ul></div>
         <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
   <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
   <div class="continue-reading-list" id="continueReadingList"></div>
