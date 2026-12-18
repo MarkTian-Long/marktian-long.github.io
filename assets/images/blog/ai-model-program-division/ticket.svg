@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
 <title>同一条消息，两种返回值</title>
-<desc>根据 TypeSafe 客服教学案例自制。左边只存最终队列，右边分别保留客户的两项陈述。</desc>
+<desc>根据 TypeSafe 客服教学案例自制。左边只返回最终队列，右边分别返回对客户两项陈述的判断。</desc>
 <rect width="1280" height="720" rx="32" fill="#f6f2e9"/>
 <g font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" fill="#233d3b">
 <path d="M110 60h1060q24 0 24 24v110q0 24-24 24H245l-54 36v-36h-81q-24 0-24-24V84q0-24 24-24" fill="#173f42"/>
