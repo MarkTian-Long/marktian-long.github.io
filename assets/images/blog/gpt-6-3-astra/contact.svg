@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="-7.5 0 975 780" role="img" aria-labelledby="ct cd">
+<title id="ct">一次模型指令，多次受力判断</title>
+<desc id="cd">模型观察后发出一段动作指令。底层逐步检查受力，跳过会超过软限制的小步，用阻抗控制跟踪参考位姿，再回传已接受的参考位姿和实测最终位姿，供模型决定下一步。步数为示意。</desc>
+<path fill="#faf7ef" d="M-7.5 0H967.5V780H-7.5Z"/>
+<path fill="#17263a" d="M0 0H960V163H0ZM0 615H960V780H0Z"/>
+<g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#17263a">
+<g fill="#fffaf0"><text x="136" y="69" font-size="43" font-weight="bold">模型观察后，发出一段指令</text>
+<text x="136" y="127" font-size="36" fill="#e2e7ef">例如，让笔尖在指定时间内下移</text>
+<text x="136" y="679" font-size="43" font-weight="bold">模型根据反馈，决定下一步</text>
+<text x="136" y="738" font-size="36" fill="#e2e7ef">回传已接受的参考位姿和实测最终位姿</text></g>
+<path d="M73 65V612" stroke="#81919b" stroke-width="5" stroke-dasharray="9 10"/>
+<path d="M56 143L73 161L90 143M56 589L73 607L90 589" fill="none" stroke="#e4794b" stroke-width="9"/>
+<g fill="#e4794b" stroke="#fff3db" stroke-width="5"><circle cx="73" cy="53" r="18"/><circle cx="73" cy="663" r="18"/></g>
+<text x="136" y="235" font-size="43" font-weight="bold">底层把指令拆成小步，逐步检查受力</text>
+<g stroke="#17263a" stroke-width="5" stroke-linejoin="round">
+<path d="M171 290H251V433L222 484H200L171 433Z" fill="#f8b36b"/>
+<path d="M171 290H251V431H171Z" fill="#264059"/>
+<path d="M171 319H251V339H171Z" fill="#eb8951"/>
+<path d="M200 484H222V500L211 510L200 500Z" fill="#17263a"/>
+<path d="M126 514H296" stroke-width="8"/>
+</g>
+<path d="M131 357V450M114 430L131 450L148 430" stroke="#b7411c" stroke-width="7" fill="none"/>
+<path d="M361 308V449" stroke="#187366" stroke-width="6"/>
+<path d="M361 449V519" stroke="#b7411c" stroke-width="5" stroke-dasharray="7 7"/>
+<g fill="#187366"><circle cx="361" cy="308" r="22"/><circle cx="361" cy="378" r="22"/><circle cx="361" cy="448" r="22"/></g>
+<path d="M350 307l8 8 14-16M350 377l8 8 14-16M350 447l8 8 14-16" stroke="white" stroke-width="5" fill="none"/>
+<circle cx="361" cy="518" r="24" fill="#b7411c"/>
+<path d="M351 508l20 20m0-20-20 20" stroke="white" stroke-width="5"/>
+<text x="421" y="322" font-size="38" fill="#136659" font-weight="bold">允许下移，更新参考位姿</text>
+<text x="421" y="387" font-size="35">阻抗控制让笔尖跟随目标，</text>
+<text x="421" y="439" font-size="35">遇到阻力时允许位置偏差。</text>
+<text x="421" y="531" font-size="38" fill="#a53718" font-weight="bold">若会超出受力软限制，</text>
+<text x="421" y="583" font-size="38" fill="#a53718" font-weight="bold">就跳过这一步。</text>
+</g></svg>

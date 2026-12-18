@@ -3,6 +3,9 @@ const path = require('node:path');
 const { collectPostImagePaths, validateImageContract } = require('./blog-image-contract');
 
 const PUBLIC_FILES = [
+  'tools/blog/previews/gpt-6-3-astra.html',
+  'assets/images/blog/gpt-6-3-astra/hidden-pen.svg',
+  'assets/images/blog/gpt-6-3-astra/contact.svg',
   'tools/blog/previews/ai-model-program-division.html',
   'assets/images/blog/ai-model-program-division/ticket.svg',
   'assets/images/blog/ai-model-program-division/two-intents.webp',
