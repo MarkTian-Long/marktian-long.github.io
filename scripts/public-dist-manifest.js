@@ -5,6 +5,8 @@ const { collectPostImagePaths, validateImageContract } = require('./blog-image-c
 const PUBLIC_FILES = [
   'tools/blog/previews/ai-model-program-division.html',
   'assets/images/blog/ai-model-program-division/ticket.svg',
+  'assets/images/blog/ai-model-program-division/two-intents.webp',
+  'assets/images/blog/ai-model-program-division/selected-window.webp',
   'index.html',
   'robots.txt',
   'sitemap.xml',
