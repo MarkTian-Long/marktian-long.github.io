@@ -67,6 +67,8 @@ node --test scripts/taxonomy-health.test.js
 
 ## 最近检查
 
+- 2026-12-18 作者发起 Agent 专项审计，见 TAX-009 和 TAX-012。沿用原定巡检游标，未变更已发布标注。
+
 - **2026-12-14 周检（北京时间 08:02:40 启动；执行端时钟 08:04:43 +08:00）**：本次输入 main [`25667670fb8bc952de474a36bc82a91d384c159a`](https://github.com/MarkTian-Long/marktian-long.github.io/commit/25667670fb8bc952de474a36bc82a91d384c159a)，taxonomy semantic revision 6／blob `915df20eb258ae808853ba3cde2c51e2fa62e837`、完整索引 58 篇／blob `050a910ae7c2067b8879873dce818f40d94d1948`，均与 12-07 成功检查输入 `93923f1f69cae0299c10c38a834c0329838bf165` 完全相同。Git compare ahead 28／behind 0，共 53 个变化路径，无正式 Markdown（docs/blog）或正式 HTML（tools/blog/posts）变化；两篇已有 noindex 预览及其配图、规范和测试的迭代不计入正式发布文章。新增、删除、变更索引记录均为 0；未发生词义迁移。已读当前 SOP、AGENTS.md 与仓库政策，按已授权台账维护和语义 HITL 边界执行。
 - **全量数据等价核验**：读取当前 health、blog-taxonomy、check-blog-taxonomy 与 generate-search-assets 相关校验源码、完整词典与索引，逐条独立核对合法分类、active 词、数组基数/唯一性、tag/topic 交叉重复、concepts 通用词及精确重复、分享句非空且无首尾空白、slug/URL 唯一性及格式、日期格式及降序、显式关系类型/目标/重复及双向邻域；58/58 未见上述错误（34 篇未声明 relations，按原校验器 relations || [] 合法处理，非缺字段故障）。技术25／产品16／行业8／商业7／实践2；密度1项4、2项34、3项20、0/4均0；空 topic 1（价值捕获，TAX-011），空 tags 8；未使用 active 词0，候选或退役词在用0，显式关系33、最大双向邻域4。既有3项复核信号仍为 topic-gap、技术判断15/25（60%）、Agent21/58（36.2%），产品设计9/16（56.3%）；同一词典与索引 blob 意味信号对象、证据输入和范围均未变，不另造 fingerprint 或按占比调整标签。
 - **正文与未结事项**：正式线上价值捕获、OpenClaw 两页读取失败，已重新读同 ref 仓库发布 HTML（分别 blob `a011b2dcf3e96970086a6eef60c35f4fb0df70ab`、`8be659d1313bddf2090671bedb7c47de49910dfb`）；价值捕获文严格 Markdown blob `4d4c1a56dd77650d15b5c86577cce95311391dc4` 的六个语义字段、标题/摘要与索引一致，分享句见正文；主要论证仍为互补资产、交易替代、成本风险、经营回报与融资反馈。OpenClaw 仍有自主执行/跨 App、工具状态和权限的独立主线证据，保留既有补标建议。其他正文/源稿承接 12-07 同 blob 与无正式文件变化的基线，不冒称重读 51 份源稿/58 篇正式 HTML；本周非月初，不重复月度抽查。现有 [草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 仍 open/draft、未合并，head `effa873d38d0f1f2db60b55ccbf6cd049c1b2a45`，未查到 review 批准；沿用其方案，不另开 PR、不擅自合并。TAX-009 accepted 集中度判断不变，OpenClaw 补标仍需作者确认；TAX-011 pending_decision，窄义价值捕获 topic 及 Agent 交易/市场格局候选的取舍仍待作者确认，历史影响审查/推荐回放/部署验收未完成。TAX-001～007、010 无新增复发证据；TAX-008 reviewing（首轮验收已于10-26发出，暂无新增送达证据，不重复发出）；无新增明确到期承诺。未发现可独立执行的确定性整改，未改词典、标注、正文、关系、UI、脚本或 CI。
@@ -205,7 +207,7 @@ node --test scripts/taxonomy-health.test.js
 
 ### TAX-009｜Agent 集中度信号的去重基线
 
-- 首次发现：2026-10-15；最后核验：2026-12-14；状态：`accepted`；最后通知：无独立告警（历史汇总说明）。
+- 首次发现：2026-10-15；最后核验：2026-12-18；状态：`accepted`；最后通知：无独立告警（历史汇总说明）。
 - 信号：`corpus-concentration / topics:Agent`，此前 16/48（33.3%）；2026-10-18 最新手工预检 17/49（34.7%）。新增成员 `personal-agent` 的已发布正文确以持续代理机制与产品角色为主线，未发现因这次增长形成的具体误标，不按30%筛查阈值自动删除。旧 fingerprint 为当时已接受基线，不冒称对 49 篇重算了同一 fingerprint。
 - 2026-11-09 复核：17/51（33.3%），与 2026-11-02 完整索引的成员及词义相同，仅因新商业文章使分母 50→51，属于原集中度信号，无新增实质反证；未重新精读全部 17 篇。
 - 2026-11-16 增量复核：18/53（34.0%），新增 `agent-scale-git-infrastructure` 的仓库发布 HTML／严格 Markdown 说明编程 Agent 的并发源码读取、提交、测试及源代码管理重构为正文核心问题，命中 Agent 并非偶然提及；保持 `accepted`，仅统计成员扩展、不据占比重开。既有 fingerprint 保持历史记录，不冒称仍代表当前成员集合。
@@ -218,6 +220,40 @@ node --test scripts/taxonomy-health.test.js
 - 2026-12-07 月初复核：21/58成员及词义不变，保留accepted集中度判断及原重开条件。OpenClaw旧文（blob `8be659d1313bddf2090671bedb7c47de49910dfb`）对自主跨App执行、工具/状态、权限取舍与平台原生替代有实质论证，Agent可能提供独立主题聚合价值；建议作者复核现有竞争判断、产品设计之外是否追加第三项Agent，未判定必须补标，不以占比抑制补标，保留既有集中度fingerprint历史。
 
 - **2026-12-07 手工推进（未合并）**：[草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 在独立分支给 OpenClaw 增补 `Agent` 话题，保留产品设计与竞争判断，正文 agentic harness、跨 App 工具执行、状态/权限和 OS 替代的原始证据不变。旧集中度 accepted 判断及重开条件不变；PR CI 已通过，但仍须作者批准、正式合并、发布索引与线上生效确认后才能记作修复落地。
+
+**2026-12-18｜Agent 专项复核**
+
+**范围。** 作者提出 Agent 过宽和 AI 系统设计检索需求。本次为事件复核，不改周期游标。输入 [main@cf30337a](https://github.com/MarkTian-Long/marktian-long.github.io/commit/cf30337af8b51b09ae219439fad501c869809f0e)，词典 revision 6（`915df20eb258ae808853ba3cde2c51e2fa62e837`），正式索引 `71aea8e678b90bcde08aa720cb3131425821ce87`。[输入提交部署成功](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/50323406674)。比 12/14 多了 AI 加速与 B 端新品两篇，原 58 条索引记录未变。全量 60 篇按标题、摘要和标注初筛，另逐篇核对 21 篇 Agent 与 23 篇邻近未标文章的论证。正式页批量读取仅市场格局页返回正文，统一以同 ref 的 44 份发布 HTML 核对，未将预览计入。
+
+**TAX-009 维持 `accepted`。** Agent 21/60（35%，产品 7、技术 6、行业 4、商业 3、实践 1），其中 7 篇只有这一个话题，只有《三大工程问题》没有额外分析标签。话题覆盖多个阅读目的，确有区分不足。逐篇问去掉委托执行或围绕它形成的平台后，文章主要问题和关键解释还能否成立。以下 21 篇均建议保留，四个边界例若相关机制退为单纯背景则重开，不按占比删标。
+
+| 发布正文 | 保留依据 |
+|---|---|
+| [企业多 Agent](posts/multi-agent-work-organization.html) | 岗位委托、执行分工与正式交接相互制约。 |
+| [业务价值](posts/agent-business-value-measurement.html) | 复核队列与扩围成本决定代理可接多少任务。 |
+| [代付与交易](posts/agentic-commerce-transaction-control.html) | 独立代理跨商家组织交易，抽掉委托主体就改变问题。 |
+| [Git 与编程 Agent](posts/agent-scale-git-infrastructure.html) | 边界保留。并发提交和验证改变协作平台设计，普通 Git 教程不命中。 |
+| [个人代理](posts/personal-agent.html) | 用户离开后仍要恢复状态、继续履约。 |
+| [使用与操作软件](posts/ai-software-operator-shift.html) | Agent 接管操作，改变任务入口与业务对象的关系。 |
+| [个人 Harness](posts/personal-harness.html) | 工具权限、上下文路由与状态恢复服务于持续执行。 |
+| [动态对齐](posts/alignment-under-change.html) | 边界保留。模型之外的记忆和 Skill 更新能改变后续行为。 |
+| [企业纳管](posts/enterprise-agent-governance.html) | 区分单体可变策略与企业统一授权。 |
+| [办公竞争](posts/ai-work-system-competition.html) | 边界保留。编程代理向办公执行平台扩张贯穿竞争解释，一般办公整合不命中。 |
+| [业务流程与架构](posts/agent-boundary.html) | 用目标、独立状态和授权决定哪些节点需要独立代理。 |
+| [WorkBuddy 与 FDE](posts/enterprise-agent-fde.html) | 客户入口、执行状态回流与交付机制共同决定代理产品落地。 |
+| [主动请求](posts/ai-arbitration-layer.html) | 发起权转给自主执行者后，多方请求需要仲裁。 |
+| [人机边界](posts/human-ai-boundary-shift.html) | 验证反馈决定代理执行到哪一步才需人接手。 |
+| [大模型下半场](posts/llm-second-half.html) | 边界保留。代理框架与后训练互供数据和能力，超出训练背景。 |
+| [工作流辨析](posts/agent-vs-workflow.html) | 谁决定下一步是定义和应用的核心。 |
+| [Manus](posts/manus-agent-analysis.html) | 通用代理的任务边界、失败模式与产品取舍直接相关。 |
+| [Harness 工程](posts/harness-engineering.html) | 多步执行需要工具抽象、状态传递和错误恢复。 |
+| [三大工程问题](posts/agent-three-problems.html) | 按可靠性、成本与可控性配置路由、检查点和审批。 |
+| [开放与封闭](posts/market-landscape-2026.html) | 平台控制代理框架与工具接入，改变第三方产品经济性。 |
+| [Skill 系统](posts/skill-system-and-harness.html) | 可复用执行单元如何被识别、调用、跟踪和迭代。 |
+
+**漏标与反例。** [OpenClaw](posts/openclaw-brand-creation.html) 的跨应用执行、工具状态与全权限代价足以支撑补标，沿用 [PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 已有候选，不重复迁移。另 22 篇暂不增 Agent。聊天界面、采购、个人工作、Wiki、科研自加速、金融 POC、业务语义、智能客服、SaaS 护城河、Perplexity、评测、自动科研、硬件、FDE 咨询、数据安全、Claude Design、企业 AI 阶段、记忆系统、技术消亡、RAG、微调与提示工程各有独立问题。例如 [客服链路](posts/llm-customer-service-tech-guide.html) 的固定路由和检索同样能成立，[记忆系统](posts/memory-system.html) 的写入、检索与冲突处理也适用于普通聊天。
+
+**数据检查。** 以当前源码的 `validateSemanticMetadata`、`analyzeHealth` 函数在内存核对索引所需字段，60 条通过，前台标注 1/2/3 项分别为 5/35/20。Agent 集中度 fingerprint 为 `660b04853ca69e3109424234d40e5fd67ce50eef6b8e930beaf73b733c473a3e`。另有技术判断 15/25 和三个空话题信号，留给相应专项处理。未在此只读复核中执行完整源稿与发布 CLI 或正式词义迁移。
 
 ### TAX-010｜历史影响审查的可用性迁移与证据边界
 
@@ -236,3 +272,9 @@ node --test scripts/taxonomy-health.test.js
 - 下一步：作者确认候选定义与正反例、逐篇迁移及Agent交易文3项现有标注的取舍；不以尚未多发文章作为暂缓的唯一理由。若启用同名 topic，价值捕获文 concepts 中的精确同名项须同步移除，余下五项仍合规。本轮不改词典与文章。
 - **2026-12-07 手工推进（未合并）**：[草稿 PR #16](https://github.com/MarkTian-Long/marktian-long.github.io/pull/16) 已在独立分支提出 active `价值捕获` topic（拟 semantic revision 7）并为明确正例 `ai-innovation-value-capture` 修改严格 Markdown/索引，删除重名 concept。未批量迁移强候选 `market-landscape-2026`、`agentic-commerce-transaction-control`，也未将业务 ROI 等反例硬补；作者尚须确认新定义、强候选取舍与正式合并。原始 `audit-taxonomy-impact.js`、推荐回放与实际部署验收未完成（PR CI 47728226497 已通过），状态继续 `pending_decision`，不得记为 resolved/closed。
 
+### TAX-012｜AI系统设计的跨文章阅读入口
+
+- 首次发现及最后核验 2026-12-18，`pending_decision`。建议新增窄义 topic **AI系统设计**。当文章主要解释模型、程序、数据、工具或状态之间如何分配职责、传递信息、约束执行或恢复错误，且能据此比较设计取舍时采用。Agent 关注自主行动者及其系统，模型能力关注模型本身能做什么，产品设计关注用户任务与体验。扩宽三者会混入纯模型评测、交互和竞争文章。退役的「架构设计」是分析标签，本次不恢复旧词。「AI 工程」还会吸纳训练、算力和基础设施，范围更宽。
+- 首轮建议仅增补上述记忆系统、Harness 工程、三大工程问题、Skill 系统四篇，保留各自现有词，合计前台标注不超过三项。记忆系统是无需 Agent 的正例，Git 文是反例，其主问题在代管代码的平台负载。客服链路、业务流程与架构、个人 Harness、工作流辨析和业务语义层也有设计内容，但已占两个话题，暂保留现有入口。模型与程序分工稿单独按终稿核定。
+- 取四篇实际正文内链，按本次索引调用 `article-runtime.js` 的 `selectContinueReading` 对照回放。只增上述四处时，Harness 工程、三大工程问题与 Skill 的前两项从 Git、动态对齐或大模型下半场换成彼此，记忆系统前三项不变。若另强行把客服的 RAG 换掉，会挤出原来的 RAG 演进推荐。回放只说明排序变化，尚无读者效果数据。
+- 未修改词典、正式标注与推荐算法。批准后以变更前 ref 做历史影响审查，逐篇同步适用源稿及索引并复核推荐与部署。暂不批准则保留现有词、concepts 和必要内链，在下次系统设计文章无法通过现有入口被发现时复核。未独立通知，随本次作者审阅反馈。
