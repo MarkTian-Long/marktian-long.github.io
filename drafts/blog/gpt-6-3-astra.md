@@ -5,7 +5,7 @@ topics: ["模型能力"]
 concepts: ["音视频理解", "三维场景编辑", "持续推理", "硬件在环"]
 share_quote: "6.3 把看懂问题、动手修改和检查结果接了起来。判断一件事能交给它多少，可以先问三个问题。它能看到什么？能改什么？改完怎么知道改对了？"
 relations: [{"slug":"ai-coding-hardware","type":"revises"}]
-review_map: {"src":"assets/images/blog/gpt-6-3-astra/knowledge-review.webp","alt":"GPT-6.3 Astra 的四项变化及边界。音视频可回看，视觉推理结合代码能修改工程，持续推理能按反馈调整，跨文件能追踪改动。猜测、实物表现和遗漏仍需核对。","caption":"AI 生成的能力示意图。前三行解释公开的能力与工作方式，跨文件追踪是综合应用。最下方的问题留给真实工作中的验证环节。"}
+review_map: {"src":"assets/images/blog/gpt-6-3-astra/knowledge-review.webp","alt":"Astra 能回看声画、写代码操作软件、按反馈持续调整。电路板走线间距能用软件检查，稳定性要上电测。改报告时也要对照原邮件查漏。","caption":"判断每一步能交给 AI 多少，先找出验证它需要什么。AI 生成的概念示意，电路板和仪器不代表实物测试结果。"}
 ---
 
 # GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片
