@@ -44,7 +44,7 @@
 - Reading task (one sentence):
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
-- Review first pass only: source path, commit, blob and full publication-text boundaries. Skip article-specific brief, proposition, context, subjects, labels, composition and references. Send only generic rendering requirements plus the full unchanged article in isolation. Record semantic checks after generation.
+- Review first pass only: source path, commit, blob and full publication-text boundaries. Skip article-specific brief, proposition, context, subjects, labels, composition and references. Send generic rendering requirements and the full unchanged article in isolation. If the author supplied density references, label them separately as visual guidance only. Record any author-specified constraints. Record semantic checks after generation.
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):
@@ -59,7 +59,7 @@
   - Attempt 1: date / actual output / pass-fail / failure class (A/B/C) / specific defect
   - Attempt 2 (only if justified): one change / output / pass-fail / failure class (A/B/C)
 - Final decision: Accept / Rework / Reject
-- Review record: hard gate / visual score / semantic gate / asset gate / page gate (review: also verify the recall task and real header entry)
+- Review record: hard gate / visual score / semantic gate / asset gate / page gate (review: record what was recalled at fit size, what evidence was recovered on zoom, and test the actual header entry)
 
 ---
 

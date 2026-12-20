@@ -82,10 +82,10 @@ Keep these visual invariants: [2–4 items].
 ## 8a. Knowledge review map / 认知回顾图（review）
 
 ~~~text
-Create one standalone Chinese knowledge-review illustration from the complete article below. Choose the content and composition yourself. Keep it faithful to the text and legible at the requested aspect ratio.
+Create one standalone Chinese knowledge-review illustration from the complete article below. Keep the main question, reasoning and conclusion legible at fit size. On zoom, let the reader inspect the evidence, comparisons and limits behind each key inference. Use the complete article as your sole factual source. Choose the composition to suit the reasoning.
 ~~~
 
-首轮将实际画幅和同篇已验收完整原文直接接在通用指令后。不得另附摘要、图意或预设关系。出图后按生图工作流验收和纠错。
+首轮将实际画幅和同篇已验收完整原文直接接在通用指令后。不得另附助手摘要、图意或预设关系。作者指定的密度参考与全文分开标识，参照只用于视觉层级，不带入原图事实。出图后按生图工作流验收和纠错。
 
 ## 9. Prompt review before generation
 
