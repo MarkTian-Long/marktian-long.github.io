@@ -5,6 +5,7 @@ topics: ["企业AI"]
 concepts: ["Build vs Buy","可信替代选择","跨客户复用","客户特定变化","软件采购经济性","SaaS 议价条件"]
 share_quote: "值得长期购买的服务，是在客户拥有更强自建能力之后，仍能把一部分工作做得更合算的服务。"
 relations: [{"slug":"llm-saas-moat-disruption","type":"revises"},{"slug":"ai-software-operator-shift","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/ai-saas-build-vs-buy/knowledge-review.webp","alt":"讲者改期后，软件能否查冲突、更新状态并发出通知？图中比较共性变化和客户特有变化，展示审批、存储与通知何时适合分开自建或采购。","caption":"AI 生成业务场景示意。活动方复盘中，人工冠军在 AI 评审中仅列第 19。通过预设场景与实际人员愿意接手，是两种检验。自建能否促成降价还要看合同和竞争。"}
 ---
 
 # 当 AI 能替你造软件，哪些服务仍值得买？

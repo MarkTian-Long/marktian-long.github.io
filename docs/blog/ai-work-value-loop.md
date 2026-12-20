@@ -5,6 +5,7 @@ topics: ["人机协作"]
 concepts: ["AI 协作工作方式", "问题定义", "价值判断", "成果交付", "过程记录", "认知积累"]
 share_quote: "AI 降低了生产结果的成本，却不保证判断这些结果的总成本同步下降；有时甚至会提高对判断能力的要求。"
 relations: [{"slug":"personal-harness","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/ai-work-value-loop/knowledge-review.webp","alt":"四个问题围绕调研和交付形成循环。目标改变会影响取材，验证证据帮助接收者行动，新反例可能要求修正旧判断。","caption":"AI 生成调研与交付示意。环形箭头展示一种走法，四问可反复追问。客服研究衡量每小时解决量，开发者实验衡量短期理解。"}
 ---
 
 # AI 越来越强，怎样把一件事做出价值？

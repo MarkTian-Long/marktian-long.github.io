@@ -848,7 +848,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-saas-build-vs-buy/knowledge-review.webp",
+          "alt": "讲者改期后，软件能否查冲突、更新状态并发出通知？图中比较共性变化和客户特有变化，展示审批、存储与通知何时适合分开自建或采购。",
+          "caption": "AI 生成业务场景示意。活动方复盘中，人工冠军在 AI 评审中仅列第 19。通过预设场景与实际人员愿意接手，是两种检验。自建能否促成降价还要看合同和竞争。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -894,7 +901,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/personal-agent/knowledge-review.webp",
+          "alt": "旅行计划变化后，比较自己跟进与代理持续协调。餐厅候补、订单退款和同行人授权说明哪些情况要继续办，什么时候该停。",
+          "caption": "AI 生成示意图。行程与候补是假设场景，财报误发群聊是文中另一则个案。六款产品按当时的公开定位举例。事务办对了，还要看你少花多少时间催办与补救。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -934,7 +948,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-work-value-loop/knowledge-review.webp",
+          "alt": "四个问题围绕调研和交付形成循环。目标改变会影响取材，验证证据帮助接收者行动，新反例可能要求修正旧判断。",
+          "caption": "AI 生成调研与交付示意。环形箭头展示一种走法，四问可反复追问。客服研究衡量每小时解决量，开发者实验衡量短期理解。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -965,7 +986,17 @@
           "type": "builds_on"
         }
       ],
-      "url": "posts/video-world-model.html"
+      "url": "posts/video-world-model.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/video-world-model/knowledge-review.webp",
+          "alt": "用同一起点下的推、提两种动作比较实测与预测。方块实际右移时模型预测正确，实际提起时却预测未动。最后对照规划与训练两种用途。",
+          "caption": "AI 生成示意图。方块分支是一个假设，两个画面画的是模型预测。提起时，实物已离开桌面，模型却预测它仍在原处。预测有用与否，还要看行动能否因此改善。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-industry-history-mechanisms",
@@ -1003,7 +1034,17 @@
           "slug": "ai-software-operator-shift",
           "type": "companion"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-industry-history-mechanisms/knowledge-review.webp",
+          "alt": "用网站目录和模型路由对照供给增加后的选择难题，再用车间布局、人机分工和数据中心耗电检验技术进步的影响。",
+          "caption": "AI 生成概念示意。产业阶段是文章在 2026 年 9 月的判断。模型下载量按 Hugging Face 夏季报告统计，指截至当时的累计次数。2030 年全球数据中心用电量是预测值。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-software-operator-shift",
@@ -1033,7 +1074,17 @@
           "slug": "claude-design-blog",
           "type": "revises"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-software-operator-shift/knowledge-review.webp",
+          "alt": "个人直接改代码可以绕过 Figma，团队仍需设计组件和生产代码的映射。三条路径区分人工操作减少、入口迁移和软件退出。",
+          "caption": "AI 生成场景示意。图中「软件退出」只指这项设计任务不再需要 Figma。假设 Agent 已有能力、数据和授权，移除软件后仍需重建的对象、关系和权限，能说明它在做什么。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-film-industry",
@@ -1063,7 +1114,17 @@
           "slug": "video-model-evolution",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-film-industry/knowledge-review.webp",
+          "alt": "海岸片场、三维预演和镜头调色串起制作流程。横店两幅场景示意与角色授权对照，说明分工如何改变。底部区分创作反馈和重复劳动。",
+          "caption": "AI 生成场景示意。横店片场变化有多重原因。自动化节省时间后，创作者仍要判断哪些尝试能改善作品，观众是否感受得到差异、愿不愿意为它买票。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "video-model-evolution",
@@ -1093,7 +1154,17 @@
           "slug": "multimodal-unification",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/video-model-evolution/knowledge-review.webp",
+          "alt": "用吃面时手和餐具的形状、软面条的声音说明画面与音效如何出错。图中对照单帧、跨帧、声音和局部编辑，最后按能力上限、可靠性与交付成本选模型。",
+          "caption": "AI 生成示意图，吃面和片场都不是实测截图。甲乙是假设的两款模型。两者都能达标时，试着只改第三镜的动作，看人物和光线能否保住，再算交片要重做多少次。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "multimodal-unification",
@@ -1128,7 +1199,14 @@
             "width": 1280,
             "height": 1024
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/multimodal-unification/knowledge-review.webp",
+          "alt": "多模态信息可以分别编码，再结合起来推理。图表问答与猫的跑动视频对照理解和生成。文件上传和调用绘图工具展示了产品和主模型的能力差异。",
+          "caption": "AI 生成示意图。输入、推理与输出的分工是一种理解方式。专做视频的模型可以按指令创作不同视频，这不代表它能完成任意任务。看产品还要查主模型收到了什么、哪些输出由其他工具完成。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -1158,7 +1236,17 @@
           "slug": "rag-evolution",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-ai-wiki/knowledge-review.webp",
+          "alt": "新旧制度、两次会议结论和例外说明汇成一次回答。图中对照知识库与 Wiki 的职责，画出来源变化后复核、修订、确认和下游复用的循环。",
+          "caption": "AI 生成示意图。团队如果反复从五份材料推导同一条规则，就值得把依据和当前判断一起维护。只需查资料时，改进检索可能就够了。Slite 的例子仅指 AI 起草、人工审批。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "personal-harness",

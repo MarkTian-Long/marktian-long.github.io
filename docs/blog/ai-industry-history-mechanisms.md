@@ -5,6 +5,7 @@ topics: ["产业史"]
 concepts: ["历史类比", "产业阶段", "瓶颈迁移", "通用目的技术", "互补创新", "人类参与边界", "资源生产率"]
 share_quote: "产业史更像一组压力测试：哪些机制重新出现了，哪些成立条件已经变化，以及今天真正值得盯住的变量是什么。"
 relations: [{"slug":"market-landscape-2026","type":"revises"},{"slug":"ai-arbitration-layer","type":"builds_on"},{"slug":"ai-software-operator-shift","type":"companion"}]
+review_map: {"src":"assets/images/blog/ai-industry-history-mechanisms/knowledge-review.webp","alt":"用网站目录和模型路由对照供给增加后的选择难题，再用车间布局、人机分工和数据中心耗电检验技术进步的影响。","caption":"AI 生成概念示意。产业阶段是文章在 2026 年 9 月的判断。模型下载量按 Hugging Face 夏季报告统计，指截至当时的累计次数。2030 年全球数据中心用电量是预测值。"}
 ---
 
 # 看 AI，不要只问它像历史上的哪一年
