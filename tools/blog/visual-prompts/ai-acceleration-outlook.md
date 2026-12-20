@@ -1,5 +1,35 @@
 # 当智能开始扩张自身供给，价值会流向哪里？｜视觉制作记录
 
+## 认知回顾 · 2026-12-20
+
+[页头「认知回顾」](https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html) · [完整发布稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/ai-acceleration-outlook.md) · [当前成图](../../../assets/images/blog/ai-acceleration-outlook/knowledge-review.webp) · [原制作记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/tools/blog/visual-prompts/ai-acceleration-outlook.md)
+
+本次只更新已发布文章的独立回顾图。正文和文内配图沿用。下列输入记录对应更换图注前的原稿。
+
+### 全文输入与图面校订
+
+- 正式页页头「认知回顾」，资产 `assets/images/blog/ai-acceleration-outlook/knowledge-review.webp`。按 SOP v94、生图工作流 2.17 重制。以这份记录替代 2026-12-13 同图旧版制作说明，其他配图沿用。
+- 输入为 [main 固定稿第 11–276 行](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/ai-acceleration-outlook.md#L11-L276)，Markdown blob `002dd41e5031fbe7dfc0654bc244fca6f3e2e92f`。从标题至参考资料末尾，含摘要、原文、表格、图注、链接。实际传入文本 SHA-256 与截取值一致，均为 `b965c69c31dbf6aab369a4ff5a58c70e18d829c2ba626edda83f8d42c4c18575`。首轮以单图上下文调用 image_gen 一次，实际指令后空一行接原文，无摘要，无预选结论。唯一附图为 [Astra 验收图](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp)，核对 SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`，仅参考风格和信息密度。未另送其他文章或候选，模型内部上下文不可见。
+- 首轮实际指令
+
+> 为下附完整文章创作一张独立的简体中文认知回顾图，横向 4:3，最高可用清晰度，满幅。原文是唯一内容源。请先读完全文，自主决定构图、场景和阅读顺序，让读者单看图就能复述关键问题、推理、依据和判断成立的条件。唯一附图仅参考科技杂志的实景插画质感、材质光影、暖白纸面、深蓝主字、铜橙强调，以及图文层次、局部对照和信息密度。不要挪用参考图的事实、文案、主体、标识或版式。让写实场景与局部图解呈现动作、差异与关系，标注贴近对应对象，保留必要的证据和限制。略减文字密度，精简重复说明，大字清楚，手机适屏可读主干，放大可核查细节。只用准确、自然的简体中文短句，避免细碎小字、虚构界面和数据、章节提纲卡片或纯文字段落。以下为完整原文。
+
+- 首轮 1448×1086，SHA-256 `3c4a1f983988b175993b9bb0099cacd70dad8252b120d429b921959cc18c630d`。保留机房、研究员、软件与芯片对照、机械臂、电脑、五区顺序、图标及底栏。原稿有密集小字、研究指标分母不清、误把两套预测放进一条曲线、三个不同量纲共用条形等生成偏差（C）。在原位用 Chromium Canvas 与 Noto CJK 精排，勘误后清除坐标轴和标签旧字。定量区按原文单独重绘，收入情景在原图坐标区内改用两根横条，支出与用量仍为两根横条，单价另列。笔记本屏幕就地改成具体回本算例。所有实景为生成式示意，不作新闻现场或实验记录。
+- 逐区核对。第 19、35–47 行仅支持单一集群与设施总量同属百万级。第 53–86 行区分算法提效与扩产设想，METR 的 AECI 进步速率约 1.9 倍，AI 归因不确定，固定微调任务速度比约 1.81，每组 7 人，未达显著。第 103–128 行给出 2027 年相当于三个 2024 年进步量时两家实验室年末合计年化收入情景，按 6.3 和约 2 万亿美元同尺度绘条，采用过程中的半年指收入缺口减半。第 134–160 行的 OpenRouter 2026 年付费样本以 1 月 5 日当周为 1，按 44 与 7.6 同尺度绘条，均价约降 83%，不能推算全行业利润。
+- 第 180–188、205–211 行算例假设投入 120。独立盲读指出按月计数可能多算一个月。对照 acceleration-conditions.svg 的经过时长，仅在电脑屏幕原处改字，标明第 2 月初采用，每月净增 20，第 5 月初被替代只满 3 个月，收回 60，持续至第 8 月初满 6 个月才回本。创新、追赶、采用、回收同看，客户也能借模型升级自建质检。顶部箭头表示阅读顺序，需求与追赶可同时发生。334 像素缩图只看主线，原图核对细节和适用条件。
+- 输出为 sharp WebP 质量 78，1280×960，253930 字节。SHA-256 `1144cc045505c2786652779ea7e4e9db59fbd1d933e04317bbfbc84a1e90d90f`。
+
+### 独立盲读与正文复核
+
+适屏可读出差异要有人买单，且要赶在优势消失前回本。放大后可对照采用滞后前后的收入预测，也能核算用量约 44 倍、支出约 7.6 倍与均价降约 83% 的关系。初读发现回本月份有歧义，已标清月初并重新盲读。用于客服工具时，可比较月净节省与对手追赶所需时间。
+
+### 最终登记
+
+- 替代文本为「AI 参与研发，客户可能委托更多工作，对手也可能更快追上。横条分别对照采用滞后对收入预测的影响、用量与支出的变化。算例比较追赶与回本时间。」
+- 图注为「AI 生成示意图。收入对照来自基金的预测情景，回本月份是假设算例。第 2 月初开始采用，每月净增 20，到第 8 月初满六个月，才能收回 120。」
+- 正式文件为 `assets/images/blog/ai-acceleration-outlook/knowledge-review.webp`，WebP 1280×960，253930 字节。SHA-256 为 1144cc045505c2786652779ea7e4e9db59fbd1d933e04317bbfbc84a1e90d90f。
+- 本地浏览器验收通过。以 1280×900 和 360×844 两个视口检查明暗主题，页头入口点击前不请求图像，打开后核对图片字节、替代文本、图注和原图地址。适屏无溢出，手机放大可滚动查看边角，复位、关闭、焦点返回和键盘退出均正常。
+
 ## 正式图组 · 2026-12-14
 
 - [正式文章](https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html) · [唯一正式源稿](../../../docs/blog/ai-acceleration-outlook.md) · [发布提交](https://github.com/MarkTian-Long/marktian-long.github.io/commit/0aaa5b542f552afec4cbf1c5ec62e63d7f8fbec2)。确认稿 `ef8014880b7d93c3d09825a32ec39fd14e0f9bfc`，仅收窄推荐关系，图文及图片字节通过同稿检查。
@@ -8,10 +38,10 @@
 ### 制作依据 · 2026-12-13
 
 - 当时工作稿 [drafts/blog/ai-acceleration-outlook.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `3ee8611f509d616eb0c5e8795f59db07c594178a`。本轮仅调整插图、位置、alt、图注及 review_map。上一轮插画回填后 Markdown blob `0730f91c3fabe4cb5c7a502eb95b216d94a8b1c1`。
-- [原预览入口，现跳转正式页](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
-- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
+- [原预览入口，现跳转正式页](https://marktian-long.github.io/tools/blog/previews/ai-acceleration-outlook.html) · 资产目录 `assets/images/blog/ai-acceleration-outlook/`。本节记录发布时的文内图，当前回顾图见文首。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/ai-acceleration-outlook.md)。
+- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。当时仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
-### 单看回顾图能否复述全文
+### 原回顾图的复述检查
 
 第一章只用旧预测校准技术假设。第二章 AI 参与研发可能扩大供给，算法与物理证据强弱不同。第三章客户可委托的任务和付费可能增加，第四章竞争者也可能追赶或扩产。两者并行，共同决定付费差异可以存在多久。第五章用创新、追赶、采用、回收四种速度判断企业能否在被替代前收回投入。用量不等于利润。
 
@@ -20,20 +50,6 @@
 - opening-forecast.svg 从开篇移至第一章回测表前，保留训练集群与设施汇总的口径差异。
 - progress-2027-source.webp 保留历史观测和三条预测。rd-automation-source.webp 保留实线、假设虚线及时间界线。lab-revenue-fit-source.webp 保留对数轴、市场预期和无采用滞后的外推。三张都是被讨论的证据，未修改。沿用既有使用依据与限制。
 - usage-spend-divergence.svg 保留同基期倍数。acceleration-conditions.svg 保留两种假设的月份、回收进度和替代窗口。其余更替见下方各块。原[研发反馈图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/assets/images/blog/ai-acceleration-outlook/rd-feedback-loops.svg)和[论证图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/assets/images/blog/ai-acceleration-outlook/knowledge-review.svg)保留为历史可编辑逻辑源。
-
-### review · knowledge-review
-
-- Brief：从预测回测，经研发反馈和需求竞争双分支，汇合为回报窗口。风格参考 knowledge-review.webp（multi-agent-work-organization，仅取视觉语言）。
-- Final Prompt
-
-> 单张横版 4:3 中文认知回顾图。沿用参考图暖纸、藏蓝、橙色和人物排版，全部换题。标题「智能供给提速，价值留在哪里？」核心判断「持续创造客户愿意付费的差异，在被替代前收回投入」。左侧以研究员、芯片和机房串起向下箭头「回测旧预测｜算力规模接近，时间表待验证」→「AI 参与研发｜算法提效已有信号，扩产仍有约束」→「智能供给可能提速」，从此分叉并列「需求扩张？更多任务能否交付、付费？」与「竞争变化？对手也能追赶、扩产」，双箭头汇入「差异能维持到回本吗？」右栏「判断一家企业，看四种速度」依次「创新｜多久做出新差异」「追赶｜多久出现替代」「采用｜客户何时真正用上」「回收｜净回报何时覆盖投入」。底栏「用量增长不等于利润增长」。大字准确，无其他字。以下全文只供理解。
-
-附[同稿全文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/ai-acceleration-outlook.md#L11-L274)，从标题至文末，因原文超长度上限，移除 Markdown 链接地址与包裹符，保留文本、图注、表格及文末来源。
-
-- 原图判断与验收：页头。撤下帆船图，展示回测、供给、两支检验与四种速度。“研究员”“芯片”“机房”“记住”为画面标签。追赶和扩产以问句表达，贴合本篇尚待检验的竞争条件。
-- alt：旧预测只校准技术假设。AI 参与研发可能加快智能供给，既让客户能委托更多工作，也让对手更快追赶。两条路径汇合到同一问题，创新、追赶、采用和回收的速度能否让企业在差异被替代前收回投入？
-- caption：算力规模接近早期预测，不能据此推定收入或利润。客户采用和付费决定回报何时开始，追赶与替代决定窗口有多长，持续创新可能延长这个窗口。
-- 原始尺寸 1448×1086，knowledge-review.webp 1280x960 webp 156090 bytes quality=82，SHA-256 `dbcc383f9990ea3a07d9270f5c9c23130de34bdea26873f70906031464d30af5`，六项 3/3/3/2/3/2。
 
 ### inline · supply-opening
 

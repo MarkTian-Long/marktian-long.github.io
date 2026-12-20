@@ -5,7 +5,7 @@ topics: ["AI数学"]
 concepts: ["黎曼猜想", "形式化数学证明", "Lean 第三方复核", "AI 辅助原创数学研究", "数学成果学术认可", "人类可读证明"]
 share_quote: "当 AI 参与完成一项处在数学核心的问题，并留下数学共同体能够独立核验、继续理解和使用的成果时，它已不只是一场漂亮的演示。"
 relations: []
-review_map: {"src":"assets/images/blog/ai-riemann-math-milestone/knowledge-review.webp","alt":"数学家与 AI 合作的证明手稿经过多方独立核验，再由研究者继续解释、简化和推广。重要问题、强验证与后续研究共同支撑里程碑判断。","caption":"AI 生成的概念插画。独立核验支持证明的可靠性，正式认定仍取决于发表要求及数学界的接受；后续观察能否简化、提炼方法并在其他问题上复现。"}
+review_map: {"src":"assets/images/blog/ai-riemann-math-milestone/knowledge-review.webp","alt":"数学家与 AI 合作证明黎曼猜想，同行逐项复核命题、代码、公理和证明。对照此前成果，数学家已开始解释这份证明，能否提炼出新方法仍待研究。","caption":"AI 生成概念插画。书页、屏幕和检查器 A、B、C 仅作示意。同行核验证明、理解数学思路和克雷研究所的正式认定是三件事。"}
 ---
 
 # 黎曼猜想之后，AI 数学真的迎来了里程碑吗？

@@ -5,7 +5,7 @@ topics: []
 concepts: ["价值捕获", "互补资产", "可信替代选择", "纵向整合", "资源承诺", "估值与融资"]
 share_quote: "技术领先创造机会；企业能否留下回报，取决于它如何组合资源、组织交易并承担风险。"
 relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug":"ai-saas-build-vs-buy","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-innovation-value-capture/knowledge-review.webp","alt":"从实验台、算力和产品到交付成交。并列比较客户收益、经营回报与市场估值，再追问谁掌握互补资源、谁有可信替代、谁承担成本和风险。","caption":"AI 生成的一条商业化路径示意。客户收益、企业保留的回报和估值应分别核对；依赖融资或股权支付时，估值才可能改变下一轮经营选择。"}
+review_map: {"src":"assets/images/blog/ai-innovation-value-capture/knowledge-review.webp","alt":"路牌指向模型、算力、应用、渠道和客户。拼图展示技术怎样与配套资源结合，合同对照解释议价权和付款风险，回路展示估值怎样通过融资影响投资。","caption":"AI 生成场景示意。客户节省的开支、企业留下的回报和市场估值各有不同。两天的行情无法分清各项因素的影响，也不足以判断谁会长期获利。"}
 ---
 
 # 技术最领先的人，为什么不一定拿走最大的价值？

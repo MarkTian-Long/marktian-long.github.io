@@ -5,7 +5,7 @@ topics: ["Agent"]
 concepts: ["Agent 规模化开发", "代码版本管理", "源代码管理架构", "Git 兼容性", "基础设施重构成本", "系统协调成本", "可靠交付"]
 share_quote: "AI 扩大了企业可选的技术方案，却不会替企业决定哪一种方案值得选择。"
 relations: [{"slug":"ai-software-operator-shift","type":"builds_on"},{"slug":"ai-saas-build-vs-buy","type":"companion"}]
-review_map: {"src":"assets/images/blog/agent-scale-git-infrastructure/knowledge-review.webp","alt":"大量 Agent 并行写代码时，工程师在保留 Git 接口改后台和重建内部核心之间选择。两条路线都要用可靠交付的速度检验。","caption":"AI 生成概念插画。AI 可能提高旧系统负载，也可能降低部分实现成本。以实际瓶颈、兼容性与迁移代价决定改造范围，最后比较验证后的可靠交付和全周期成本。"}
+review_map: {"src":"assets/images/blog/agent-scale-git-infrastructure/knowledge-review.webp","alt":"多个在线 Agent 反复读写和测试。对照 Scion 重建内部系统、Pando 改造后台和 Rubicon 分阶段迁移。金额单位冲突说明合并后仍需验证。","caption":"AI 生成示意图。办公场景和金额例子均为演绎。高并发拖慢交付时，先找出瓶颈，再比较兼容性、迁移风险和全周期成本。三家方案的对照不代表性能排名。"}
 ---
 
 # 当 AI Agent 开始大规模写代码，Git 还够用吗？
