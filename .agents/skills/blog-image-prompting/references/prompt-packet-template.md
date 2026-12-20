@@ -1,6 +1,6 @@
 # Visual Prompt Packet
 
-版本：1.4｜更新：2026-12-08
+版本：1.5｜更新：2026-12-20
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
@@ -39,12 +39,12 @@
 - Status: Draft / Ready / Active / Generated / Accepted / Rejected
 - Current source asset:
 - Intended final asset:
-- Usage: inline / review (review only when planned; reuse allowed)
+- Usage: inline / review (independent review required by SOP for new and unpublished articles)
 - Insertion position / review entry:
 - Reading task (one sentence):
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
-- For review only: fixed source path, commit and blob; actual full-text extraction boundaries; governing question; supported conclusion; locked relationships; decision criteria if central; qualifiers if needed; reuse existing asset or generate:
+- Review first pass only: source path, commit, blob and full publication-text boundaries. Skip article-specific brief, proposition, context, subjects, labels, composition and references. Send only generic rendering requirements plus the full unchanged article in isolation. Record semantic checks after generation.
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):

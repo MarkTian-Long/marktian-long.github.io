@@ -1,8 +1,8 @@
 # Blog Image Prompt Recipes
 
-版本：1.5｜更新：2026-12-13
+版本：1.6｜更新：2026-12-20
 
-这些模板只服务于独立图片资产。每篇文章先在 tools/blog/visual-prompts/<slug>.md 保存逐图 Brief 和 Final Prompt；一个新会话负责同篇所有图片，按队列顺序一图一调用；实际调用只取当前图片块，不把整个文件或文章全文交给模型。
+这些模板只服务于独立图片资产。每篇文章先在 tools/blog/visual-prompts/<slug>.md 保存逐图 Brief 和 Final Prompt；一个新会话负责同篇所有图片，按队列顺序一图一调用；实际调用只取当前图片块，不传整个文件，只有独立 review 首轮须直接附同篇验收全文。
 
 **默认从简**：普通场景图 1–3 句足够。先说清独立交付物、唯一阅读任务、主体关系和视觉风格；只有精确图表需要时才增加局部结构化逻辑。不要用堆叠形容词或完整文章背景弥补未想清楚的图片任务。
 
@@ -79,21 +79,20 @@ Create a new independent image for [this section's one task]; do not copy Image 
 Keep these visual invariants: [2–4 items].
 ~~~
 
-## 8a. Knowledge review map / 认知回顾图（仅已规划的 review 任务）
+## 8a. Knowledge review map / 认知回顾图（review）
 
 ~~~text
-Create one standalone knowledge-review map from the supplied complete article. Show [question and qualified conclusion], [how each essential finding leads to the next], [parallel paths, their shared constraint or decision, if applicable], [what the reader can test or do]. Keep decisive limits visible. A reader must be able to explain the argument without the caption. A metaphor, slogan or list of headings alone fails.
-Build one recognizable scene or contrast from the article that leads into a coherent reasoning or decision structure, using short exact labels, clear visual hierarchy, and space for accurate typography; use the approved style and aspect ratio. Do not add causal links, metrics, cases, chapter-by-chapter cards, a webpage or unrelated image briefs.
+Create one standalone Chinese knowledge-review illustration from the complete article below. Choose the content and composition yourself. Keep it faithful to the text and legible at the requested aspect ratio.
 ~~~
 
-正文验收后确定内容，先检查是否已有图可复用；精确图优先保证节点、条件和关系。首轮在本图指令之后附同篇已验收全文。全文供取证与选场景，成品仍只围绕一个复习任务。
+首轮将实际画幅和同篇已验收完整原文直接接在通用指令后。不得另附摘要、图意或预设关系。出图后按生图工作流验收和纠错。
 
 ## 9. Prompt review before generation
 
 - Is this one independent image asset for one section-level reading task or the planned knowledge-review task?
 - Does the Prompt Packet exist, and is the selected image block marked Ready?
 - Does the actual handoff contain this image's Final Prompt and only the necessary image references? For a review first pass, does it attach the pinned article's complete text?
-- Are complete outlines, unrelated materials, other image briefs and webpage previews excluded? Is complete article text limited to the standalone review first pass, with one approved visual proposition?
-- Are subject, action, relationship, composition and 2–4 high-signal constraints explicit?
-- Are exact labels, numbers and branches frozen in the logic source and checked after generation?
+- Are complete outlines, unrelated materials, other image briefs and webpage previews excluded? Is complete article text limited to the standalone review first pass, without a prior summary or preselected content?
+- For inline images, are subject, action, relationship, composition and 2–4 high-signal constraints explicit?
+- For inline images, are exact labels, numbers and branches frozen in the logic source and checked after generation?
 - Is this the first candidate, or is a single, narrow correction justified?
