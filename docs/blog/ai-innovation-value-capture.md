@@ -1,8 +1,8 @@
 ---
 category: 商业
 tags: ["市场格局"]
-topics: []
-concepts: ["价值捕获", "互补资产", "可信替代选择", "纵向整合", "资源承诺", "估值与融资"]
+topics: ["价值捕获"]
+concepts: ["互补资产", "可信替代选择", "纵向整合", "资源承诺", "估值与融资"]
 share_quote: "技术领先创造机会；企业能否留下回报，取决于它如何组合资源、组织交易并承担风险。"
 relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug":"ai-saas-build-vs-buy","type":"builds_on"}]
 review_map: {"src":"assets/images/blog/ai-innovation-value-capture/knowledge-review.webp","alt":"路牌指向模型、算力、应用、渠道和客户。拼图展示技术怎样与配套资源结合，合同对照解释议价权和付款风险，回路展示估值怎样通过融资影响投资。","caption":"AI 生成场景示意。客户节省的开支、企业留下的回报和市场估值各有不同。两天的行情无法分清各项因素的影响，也不足以判断谁会长期获利。"}
