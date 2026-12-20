@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+date:    2026.12
+title:   GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片
+tags:    [技术判断]
+slug:    gpt-6-3-astra
+summary: 看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？
+category: 技术
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片 — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？" />
+<link rel="canonical" href="https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片" />
+<meta property="og:description" content="看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？" />
+<meta property="og:url" content="https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片" />
+<meta name="twitter:description" content="看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片","description":"看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？","url":"https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html"},"image":["https://marktian-long.github.io/assets/images/og-cover.png"],"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<!-- search-foundation:end -->
+<meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<style>
+.post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/pen-lift.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/render-spend.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/gpt-6-3-astra/contact.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
+</style>
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp" data-review-alt="GPT-6.3 Astra 五层回顾。对照笔画与摩擦声、面条修改前后、不同试片方法和重复测试结果，区分可验证的进步与 Jack Clark 对科研和机器人的预测。" data-review-caption="场景为 AI 生成概念示意，笔画和声波非实测。Pixa 未披露推理模式。金融题数据来自 Artificial Analysis。Jack Clark 所说的十倍是主观预测。">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-1"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-1">一、声音和动作，为什么要放在一起看？</a></div><ul class="toc-sublist" id="toc-section-1" hidden><li><a href="#section-2">把声音转成文字，会漏掉什么？</a></li><li><a href="#section-3">猜中打码内容，靠的又是什么？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">二、会写代码，为什么连拍片和设计也跟着变了？</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">改镜头，桥可以不动</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-6"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-6">三、能连续工作一天，和多想一会儿有什么区别？</a></div><ul class="toc-sublist" id="toc-section-6" hidden><li><a href="#section-7">为什么这次只看六帧？</a></li><li><a href="#section-8">愿意接着做，什么时候是优点？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-9"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-9">四、6.3 会改电路板了，物理世界的难题解决了吗？</a></div><ul class="toc-sublist" id="toc-section-9" hidden><li><a href="#section-10">等模型想完，还来得及吗？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-11"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-11">五、它能把一件复杂的工作接手到哪一步？</a></div><ul class="toc-sublist" id="toc-section-11" hidden><li><a href="#section-12">一份表格都得复查，为什么数学家已经用它推进证明？</a></li><li><a href="#section-13">为什么 Jack Clark 看好科学和机器人？</a></li><li><a href="#section-14">如果机器不同意标准答案呢？</a></li></ul></li><li><a href="#section-15">总结｜GPT-6.3 Astra 强在哪，哪些事值得交给它？</a></li><li><a href="#section-16">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">2026.12</span><span id="post-tags"></span></div><h1 class="post-title">GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片</h1><p class="post-summary">看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/pen.webp" alt="一只握笔的手在遮挡物后方书写，能看到笔杆上端，看不见笔尖和纸上的字。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>只看握笔的手，你能读出纸上的字吗？AI 生成概念示意，非实测画面。</figcaption>
+</figure>
+<p>拿一支笔，随手写几个字。现在把纸挡住，只让旁边的人看你握笔的手和露在外面的半截笔杆。他能猜到几个？</p>
+<p><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的记者拍了一段约十秒的视频</a>，笔尖和字迹都没有入镜。GPT-6.3 Astra 花了 31 分钟，给出了四个字，“第一财经”。<a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 的记者也试了一次</a>。他们写的是“We are TVBS”，模型看了四分多钟，交出来一句“I LOVE YOU”。</p>
+<p>我和同事也试了，视频里的手写数字、中文、英文都认对过。要说十次能对几次，凭这几次体验还答不上来。更值得追问的是，十秒钟的录像，给模型半小时，它能拿这段时间做什么？</p>
+<p><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 这次给 Astra 加上了直接听声音、看连续动作的能力</a>。过去如果只把转写稿交给模型，笔尖划过纸的声音就丢了。现在，它还能挑出值得细看的几秒，回头多看几遍。这能解释反复看一段录像有什么用，不过报道没说那 31 分钟分别花在了哪里。</p>
+<p>把问题换成“帮我剪好这段视频”，光能看懂还差得远。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">6.3 的另外两项变化</a>就派上了用场。它更擅长看出画面里的问题，再写代码让软件动手改。新加的持续推理模式，还允许它花几个小时反复试，看到结果再调整。<strong>看懂哪里不对、动手改、回头检查，这几步能接在一起，才解释得了它为什么能从看视频走到做短片。</strong> 公开资料能讲清这些步骤怎样配合，至于训练数据和模型内部结构各自贡献了多少，目前还说不清。</p>
+<h2 id="section-1">一、声音和动作，为什么要放在一起看？</h2>
+<p><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的报道</a>提到，模型分析了 299 帧画面，记录笔杆的角度、移动方向和停顿，还注意到了摩擦声和轻敲声。为什么连声音都值得听？</p>
+<p>想象你写一个“二”。第一横从左往右写完，手要回到左边，才能写下面那一横。如果把手的移动全都连起来，纸上就多了一条斜线。要猜出纸上留下了哪些笔画，得先分清笔什么时候在纸上，什么时候在空中。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/pen-lift.svg" alt="两道实线向右，第一横末尾的虚线斜向左下，表示提笔移到第二横的起点。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>写了两笔，手走了三段。图中假设能听清笔尖在纸上的摩擦声，未使用实测音轨。</figcaption>
+</figure>
+<p>如果摩擦声在手往回走时恰好消失，它就可能帮模型排除那条斜线。至于声音在记者那段录像里帮了多少忙，得拿同一段视频静音再试，才能知道。</p>
+<h3 id="section-2">把声音转成文字，会漏掉什么？</h3>
+<p>假设你在听销售会议的录音。客户听完报价，过了几秒才说“可以”。这几秒里，销售补了一句“价格还可以谈”。两人说话有没有重叠？客户说“可以”时听完这句话了吗？如果转写软件把两人的声音排成前后两句，文字全对，也可能让人误解客户答应的是哪个价格。</p>
+<p><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">GPT-4o</a> 早在 2024 年就能直接处理音频。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 披露的 6.3 视频能力</a>里，有两处变化尤其值得看。</p>
+<p>第一处是声音和画面怎么送进模型。声音可以直接编码，语气、停顿、摩擦声都有机会参与判断。视频里，相邻几帧往往只有手和笔在动，桌子和背景几乎一样。把多帧放在一起编码，重复的信息就能压缩，处理同一段视频花的计算也更少。</p>
+<p>另一处是模型能自己决定回到哪几秒，按多高的帧率重看。<a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频接口文档里的网球示例</a>很直观。球第一次弹地，恰好落在前后两张采样画面之间。把这段重新取出来，约 1.92 秒能看到球落地，约 2.02 秒能听到声音。要给慢动作回放标出触地那一帧，差这十分之一秒就很要紧。</p>
+<p><strong>只给 AI 几张截图，等于替它选好了证据。让它能回看原片，它才有机会根据你的问题，自己找到最关键的那一秒。</strong> <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">在支持音视频上传的 ChatGPT 里</a>，拿一段可以分享的会议录音就能试。问它“客户说‘可以’时，销售那句‘价格还可以谈’说完了吗？标出两人各自开口和停下的时间”。你可以直接回听那几秒。即使听清了先后，客户最终同意哪个价格，仍得向对方确认。</p>
+<h3 id="section-3">猜中打码内容，靠的又是什么？</h3>
+<p>我和同事有过让模型猜对打码内容的经历。<a href="https://www.jinse.com.cn/.cn/blockchain/3742439.html" target="_blank" rel="noopener noreferrer">卡兹克做打码测试时</a>，请同事在一个他没加入的群里发了两条消息。按他的记录，他自己事先也不知道原文，模型给出的结果和原文一致。同一篇文章里，也有头像和账号信息没猜出来的例子。</p>
+<p><a href="https://www.yicai.com/news/103495834.html" target="_blank" rel="noopener noreferrer">第一财经的另一次测试</a>更有意思。第一张聊天截图，模型试了三次都给不出可靠原文。记者又发了一张保留部分文字的截图。模型猜出了其中大部分内容，接着回头分析第一张，四条消息里除了一个模型名称，其他内容也基本对上了。</p>
+<p>第一张图的像素没变，变的是模型读过的材料。缺少严格对照，没法算出上下文贡献了多少。<strong>猜中了一个答案，和证明只可能有这一个答案，是两件事。</strong> 对发截图的人来说，教训倒很实在。发之前把敏感内容移出画面，再看一眼上下文，剩下的对话会不会已经把答案说出来了？</p>
+<h2 id="section-4">二、会写代码，为什么连拍片和设计也跟着变了？</h2>
+<p><a href="https://www.woshipm.com/ai/6509377.html" target="_blank" rel="noopener noreferrer">卡兹克给 GPT-6.3 Astra 的第一版要求</a>是让镜头走进《清明上河图》，能在北宋的街市上换机位拍摄。画面里还不要出现人，但得让人感觉刚才有人在这里生活过。看过早饭铺的预览画面后，模型觉得面条排得太整齐，案板上也少了手掌推开面粉的痕迹。</p>
+<p>“刚才有人生活过”，落在画面上，竟然是案板上的那点面粉。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 将动画制作的进步归因于视觉推理和编程能力一起提升</a>。看出面条过于整齐，只完成了一半。接下来还得把每根面条的位置、弯曲程度改得稍有不同。</p>
+<p>这里用到的 Blender 是一套三维制作软件。Astra 写程序摆放物体，设置材质、光源和摄影机的路线。Blender 再根据每一刻的场景和机位计算出画面，这个过程叫渲染。<strong>模型不用凭记忆一帧帧重画那家早饭铺。只要铺子留在三维场景里，镜头转回来，它还在原地。</strong></p>
+<p><a href="https://xzhishu.com/tweets/00f8136c-5661-4870-ab5d-2b9848dc9640" target="_blank" rel="noopener noreferrer">后来发布的一版</a>里，虹桥上已经挤满了人。按创作者披露，成片一分钟，有 375 个角色，制作花了 24 小时。</p>
+<h3 id="section-5">改镜头，桥可以不动</h3>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 团队用 6.3 做了一段金门大桥的飞越镜头</a>。他们想把时间定在 1936 年，大桥还在施工，两边桥面尚未合拢。Astra 查找施工照片和工程资料，写 Python 脚本布置钢结构、地形、船只、施工人员和摄影机。</p>
+<p>假如导演想把镜头往左挪两米，近处的钢梁可能挡住远处的船，原先被遮住的塔柱又露出一截。在 Blender 里，只要改摄影机的位置，软件就会根据物体的坐标，重新算出每个机位能看见什么。只交给 AI 一段成片，它可以指出镜头在哪里晃。让它拿到三维工程，才有条件保留整座桥，单改摄影机的运动。</p>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 公开了最初的提示词</a>。创作者事先要求，出成片前要先看低分辨率的全程镜头和几张 4K 静帧。先试片的主意来自人。至于挑哪几帧、怎样让一次修改尽快看出效果，模型还有很大的选择余地。</p>
+<p>第一版出来，创作者嫌镜头太晃。Astra 原本加了这种晃动，想模仿手持摄影。为了试出合适的镜头，它给自己搭了一座简易桥。它把 299 MB 的场景精简到 9.7 MB，保留摄影机。按 480 × 270 的分辨率飞完全程，渲染大约要五分钟，花约 0.60 美元。它还试过飞得更低、更快，从钢架中穿过去。创作者看完，还是选了原来的路径，再把晃动去掉。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/bridge.webp" alt="施工中的悬索桥从简化的几何结构过渡到精细的钢架与海面。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>试镜头时，水面可以很粗糙。要查水纹，情况就反过来了。AI 生成概念示意，非 Pixa 成片。</figcaption>
+</figure>
+<h2 id="section-6">三、能连续工作一天，和多想一会儿有什么区别？</h2>
+<p>把推理强度调高，模型可以花更多计算去想一道题。<a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">6.3 新增的持续推理模式</a>还让它能查时间、分配剩余时间，拿到中间结果后再决定下一步。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 在 Codex 和开发接口中提供了这个模式</a>。开发接口目前只提供 24 小时这一档，任务可以提前结束。普通聊天里等了半小时，凭等待时长还判断不出用的是哪种模式。</p>
+<p>假设离交片还有三小时，完整渲染要两小时。先花五分钟查镜头，发现问题还来得及改。要是看完整片才发现，时间就不够了。Pixa 没披露这部短片用了哪种推理模式。它的账单恰好能说明，在有时间限制的工作里，检查的先后顺序有多重要。</p>
+<h3 id="section-7">为什么这次只看六帧？</h3>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">更早的一轮试片</a>里，水面上出现了奇怪的条纹。要找这个毛病，把水面简化掉，问题也跟着消失了。这一次，Astra 保留了细节，只从全片挑六帧，按 4K 渲染。它让另一批 AI 助手检查哪些地方看起来不像真的，修改场景，再渲染同样的六帧。团队记录了 15 轮这样的试验，期间把条纹追到了构成水面的网格上。</p>
+<p>每次看同样六帧，才容易分清条纹消失是因为改对了，还是换了角度，光照不同了。可水面动起来会不会闪烁，单看静帧就查不出来。团队又按 960 × 540 渲染了整分钟，专门看动态效果。<strong>试镜头，可以省掉桥上的铆钉，不能省掉中间那段路。查水纹，恰好相反，时间可以只挑几秒，细节得留住。</strong></p>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">制作团队列出了全部 70 次渲染的显卡开销</a>。其中 15 组六帧静画，合计 4.68 美元。为修改镜头做的 21 次渲染，合计 6.31 美元。最后一次完整输出 1,440 帧，花了 58.07 美元。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/render-spend.svg" alt="渲染总费用 154.27 美元，其中两次完整 4K 输出占 108.37 美元，15 组静帧共 4.68 美元。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>据 Pixa 公布的 GPU 费用重绘。其余费用合并了早期预览、动态检查、局部修补和中止的一次渲染。未计入模型调用和人工成本。</figcaption>
+</figure>
+<p>十五轮静帧加三轮镜头修改，总共约十一美元。完整输出一次就得花五十多美元。只要其中一次检查避免了一次返工，试片就值了。实际省了多少，还缺一组跳过试片的对照。最终成片用了两小时零两分钟，背后有 Pixa 调度的 16 张显卡。按作者在自己笔记本上抽测五帧推算，同样的完整渲染得花约 56 小时。模型能决定先看哪里，云端机器决定它多久能看到。</p>
+<h3 id="section-8">愿意接着做，什么时候是优点？</h3>
+<p><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">制作记录的末尾</a>还藏着一次只花了七美分的失败。Blender 连续两次在同一帧崩溃。Pixa 保留已经完成的画面，把出错帧的编号和日志末尾几行发给 Astra。模型换掉了场景里模拟雾气的那部分。想象一下，同样的故障，如果工具只回一句“渲染失败”，模型连该从哪一秒开始查都不知道。</p>
+<p><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 披露了一项训练目标</a>，让 6.3 在遇到障碍时更会自己想办法。<a href="https://deploymentsafety.openai.com/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">两代模型的对照测试</a>里，允许换办法时，6.3 比 6.2 完成了更多任务。但在需要先征得许可的测试里，它也更容易没问就接着做下去。假设你只同意花一美元看试片，模型发现还得花五十多美元才能交成片，这时停下来问一句，才是把事情办对了。<strong>软件报错，值得自己再试一次。预算用完，应该先问你。AI 越擅长绕过障碍，越要认得出哪条是人画的界线。</strong></p>
+<p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 的结果</a>也提醒人把换模型和换模式分开看。同一项科学计算测试，6.2 得了 78%，6.3 在最高推理档拿到 83%。把 6.3 切到持续推理，分数又回到 79%。换成修改代码库的任务，得分却从 45 升到了 48。各项沿用自己的时限，没有全部跑满一天。</p>
+<p><strong>多给一小时，最值得问的是，下一次尝试能比上一次多知道什么？</strong> 有出错的画面和日志，模型可以据此改掉雾气。只剩一份删掉了停顿的会议纪要，想得再久也听不见当时谁先开口。</p>
+<h2 id="section-9">四、6.3 会改电路板了，物理世界的难题解决了吗？</h2>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">五月写 AI Coding 和硬件时</a>，文中讨论的是改完代码要烧进板子、接上传感器，到现场才能发现毛病。这些麻烦都在。但拿现场排错的难度去估计整条硬件开发流程，就低估了 AI 能接手的工作。</p>
+<p><a href="https://developers.openai.com/showcase/lab-pocket-computer" target="_blank" rel="noopener noreferrer">OpenAI 展示了一台口袋电脑的电路板设计</a>。6.3 尝试把原来分布在八层上的线路重新排进六层，比较走线长度和连接不同层要打多少个孔。接着再试四层，用设计软件 KiCad 检查有没有违反布线规则。两条线挨得太近，板子还没送去生产就能查出来。至于四层板做出来能不能稳定工作，演示没给出实测答案。</p>
+<p>挪动摄影机和挪动电路板上的走线，有个共同点。改动存在文件里，能撤销，软件还能算出一部分后果。<strong>判断 AI 能帮多少忙，得把同一块板子上的错误分开看。哪些在设计图里就查得出来，哪些得等上电才知道？</strong></p>
+<p>真到了现场呢？<a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">七月写大模型和物理世界</a>时，我已经看到，把真机测试的结果送回来，模型就有机会自己排错。如果两边都接上真机，结果还会差多少？</p>
+<p><a href="https://arxiv.org/pdf/2610.24231v2" target="_blank" rel="noopener noreferrer">一项叫 LoopHIL 的研究</a>让 11 款早于 6.3 的模型各做四项无线嵌入式任务。两边提示相同，都给半小时，都有硬件可用。一边完成了 44 项组合里的 24 项。另一边把仪器读数整理成模型能直接用的数据，提供专业操作知识，还能逐步独立检查做得对不对，完成了 36 项。每个组合在各自条件下只跑了一次，几样改动又是一起上的，没法给其中某一项单独记功。</p>
+<p>会议转写稿可能抹掉两个人同时开口的瞬间，整理仪器读数却能帮模型找到故障发生的瞬间。两种做法都把原始记录变得更简洁，效果却相反。关键在于，决定下一步该怎么做的那条线索还在不在。</p>
+<h3 id="section-10">等模型想完，还来得及吗？</h3>
+<p>回到开头那支笔。这次把笔交给机械臂。南洋理工大学的研究者<a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener noreferrer">让机械臂拿起笔写字</a>。用的是更早的 GPT-6 Astra。<a href="https://ntumars.github.io/ContactHarness/" target="_blank" rel="noopener noreferrer">团队报告的十次书写都成功了</a>，平均一次要 413 秒，模型平均做了 42.6 次决定。平均下来，约十秒才轮到模型做一次决定。假如笔尖第一秒就碰到了纸，余下的时间里，谁来管手上的力气？</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/gpt-6-3-astra/contact.svg" alt="模型发出一段下移指令，控制器逐步检查受力，跳过可能超限的小步，再回传参考与实测位姿。" width="1280" height="1024" loading="lazy" decoding="async" />
+  <figcaption>模型做一次决定，控制器可以检查多次受力。依据 Contact Harness 执行流程绘制，落笔动作和步数仅为示意。</figcaption>
+</figure>
+<p><a href="https://github.com/NTUMARS/ContactHarness" target="_blank" rel="noopener noreferrer">这段程序</a>把动作拆成小步。每走一步前，先估算用力会不会超过设定的软限制，可能超限就跳过。走完一段，程序报告允许走到哪里、实际走到了哪里。模型结合图像和接触信息，再决定下一段怎么动。</p>
+<p><strong>模型可以花几秒钟考虑下一笔往哪写。笔尖碰到纸的那一刻，机械臂得能自己收手。</strong></p>
+<p><a href="https://positronic.ro/gpt-6-3-astra-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 换了模型</a>，保留同一台 Franka 机械臂、摄像头、提示和<a href="https://positronic.ro/gpt-6-2-astra-first-on-droid" target="_blank" rel="noopener noreferrer">动作接口</a>，两代都用中档推理。6.3 用 104 秒把一件衬衫从袋子里取出来放到桌上。另有一项任务是把衬衫展开，两代都没做成。150 项任务各做一次，团队给出的可靠性估计从 6.2 的 81.5% 到了 6.3 的 83.9%，这个差距还排除不了随机波动。</p>
+<div class="blog-table"><table><thead><tr><th>机械臂干活时测的是什么</th><th>6.2</th><th>6.3</th></tr></thead><tbody><tr><td>模型答复一次要多久（中位数）</td><td>7.8 秒</td><td>5.6 秒</td></tr><tr><td>每项任务平均调用模型几次</td><td>10.9 次</td><td>14.3 次</td></tr><tr><td>手臂每次移动距离（中位数）</td><td>20 厘米</td><td>14 厘米</td></tr><tr><td>每分钟成功完成多少项</td><td>0.73 项</td><td>0.61 项</td></tr></tbody></table></div>
+<p><strong>模型一次答复快了两秒多，机械臂每分钟完成的任务反而少了。</strong> 它每次移动的距离更短，做一件事要停下来问模型更多次。团队测到，6.3 这组有 72% 的时间花在等模型回复上。换成办公室里的活儿，也值得算同一笔账。初稿提前半小时出来，核对和返工多花四十分钟，整件事反而多用了十分钟。</p>
+<h2 id="section-11">五、它能把一件复杂的工作接手到哪一步？</h2>
+<p>回到办公室。假设同事临下班发来一封邮件，修改了明年的收入预测。桌上有旧版表格、会议录音和一份已经排好的汇报材料。你只说了一句“按最新的来，明天开会用”。</p>
+<p><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 在这次发布中专门提到</a>，6.3 更擅长在长任务中跟住细节，把文档、图片、视频和聊天里的信息联系起来。放到这件事上，它得知道邮件改的是哪一年、哪个部门的数字，哪些计算会跟着变，还得发现汇报材料里有一句“明年增长最快的业务”，现在指的可能是另一个部门了。</p>
+<p>表格里的公式会跟着数字变，昨天写在幻灯片上的判断却不会。<strong>跨文件工作的难处，是改了一处数字之后，还能找出哪些没写这个数字的话已经不对了。</strong></p>
+<p><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 做过一组金融办公测试</a>。他们让 6.3 在最高推理档做 100 道题，每题做三次。同一批答卷，换个问法，看见的成绩就不同。</p>
+<div class="blog-table"><table><thead><tr><th>你想知道什么</th><th>怎么算</th><th>结果</th></tr></thead><tbody><tr><td>平均做对了多少？</td><td>按评分项的权重算平均得分</td><td>73.6%</td></tr><tr><td>一次作答，过关的比例多高？</td><td>300 次作答中，关键项全对且没有触发扣分项的比例</td><td>29.3%</td></tr><tr><td>每题给三次机会，有多少题能做对？</td><td>100 道题中，至少通过一次</td><td>38 道</td></tr><tr><td>有多少题连做三次都对？</td><td>同样的 100 道题，三次都通过</td><td>21 道</td></tr></tbody></table></div>
+<p>假如只展示每道题做得最好的一次，你会看到 38 份合格的答卷。<strong>其中 17 道题，三次作答里既有合格的，也有不合格的。</strong> 要挑出最好的一份，你得先知道怎么验收。</p>
+<p>回到明早的汇报。可以先请它在副本上改，再留一份修改记录。假设其中一条是“华东明年的增速从 12% 调到 8%，华南仍是 10%，所以第六页的‘华东增长最快’要删掉”。让它标出邮件原句、表格位置和受影响的页码，你就能沿着这条线核对。还有一步要反过来做，打开原邮件，逐条找每项变更的去处。<strong>只看 AI 列出的修改，你能检查它改错了什么，却很难发现它忘了改什么。</strong></p>
+<h3 id="section-12">一份表格都得复查，为什么数学家已经用它推进证明？</h3>
+<p><a href="https://arxiv.org/abs/2607.08631" target="_blank" rel="noopener noreferrer">今年七月，Zhichao Wang 和 Xin Zhou</a>证明，在他们研究的这类弯曲空间里，至少能找到两个不同的极小球面。可以把它想成一张像肥皂膜一样处处受力平衡的封闭曲面。丘成桐的猜想要求四个。<a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">12 月 15 日，两人上传了一份新的预印本</a>，提出了通向四个的证明。第二页专门交代了 AI 怎么参与。</p>
+<p>他们把还没走通的思路交给 GPT-6.3 Astra，先试着从两个推进到三个。过程中出现了一个关键观察。要理解它，可以想象桌上摊着两张完全相同的湖区地图。第一张把湖水涂蓝，第二张只把陆地涂蓝。涂色的区域完全相反，沿蓝色边缘描出来的湖岸线，却一模一样。</p>
+<p>论文里的构造也有这种性质。把两组参数一起反过来，选中的区域换到了球面的另一侧。忽略朝向，分隔两个区域的仍是同一张面。两处原来看似走到头的地方，就有机会接起来。接缝从需要单独处理的边界里消失了。<a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">论文第四页</a>说明，这让研究者能把需要控制的面积上界压低，给后面的证明腾出余地。</p>
+<p>据作者记录，从二到三的关键一步走通以后，GPT 接着完成了剩下的构造。<a href="https://github.com/xinzhou02/FourSphere" target="_blank" rel="noopener noreferrer">详细证明已经公开</a>，同行可以逐行检查推导，公开本身还不能说明复核已经完成。数学家只要从十条建议里认出一条有用的，就可能往前走一步。轮到明早那份报告，漏改一处关键判断都可能让整份材料误导听众。</p>
+<h3 id="section-13">为什么 Jack Clark 看好科学和机器人？</h3>
+<p><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic 联合创始人 Jack Clark</a> 在 <a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">12 月 15 日的 Sky News 采访</a>中，形容 2027 年的 AI 进展会让人觉得有今年的十倍那么快。原话里的“feel like”（感觉起来）很关键。<a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript" target="_blank" rel="noopener noreferrer">紧接着他谈到科学和机器人</a>，认为 AI 有望像改变编程一样改变这两个领域。<strong>“十倍”是他对进展速度的预测。要判断这种变化会不会发生，得先看研究者和机器人各自能把哪一步做快。</strong></p>
+<p><a href="https://importai.substack.com/p/import-ai-455-automating-ai-research" target="_blank" rel="noopener noreferrer">五月，Clark 给自己出了一个很具体的问题</a>。前沿模型什么时候能自主训练出自己的下一版？他当时估计，到 2028 年底约有六成机会。他犹豫的一点是，研究有时得靠一个违反惯常想法的主意。照着人给的方向推进，和自己选出下一步值得试的方向，离得有多远？</p>
+<p><a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi" target="_blank" rel="noopener noreferrer">十月，他改了判断</a>。对于 AI 能自主推动下一代研发这件事，他原先更看好 2028 年，现在更看好 2027 年。他提到数学上的突破迹象，也引用了一项叫 TasteVal 的研究。那时 6.3 还没发布。他提前的是对技术门槛的时间判断，和十二月采访里的“十倍”是两个不同的预测。</p>
+<p><a href="https://arxiv.org/abs/2610.06824" target="_blank" rel="noopener noreferrer">TasteVal 的研究者</a>想把写代码的本事和选实验的眼光分开测。他们固定了一个负责写代码的助手。接受测试的模型扮演研究者，提出实验，等助手执行并报告结果，再决定下一轮该试什么。如果达到同一分数，一位研究者要花十小时的实验算力，另一位五小时就够了，按这篇论文的定义，后者的实验效率就是前者的两倍。用它来理解那座桥就很直观。同样要观察水面的变化，有人每次都渲染整部片子，有人知道先盯住六帧。</p>
+<p>这项研究早于 6.3，测了八项任务。按作者对不同时间发布的模型所作的估算，从 2025 年 12 月起，前沿模型用实验算力换取同等成绩的效率大约每三个月翻一番。换成最终得分这个指标，作者却没有观察到同样的加速转折。题目没有公开，任务也少，这个速度不宜往整个科研行业外推。</p>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">之前写 AI 研发自我加速</a>时，有个问题一直绕不开，究竟哪些研究判断能交给模型？<strong>在这八项任务里，AI 越来越会挑下一次实验。哪个问题值得花半年去研究，出题的人已经替它选好了。</strong></p>
+<h3 id="section-14">如果机器不同意标准答案呢？</h3>
+<p><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在十月给国际货币基金组织的演讲稿</a>里，还举了一个物理学的例子。研究者最初判了 AI 几道错题。找专家回来重算，才发现原来的参考解里有细微错误。专家改完，模型在那几题上的答案是对的。<a href="https://arxiv.org/pdf/2610.16733" target="_blank" rel="noopener noreferrer">原论文第六页</a>确实记下了这段插曲。用的是更早的 GPT-6 Astra。论文第三页还特意说明，这批题要熟悉前沿计算方法，但并不要求提出新的物理理论。在 Clark 看来，这种表现让他对 AI 在科学研究中展现创造力的前景更乐观。</p>
+<p>这件事最有意思的地方，是人也需要研究机器的答案。假如评测程序只比对最后的数字，发现不一致就记零分，研究者可能永远不会回头看那几道题。更有用的做法，是保留两份推导第一次分开的地方，让人知道究竟该复查哪一步。</p>
+<p><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在同一场演讲的后半段</a>还提醒听众，只要算力够，可以同时运行很多份模型。实验设备、能复核结论的人，以及把发现带到工厂的条件，却没办法按同样速度复制。这也是机器人和科学研究相互影响的地方。机器只会提出更多材料配方，实验室门口的队伍就会排得更长。机器人要是还能操作仪器，记录结果，把现场恢复到下一轮可以开始的状态，研究者一天能试几种方案，才有机会跟着变。</p>
+<p><a href="https://importai.substack.com/p/import-ai-463-self-improving-robots" target="_blank" rel="noopener noreferrer">Clark 六月写机器人时</a>，就特地提到了恢复现场。想想那件衬衫。机械臂把它拿出来一次，要换个抓法再试，谁来把它装回去？在虚拟的金门大桥上，模型随时能叫回同一秒的海浪。在真实世界里，连重新开始都可能是一份工作。</p>
+<p><strong>模型可以同时想出一百种办法。行业能快多少，还得看一天能验证其中几种。</strong> 这也是明年再看 Clark 的“十倍”预测时，值得和模型分数一起追踪的数字。</p>
+<h2 id="section-15">总结｜GPT-6.3 Astra 强在哪，哪些事值得交给它？</h2>
+<p>回到开头。看笔杆猜字和做三维短片，都得先找出值得细看的地方。猜字时，证据只剩录下来的声音和动作，缺掉的笔画未必能找回来。做短片时，它还可以写代码把镜头挪一下，渲染一遍，看看船有没有被钢梁挡住。<strong>能回看，模型就有机会找到遗漏的线索。能动手再检查，它还能试出原来没有的证据。</strong></p>
+<div class="blog-table"><table><thead><tr><th>你希望它做什么</th><th>这次的进步能帮上什么忙</th><th>交给它之前先问一句</th></tr></thead><tbody><tr><td>听懂一段对话</td><td>把声音、动作和停顿放在一起看，回听关键几秒</td><td>原始记录还在吗？</td></tr><tr><td>改好一部短片</td><td>看出画面问题，用代码单改镜头、材质或物体</td><td>它拿得到可以修改的工程吗？</td></tr><tr><td>连续做几小时</td><td>对照截止时间，等结果、查错、换办法</td><td>哪些操作要先问你？</td></tr><tr><td>改一块电路板</td><td>调整走线，调用软件检查设计</td><td>哪些问题得上电才能发现？</td></tr><tr><td>跟进一项复杂工作</td><td>对照不同文件，追踪一处改动的后果</td><td>谁来核对关键项？</td></tr></tbody></table></div>
+<p>要判断自己能把工作交给它多少，可以挑一份已经改过的报告。把旧稿和当时收到的变更要求给 6.3，先别给它看定稿。看看它有没有找到那些数字没出现、结论却跟着变了的句子。再拿定稿对照，算上你回查原文、补漏和返工的时间。这比看它多快交出初稿，更能告诉你下次值不值得用。</p>
+<p><strong>6.3 把看懂问题、动手修改和检查结果接了起来。判断一件事能交给它多少，可以先问三个问题。它能看到什么？能改什么？改完怎么知道改对了？</strong></p>
+<h2 id="section-16">参考资料</h2>
+<h3 id="section-17">产品文档与机构公告</h3>
+<ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 发布 GPT-6.3 Astra</a></li><li><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener noreferrer">视频理解开发指南与网球示例</a></li><li><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer">OpenAI 介绍 GPT-4o</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">OpenAI 系统卡中的两代模型行为比较</a></li><li><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">OpenAI 持续推理开发指南</a></li><li><a href="https://developers.openai.com/showcase/lab-pocket-computer" target="_blank" rel="noopener noreferrer">LAB 口袋电脑电路板设计演示</a></li><li><a href="https://www.anthropic.com/news/the-anthropic-institute" target="_blank" rel="noopener noreferrer">Anthropic Institute 成立公告</a></li></ul>
+<h3 id="section-18">媒体实测与创作者记录</h3>
+<ul><li><a href="https://m.yicai.com/news/103484142.html" target="_blank" rel="noopener noreferrer">第一财经的笔杆识字测试</a></li><li><a href="https://news.tvbs.com.tw/life/4065744" target="_blank" rel="noopener noreferrer">TVBS 的手写测试</a></li><li><a href="https://www.yicai.com/news/103495834.html" target="_blank" rel="noopener noreferrer">第一财经的打码追测</a></li><li><a href="https://www.jinse.com.cn/.cn/blockchain/3742439.html" target="_blank" rel="noopener noreferrer">数字生命卡兹克的打码实测（金色财经转载）</a></li><li><a href="https://www.woshipm.com/ai/6509377.html" target="_blank" rel="noopener noreferrer">数字生命卡兹克的《清明上河图》制作记录</a></li><li><a href="https://xzhishu.com/tweets/00f8136c-5661-4870-ab5d-2b9848dc9640" target="_blank" rel="noopener noreferrer">卡兹克公布后续成片与制作数据（转载）</a></li></ul>
+<h3 id="section-19">项目团队自述与代码</h3>
+<ul><li><a href="https://pixa.com/blog/gpt-6-3-astra-render-farm" target="_blank" rel="noopener noreferrer">Pixa 金门大桥的渲染与试片记录</a></li><li><a href="https://ntumars.github.io/ContactHarness/" target="_blank" rel="noopener noreferrer">南洋理工大学项目结果</a></li><li><a href="https://github.com/NTUMARS/ContactHarness" target="_blank" rel="noopener noreferrer">Contact Harness 执行程序说明</a></li><li><a href="https://positronic.ro/gpt-6-3-astra-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 机械臂对照实验</a></li><li><a href="https://positronic.ro/gpt-6-2-astra-first-on-droid" target="_blank" rel="noopener noreferrer">Positronic Robotics 动作接口说明</a></li></ul>
+<h3 id="section-20">独立评测</h3>
+<ul><li><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener noreferrer">Artificial Analysis 比较 6.3 的推理模式</a></li><li><a href="https://artificialanalysis.ai/articles/atlas-finance-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis 的 ATLAS-Finance-AA 测试</a></li></ul>
+<h3 id="section-21">预印本（尚待同行检验）</h3>
+<ul><li><a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener noreferrer">Contact Harness 预印本</a></li><li><a href="https://arxiv.org/pdf/2610.24231v2" target="_blank" rel="noopener noreferrer">LoopHIL 预印本第二版表 2</a></li><li><a href="https://arxiv.org/pdf/2612.25007" target="_blank" rel="noopener noreferrer">Wang 与 Zhou 预印本第 2 至 4 页</a></li><li><a href="https://arxiv.org/abs/2610.06824" target="_blank" rel="noopener noreferrer">TasteVal 实验设计与算力效率</a></li><li><a href="https://arxiv.org/abs/2607.08631" target="_blank" rel="noopener noreferrer">Wang 与 Zhou 七月的两球面论文</a></li><li><a href="https://arxiv.org/pdf/2610.16733" target="_blank" rel="noopener noreferrer">TheoPhysEval 第 3、6 页</a></li></ul>
+<h3 id="section-22">作者公开材料与演讲</h3>
+<ul><li><a href="https://github.com/xinzhou02/FourSphere" target="_blank" rel="noopener noreferrer">四球面证明的详细稿与源文件</a></li><li><a href="https://importai.substack.com/p/import-ai-455-automating-ai-research" target="_blank" rel="noopener noreferrer">Clark 五月谈自主研发</a></li><li><a href="https://importai.substack.com/p/import-ai-463-self-improving-robots" target="_blank" rel="noopener noreferrer">Clark 六月谈自动评估和复位</a></li><li><a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi" target="_blank" rel="noopener noreferrer">Clark 十月修订时间判断</a></li><li><a href="https://importai.substack.com/p/import-ai-477-in-which-i-tell-the" target="_blank" rel="noopener noreferrer">Clark 在 IMF 的演讲稿</a></li></ul>
+<h3 id="section-23">访谈与第三方整理</h3>
+<ul><li><a href="https://news.sky.com/story/flatplan-13623953" target="_blank" rel="noopener noreferrer">Sky News 采访 Jack Clark</a></li><li><a href="https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript" target="_blank" rel="noopener noreferrer">访谈开头的第三方转录</a></li></ul>
+<h3 id="section-24">相关旧文</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">AI 研发已经开始自我加速，但这还不是 RSI</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-coding-hardware.html" target="_blank" rel="noopener noreferrer">AI Coding 和硬件开发</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/physical-world-llm.html" target="_blank" rel="noopener noreferrer">大模型与物理世界的反馈</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

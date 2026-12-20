@@ -45,6 +45,79 @@
   },
   "posts": [
     {
+      "slug": "gpt-6-3-astra",
+      "date": "2026.12",
+      "title": "GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片",
+      "summary": "看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？",
+      "category": "技术",
+      "tags": [
+        "技术判断"
+      ],
+      "topics": [
+        "模型能力"
+      ],
+      "concepts": [
+        "音视频理解",
+        "三维场景编辑",
+        "持续推理",
+        "硬件在环"
+      ],
+      "share_quote": "6.3 把看懂问题、动手修改和检查结果接了起来。",
+      "relations": [
+        {
+          "slug": "ai-coding-hardware",
+          "type": "revises"
+        }
+      ],
+      "url": "posts/gpt-6-3-astra.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/pen.webp",
+            "alt": "一只握笔的手在遮挡物后方书写，能看到笔杆上端，看不见笔尖和纸上的字。",
+            "caption": "只看握笔的手，你能读出纸上的字吗？AI 生成概念示意，非实测画面。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/pen-lift.svg",
+            "alt": "两道实线向右，第一横末尾的虚线斜向左下，表示提笔移到第二横的起点。",
+            "caption": "写了两笔，手走了三段。图中假设能听清笔尖在纸上的摩擦声，未使用实测音轨。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/bridge.webp",
+            "alt": "施工中的悬索桥从简化的几何结构过渡到精细的钢架与海面。",
+            "caption": "试镜头时，水面可以很粗糙。要查水纹，情况就反过来了。AI 生成概念示意，非 Pixa 成片。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/render-spend.svg",
+            "alt": "渲染总费用 154.27 美元，其中两次完整 4K 输出占 108.37 美元，15 组静帧共 4.68 美元。",
+            "caption": "据 Pixa 公布的 GPU 费用重绘。其余费用合并了早期预览、动态检查、局部修补和中止的一次渲染。未计入模型调用和人工成本。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/contact.svg",
+            "alt": "模型发出一段下移指令，控制器逐步检查受力，跳过可能超限的小步，再回传参考与实测位姿。",
+            "caption": "模型做一次决定，控制器可以检查多次受力。依据 Contact Harness 执行流程绘制，落笔动作和步数仅为示意。",
+            "width": 1280,
+            "height": 1024
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/gpt-6-3-astra/knowledge-review.webp",
+          "alt": "GPT-6.3 Astra 五层回顾。对照笔画与摩擦声、面条修改前后、不同试片方法和重复测试结果，区分可验证的进步与 Jack Clark 对科研和机器人的预测。",
+          "caption": "场景为 AI 生成概念示意，笔画和声波非实测。Pixa 未披露推理模式。金融题数据来自 Artificial Analysis。Jack Clark 所说的十倍是主观预测。",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "ai-acceleration-outlook",
       "date": "2026.12",
       "title": "当智能开始扩张自身供给，价值会流向哪里？",
