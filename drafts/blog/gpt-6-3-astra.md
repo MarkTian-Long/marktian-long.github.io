@@ -174,11 +174,11 @@ review_map: {"src":"assets/images/blog/gpt-6-3-astra/knowledge-review.webp","alt
 
 ### 为什么 Jack Clark 看好科学和机器人？
 
-[Anthropic 联合创始人 Jack Clark](https://www.anthropic.com/news/the-anthropic-institute) 在 [12 月 15 日接受 Sky News 采访](https://news.sky.com/story/flatplan-13623953)时，预测 2027 年的 AI 进展给人的感觉，会有今年的十倍那么快。[紧接着他点了两个领域](https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript)，科学和机器人。他认为，AI 正在这两个地方重演编程行业经历的变化。
+[Anthropic 联合创始人 Jack Clark](https://www.anthropic.com/news/the-anthropic-institute) 在 [12 月 15 日的 Sky News 采访](https://news.sky.com/story/flatplan-13623953)中，形容 2027 年的 AI 进展会让人觉得有今年的十倍那么快。原话里的“feel like”（感觉起来）很关键。[紧接着他谈到科学和机器人](https://blumify.io/t/youtube/4JYEDaWYfY0/get-some-sleep-anthropic-co-founder-on-whats-coming-next-in/transcript)，认为 AI 有望像改变编程一样改变这两个领域。**“十倍”是他对进展速度的预测。要判断这种变化会不会发生，得先看研究者和机器人各自能把哪一步做快。**
 
 [五月，Clark 给自己出了一个很具体的问题](https://importai.substack.com/p/import-ai-455-automating-ai-research)。前沿模型什么时候能自主训练出自己的下一版？他当时估计，到 2028 年底约有六成机会。他犹豫的一点是，研究有时得靠一个违反惯常想法的主意。照着人给的方向推进，和自己选出下一步值得试的方向，离得有多远？
 
-[十月，他改了判断](https://importai.substack.com/p/import-ai-476-creativity-and-rsi)。对于 AI 能自主推动下一代研发这件事，他原先更看好 2028 年，现在更看好 2027 年。他提到数学上的突破迹象，也引用了一项叫 TasteVal 的研究。那时 6.3 还没发布。十二月的“十倍”说的是行业进展给人的感受，跟这里谈的技术门槛是两回事。
+[十月，他改了判断](https://importai.substack.com/p/import-ai-476-creativity-and-rsi)。对于 AI 能自主推动下一代研发这件事，他原先更看好 2028 年，现在更看好 2027 年。他提到数学上的突破迹象，也引用了一项叫 TasteVal 的研究。那时 6.3 还没发布。他提前的是对技术门槛的时间判断，和十二月采访里的“十倍”是两个不同的预测。
 
 [TasteVal 的研究者](https://arxiv.org/abs/2610.06824)想把写代码的本事和选实验的眼光分开测。他们固定了一个负责写代码的助手。接受测试的模型扮演研究者，提出实验，等助手执行并报告结果，再决定下一轮该试什么。如果达到同一分数，一位研究者要花十小时的实验算力，另一位五小时就够了，按这篇论文的定义，后者的实验效率就是前者的两倍。用它来理解那座桥就很直观。同样要观察水面的变化，有人每次都渲染整部片子，有人知道先盯住六帧。
 
