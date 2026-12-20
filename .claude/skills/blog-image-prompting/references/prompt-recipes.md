@@ -1,6 +1,6 @@
 # Blog Image Prompt Recipes
 
-版本：1.6｜更新：2026-12-20
+版本：1.7｜更新：2026-12-20
 
 这些模板只服务于独立图片资产。每篇文章先在 tools/blog/visual-prompts/<slug>.md 保存逐图 Brief 和 Final Prompt；一个新会话负责同篇所有图片，按队列顺序一图一调用；实际调用只取当前图片块，不传整个文件，只有独立 review 首轮须直接附同篇验收全文。
 
@@ -83,9 +83,10 @@ Keep these visual invariants: [2–4 items].
 
 ~~~text
 Create one standalone Chinese knowledge-review illustration from the complete article below. Keep the main question, reasoning and conclusion legible at fit size. On zoom, let the reader inspect the evidence, comparisons and limits behind each key inference. Use the complete article as your sole factual source. Choose the composition to suit the reasoning.
+Use [reference A] for palette, materials and lighting, and [reference B] for how illustrations and text work together. Borrow no content or layout. Use dimensional editorial scenes to explain what changes. Cut repetitive labels before reducing type size. Avoid tiny text, invented quotes, generated portraits of sources and simulated evidence.
 ~~~
 
-首轮将实际画幅和同篇已验收完整原文直接接在通用指令后。不得另附助手摘要、图意或预设关系。作者指定的密度参考与全文分开标识，参照只用于视觉层级，不带入原图事实。出图后按生图工作流验收和纠错。
+首轮将实际画幅和同篇已验收完整原文直接接在通用指令后。不得另附助手摘要、图意或预设关系。按生图工作流实际附上视觉参考，用附件序号替换占位符。仅一张参考时合并用途，若缺图则改写为具体视觉要求并记录。出图后按生图工作流验收和纠错。
 
 ## 9. Prompt review before generation
 

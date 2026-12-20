@@ -8,7 +8,7 @@ const PUBLIC_FILES = [
   'assets/images/blog/gpt-6-3-astra/pen-lift.svg',
   'assets/images/blog/gpt-6-3-astra/bridge.webp',
   'assets/images/blog/gpt-6-3-astra/render-spend.svg',
-  'assets/images/blog/gpt-6-3-astra/knowledge-review.svg',
+  'assets/images/blog/gpt-6-3-astra/knowledge-review.webp',
   'assets/images/blog/gpt-6-3-astra/contact.svg',
   'tools/blog/previews/ai-model-program-division.html',
   'assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp',
