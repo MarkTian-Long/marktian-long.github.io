@@ -5,7 +5,7 @@ topics: ["模型能力"]
 concepts: ["音视频理解", "三维场景编辑", "持续推理", "硬件在环"]
 share_quote: "6.3 把看懂问题、动手修改和检查结果接了起来。判断一件事能交给它多少，可以先问三个问题。它能看到什么？能改什么？改完怎么知道改对了？"
 relations: [{"slug":"ai-coding-hardware","type":"revises"}]
-review_map: {"src":"assets/images/blog/gpt-6-3-astra/knowledge-review.webp","alt":"Astra 能回看声画、写代码操作软件、按反馈持续调整。电路板走线间距能用软件检查，稳定性要上电测。改报告时也要对照原邮件查漏。","caption":"判断每一步能交给 AI 多少，先找出验证它需要什么。AI 生成的概念示意，电路板和仪器不代表实物测试结果。"}
+review_map: {"src":"assets/images/blog/gpt-6-3-astra/knowledge-review.webp","alt":"从听声音、看动作，到写代码改镜头、按反馈重试，再用电路板与报告查漏区分验证条件。Jack Clark 预测科学与机器人将加速，实际进展还取决于人和设备能验证多少方案。","caption":"从感知、执行、推理到应用边界和行业影响。Clark 的“十倍”是对 2027 年进展的主观预测。AI 生成插画，文字另行排版，桥梁与实验室均为示意。"}
 ---
 
 # GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片
