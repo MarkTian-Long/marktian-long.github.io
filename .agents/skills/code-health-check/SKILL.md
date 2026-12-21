@@ -8,6 +8,8 @@ type: workflow
 
 检查范围：$ARGUMENTS（留空则检查整个项目）
 
+在[综合维护](../../../docs/agent-context/maintenance.md#综合维护)中，本 Skill 只执行工程检查并返回 HEALTH 证据。按入口选择周检范围，完整月检由 `monthly-review` 第 4 步调用本 Skill 进行全站检查。共用本轮已核实的相同输入和结果，补查未覆盖项。不得反向触发综合维护、月检或另一轮标签巡检。独立调用仍按指定范围执行。
+
 ## 0. 输入、覆盖与验证证据
 
 - 固定默认分支 commit SHA，读取共享维护记录、规范、公开发布白名单、实际 Git tree、现有维护问题与最近真实全量 CI 作业步骤。CI 总状态 success 不证明被跳过的检查已执行。
@@ -63,6 +65,7 @@ type: workflow
 读取 `tools/blog/data/posts-meta.json`：
 - 每条条目是否包含完整字段：`slug/date/title/summary/tags/topics/category/url`？
 - 日期格式、字段数量与允许空值以当前 `blog-taxonomy.json`、`check-blog-taxonomy.js` 和 Writing Guide 为准；`tags`/`topics` 空数组不能一概视为非法。记录字段错误与语义复核信号，避免机械重标。
+- 综合维护中，复用同一索引 SHA 的标签检查结果。工程模块负责索引结构、检测机制和渲染，词义与标注取舍归标签模块。技术修复授权不包含合并语义变更。
 
 ### 7. 可信度与生成器只读检查
 运行 `node scripts/check-static-client-secrets.js`、`node scripts/check-portfolio-evidence.js` 和 `node scripts/check-generator-contracts.js`：
@@ -80,6 +83,8 @@ type: workflow
 - 已有常规技术修复合并授权：独立 PR 的完整 CI、改动审查与冲突检查通过后可合并 main，随后核查 main 与实际部署；不得以自动化提醒或测试总状态替代上述证据。
 
 ## 输出格式
+
+综合维护中将检查、修复、阻塞和待决策证据交回统一汇总，不单独通知，不修改 TAX 或月检日期。下列格式仅供独立调用。
 
 ### 健康报告
 ```

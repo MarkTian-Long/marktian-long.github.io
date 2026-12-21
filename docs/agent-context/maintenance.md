@@ -24,19 +24,23 @@ monthly-review: last=2026-06-16 next=2026-07-16
 The shared marker was reset on 2026-07-10 so both Claude and Codex now use one
 repository-visible schedule.
 
-## Website technical health cadence
+## 综合维护
 
-The recurring ChatGPT task “个人网站健康巡检” performs a weekly condition-based
-check, expands it into a full monthly review when due, and catches up overdue
-quarterly architecture snapshots. It complements, rather than duplicates, the
-Blog taxonomy watch and the website growth report. A session-start reminder is
-a fallback, not the only trigger.
+ChatGPT「个人网站综合维护」按北京时间每周一 10:00 执行，具体时间和启停以任务设置为准。一次运行负责标签和工程两项检查，分别验收，汇总通知。日常会话的到期提示只作兜底。增长报告、选题、写作和发布仍独立处理。
 
-Use the current `code-health-check` and `monthly-review` skills as the source of
-scope and record actual input ref, coverage, verification output and blockers.
-Only reset the monthly marker after the complete review is actually verified.
-Keep unresolved items open, reuse existing issue/PR records, and notify on
-new or materially changed findings, overdue work or blocked checks only.
+1. **固定输入**。读取默认分支最新提交，按 `AGENTS.md` 读取项目规范与共享上下文。两项检查共用本轮输入 SHA、完整文章索引和词典、已有维护 PR、最近真正执行全量校验的 Actions 步骤及实际部署。分别记录源码和部署版本。先核实可用环境与权限，已有免费检查可直接使用，不增加付费项目或修改账单。
+2. **分开执行**。先确定两项检查的到期范围，再分别按下表执行。同一输入、相同检查条件和覆盖范围的实测结果只取一次，引用证据并补齐差额。失败、权限不足或缺少必读规则时，停止受影响的操作，保留缺口，继续其余可独立验证的部分。任何一项成功都不能替另一项报完成。
+
+| 模块 | 每周 | 加做与补查 |
+| --- | --- | --- |
+| 标签 | 按[标签台账](../../tools/blog/taxonomy-maintenance.md)对照上次成功基线，更新 TAX 记录 | 每月第一次周检加做语义复核。漏跑或未完成时按 `monthly-next` 补查 |
+| 工程 | 按[技术周检](../../.agents/skills/code-health-check/SKILL.md)核查入口、失效链接、sitemap、robots、feed、部署及恢复、全量 CI、公开边界、Skill 登记和副本、异常报告信号与未结 HEALTH 问题 | 每月首次周检或 `monthly-review` 到期时执行[完整月检](../../.agents/skills/monthly-review/SKILL.md)，本月已验收且未再到期则复用。季度架构快照到期或缺验收证据时补做 |
+
+**验收与回写**。使用各模块自己的上次成功基线和问题编号。按下文授权边界执行整改。同一路径由一处汇总修改，写入前复读最新版本，遇并发变更先合并并重验，写后回读 SHA。未核验的写入保留为待验。分别记录覆盖、缺口和下次补查，月检未完成时保留其到期标记，后续周检继续补做。只在全站月检全部必做项实际执行并验收后推进本文件顶部日期。沿用同月维护报告，不另建标签报告或综合报告文件。
+
+**通知**。只在新问题、证据或状态实质变化、整改已验证、到期未完成或执行阻塞时发一份中文摘要。按模块去重，标签沿用原提醒周期和 TAX-008 的一次性记录。无变化静默。先列各模块完成情况，再分列已修复及验证证据、台账更新、未修原因、需要用户决定的选项与影响、阻塞及未覆盖范围。附输入 SHA、相关来源、PR、合并与部署状态。
+
+### Website technical health cadence
 
 The owner has delegated routine technical decisions and authorized
 deterministic technical fixes with validation. On 2026-11-29 the owner explicitly
@@ -47,6 +51,11 @@ actual deployment when applicable. Do not push directly to main.
 No automatic changes to credentials, publication/privacy scope,
 article positions, taxonomy meaning, CI/CD configuration or deletion of files.
 Report-only signals require evidence and classification before remediation.
+Prioritize independent open items. Reuse an existing in-scope PR or create a
+minimal fix with regression coverage on a separate branch. Leave the PR open
+if any required check is missing or fails. Respect the existing human approval
+rules for architecture, privacy, and public content. Technical merge authority
+never covers a PR containing editorial or taxonomy decisions, even if CI passes.
 
 ## Recurring checks
 
@@ -84,8 +93,8 @@ For blog classification and label maintenance, read
 It owns the current review checkpoint, recurring-check procedure and historical
 issue ledger; `tools/blog/data/blog-taxonomy.json` remains the only vocabulary
 source. Read this ledger during blog maintenance or the existing monthly review.
-The configured ChatGPT weekly watch reads the latest repository instructions and
-notifies only meaningful changes, overdue issues or execution blockers.
+The [combined task](#综合维护) reads the current ledger and applies its notification
+rules before composing a single update.
 
 Do not reset the project-wide monthly-review marker after a taxonomy-only check.
 Do not create duplicate review files or alter public labels merely to reduce a
@@ -128,8 +137,8 @@ skipped because the change did not modify the public artifact.
 
 The weekly task uses this ledger and the current Skills, not a frozen count.
 Only notify on new or materially changed evidence, validated fixes, overdue
-work or actual blockers. Other content, growth and taxonomy tasks keep their own
-scopes. A monthly review may retain documented nonblocking debt, but must not
+work or actual blockers. Content, growth and taxonomy retain separate scopes.
+A monthly review may retain documented nonblocking debt, but must not
 claim checks or visual tests that did not run.
 
 

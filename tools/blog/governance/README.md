@@ -31,9 +31,21 @@ GitHub 是 Blog Project 的唯一长期真源。ChatGPT Project Source、已安�
 - **网页预览与同稿发布切换**：[预览规范](blog-preview-release-spec.md)；模板、metadata 与生成器契约查 [Writing Guide](../WRITING_GUIDE.md)。
 - **正式发布执行**：最新 `blog-taxonomy.json`、[Writing Guide](../WRITING_GUIDE.md) 和 GitHub 当前 `.agents/skills/publish-blog/SKILL.md`。
 
+## 日报
+
+Follow Builders 和 AIHOT 各自从 [日报 Skill](../../../.agents/skills/blog-daily-briefing/SKILL.md) 进入，按来源独立采集和交付。候选判断、作者确认与权限边界见 [日报候选与定期复盘](blog-sop.md#日报候选与定期复盘)。先提出问题，再读取历史资料。两份日报无需相互等待。
+
+## 研究复盘
+
+“Blog 研究复盘”统一执行周复盘和月盘点。按以下入口做只读核验，实际调度由计划任务管理。
+
+1. 在默认分支固定本轮提交，读取 SOP 的[研究待办记录与跨事项聚合](blog-sop.md#研究待办记录与跨事项聚合)（含[日报候选与定期复盘](blog-sop.md#日报候选与定期复盘)）、[下一篇选题排序](blog-sop.md#从研究待办选择下一篇成熟度优先级与时间分开)及[待办维护规范](blog-research-backlog-spec.md)。
+2. 按稳定 ID 和锚点分段读取[研究待办](../research_backlog.md)及相关提交，覆盖所需的总览、研究卡、聚合、旧文证据、决策记录和折叠区。用[正式文章索引](../data/posts-meta.json)定位文章，核实发表状态和原判断时回看正式正文。
+3. 在可访问范围内对照两份日报的候选索引和历次复盘，按 SOP 核查外部原件、确认覆盖区间和交付条件。回执不全时继续核对仓库与一手资料。任务标识和私人会话只在运行环境中使用。
+
 ## 标签定期维护
 
-[标签巡检与历史问题台账](../taxonomy-maintenance.md) 是分类与标签维护的单一运行入口，保存周期检查、提醒去重、当前问题及历史处置。它不复制 taxonomy 定义，不替代 SOP 的变更决策或 Checklist 的终审。定时任务每次读取该文件最新内容；同一问题复发沿用原 ID，不另建重复周报。词义、文章标签、正文和 UI 不因统计信号而自动修改。
+[个人网站综合维护](../../../docs/agent-context/maintenance.md) 统筹标签与技术检查，两个模块分别验收、记账。[标签巡检与历史问题台账](../taxonomy-maintenance.md) 仍是标签模块的唯一运行入口，保存周期检查、提醒去重、当前问题及历史处置。它不复制 taxonomy 定义，不替代 SOP 的变更决策或 Checklist 的终审。定时任务每次读取该文件最新内容。同一问题复发沿用原 ID，不另建重复周报。词义、文章标签、正文和 UI 不因统计信号而自动修改。
 
 ## 研究待办
 
