@@ -1,7 +1,7 @@
 ---
 category: 技术
 tags: ["工程演进", "技术判断"]
-topics: ["Agent"]
+topics: ["技术生命周期"]
 concepts: ["Agent 规模化开发", "代码版本管理", "源代码管理架构", "Git 兼容性", "基础设施重构成本", "系统协调成本", "可靠交付"]
 share_quote: "AI 扩大了企业可选的技术方案，却不会替企业决定哪一种方案值得选择。"
 relations: [{"slug":"ai-software-operator-shift","type":"builds_on"},{"slug":"ai-saas-build-vs-buy","type":"companion"}]

@@ -371,7 +371,8 @@
         "决策框架"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "企业AI"
       ],
       "concepts": [
         "Agent 可靠性",
@@ -601,7 +602,7 @@
         "技术判断"
       ],
       "topics": [
-        "Agent"
+        "技术生命周期"
       ],
       "concepts": [
         "Agent 规模化开发",
@@ -1256,7 +1257,7 @@
       "share_quote": "真正的 AI 杠杆，不只是让一次任务做得更快，而是让每一次合作，都能成为下一次合作的起点。",
       "tags": [],
       "topics": [
-        "Agent",
+        "AI系统设计",
         "人机协作"
       ],
       "concepts": [
@@ -2053,7 +2054,8 @@
         "决策框架"
       ],
       "topics": [
-        "产品设计"
+        "产品设计",
+        "AI系统设计"
       ],
       "concepts": [
         "AI 记忆系统",
@@ -2076,7 +2078,8 @@
         "工程演进"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Harness",
@@ -2097,7 +2100,8 @@
       "share_quote": "即使是最强的 Agent，如果 Harness 设计差，生产环境依然不稳定。",
       "tags": [],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Agent 可靠性",
@@ -2190,7 +2194,8 @@
         "技术判断"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Skill",
