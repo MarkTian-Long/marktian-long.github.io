@@ -1,11 +1,11 @@
 ---
 category: 技术
 tags: ["决策框架"]
-topics: ["Agent"]
+topics: ["AI系统设计","Agent"]
 concepts: ["模型与程序分工","类型化输出","工单路由","动态选路","证据选择","规则沉淀"]
 share_quote: "模型能自己查到哪一步，和查到的结果能直接改变什么，是软件里两处可以分开设计的选择。"
 relations: [{"slug":"human-ai-boundary-shift","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"从工单分派和实验调查回看模型与程序的分工，模型能力变化时重测拆分，规则稳定时写入程序。","caption":"用同一项任务检查信息、探索和业务后果。工单变更与实验处理为设计示意，不能据此推断实际部署收益。AI 生成概念示意。"}
+review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"同一张工单的两项诉求、账单拆行、轮换日查重和事后选取七天，分别说明怎样保留证据、重测分工、设置必查项和约束执行。","caption":"分单评分取自 TypeSafe 示例，十分钟是 Meta 记录的一次排查用时。账单对照、对账必查与报告分栏为设计推演。AI 生成插画，文字与对照另行排版。"}
 ---
 
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
