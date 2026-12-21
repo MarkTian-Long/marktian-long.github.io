@@ -1,7 +1,7 @@
 ---
 category: 商业
 tags: ["决策框架"]
-topics: ["Agent"]
+topics: ["Agent", "企业AI"]
 concepts: ["Agent 可靠性", "Agent 评测", "企业工作系统", "人机分工", "指标口径", "价值捕获", "结果核验"]
 share_quote: "扩围要证明新增任务值得交给 Agent，也要证明原有队列还能按标准交付。"
 relations: []
