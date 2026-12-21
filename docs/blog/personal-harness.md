@@ -1,3 +1,13 @@
+---
+category: 实践
+tags: []
+topics: ["AI系统设计","人机协作"]
+concepts: ["Personal Harness","Context 路由","用户画像机制","任务恢复","判断历史","权限边界","机制退役"]
+share_quote: "真正的 AI 杠杆，不只是让一次任务做得更快，而是让每一次合作，都能成为下一次合作的起点。"
+relations: [{"slug":"alignment-under-change","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/personal-harness/knowledge-review.webp","alt":"工作台旁的资料堆、分层装置与文件检索流程，说明个人 Harness 如何按任务找回背景。摊开的笔记记录从方案 A 改选 B 的理由，锁具标出读取历史与代人行动的权限差别。","caption":"AI 生成示意图。跨天任务反复丢失进度时，先保留项目状态和当时的判断依据。情况改变后仍要重评，读取历史也不自动获得行动权限。"}
+---
+
 # 我为什么开始给自己搭 Harness？
 
 > 当 AI 成为长期协作者，真正值得积累的不只是 Prompt，而是你和 AI 一起工作的方式。Personal Harness 试图解决的，是怎样把 Context、Memory、工具、方法和反馈组织起来，让 AI 越来越理解真实的工作环境，而人越来越少需要重复解释、整理和操作。

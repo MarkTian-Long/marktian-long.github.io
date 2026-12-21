@@ -1,6 +1,6 @@
 # Visual Prompt Packet
 
-版本：1.6｜更新：2026-12-20
+版本：1.7｜更新：2026-12-21
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
@@ -18,7 +18,7 @@
 - Packet status: Draft / In progress / Complete
 - Execution mode: One isolated agent per independent image, concurrent when possible. Record any isolated sequential fallback.
 - Existing hero / source assets to retain:
-- Shared visual anchor (2–4 invariants only):
+- Shared visual anchor for ordinary inline images only (2–4 invariants):
   - Medium/material:
   - Palette:
   - Lighting:
@@ -45,6 +45,7 @@
 - Single visual proposition (one sentence):
 - Local context (maximum two sentences; include only what this image needs):
 - Review first pass only: source path, commit, blob and full publication-text boundaries. Skip article-specific brief, proposition, context, subjects, labels and composition. Use an isolated call with generic rendering requirements, full unchanged article text and separately identified visual references. Record reference order, role, source/version or reason for fallback. Keep private inputs out of the repository. Record any author-specified constraints. Record semantic checks after generation.
+- Review reference actually attached: verified asset / pixel dimensions / SHA-256 / order / style and density roles / fallback reason if missing. Never substitute the article hero by default.
 - Required subjects / relationships:
 - Exact labels or numbers (only if necessary):
 - Evidence boundary (facts / metaphor / prohibited invention):
@@ -58,6 +59,7 @@
 - Attempt log:
   - Attempt 1: date / actual output / pass-fail / failure class (A/B/C) / specific defect
   - Attempt 2 (only if justified): one change / output / pass-fail / failure class (A/B/C)
+- After blind reading, compare the final export and the actual reference at equal width. Record visual consistency, local comparisons and evidence visible on zoom, plus any fixes and rechecks.
 - Final decision: Accept / Rework / Reject
 - Review record: hard gate / visual score / semantic gate / asset gate / page gate (review: record what was recalled at fit size, what evidence was recovered on zoom, verify every visible label and factual claim on the final export after blind reading, log corrections and rechecks, and test the actual header entry)
 

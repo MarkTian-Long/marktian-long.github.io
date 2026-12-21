@@ -145,7 +145,8 @@ function validateRenderedPostImages(rootDir, metadata) {
 
 function validateRenderedReview(html, slug, review) {
   const count = occurrenceCount(html, 'class="review-map-link"');
-  const topBar = /<div class="top-bar">([^]*?)<\/div>/.exec(html)?.[1];
+  // Older published pages keep the top bar's width and spacing inline.
+  const topBar = /<div class="top-bar"(?: style="[^"<>]*")?>([^]*?)<\/div>/.exec(html)?.[1];
   if (review ? count !== 1 || !topBar?.includes(renderReviewLink(slug, review)) : count !== 0) {
     throw new Error(`Post ${slug} rendered review map must match its registration in the top bar`);
   }
