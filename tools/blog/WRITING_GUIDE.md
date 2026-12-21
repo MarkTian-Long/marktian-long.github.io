@@ -82,9 +82,9 @@ relations: [{"slug":"llm-saas-moat-disruption","type":"builds_on"}]
 
 ### 独立认知回顾资产与入口
 
-`markdown-source.js` 在既有必填字段外接受可选 `review_map`。源稿登记、图片检查、正式生成器、预览构建及公共产物均使用同一契约。
+`markdown-source.js` 为兼容旧文允许省略 `review_map`。按 SOP，新文及未发布稿在完整预览和发布前须登记独立回顾资产，只有作者明确豁免才可省略。源稿登记、图片检查、正式生成器、预览构建及公共产物均使用同一契约。
 
-- 单一语义来源：在 Markdown frontmatter 使用可选 `review_map` JSON 对象（`src`、`alt`、`caption`）。src 使用同篇仓库根相对 `assets/images/blog/<slug>/<descriptive-name>.webp` 或符合契约的 .svg；无图则省略字段，不用空对象、猜测路径或占位图。复用正文图时指向同一路径，描述与该图一致。
+- 单一语义来源：在 Markdown frontmatter 使用 `review_map` JSON 对象（`src`、`alt`、`caption`）。src 使用同篇仓库根相对 `assets/images/blog/<slug>/<descriptive-name>.webp` 或符合契约的 .svg；无图则省略字段，不用空对象、猜测路径或占位图。历史文章已复用正文图时指向同一路径，描述与该图一致。
 - 发布端由源稿登记和实际文件确定性派生 `visuals.review`（src、alt、caption、width、height）；仍保留现有 `visuals.inline` 和可选 `cover` 的职责。不得手工维护第二份语义或新增正文图片行只为通过 CI。同一文章最多一个当前回顾入口；复用同篇 inline 时校验描述与尺寸一致、公共路径去重，不允许跨文章隐式复用。历史兼容图和首图门禁不因新字段而改变。保留 posts-meta v4 既有兼容；image_contract 如需版本迁移按代码和测试一次性处理，不仅改说明。
 - 预览阶段由同一 draft 解析出候选回顾描述与尺寸，交给正式生成器，生成页面自身可用的安全静态登记，加载同一共享 runtime；不向正式 posts-meta 添加草稿。正式页同样由生成器与共享 runtime 消费派生登记；已有正式文章未配置则不显示入口。只接受同篇本地合法路径，转义所有文本和属性，不通过未验证 URL、HTML、内联事件或动态模型生成内容。无 JS 时入口可退化为本地图片链接。
 - 入口位于 .top-bar 内，在现有分享入口左侧；预览本来没有分享入口时独立靠右。复用共享组件/CSS，不逐篇手工修改 HTML。视觉、按需加载与可访问性按 Visual Guide。回顾图不进入 OG/Twitter/JSON-LD、RSS、sitemap、列表封面或推荐索引，不替代正文摘要/首图。

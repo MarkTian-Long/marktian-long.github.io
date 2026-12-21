@@ -1,6 +1,34 @@
 # Visual Prompt Packet — multi-agent-work-organization
 
-更新：2026-11-29。当前唯一图片生产记录。旧五章和反馈主线的候选任务已撤销，不生成旧图。队列仅用于调度，整份文件不得作为生图提示词。
+## 认知回顾 · 2026-12-20
+
+[页头「认知回顾」](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html) · [完整发布稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/multi-agent-work-organization.md) · [当前成图](../../../assets/images/blog/multi-agent-work-organization/knowledge-review.webp) · [原制作记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/tools/blog/visual-prompts/multi-agent-work-organization.md)
+
+本次只更新已发布文章的独立回顾图。正文和文内配图沿用。下列输入记录对应更换图注前的原稿。
+
+### 全文输入与图面校订
+
+- 独立页头「认知回顾」。源稿 `docs/blog/multi-agent-work-organization.md`，commit `bb1c332b20c9ab583b90d0a1df1709e7cc71b120`，blob `16a2bed1c376cbb8ea8670afe4fabec2fda43be6`。一次传送第 11–132 行完整文本，含标题、摘要、全部表格、图注、链接及参考资料，未传 frontmatter，未附提纲或结论。唯一参考图 `assets/images/blog/gpt-6-3-astra/knowledge-review.webp`，已检查图面及 SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`。图像工具单次调用明确提供了这一张参考图，未请求带入历史图，工具内部隐含上下文不可见。
+- 首轮实际指令（其后空一行，直接拼接上述源稿第 11–132 行）：
+
+> 为以下文章制作一张独立的中文认知回顾图。横版 4:3，最大可用分辨率。全文是唯一内容源。通读后自主选择构图、推理路径、重点和局部图解，让读者只看图就能恢复关键判断、如何得出判断以及判断成立的条件。尽量用动作、局部对照、前后变化等可看的细节表现差异。用清晰、准确、简短的简体中文，适屏能读出主干和判断，放大能核查具体依据及限制；减少重复、避免细小密字和无意义的屏幕文字。唯一所附图片只参考科技杂志实景质感、暖白纸面、深蓝与铜色、光影材质、图文层次和信息密度，较参考图适当减密。不要复制其中的文案、人物、对象、版式或论证。以下是完整原文。
+
+- 首轮 image_gen 1448×1086，SHA-256 `b3ce910ac5508f02471e1197fe106175cd6696daf65140ca6f63ab5805c4fea9`。未二次生成。按首轮原图用 Node Sharp 合成原位 SVG 字层，保留办公室和电脑、四人委托表、两任务共用能力、按账户与按动作的前后对照、人物交接及状态分支、底部设计表和两组对照。源图 04、05 区错误地将两项决定串行画出，就地将中间箭头改为加号，明确同一方案中两项决定可并行，均满足才可按权限对外承诺。根据独立盲读反馈，04 区“再沟通”原位改为“再作承诺”，避免让读者误以为普通沟通也须暂停。05 区仍标明“对客承诺”在缺少试点授权时“暂不发送”。03 区去掉无证据的具体动作 Agent 清单，保留客户背景与集中审查，并加入反馈适用条件。压缩重复文字，首屏放大主判断，清除边角残字。
+- 逐区复核。01、02 对照正文第一、二节，区别可委托成果、正式决策权与共用能力。03 交代 Actively 只重划部分职责，集中审查可先试，需考虑反馈复用与协调成本。04、05 对照第三节，核准与资源安排独立，待补材料则暂不发送，正式业绩按合同或付款口径核验，已发错误要留痕补救。06、07 是设计判断与建议对照，未声称已有业务效果。已查标题、电脑内试点事项、表格、标签、底边文字和 334 像素缩略图，缩略图主要读标题和主结论，表内证据需放大。
+- 目标 `assets/images/blog/multi-agent-work-organization/knowledge-review.webp`。按 4:3 规格以 Sharp 生成 WebP，1280×960，质量 84，effort 5，253022 字节，SHA-256 `982a2e2f53bfa9479fdb2acee9c9cdad7fa1c4ef1b23378e9cf83174a5e8bb1d`。
+
+### 独立盲读与正文复核
+
+适屏读出职责决定为谁工作，任务性质决定如何执行。放大后能看出同一版方案可并行安排资源和审批，补材料期间不得承诺。已将“再沟通”收窄为“再作承诺”并重新盲读。换成采购，即使预算获批，也要核对签约权限。
+
+### 最终登记
+
+- 替代文本为「同一份试点方案中，经理安排资源，审批者核准试点。两项决定可以并行，缺授权时暂不对客承诺。下方比较先改协作入口、再调整执行分工的两组方案。」
+- 图注为「AI 生成的销售试点假设场景。Actively 披露了部分工作改按销售动作组织的做法。图中两组对照是设计建议，效果仍待验证。」
+- 正式文件为 `assets/images/blog/multi-agent-work-organization/knowledge-review.webp`，WebP 1280×960，253022 字节。SHA-256 为 982a2e2f53bfa9479fdb2acee9c9cdad7fa1c4ef1b23378e9cf83174a5e8bb1d。
+- 本地浏览器验收通过。以 1280×900 和 360×844 两个视口检查明暗主题，页头入口点击前不请求图像，打开后核对图片字节、替代文本、图注和原图地址。适屏无溢出，手机放大可滚动查看边角，复位、关闭、焦点返回和键盘退出均正常。
+
+以下为 2026-11-29 图组制作记录。早期回顾图及交接信息仅供追溯，当前回顾图及验收以文首为准。旧五章和反馈主线的候选任务已撤销，不生成旧图。队列仅用于调度，整份文件不得作为生图提示词。
 
 ## Article identity
 
@@ -131,7 +159,7 @@ Create a standalone, clean editorial relationship diagram for one client trial o
 - Alt: 从企业目标与角色责任定义委托任务，区分共享能力和跨岗位协作，并分别验证工作组织及 Agent 执行分工。
 - Caption: 本文认知回顾：先按人的责任与任务组织工作，再按实际依赖决定执行分工；设计判据尚缺同口径经营效果对照。
 
-## Current review assets — 2026-11-29
+## Historical review assets — 2026-11-29
 
 作者要求完整预览，按本项目默认解释为本篇公开未发布预览授权，不含正式发布。由于当前长会话无法隔离单图上下文，模型调用仍为 0；先采用三个精确 SVG，使用仓库 `scripts/prepare-blog-image.js` 规范化为 1280×720 WebP（分别 12016、43122、55500 字节），解决移动端 SVG 被共享运行时强制 800px 宽度的问题；源 SVG 保留在本 Packet 同名非公共子目录。模型重绘仍待独立视觉会话，后续沿用同一预览 URL 与资产路径，不冒称已生成。实际构建及四视口证据：[Actions 46218386533](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218386533)。1280×920／390×844，浅／深主题，图片完整加载，宽 698／352px，目录、参考资料折叠和共享 CSS 正常，无页面/表格横向溢出、资源或 JS 错误；已查看四主题首屏、移动三图、表格截图。HTML blob eb898aabdeebabe421c7f9f820a91a6931ddca07，SHA256 1dade2312c0249c7f19e907187f03969f231477dbeac7f73f19607d349bc1535。候选验收时共享 runtime 为 c05debc；main 后续更新至 0f5bc30，仅正式文章导航/推荐/标签 DOM 安全收紧，未改预览所用主题、参考资料、图像布局；不得覆盖此并发安全修复，部署后核对实际页面。
 

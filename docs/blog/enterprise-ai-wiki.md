@@ -1,3 +1,13 @@
+---
+category: 产品
+tags: ["概念解析"]
+topics: ["企业AI"]
+concepts: ["企业 Wiki","知识生命周期","知识有效性","LLM Wiki","WikiSkill","AI 维护型知识产品"]
+share_quote: "但 Wiki 最古老的那个问题反而没有消失：下一次有人，或者 Agent，再来使用这份知识的时候，它是否仍然代表我们现在值得相信的东西。"
+relations: [{"slug":"rag-evolution","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/enterprise-ai-wiki/knowledge-review.webp","alt":"新旧制度、两次会议结论和例外说明汇成一次回答。图中对照知识库与 Wiki 的职责，画出来源变化后复核、修订、确认和下游复用的循环。","caption":"AI 生成示意图。团队如果反复从五份材料推导同一条规则，就值得把依据和当前判断一起维护。只需查资料时，改进检索可能就够了。Slite 的例子仅指 AI 起草、人工审批。"}
+---
+
 # 已经有知识库了，企业 AI 为什么又开始做 Wiki？
 
 > Wiki 并不是知识库或 RAG 的替代品。更值得关注的变化是：当 AI 开始长期参与工作，知识产品除了让模型“找到资料”，还开始尝试管理已经形成的知识怎样被确认、更新和继续复用，而今天不同产品口中的 Wiki，远不是同一种东西。

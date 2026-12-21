@@ -9,7 +9,8 @@ const {
   prepareBlogImage,
   parseArgs: parsePrepareArgs,
 } = require('./prepare-blog-image');
-const { validateBlogImages } = require('./check-blog-images');
+const { validateBlogImages, validateRenderedPostImages } = require('./check-blog-images');
+const { renderReviewLink } = require('../tools/blog/generate-post');
 const { publicFiles } = require('./public-dist-manifest');
 
 const BUILD_FIXTURE_ROOT = path.resolve(__dirname, '..', 'build', 'test-blog-images');
@@ -77,6 +78,25 @@ async function writeMetadata(rootDir, value) {
   fs.mkdirSync(path.dirname(metadataPath), { recursive: true });
   fs.writeFileSync(metadataPath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
 }
+
+test('legacy top bars with inline layout styles still require exactly one matching review link inside', () => {
+  const root = fixtureRoot();
+  const slug = 'legacy-post';
+  const review = inlineVisual(slug, 'knowledge-review');
+  const index = metadata(slug, { inline: [], review });
+  const link = renderReviewLink(slug, review);
+  const file = path.join(root, 'tools', 'blog', index.posts[0].url);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const bar = '<div class="top-bar" style="max-width:1008px;margin:0 auto 36px;">';
+  const check = html => {
+    fs.writeFileSync(file, html);
+    validateRenderedPostImages(root, index);
+  };
+  check(bar + link + '</div>');
+  assert.throws(() => check(bar + '</div>' + link), /top bar/);
+  assert.throws(() => check(bar + link + link + '</div>'), /top bar/);
+  assert.throws(() => check(bar + link.replace('knowledge-review', 'other') + '</div>'), /top bar/);
+});
 
 function writePostHtml(rootDir, slug, visuals, {
   includeCover = true,

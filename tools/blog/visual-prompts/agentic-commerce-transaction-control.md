@@ -1,43 +1,32 @@
 # 当 AI 开始替用户付款，谁真正拥有交易？ · 认知回顾图
 
-- Slug：`agentic-commerce-transaction-control`
-- 仓库与分支：`MarkTian-Long/marktian-long.github.io`，`main`
-- 已发布源稿：`docs/blog/agentic-commerce-transaction-control.md`，认知依据 blob `3cfc4fc8c73479494789e0ab109b4bc2852b9b0d`
-- 正式地址与本轮验收目标：https://marktian-long.github.io/tools/blog/posts/agentic-commerce-transaction-control.html
-- 图块：Knowledge Review · `Usage: review` · 位置：页头认知回顾入口
-- 源图与目标资产：`assets/images/blog/agentic-commerce-transaction-control/knowledge-review.svg`
-- 旧配图复用评估：现有交易图定位运行环节和三个运行问题，既有协调图比较两条购物路径，都未独立包含第七节三种迁移和第五节增量检验。
+## 认知回顾 · 2026-12-20
 
-## 冻结逻辑与制作
+[页头「认知回顾」](https://marktian-long.github.io/tools/blog/posts/agentic-commerce-transaction-control.html) · [完整发布稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/agentic-commerce-transaction-control.md) · [当前成图](../../../assets/images/blog/agentic-commerce-transaction-control/knowledge-review.webp) · [原制作记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/tools/blog/visual-prompts/agentic-commerce-transaction-control.md)
 
-沿同一笔交易比较三种可能彼此独立的迁移：交互入口、交易协调权、商业价值。以谁串联、谁拍板、谁履约作为定位提示。净新增与渠道替代必须以没有 Agent 的情况为反事实对照，成本检验独立，不把这些变化画成递进阶段。
+本次只更新已发布文章的独立回顾图。正文和文内配图沿用。下列输入记录对应更换图注前的原稿。
 
-1280 × 720 静态 SVG。三列放在同一组观察中，不编号、不连箭头、不代表互斥分类。顶部沿交易追问做定位提示，底部强调净新增检验。中文标签、三列关系和反事实问题由确定性排版保真。
+### 全文输入与图面校订
 
-- 证据边界：本图提炼已发布文章的设计分析，未经行为实验验证的效果不作结论，不使用厂商图标、现场画面或业务数据。
-- Final Prompt：不适用。仅使用此处冻结逻辑确定性绘制，没有调用生图模型。
-- 尝试记录：首轮确定性矢量图。
-- Alt：同一交易可分别考察入口迁移、交易协调权迁移和商业价值迁移，三者并不必然同时发生。检验净新增交易须比较没有 Agent 的情况并扣除新增成本。
-- Caption：沿一笔真实交易追问谁接到需求、谁跨商家协调、谁获得持续收益，并区分新增成交与渠道替代，扣除新增的接入、风控和售后成本。
-- 成品：1280 × 720，1752 B，SHA256 `46acb1df625ca8859bb97307d38afbef39f22df3edd01edb0bf9aee39f4b3861`。静态 SVG 安全、尺寸及完整解码检查通过。
-- 验收：按现行正式模板与共享运行时生成本地候选，1280 与 390 CSS px 深浅主题、360 CSS px 浅色主题检查主线与布局。适屏后 360 视口内图片宽 334 CSS px，主要标签约 10–15 CSS px；无关键裁切。实际验证延迟加载、放大、适屏、原图链接、Esc 与焦点恢复、无 JS 直链和失败回退。源 Markdown 仅增 `review_map`，本地同步 metadata 仅增 `visuals.review`，生成的正式 HTML 与现有 HTML 仅差页头回顾入口。线上验收由实际部署证据补充。
+- review · [正式文章](https://marktian-long.github.io/tools/blog/posts/agentic-commerce-transaction-control.html)页头「认知回顾」。目标 `assets/images/blog/agentic-commerce-transaction-control/knowledge-review.webp`。
+- [原文快照](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/agentic-commerce-transaction-control.md#L11-L286)，commit `bb1c332b20c9ab583b90d0a1df1709e7cc71b120`，blob `cc68c5c38d45a284c0941f2c41f82a563e5e2b48`。单图独立上下文，首轮 image_gen 显式输入为以下原指令、两个换行和快照第 11–286 行完整原文文本（16744 字符，含标题、摘要、图注、表格、链接与末尾参考资料，已比对 Git 快照）。唯一实附参考 [Astra 回顾图](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp)，SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`，提供质感、图文层次及密度。平台隐式上下文不可核查。
 
-**2026-11-29 线上验收。** [Pages 46272783886](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46272783886) 全量检查和部署通过，发布提交 `55e13a4f9c5fde5ba1890b353fea81121582a4ba`。正式地址与回顾资产均回读匹配候选字节。Chromium 1280×920 和 390×844 的深浅主题通过，验证页头分享入口左侧的「认知回顾」、按需加载、放大、原图和 Esc 后的焦点恢复。 仅补回顾登记和入口，正文、日期及 URL 沿用原版本。
+> 请制作一张独立的中文认知回顾图。横向 4:3，最大可用分辨率，整幅成图。下附原文是唯一内容源。请通读全文后自主选择构图、关系、场景与阅读路径，让读者从图上理解关键判断为何成立、适用条件和可以核查的依据。唯一随附图片只参考其图文融合的杂志质感和信息密度，包括暖白深蓝与铜橙、自然光写实插画、就近解释的局部图解、前后对比和大小层次。请勿沿用其内容、版式或人物。比参考图略减密，以画面表达动作和差异，手机适屏能辨主线，放大能读依据。使用清楚准确的简体中文大字和短标签，切勿用细小长段或假字。不要仿制品牌界面、标识、证据截图或新闻现场。
+>
+> 以下为原文：
 
-## 全文输入重制（2026-11-29）
+- image_gen 首轮 1448×1086，SHA-256 `eb12d62917c2e3d34af9ff785b2f43ecae8623c6cb557bffa6daa422738edd6d`。不再生成。保留首轮购物实景、三路连接、八环节局部图解、三个并列问题与独立结果层、三种接入位置和右栏对照。Node sharp 与可控字层原位校订，删去误入的参考图桥景、仿制标识、虚构产品界面和卡面假字。设备内改排简要图标和说明，缩短原有细字，右栏分别对照用户授权与拒绝权、平台内与独立协调、渠道替代与可能新增。
+- 逐区核对导语、第二、三、五至七节。预算八千、本周送达和每月五次均取自文中假设。交易示例顺序可变，串联、决策、履约并列，经济回报另核。发卡行可不批准支付，商家能拒单。ChatGPT Wallet 首期仍须确认，千问沿用平台商品及订单能力，Agent Pay 不负责选品。麦肯锡 2026 年调查的 14% 以全球 AI 用户为分母，属自报购买经历，不能推出新增成交。Uber 所持运力构成谈判条件，未断言分成。依据为同版正文，未增补独立调查。导出后逐字复查标题、角标、屏幕和正文，清除残字。334 像素宽能看清标题和底部判断，细节需放大。
+- 首轮盲读发现“决定是否扣款”容易混淆支付授权与实际扣款。沿用原位字层将右上改为“决定是否批准支付”、右栏改为“发卡行可不批准支付”，在麦肯锡调查旁补上 2026 年份。其余构图和图解不动。
+- WebP 1280×960，253010 字节，SHA-256 `a274b5b8e9c18ccf38bd3015b4a6f53c2c682f422e0d42eb3eb7af03f5dcda1f`。
 
-- 仅替换独立认知回顾图。来源：`docs/blog/agentic-commerce-transaction-control.md`；commit `7a1bba47a4cc8b45c699b2acb3697019cb8c6b4a`，blob `49d43093ad55a71e2ab0a1793c075dc0e594a78b`；原样附标题到参考资料，不含 frontmatter。
-- 只传本篇唯一图任务，前一图和其他文章不作为参考。
-- 首轮实际指令（随后附固定版本的全文）：
+### 独立盲读与正文复核
 
-~~~text
-基于下附同篇已发布全文，画一张独立的 4:3 中文认知回顾图。为读过文章的人做快速复习：用一个连贯的编辑插画场景或机制对照串起核心判断与下次要看的条件；主体、动作、物件和关系先于文字，少量大字，手机适屏先读懂。暖米白、海军蓝、陶土橙，克制纸质或铅印质感。请只用该文材料；不画目录、网页、卡片宫格、通用机器人图标或旁支案例。
-以正文支持的单笔购物为记忆入口，画购物者、Agent、商家与到货包裹：支付动作只出现一次；用三个可区分的视觉位置分别追问「谁接到需求」「谁组织交易」「谁留下收益」，三个变化可以各自发生。保留「付款不等于拥有交易」与「新增成交，扣全链路成本」的判断，不画付完款就转移履约责任。
-~~~
+适屏读出入口变化未必带走协调权和收益。放大后能区分用户委托、发卡行批准支付与商家接单。五次换渠道仍是五次，补货提醒挽回弃购才可能带来增量。修正批准支付与实际扣款的区别后重新盲读。用于订票时，可比较相似旅客和航线的净新增订单和成本。
 
-- 生成与语义复检：两次全文输入均返回无关题材，拒收（范围偏离；其内部原因不可观测）。重试指令：只生成一张关于 AI 购物代理的 4:3 编辑插图。购物者通过 Agent 找到商品，商家负责履约，包裹送达；沿同一笔交易用大字标「谁接到需求」「谁组织交易」「谁留下收益」。标题为「付款不等于拥有交易」，底部保留「新增成交，扣全链路成本」。暖米白、海军蓝、陶土橙；不画数学、课堂、公式、网页或分章卡片。随后全文仅作该场景的事实来源。。按停止规则改用本篇已验收的生成式购物插图作为视觉主体，再精确排版主结论和三条判断。复用原图像素，正文图保持原状。
-- 选定资产：`assets/images/blog/agentic-commerce-transaction-control/knowledge-review.webp`，1280×960，90782 B，SHA256 `5eb821f291f5a9eb35e580a714884e707813541797fbcd4c45955464ffa48d99`。AI 生成编辑插画，本篇专用。
-- Alt：购物者通过 Agent 联系商家、支付与配送的一笔交易。沿同一场景追问需求入口、交易协调和持续收益各归谁。
-- Caption：AI 生成的购物概念场景。入口、交易协调与商业价值可分别迁移。支付并不自动转移履约责任；判断商业增量要区分新增成交与渠道替代，并扣除全链路新增成本。
-- 候选页检查：桌面 1280×920、手机 390×844，深浅主题。主线适屏，补充细节可放大；页头入口在分享左侧、点击才加载、原图与关闭后焦点恢复通过。正文及原有图保持原样。
-- 线上验收：提交 `4abd446657811940c917126abb920c6cc747ab44`，[Pages 46274881098](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46274881098) 全量检查和部署成功。原正式地址与新回顾图字节回读一致，桌面 1280×920／手机 390×844 深浅主题、点击才加载、放大、原图和关闭焦点恢复通过。
+### 最终登记
+
+- 替代文本为「以购买剪辑电脑为例，沿八个交易环节追问谁串联、谁拍板、谁兜底。用户授权后，发卡行与商家仍可分别拒绝支付和接单。再比较渠道变化与新增订单。」
+- 图注为「AI 生成购物示意图。购机和每月消费五次均为假设。判断是否多卖了一单，要问没有 AI 时交易是否仍会发生，还要算上接入、风控和售后成本。」
+- 正式文件为 `assets/images/blog/agentic-commerce-transaction-control/knowledge-review.webp`，WebP 1280×960，253010 字节。SHA-256 为 a274b5b8e9c18ccf38bd3015b4a6f53c2c682f422e0d42eb3eb7af03f5dcda1f。
+- 本地浏览器验收通过。以 1280×900 和 360×844 两个视口检查明暗主题，页头入口点击前不请求图像，打开后核对图片字节、替代文本、图注和原图地址。适屏无溢出，手机放大可滚动查看边角，复位、关闭、焦点返回和键盘退出均正常。

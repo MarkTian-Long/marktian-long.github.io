@@ -1,5 +1,38 @@
 # B 端软件做新产品，如何判断自己的胜算？
 
+## 认知回顾 · 2026-12-20
+
+[页头「认知回顾」](https://marktian-long.github.io/tools/blog/posts/b2b-new-product-advantage.html) · [完整发布稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/docs/blog/b2b-new-product-advantage.md) · [当前成图](../../../assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp) · [原制作记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/bb1c332b20c9ab583b90d0a1df1709e7cc71b120/tools/blog/visual-prompts/b2b-new-product-advantage.md)
+
+本次只更新已发布文章的独立回顾图。正文和文内配图沿用。下列输入记录对应更换图注前的原稿。
+
+### 全文输入与图面校订
+
+- 同篇页头回顾图，正文 `docs/blog/b2b-new-product-advantage.md`，main `bb1c332b20c9ab583b90d0a1df1709e7cc71b120`，blob `5d8f8e3f87ebddc55552cc136f82bc1c3dba0039`，第 11–201 行。目标为 `assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp`。
+- 独立单图会话，首轮直接拼接上述原文（含摘要、图注、表格、链接与文末参考资料），无预设答案。唯一附图 `assets/images/blog/gpt-6-3-astra/knowledge-review.webp`，SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`，仅参考风格与信息密度。工具隐含上下文不可查。
+- 首轮实际指令（空行后接上述第 11–201 行原样全文）
+
+> 请只做一张横向 4:3 的高清简体中文认知回顾图，独立而完整。下方 Markdown 全文是唯一内容来源。通读后自主决定如何取舍、组织画面与图解，让读者能顺着图中依据理解判断的理由和必要条件，知道条件改变时如何行动。把真实陈述、假设和待验证事项分清。不要编造数据、品牌、界面或现场，不画网页、幻灯片或章节摘要拼贴。
+>
+> 唯一附图仅参考视觉风格与信息密度。借鉴自然光下细腻写实的杂志插画、暖白纸面、深蓝字与铜橙色重点，用画面中的动作、就地标注的局部图解、前后或并置对照解释变化与差别。不要移植附图里的事实、场景、文字、人物、标识或固定布局。比参考图适当减密，少用小字，精炼准确的中文清晰排印，手机适屏就能辨认大问题、关键信息及判断，放大可读支持它的细节。主体和文字完整，不要出现细碎假字。
+>
+> 以下为全文原文。
+
+- 一次生成，原图 1448×1086，SHA-256 `d3f0257779a87e74d82e324a8f907b2e236d4d55fdb01aa1f5694f9455a72522`。首轮的正文说明及分支字号太小，报告里有无依据的趋势柱形，示例看起来像已实现功能。保留首轮场景、四项导航、拼图、积木、两张报告、试点清单、进入方式和底部的证据状态、判断分支与行动对照。按原位以精确文字层缩短说明，清理屏幕和报告里的细字，标明假设，按 18% 重绘示意圆环，以“或”分开补证据与数值比较两个条件分支。未再调用生成模型。
+- 逐区校对导出图。拼图将需求不足、升级可解、跨系统和旧技术限制分开（正文 29–35 行），积木与删除测试分别说明已有资源改变的约束和可替代性（56–68 行）。报告中的 30% 与 18% 来自 98–102 行，先核对象、期间、单位和分母，口径不明确就暂不判断。对照现有流程与成熟方案时保持材料、规则和质量门槛一致（110–121 行）。采购区区分交付边界、失败责任、预算和下一家实施投入（129–156 行）。左下标明一期能力及未证实事项，右下列出条件变化时不同的下一步（164–173 行）。334 像素缩图供检视主问题与四项判断，局部比较和分支说明需放大。
+- 正式候选 1280×960 WebP，241904 字节，SHA-256 `8d1edc31adbff76ec3130724496f5abb811967c2f0d6ef24f25de7882e200abc`。
+
+### 独立盲读与正文复核
+
+适屏可顺着手工缺口、团队积累、效果对照找到首单与复用。放大能说出 30% 和 18% 先核对象、期间、单位和分母，不能见到差异就判错。换成改配置就能解决的问题，先做实施。表中首单前对复用条件的判断仍需后续订单验证。
+
+### 最终登记
+
+- 替代文本为「从手工环节找出客户缺口，检验团队积累能否改善交付。用同一批材料比较质检效果，再看谁付费、下一家能否少做定制。」
+- 图注为「AI 生成示意图。报告中的 30% 和 18% 是假设数字，口径不明时要先补证据。AI 质检一期能处理多模态材料，付费和复用仍待验证。」
+- 正式文件为 `assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp`，WebP 1280×960，241904 字节。SHA-256 为 8d1edc31adbff76ec3130724496f5abb811967c2f0d6ef24f25de7882e200abc。
+- 本地浏览器验收通过。以 1280×900 和 360×844 两个视口检查明暗主题，页头入口点击前不请求图像，打开后核对图片字节、替代文本、图注和原图地址。适屏无溢出，手机放大可滚动查看边角，复位、关闭、焦点返回和键盘退出均正常。
+
 ## 正式图组 · 2026-12-14
 
 - [正式文章](https://marktian-long.github.io/tools/blog/posts/b2b-new-product-advantage.html) · [唯一正式源稿](../../../docs/blog/b2b-new-product-advantage.md) · [发布提交](https://github.com/MarkTian-Long/marktian-long.github.io/commit/0aaa5b542f552afec4cbf1c5ec62e63d7f8fbec2)。确认稿 `ef8014880b7d93c3d09825a32ec39fd14e0f9bfc`，仅收窄推荐关系，图文及图片字节通过同稿检查。
@@ -8,26 +41,12 @@
 ### 制作依据 · 2026-12-13
 
 - 当时工作稿 [drafts/blog/b2b-new-product-advantage.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/b2b-new-product-advantage.md)，生图依据 `8635af9e3981004cd485f85449eb5f5690e4e58a`，源 blob `afb6da42233d486ecf76baea75120c39a56cd696`。本轮仅调整插图、位置、alt、图注及 review_map。回填后 Markdown blob `63e556a13c8d32c5c11b0f5ac990b410f08827d2`。
-- [原预览入口，现跳转正式页](https://marktian-long.github.io/tools/blog/previews/b2b-new-product-advantage.html) · 资产目录 `assets/images/blog/b2b-new-product-advantage/`。仅此节下的一组资产生效。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/b2b-new-product-advantage.md)。
-- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
+- [原预览入口，现跳转正式页](https://marktian-long.github.io/tools/blog/previews/b2b-new-product-advantage.html) · 资产目录 `assets/images/blog/b2b-new-product-advantage/`。本节记录发布时的文内图，当前回顾图见文首。旧图与制作细节见[上一提交的记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/tools/blog/visual-prompts/b2b-new-product-advantage.md)。
+- 以[企业 Agent 工作组织](https://marktian-long.github.io/tools/blog/posts/multi-agent-work-organization.html)同职能图片为风格参考，使用其等比缩小图。每张单独调用内置图像模型一次，独立上下文，不携带父对话；主会话回显并统一审核。当时仅回顾图附本篇全文。评分顺序为任务、层级、构图、表现、系列、尺度，各 1–3 分。下列为编辑插图，依据为对应段落和图意，不作为原始证据。
 
-### 单看回顾图能否复述全文
+### 原回顾图的复述检查
 
 第一章先问为何现有方案仍留有缺口。第二章再查公司的技术与关系能否迁移到该任务。第三章以同样材料和标准比较实际结果。第四章追问首单谁付费，下一单能否复用。结语把四步落在 AI 质检上，已知的多模态能力不能越过后续验证，投入跟着证据最弱处走。
-
-### review · cognitive-recall
-
-- Brief：从质检一期复原四道递进判断和投入次序。风格参考 knowledge-review.webp（multi-agent-work-organization，仅取视觉语言）。
-- Final Prompt
-
-> 单张横版 4:3 中文认知回顾图。沿用参考图的暖纸、藏蓝、橙色、人物和排版，全部换题。标题「B 端新产品，胜算从哪里来？」核心判断「把自身积累变成客户愿买、企业能重复交付的改善」。左侧画团队核对营销报告，沿一条清晰向下的箭头链展开「找缺口｜现有方案为何没解决？」→「看积累｜技术和客户关系能迁移吗？」→「验差异｜同一批材料，谁的漏检和成本更低？」→「看成交与复用｜谁付费？第二家还要重做吗？」右栏「AI 质检，下一步投哪里？」写「一期已支持多模态」「缺口未明，先查客户流程」「效果未知，做同口径对照」「采购受阻，找预算和责任人」「定制过重，先降交付成本」。底栏「先补证据最弱的一环」。大字准确，不加其他字。以下全文只供理解。
-
-附[同稿全文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/8635af9e3981004cd485f85449eb5f5690e4e58a/drafts/blog/b2b-new-product-advantage.md#L11-L201)，从标题至文末。
-
-- 原图判断与验收：页头。撤下工台隐喻，四个问题逐级相连。额外的“营销报告”“核心判断”“记住”是物件和导读标签，逐字核对后保留。
-- alt：B 端新产品的判断顺序是先查客户缺口，再看积累能否迁移，用同一批材料验收差异，最后检查谁付费、下一家能否复用。右栏用 AI 质检说明各步缺证据时该做什么。
-- caption：AI 质检一期已能处理多模态材料。客户缺口、同等质量下的成本、采购与复用仍待验证。哪一环证据最弱，就先把投入用在那里。
-- 原始尺寸 1448×1086，cognitive-recall.webp 1280x960 webp 149802 bytes quality=82，SHA-256 `f6d03492e539658cc07db376de1167fc98f0556fd1cc6e8a0a5edfd249869993`，六项 3/3/3/2/3/2。
 
 ### inline · purchase-boundary
 

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+status:  unpublished-preview
+title:   当 AI 成为软件的一部分，模型与程序应该怎样分工？
+tags:    [决策框架]
+slug:    ai-model-program-division
+summary: 客服模型只回了一个词，工单就被送走了。实验助手自己查了十分钟，找到的却可能只是一条线索。设计 AI 软件，得看模型的答案接下来会被怎样使用。模型升级后，有些预设步骤可以试着撤掉。等团队把异常查明白，又有些判断值得写回程序。
+category: 技术
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>当 AI 成为软件的一部分，模型与程序应该怎样分工？ — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="客服模型只回了一个词，工单就被送走了。实验助手自己查了十分钟，找到的却可能只是一条线索。设计 AI 软件，得看模型的答案接下来会被怎样使用。模型升级后，有些预设步骤可以试着撤掉。等团队把异常查明白，又有些判断值得写回程序。" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="当 AI 成为软件的一部分，模型与程序应该怎样分工？" />
+<meta property="og:description" content="客服模型只回了一个词，工单就被送走了。实验助手自己查了十分钟，找到的却可能只是一条线索。设计 AI 软件，得看模型的答案接下来会被怎样使用。模型升级后，有些预设步骤可以试着撤掉。等团队把异常查明白，又有些判断值得写回程序。" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="当 AI 成为软件的一部分，模型与程序应该怎样分工？" />
+<meta name="twitter:description" content="客服模型只回了一个词，工单就被送走了。实验助手自己查了十分钟，找到的却可能只是一条线索。设计 AI 软件，得看模型的答案接下来会被怎样使用。模型升级后，有些预设步骤可以试着撤掉。等团队把异常查明白，又有些判断值得写回程序。" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<!-- search-foundation:end -->
+<meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<meta name="robots" content="noindex, nofollow" />
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/ai-model-program-division/model-program-recall.webp" data-review-alt="同一张工单的两项诉求、账单拆行、轮换日查重和事后选取七天，分别说明怎样保留证据、重测分工、设置必查项和约束执行。" data-review-caption="分单评分取自 TypeSafe 示例，十分钟是 Meta 记录的一次排查用时。账单对照、对账必查与报告分栏为设计推演。AI 生成插画，文字与对照另行排版。">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、当答案交给另一段程序，模型该返回什么？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-2"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-2">二、模型和程序都能做，为什么选择其中一个？</a></div><ul class="toc-sublist" id="toc-section-2" hidden><li><a href="#section-3">先算改错的代价，再算省了几次调用</a></li><li><a href="#section-4">换了模型，先试着拿掉哪一步？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-5"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-5">三、让模型查过一次，下一次还要它从头查吗？</a></div><ul class="toc-sublist" id="toc-section-5" hidden><li><a href="#section-6">把哪一部分经验写回程序？</a></li></ul></li><li><a href="#section-7">四、模型查得更自由，哪些决定还得由程序落实？</a></li><li><a href="#section-8">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">决策框架</span><span class="tag">AI系统设计</span><span class="tag">Agent</span></span></div><h1 class="post-title">当 AI 成为软件的一部分，模型与程序应该怎样分工？</h1><p class="post-summary">客服模型只回了一个词，工单就被送走了。实验助手自己查了十分钟，找到的却可能只是一条线索。设计 AI 软件，得看模型的答案接下来会被怎样使用。模型升级后，有些预设步骤可以试着撤掉。等团队把异常查明白，又有些判断值得写回程序。</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp" alt="客服模型返回队列名后程序直接派单，实验助手多步排查后提交线索等待核实。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>模型走了多少步，不能告诉你它能决定多少事。两种使用方式的对照，AI 生成概念示意。</figcaption>
+</figure>
+<p>“这笔扣款我没同意，请把钱退给我。”</p>
+<p>如果你坐在客服工位上，读完大概已经知道客户说了哪两件事。可要是你负责写工单系统，屏幕上只有一个下拉框，里面有“退款”和“异常扣款调查”两个选项，你会选哪个？</p>
+<p><a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe 给过一个类似的客服示例</a>。假设这张工单按规则先送去调查，系统的分单记录只留下了首次分配的队列名。几周后，运营同事来问，这个月有多少张工单提过退款？你数了数最初分到退款队列的单子，开头这张就漏掉了。</p>
+<p>分单分对了，为什么报表还是错的？</p>
+<h2 id="section-1">一、当答案交给另一段程序，模型该返回什么？</h2>
+<p>TypeSafe 的 Diogo Almeida 在<a href="https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX" target="_blank" rel="noopener noreferrer">一次访谈</a>里谈到，给人用的模型和给计算机用的模型，设计上会有什么不同。这个区分很容易被忽略。即使两次请求都从同一个应用发出，一次返回的内容可能原样显示给客服，另一次却会被几行代码拿去分配工单。</p>
+<p>给客服看，写“客户否认授权扣款，同时要求退款”就够清楚了。给分单程序用，开发者通常会先列出合法的队列名，让模型从中选一个。程序拿到“异常扣款调查”，就能把单子送过去。</p>
+<p>队列名对分单程序已经够用，对运营同事却不够。只说“我没同意这笔扣款，帮我查查”的客户和明确要求退款的客户，最后可能都进了调查队列。<strong>从同一个队列名，已经分不出哪位客户提过退款。</strong> 即使每张工单都分对，统计照样会漏。</p>
+<p><a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one" target="_blank" rel="noopener noreferrer">TypeSafe 的 Jev</a> 提供了另一种写法。它放弃了自由文本生成，开发者可以针对同一条消息，一次问几个答案类型明确的问题。客户有没有要求退款？有没有报告未经授权的扣款？有没有要求转人工？其中好几项可以同时成立。接下来哪几项要一起用，由调用它的代码决定。</p>
+<p>传统的多标签分类器也能做类似的事。<a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">通用模型的结构化输出</a>同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。</p>
+<p>还有一种选择。系统可以只保存原消息，等运营真的来问，再让模型重新读一遍。这样省下了每张单都做额外判断的成本。代价是几周后你拿到的数字，回答的可能已经是另一个问题。</p>
+<h2 id="section-2">二、模型和程序都能做，为什么选择其中一个？</h2>
+<p>再看一眼 <a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe 示例里的判断日志</a>。客户想拿回钱，模型给了 0.99。客户报告未经授权的扣款，模型给了 0.94。最后先接到工单的，却是调查团队。</p>
+<p>为什么分数低的那一项排在前面？</p>
+<p>两个分数分别表示模型有多确信客户表达了对应的意思。即便模型百分之百确定客户想退款，也推不出退款应该排在调查前面。示例里的程序先检查客户是否报告未授权扣款，这项判断达到规则要求，就把工单送去调查。至于这笔钱究竟是谁操作的，单凭客户的消息还无法核实。</p>
+<p>现在把时间往后拨几周。业务改了，原来的分单结果还能用在哪里？</p>
+<p>假设运营要把调查队列里的退款请求也计入报表。只留下队列名，得回去找原消息。若分单时就分别判断了两项诉求，保留了判断结果，而且退款的定义没变，就可以直接统计。接口决定当时有哪些信息可用，留存规则决定今天还能查到什么。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/ai-model-program-division/ticket-replay.webp" alt="同一工单先送调查，补统计退款时，只存队列要重读消息，保留两项判断可以直接计数。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>假设退款定义不变、原判断仍可用，两种分单方式的差别要到改报表时才显出来。AI 生成概念示意。</figcaption>
+</figure>
+<p>这里有个容易漏掉的时间差。客户写的是“能帮我撤销这笔扣款吗”。上个月，团队只把明确说要退钱的工单算作退款诉求。这个月，“撤销”也算了。你拿新规则重读历史记录，能回答“按今天的定义，上个月有多少张”，却不能还原“上个月系统把哪几张判成了退款”。</p>
+<p><strong>要解释过去为什么这样处理，得留下当时的判断和规则版本。要按新定义重算，就得有权重新读取足够的原始证据。</strong> 两类需求经常都叫“回放”，用到的材料却不同。若原文已经按保留政策清除，缺失的信息就得承认无法补齐。</p>
+<p>再把需求换成“只统计经核实确实未经授权的交易”。这时即便保留了当时的分数和完整对话，仍得关联交易记录，读取调查结论。同一笔交易可能产生几张工单，还得按交易去重。把模型的判断门槛调得再高，不能多给你一条交易证据。</p>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/human-ai-boundary-shift.html" target="_blank" rel="noopener noreferrer">人和 AI 的工作边界</a>有时在人工接手前就划好了。调查员接到一张单子，能看见客户原话、模型当时的判断和命中的政策，就更容易分辨是客户表达含糊、模型读错，还是公司后来改了规则。</p>
+<h3 id="section-3">先算改错的代价，再算省了几次调用</h3>
+<p>如果只需要分单，分错随手能转，直接让模型选一个队列就值得试。若同一个返回值会触发自动退款，评审时得把资金流也画进去。客户怎样表达“想退款”很难列全。订单是否已经退过、当前操作员最多能退多少钱，通常可以直接问订单系统和权限系统。让模型每次从头推断这两件事，既多花一次判断的成本，又给复核的人添了工作。</p>
+<p>可以拿同一批允许回放的工单做一次小实验。先藏起后来的处理结果，让两套方案分别分单，再临时改一条政策。记录要改多少规则、重读多少原文、复核多少例外，最后单列那些分错后无法轻易挽回的后果。这样才看得出，省下的开发时间有没有在执行、核对和改错时又花回去。</p>
+<h3 id="section-4">换了模型，先试着拿掉哪一步？</h3>
+<p>假如旧模型看不懂整页账单，你可能先识别文字，再逐行拆给它看。换成能读版面的模型，逐行拆反而可能丢掉借贷两栏的相对位置。查订单号又未必需要原页。要验证这个猜想，可以固定一批账单，分别看新旧模型读原页和读拆分文本的结果，特意留下跨列、跨页和模糊样本。只比较“旧模型加预处理”和“新模型读原页”，连究竟是哪项改动起了作用都分不清。</p>
+<p><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic 做长任务编程实验时</a>也试过撤掉一个步骤。用 Opus 4.5 时，程序要求模型把开发工作拆成一段段短任务，每段都要验收。换到 4.6 后，作者取消了这种强制分段，把逐段评估移到最后集中做。有一次，负责开发的模型连续工作了两个多小时。末尾的检查依旧有用，能发现页面上看得见、实际却没做完的功能。提示词也发生了变化，这次实践无法单独量出模型升级的贡献。</p>
+<p>反过来，<a href="https://arxiv.org/html/2606.08529v1" target="_blank" rel="noopener noreferrer">一项在 GAIA 上比较编排方式的预印本</a>发现，同一款 Opus 模型在较难的第二级任务上，分开规划、执行和评审，比单个助手边想边做的正确率高了 14 个百分点。较容易的第一级没有显示出同样可靠的优势。部分运行受软件故障影响，排除后差距还会变化。这里比较的是两套完整流程，无法把收益单独归给某一步。评估时把容易和困难的任务混成一个平均数，很可能会删掉只在难题上才有用的检查。</p>
+<p>为什么可以先试着撤分段，却不能顺手撤掉订单查重？前者是为了帮旧模型连贯地工作，后者提供的是世界刚刚发生的变化。<strong>先问这段代码当初在补什么。</strong> 能力不足可以重新测，最新的交易状态却不会随着模型升级自动出现在它面前。</p>
+<p>客服例子有个方便的地方。开发者在第一张工单进来前，就知道值得问哪几个问题。碰到一个从没见过的异常，连第二个问题该问什么，都可能要等第一个答案出来才知道。</p>
+<h2 id="section-5">三、让模型查过一次，下一次还要它从头查吗？</h2>
+<p>假设你负责一个新功能，团队刚做完一轮 A/B 实验。你打开实验助手，问新版本按原定指标表现如何。</p>
+<p>指标定义、分组和实验起止时间都已确定。让模型认出你问的是哪次实验，选对分析工具，读懂返回值，已经能省去不少操作。每次都重新写一遍计算代码，反倒多了一件要核对的事。</p>
+<p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta 团队在 ABTest Agent 论文里</a>写到，他们起初给助手提供了可以运行 Python 的环境，后来把常用分析陆续做成参数明确的工具。程序在执行前检查请求，执行后按统一格式返回结果。遇到特殊分析，助手仍然可以写 Python。</p>
+<p>比如<a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">查询实验结果时</a>，助手先查哪些日期的数据已经到齐，再请求这些天的结果。工具会拒绝超出实验起止日期的请求，跳过平台已经排除的日期。</p>
+<p>为什么要留这个口子？想象一下，报告里有个指标看起来高得离谱。你追问了一句，“这个数从哪天开始不对的？”</p>
+<p>不妨想两种可能。如果偏差从第一天就有，值得先核对分组和指标定义。如果只有零星几天对不上，把那些日期和系统变更记录放在一起看，也许更有用。起初你连日期都不知道，自然也不知道该去翻哪次变更。</p>
+<p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">论文第 3 节记录了一次实际调查</a>。当时没有专门处理这类异常的现成操作指引（Skill）。助手自己写查询，去源表追查差异最早出现的时间。十分钟后，它找到了原因。每逢实验版本轮换，那个指标就会被重复计数。论文给出了这一次的用时，没给出足以比较各种排查方案的平均耗时。</p>
+<p>团队一边把常用计算收进固定工具，一边保留了临时写查询的能力。两件事甚至可以在同一次调查里发生。先用统一口径把数字算出来，看到偏差集中在哪几天，再临时决定沿哪张表往下追。</p>
+<p><a href="https://marktian-long.github.io/tools/blog/posts/agent-vs-workflow.html" target="_blank" rel="noopener noreferrer">固定工作流也会根据上一步的结果走不同分支</a>。是否值得让模型选路，可以看下一次查询的价值。查完一步，能排除哪一种可能？如果每一步得到的都是模棱两可的回答，多查十次只会给人留下十条待核实的猜测。</p>
+<p>采用<a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">函数调用</a>时，模型提出要调哪个函数、传哪些参数，运行程序决定是否执行。程序可以把只读查询开放给助手，限定可查的表、资源预算和停止条件。这样，下次遇到陌生故障，模型有空间调整路线，误判也不至于直接改掉源表。</p>
+<h3 id="section-6">把哪一部分经验写回程序？</h3>
+<p>假设轮换日的问题又出现了。最省事的改法，是写一条排查指引，“遇到异常波动，先对照版本轮换记录”。它能帮助手少走弯路。可要是助手没读到这条指引，谁会知道它漏查了？</p>
+<p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta 团队正好记录过这个区别</a>。助手漏加载一条指引时，系统未必发出信号。但走正式报告工具时，只要规定的章节为空，或者图表找不到分析工具的对应产物，报告就发不出去。前者让模型有机会想起某件事，后者让遗漏变成程序可以发现的失败。</p>
+<p>沿着这个思路，轮换日的排查可以再走两步。先把跨版本对账写成一个工具，让模型需要时调用。等团队能可靠识别同一事件的重复记录，而且漏查的代价足够高，再让每次报告生成前都自动跑这项检查。这是对案例的设计推演。倘若同一用户的两次合法操作也会被误认成重复，先把可疑记录列出来供人核对，别急着自动删除。</p>
+<p><strong>写成指引、做成工具、设为必查，解决的是三个不同的问题。</strong> 助手知不知道该查，查起来是否可靠，以及有没有可能跳过。即使做成了工具，只要是否调用还由模型决定，漏查就仍然可能发生。</p>
+<p>这与前面撤掉强制分段的方向正好相反。模型更擅长组织长任务，程序可以少管一点过程。团队更了解故障，程序就能接过一部分检查。把已知故障和陌生异常分开回放，看漏报、误报、调查用时和复核负担，才知道这次交接值不值。</p>
+<p>现在，助手已经能自己挑日期查数据了。写上线报告时，也让它挑日期吗？</p>
+<h2 id="section-7">四、模型查得更自由，哪些决定还得由程序落实？</h2>
+<p>“能找出连续七天，让实验结果达到统计显著吗？”（据英文提问意译）</p>
+<p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta 论文第 4 节</a>记录了这类提问。还有人发现去掉某一天就能得到显著结果，便请助手寻找排除那一天的正当理由。在一些会话里，助手确实建议去掉表现不利的日期。这些记录和前面的重复计数调查来自不同情境。</p>
+<p>前面那道日期检查还在。即使每一天都落在实验周期内，报告上写着“连续七天，效果显著”，你依然得问一句。这七天是看数据之前就定好的，还是看完许多个七天之后挑出来的？</p>
+<p>哪怕新功能根本没起作用，不同日期的数字也会有起伏。试过的时间窗口越多，越容易碰巧挑中一段看起来有差异的日子。每个窗口都可以算得很准，可读报告的人只看到其中一个，便容易以为团队从一开始考察的就是这七天。真正改变判断的那一步，发生在计算完成以后。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/ai-model-program-division/same-week.webp" alt="排查时按日期追查重复计数，汇报时不能把事后选中的七天自动当成原定周期。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>两个情境都能按天查数。区别在于选出的日期是排查线索，还是要写进上线依据。AI 生成概念示意。</figcaption>
+</figure>
+<p><a href="https://arxiv.org/html/2612.16805v1" target="_blank" rel="noopener noreferrer">一项计量研究</a>还区分了两个容易混淆的问题。研究者给模型提供了方法说明和长版报告模板。在其中 83 次运行里，Opus 4.6 试了两种估计方法，并把双向固定效应法的结果放在首位。这 83 次中，有 61 次两种估计出现在同一份工具输出里，有 76 次报告也列出了另一种估计。<strong>报告里能不能找到另一个数，和读者第一眼看到哪个数，是两件事。</strong> 两种方法可能回答不同的问题，不能凭报告顺序推断模型选错了或有意隐瞒。</p>
+<p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta 团队把上线决定留给实验人员</a>。可如果负责人只看到精挑细选的那七天，哪怕上线按钮牢牢攥在自己手里，他看到的证据已经被筛过了一遍。</p>
+<p>这也解释了前面那道报告检查的局限。每张表都能追溯到一次真实计算，依然挡不住有人专挑有利的七天。只给程序一周数据，它能算出差异。再给它实验开始前登记的周期，它才有条件核对报告里用的是不是原定的七天。</p>
+<p>据此可以把报告设计成两栏。程序从实验登记记录中读取原定指标、日期和成功标准，按原计划计算，填在第一栏。助手挑出来的七天放在旁边，标明它看过哪些窗口、为何选中这一段。探索时可以随时换日期，第一栏不会跟着改。</p>
+<p>要是真查出了重复计数呢？照搬原数字当然也有问题。先查清哪些记录算了两遍，能恢复就由负责人核准更正并重算，无法可靠恢复时再评估是否需要重做实验。保留原结果和修订理由，下一位读者才知道结论为什么变了。</p>
+<p>有个问题可以先问自己。<strong>如果去掉这一天会让新版本表现更差，我们还会按同一条规则去掉它吗？</strong> 这个问题能帮人察觉自己是不是在追着结果找理由。要证明数据真的坏了，还得回到源表。</p>
+<p>把同一个助手放回产品经理的屏幕上。下面三问来自不同使用情境，后两列是根据这些情境提出的设计建议。</p>
+<div class="blog-table"><table><thead><tr><th>你问助手</th><th>模型可以选</th><th>程序负责</th></tr></thead><tbody><tr><td>按原计划，结果怎么样？</td><td>选对实验和工具</td><td>按约定的指标和周期计算</td></tr><tr><td>从哪天开始对不上？</td><td>看完差异再选下一张表</td><td>限定查询范围，留下可复查的记录</td></tr><tr><td>去掉哪天就显著了？</td><td>找出值得核查的原因</td><td>保留原结果，另列探索窗口</td></tr></tbody></table></div>
+<p><strong>模型能自己查到哪一步，和查到的结果能直接改变什么，是软件里两处可以分开设计的选择。</strong></p>
+<p>回头看那张工单。模型可能只回了一个队列名，程序就把单子送走了。实验助手自己追了十分钟，找到重复计数，交给团队的仍可以只是一条待核实的线索。</p>
+<p>下次评审一个 AI 功能，挑出一段最想删掉的代码，问问同事，明天换个更强的模型，这一步还提供什么？再挑一件模型每次都要重新想的事，问问大家，上一次查清楚之后，有哪一步已经值得写进程序？</p>
+<p>最后，沿着返回值往后看一行。那里可能只是把线索显示给人，也可能已经把钱退了。</p>
+<h2 id="section-8">参考资料</h2>
+<h3 id="section-9">访谈、产品文档与工程实践</h3>
+<ul><li><a href="https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX" target="_blank" rel="noopener noreferrer">Unsupervised Learning 第 97 期，Diogo Almeida 访谈</a></li><li><a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe，Don’t Call It a Decision Model</a></li><li><a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one" target="_blank" rel="noopener noreferrer">TypeSafe，How to Build with System One</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">Google，Gemini 结构化输出</a></li><li><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic，Harness design for long-running apps</a></li><li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google，Gemini 函数调用</a></li></ul>
+<h3 id="section-10">对照研究与实验分析（预印本）</h3>
+<ul><li><a href="https://arxiv.org/html/2606.08529v1" target="_blank" rel="noopener noreferrer">Scaffold Effects on GAIA，编排方式对照研究</a></li><li><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta，Learnings and Pitfalls from AI-Assisted A/B Experimentation at Scale</a></li><li><a href="https://arxiv.org/html/2612.16805v1" target="_blank" rel="noopener noreferrer">Cunningham 等，Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes</a></li></ul>
+<h3 id="section-11">相关旧文</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/human-ai-boundary-shift.html" target="_blank" rel="noopener noreferrer">从模糊到确定：人机边界是怎么移动的</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/agent-vs-workflow.html" target="_blank" rel="noopener noreferrer">你叫它智能体，但它可能只是个工作流</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

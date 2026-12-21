@@ -5,6 +5,7 @@ topics: ["Agent", "产品设计"]
 concepts: ["个人 Agent", "长期委托", "状态管理", "跨服务协调", "授权边界", "事务管理负担"]
 share_quote: "Personal Agent 的产品机会，不是让 AI 多完成几项任务，而是在约定范围内持续接手一类个人事务的跟进与协调，让用户不必总是充当自己的项目经理。"
 relations: [{"slug":"personal-harness","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/personal-agent/knowledge-review.webp","alt":"旅行计划变化后，比较自己跟进与代理持续协调。餐厅候补、订单退款和同行人授权说明哪些情况要继续办，什么时候该停。","caption":"AI 生成示意图。行程与候补是假设场景，财报误发群聊是文中另一则个案。六款产品按当时的公开定位举例。事务办对了，还要看你少花多少时间催办与补救。"}
 ---
 
 # Personal Agent：当 AI 开始长期接手你的事

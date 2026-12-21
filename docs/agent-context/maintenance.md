@@ -24,19 +24,23 @@ monthly-review: last=2026-06-16 next=2026-07-16
 The shared marker was reset on 2026-07-10 so both Claude and Codex now use one
 repository-visible schedule.
 
-## Website technical health cadence
+## 综合维护
 
-The recurring ChatGPT task “个人网站健康巡检” performs a weekly condition-based
-check, expands it into a full monthly review when due, and catches up overdue
-quarterly architecture snapshots. It complements, rather than duplicates, the
-Blog taxonomy watch and the website growth report. A session-start reminder is
-a fallback, not the only trigger.
+ChatGPT「个人网站综合维护」按北京时间每周一 10:00 执行，具体时间和启停以任务设置为准。一次运行负责标签和工程两项检查，分别验收，汇总通知。日常会话的到期提示只作兜底。增长报告、选题、写作和发布仍独立处理。
 
-Use the current `code-health-check` and `monthly-review` skills as the source of
-scope and record actual input ref, coverage, verification output and blockers.
-Only reset the monthly marker after the complete review is actually verified.
-Keep unresolved items open, reuse existing issue/PR records, and notify on
-new or materially changed findings, overdue work or blocked checks only.
+1. **固定输入**。读取默认分支最新提交，按 `AGENTS.md` 读取项目规范与共享上下文。两项检查共用本轮输入 SHA、完整文章索引和词典、已有维护 PR、最近真正执行全量校验的 Actions 步骤及实际部署。分别记录源码和部署版本。先核实可用环境与权限，已有免费检查可直接使用，不增加付费项目或修改账单。
+2. **分开执行**。先确定两项检查的到期范围，再分别按下表执行。同一输入、相同检查条件和覆盖范围的实测结果只取一次，引用证据并补齐差额。失败、权限不足或缺少必读规则时，停止受影响的操作，保留缺口，继续其余可独立验证的部分。任何一项成功都不能替另一项报完成。
+
+| 模块 | 每周 | 加做与补查 |
+| --- | --- | --- |
+| 标签 | 按[标签台账](../../tools/blog/taxonomy-maintenance.md)对照上次成功基线，更新 TAX 记录 | 每月第一次周检加做语义复核。漏跑或未完成时按 `monthly-next` 补查 |
+| 工程 | 按[技术周检](../../.agents/skills/code-health-check/SKILL.md)核查入口、失效链接、sitemap、robots、feed、部署及恢复、全量 CI、公开边界、Skill 登记和副本、异常报告信号与未结 HEALTH 问题 | 每月首次周检或 `monthly-review` 到期时执行[完整月检](../../.agents/skills/monthly-review/SKILL.md)，本月已验收且未再到期则复用。季度架构快照到期或缺验收证据时补做 |
+
+**验收与回写**。使用各模块自己的上次成功基线和问题编号。按下文授权边界执行整改。同一路径由一处汇总修改，写入前复读最新版本，遇并发变更先合并并重验，写后回读 SHA。未核验的写入保留为待验。分别记录覆盖、缺口和下次补查，月检未完成时保留其到期标记，后续周检继续补做。只在全站月检全部必做项实际执行并验收后推进本文件顶部日期。沿用同月维护报告，不另建标签报告或综合报告文件。
+
+**通知**。只在新问题、证据或状态实质变化、整改已验证、到期未完成或执行阻塞时发一份中文摘要。按模块去重，标签沿用原提醒周期和 TAX-008 的一次性记录。无变化静默。先列各模块完成情况，再分列已修复及验证证据、台账更新、未修原因、需要用户决定的选项与影响、阻塞及未覆盖范围。附输入 SHA、相关来源、PR、合并与部署状态。
+
+### Website technical health cadence
 
 The owner has delegated routine technical decisions and authorized
 deterministic technical fixes with validation. On 2026-11-29 the owner explicitly
@@ -47,6 +51,11 @@ actual deployment when applicable. Do not push directly to main.
 No automatic changes to credentials, publication/privacy scope,
 article positions, taxonomy meaning, CI/CD configuration or deletion of files.
 Report-only signals require evidence and classification before remediation.
+Prioritize independent open items. Reuse an existing in-scope PR or create a
+minimal fix with regression coverage on a separate branch. Leave the PR open
+if any required check is missing or fails. Respect the existing human approval
+rules for architecture, privacy, and public content. Technical merge authority
+never covers a PR containing editorial or taxonomy decisions, even if CI passes.
 
 ## Recurring checks
 
@@ -84,8 +93,8 @@ For blog classification and label maintenance, read
 It owns the current review checkpoint, recurring-check procedure and historical
 issue ledger; `tools/blog/data/blog-taxonomy.json` remains the only vocabulary
 source. Read this ledger during blog maintenance or the existing monthly review.
-The configured ChatGPT weekly watch reads the latest repository instructions and
-notifies only meaningful changes, overdue issues or execution blockers.
+The [combined task](#综合维护) reads the current ledger and applies its notification
+rules before composing a single update.
 
 Do not reset the project-wide monthly-review marker after a taxonomy-only check.
 Do not create duplicate review files or alter public labels merely to reduce a
@@ -113,7 +122,7 @@ skipped because the change did not modify the public artifact.
 
 | ID | Priority | Status | Evidence / next acceptance gate |
 | --- | --- | --- | --- |
-| HEALTH-001 | P1 | verified | Unregistered canonical Skill now fails repository policy; 10 registered/mirrored; PR #10 and main checks passed. Reopen on inventory drift. |
+| HEALTH-001 | P1 | verified | PR #10 added inventory enforcement. At 2026-12-21 input `d0e07b7`, all 11 registered Skills have matching canonical directories and 19 matching compatibility blobs; exact-main run 50710480096 passed 11-Skill compatibility and 724-file policy. Reopen on drift. |
 | HEALTH-002 | P1 | verified | PR #11 (`7d9b601`) adds same-origin absolute and directory route regression tests and smoke coverage. Main [run 46218776849](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/46218776849) built/smoke-tested 156 public files and deployed successfully. Reopen on resolver regression; this is not a complete external crawl. |
 | HEALTH-003 | P1 | investigating | PR #11/#12 improve scope reporting and safe DOM rendering. Latest main [run 49448693206](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49448693206) reports 298 signals: published 106 innerHTML + 152 evidence; repository-only 25 innerHTML + 15 evidence; no workflow injection. Two new evidence matches are in B2B article lines 137–138, explicitly denying publicly available comparative accuracy data and describing an evidence checklist; not confirmed security defects. The prior +1 innerHTML is a fixed literal in article-runtime.js:233. Continue remaining sink-by-sink tracing, not mechanical removal or an assertion of vulnerabilities. |
 | HEALTH-004 | P1 | verified | All three travel pages remain explicitly allowlisted direct links, outside homepage tools. Existing Hangzhou add commit `d06308f`, Liyang explicit public release `b31ab8b`, Yichun existing maintenance README confirm historical scope. PR #14 added missing repository-only maintenance READMEs for Hangzhou/Liyang; current tree confirms 14/14 tool READMEs. No changes to public pages, manifest, sitemap or scope. Any new privacy restriction/expansion requires owner decision. |
@@ -123,13 +132,13 @@ skipped because the change did not modify the public artifact.
 | HEALTH-008 | P2 | investigating | Architecture inventory at `2f227cc`: 550 tracked files; 156 built public files per main run; lockfile v3 with 191 package entries and 7 direct dependencies. `scripts/equivalence/site-matrix.js` retains approved 73-file/49-route snapshot; `prepareSnapshots` explicitly enforces that frozen inventory. Do not silently rebaseline, and do not treat ordinary CI as full-site equivalence. Read-only npm advisory audit blocked by registry DNS in current environment; no clean bill or dependency upgrades claimed. Complete architecture review and an online advisory audit. |
 | HEALTH-009 | P2 | investigating | PR #10/#11 add inventory, route resolver, report scope and governance-trigger regression coverage. PR #18 merged as `a96589a25c7d9a09c8281ef002d5c8de138e4d3f` after 482/482 exact-head tests and 181-file public build/smoke; main 484/484, new duplicate-key regression passed, no public source or deployment change. Duplicate publicProjects subfinding verified. Full planned-vs-checked live URL inventory and periodic coverage remain open; previous external crawl reached 50 pages with 26 untested. |
 | HEALTH-010 | P3 | open | SEO description/heading signals: distinguish language-specific advisory from errors; generated heads come from site-config/metadata; preserve approved historical bodies, source sync and publication scope. |
-| HEALTH-011 | P1 | blocked | Full December monthly review and overdue quarterly architecture review not complete; last verified 2026-08-27, next 2026-09-27. Local Git, live site and registry DNS failed again on 2026-12-14/15; complete all required checks and do not reset the marker early. |
+| HEALTH-011 | P1 | blocked | December monthly review and overdue quarterly architecture review incomplete; last verified 2026-08-27, next 2026-09-27. On 2026-12-21 Git and live-site DNS failed, registry lookup returned no address and PowerShell was unavailable. Preserve due marker and complete missing checks. |
 | HEALTH-012 | P2 | investigating | Prior duplicate Pages artifact incident recovered. Dec 8 [run 48094865742](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/48094865742) failed repository checks on Skill compatibility, so no build/deploy; [48095640323](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/48095640323) recovered 481/481; Dec 14 [49314852531](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49314852531) deployed 189 public files after 483/483. No new deployment failure established. Continue monitoring; no CI config change. |
 
 The weekly task uses this ledger and the current Skills, not a frozen count.
 Only notify on new or materially changed evidence, validated fixes, overdue
-work or actual blockers. Other content, growth and taxonomy tasks keep their own
-scopes. A monthly review may retain documented nonblocking debt, but must not
+work or actual blockers. Content, growth and taxonomy retain separate scopes.
+A monthly review may retain documented nonblocking debt, but must not
 claim checks or visual tests that did not run.
 
 
@@ -158,3 +167,11 @@ claim checks or visual tests that did not run.
 - HEALTH-003: compare [prior report](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/47960251444/job/147120540587) to [current report](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/49314852531/job/151742046637). Only count change +2 evidence matches in `tools/blog/posts/b2b-new-product-advantage.html:137-138`. Read published HTML and Markdown context, no unsupported comparative performance claim established. Other sinks still open.
 - Partial architecture inventory: lockfile v3 with 192 entries and 7 direct dependencies; main.js 5 top-level const/let/var declarations, no direct window assignment found by line scan; style.css contains non-token color candidates requiring context and visual checks. Frozen equivalence baseline remains 73 files/49 routes, not rebaselined. Both entry adapters lag the actual image prompting Skill version 1.9 (2026-12-13); align dates with canonical source. The add-tool Skill still advised GitHub Secrets/deploy.yml and omitted the explicit public-manifest gate, contrary to CONVENTIONS and AGENTS. Candidate corrects that checklist, adds noopener to the template, and updates the byte-identical compatibility copy from canonical text. No workflow/credential/public scope changes. PowerShell sync command not executable in current environment; full CI and required sync validation remain merge gates.
 - Local `git ls-remote` and site `curl -IL` failed DNS; `npm ping` failed EAI_AGAIN registry.npmjs.org. Independent live HTTP checks (including home/sitemap/robots/feed), full crawl, local project scripts, npm advisory audit, comparable Lighthouse, full accessibility and semantic documentation/Skill/architecture review remain incomplete. Do not close monthly maintenance or change date marker.
+
+### 2026-12-21 partial combined maintenance: engineering checkpoint
+
+- Fixed input [main @ d0e07b7](https://github.com/MarkTian-Long/marktian-long.github.io/commit/d0e07b7f7dcefbb65fa9efd545ff088bd97348ba). [Exact-main full CI](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/50710480096) ran 485/485 tests, 724 tracked-file policy checks, 11-Skill compatibility and blog taxonomy validation (61 metadata / 54 Markdown sources); build/deployment skipped. [Latest actual deployment](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/50704840589) at `f946033b03cfc01898d9ecb0d0ad79218ed72d6a` ran 485/485, built and smoke-tested 252 public files and deployed successfully. The next two commits are research/agent governance changes. Remote runner evidence, not local reruns.
+- Static input inventory: 724 tracked blobs, 11 registered canonical Skills and 19 matching compatibility blobs, 14 tool directories with README and index, 79 explicit manifest paths exist, 61 formal HTML files / metadata entries, 71 unique sitemap URLs and 21 RSS link elements map to tracked paths; robots points to sitemap. No independent live HTTP or full public build claimed. Safety report unchanged at 298 signals (published 106 innerHTML + 152 evidence; repository-only 25 innerHTML + 15 evidence; no reported workflow injection). Remaining tracing incomplete.
+- PR #25 retained: prior add-tool checklist corrections, canonical-to-compatibility copy, prior verified checkpoint evidence and entry table dates (image prompting now v1.12, 2026-12-21, not the older 2026-12-13). Preserve main's combined maintenance rules and newly registered daily briefing Skill. Exact candidate-head full CI, review/conflict recheck and PowerShell sync validation remain merge gates. No changes to workflows, credentials, public assets, semantic decisions or publication scope.
+- Partial monthly/quarterly inventory: lockfile v3 / 192 package entries / 7 direct dependencies; main.js five top-level declarations, no direct window-property assignment found by static scan; main CSS 47 non-variable color declaration candidates (not confirmed defects). Blog archive contains self-contained light/dark tokens, blog_theme key and prefers-color-scheme. All 11 canonical SKILL.md files fetched for inventory/frontmatter/reference candidates. Complete reference/trigger/function-level review, tool README functional audit, CSS/JS and unused-function review, browser performance/accessibility and npm advisory audit remain incomplete. No monthly report accepted or date marker advanced.
+- Local Node v22.16.0; git ls-remote failed resolving github.com. HTTP attempts for home/blog/robots/sitemap/feed all failed DNS (0/5 observed HTTP responses); alternate public web access failed. registry.npmjs.org lookup returned no address; pwsh unavailable. Full local scripts/build, live link crawl and Lighthouse retest not executed. Same-week taxonomy review and author-approved v7 acceptance remain independent; complete current index compared to accepted v7 index: 40 changed records (39 visuals-only; SpaceX summary and visuals, summary matches source and formal HTML), no article count or category/tag/topic changes. No new taxonomy decision or date reset.

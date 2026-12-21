@@ -1,3 +1,13 @@
+---
+category: 技术
+tags: ["决策框架"]
+topics: ["Agent","人机协作"]
+concepts: ["动态价值对齐","变化治理","Candidate Change 晋升","Harness 自我演化","持续学习","Bidirectional Human-AI Alignment","证据型知识层"]
+share_quote: "我们不只需要决定 AI 今天应该是什么样，还要决定它和我们明天可以怎样一起变化。"
+relations: [{"slug":"memory-system","type":"builds_on"},{"slug":"llm-soft-quality","type":"builds_on"},{"slug":"human-ai-boundary-shift","type":"builds_on"}]
+review_map: {"src":"assets/images/blog/alignment-under-change/knowledge-review.webp","alt":"山顶的人和机器人并肩而坐。笔记本演示把临时要求误记为长期偏好，天平呈现规则与审议，人机双向箭头展示相互影响。新方法通过独立验证门后分流，底部按用途列出保存位置及复查撤回的循环。","caption":"AI 生成示意图。赶时间只想看短答是假设情境。越可能长期影响用户的变化，越要用独立证据复核，并保留撤回的办法。"}
+---
+
 # 当人和 AI 都在改变，“对齐”还能一次完成吗？
 
 > 过去谈 AI Alignment，往往隐含着一个静态假设：人提供目标，AI 学会这个目标。但当 AI 开始长期记忆、持续适应甚至修改自身的 Harness，而人也会在长期互动中被 AI 影响，对齐越来越不像一个训练完成就结束的问题，更像一个持续治理过程：什么可以变，什么不该轻易变，以及一次变化什么时候有资格长期留下来。

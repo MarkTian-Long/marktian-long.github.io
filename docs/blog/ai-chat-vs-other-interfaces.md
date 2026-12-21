@@ -5,7 +5,7 @@ topics: ["产品设计", "人机协作"]
 concepts: ["自然语言交互", "直接操纵", "用户行动循环", "持续状态观察", "动态生成界面", "结果核验"]
 share_quote: "先决定用户在任务中需要表达、看见、修改和核验什么，再决定采用什么界面。"
 relations: []
-review_map: {"src":"assets/images/blog/ai-chat-vs-other-interfaces/knowledge-review.webp","alt":"同一文档的一级标题统一改蓝示意：用聊天表达目标，直接调整样式，核对保存状态，再检查结果，必要时回到修改。","caption":"AI 生成的假设任务示意。比较时优先同屏，精确修改时保留直接操作，持续观察时显示来源与更新状态。图中时刻仅为示例。"}
+review_map: {"src":"assets/images/blog/ai-chat-vs-other-interfaces/knowledge-review.webp","alt":"文档改色从意图、选择、执行走到核验。聊天有助于澄清目标，并排卡片方便比较，控件方便微调，看板帮助核对任务状态。","caption":"AI 生成界面示意。文档改色和质检规则是设计举例。聊天也能接入实时数据，看板也可能延迟，要核对来源、更新时间和操作权限。"}
 ---
 
 # AI 时代，什么时候该用聊天，什么时候该保留其他界面？

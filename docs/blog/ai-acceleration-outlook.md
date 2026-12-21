@@ -5,7 +5,7 @@ topics: []
 concepts: ["AI 研发自加速","持久化多 Agent","数字产能","智能供给","价值捕获","竞争优势有效期","预测校准"]
 share_quote: "技术进步可以加快优势的形成，也可以加快优势的消失；真正值得判断的是企业能否在不断变化的差异中持续获得足以覆盖投入的回报。"
 relations: [{"slug":"ai-innovation-value-capture","type":"builds_on"},{"slug":"ai-rd-self-acceleration-rsi","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.webp","alt":"旧预测只校准技术假设。AI 参与研发可能加快智能供给，既让客户能委托更多工作，也让对手更快追赶。两条路径汇合到同一问题，创新、追赶、采用和回收的速度能否让企业在差异被替代前收回投入？","caption":"算力规模接近早期预测，不能据此推定收入或利润。客户采用和付费决定回报何时开始，追赶与替代决定窗口有多长，持续创新可能延长这个窗口。"}
+review_map: {"src":"assets/images/blog/ai-acceleration-outlook/knowledge-review.webp","alt":"AI 参与研发，客户可能委托更多工作，对手也可能更快追上。横条分别对照采用滞后对收入预测的影响、用量与支出的变化。算例比较追赶与回本时间。","caption":"AI 生成示意图。收入对照来自基金的预测情景，回本月份是假设算例。第 2 月初开始采用，每月净增 20，到第 8 月初满六个月，才能收回 120。"}
 ---
 
 # 当智能开始扩张自身供给，价值会流向哪里？

@@ -2,48 +2,82 @@
   "version": 4,
   "image_contract": {
     "version": 1,
-    "legacy_without_visuals": [
-      "ai-rd-self-acceleration-rsi",
-      "enterprise-agent-governance",
-      "ai-work-system-competition",
-      "ai-poc-financial-b2b-guide",
-      "agent-boundary",
-      "ontology-business-semantic-layer",
-      "enterprise-agent-fde",
-      "physical-world-llm",
-      "llm-customer-service-tech-guide",
-      "llm-reshapes-software-roles",
-      "ai-arbitration-layer",
-      "spacex-ai-infrastructure-valuation",
-      "llm-saas-moat-disruption",
-      "perplexity-analysis",
-      "human-ai-boundary-shift",
-      "training-vs-inference",
-      "ai-chips-explainer",
-      "ai-benchmark-failure",
-      "llm-soft-quality",
-      "automated-research",
-      "ai-coding-hardware",
-      "fde-blog-v3",
-      "llm-second-half",
-      "enterprise-ai-data-security",
-      "agent-vs-workflow",
-      "claude-design-blog",
-      "manus-agent-analysis",
-      "openclaw-brand-creation",
-      "enterprise-ai-three-stages",
-      "memory-system",
-      "harness-engineering",
-      "agent-three-problems",
-      "market-landscape-2026",
-      "tech-obsolescence",
-      "rag-evolution",
-      "skill-system-and-harness",
-      "finetuning-evolution",
-      "prompt-engineering-lifecycle"
-    ]
+    "legacy_without_visuals": []
   },
   "posts": [
+    {
+      "slug": "gpt-6-3-astra",
+      "date": "2026.12",
+      "title": "GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片",
+      "summary": "看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？",
+      "category": "技术",
+      "tags": [
+        "技术判断"
+      ],
+      "topics": [
+        "模型能力"
+      ],
+      "concepts": [
+        "音视频理解",
+        "三维场景编辑",
+        "持续推理",
+        "硬件在环"
+      ],
+      "share_quote": "6.3 把看懂问题、动手修改和检查结果接了起来。",
+      "relations": [
+        {
+          "slug": "ai-coding-hardware",
+          "type": "revises"
+        }
+      ],
+      "url": "posts/gpt-6-3-astra.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/pen.webp",
+            "alt": "一只握笔的手在遮挡物后方书写，能看到笔杆上端，看不见笔尖和纸上的字。",
+            "caption": "只看握笔的手，你能读出纸上的字吗？AI 生成概念示意，非实测画面。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/pen-lift.svg",
+            "alt": "两道实线向右，第一横末尾的虚线斜向左下，表示提笔移到第二横的起点。",
+            "caption": "写了两笔，手走了三段。图中假设能听清笔尖在纸上的摩擦声，未使用实测音轨。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/bridge.webp",
+            "alt": "施工中的悬索桥从简化的几何结构过渡到精细的钢架与海面。",
+            "caption": "试镜头时，水面可以很粗糙。要查水纹，情况就反过来了。AI 生成概念示意，非 Pixa 成片。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/render-spend.svg",
+            "alt": "渲染总费用 154.27 美元，其中两次完整 4K 输出占 108.37 美元，15 组静帧共 4.68 美元。",
+            "caption": "据 Pixa 公布的 GPU 费用重绘。其余费用合并了早期预览、动态检查、局部修补和中止的一次渲染。未计入模型调用和人工成本。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/gpt-6-3-astra/contact.svg",
+            "alt": "模型发出一段下移指令，控制器逐步检查受力，跳过可能超限的小步，再回传参考与实测位姿。",
+            "caption": "模型做一次决定，控制器可以检查多次受力。依据 Contact Harness 执行流程绘制，落笔动作和步数仅为示意。",
+            "width": 1280,
+            "height": 1024
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/gpt-6-3-astra/knowledge-review.webp",
+          "alt": "GPT-6.3 Astra 五层回顾。对照笔画与摩擦声、面条修改前后、不同试片方法和重复测试结果，区分可验证的进步与 Jack Clark 对科研和机器人的预测。",
+          "caption": "场景为 AI 生成概念示意，笔画和声波非实测。Pixa 未披露推理模式。金融题数据来自 Artificial Analysis。Jack Clark 所说的十倍是主观预测。",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
     {
       "slug": "ai-acceleration-outlook",
       "date": "2026.12",
@@ -151,8 +185,8 @@
         ],
         "review": {
           "src": "assets/images/blog/ai-acceleration-outlook/knowledge-review.webp",
-          "alt": "旧预测只校准技术假设。AI 参与研发可能加快智能供给，既让客户能委托更多工作，也让对手更快追赶。两条路径汇合到同一问题，创新、追赶、采用和回收的速度能否让企业在差异被替代前收回投入？",
-          "caption": "算力规模接近早期预测，不能据此推定收入或利润。客户采用和付费决定回报何时开始，追赶与替代决定窗口有多长，持续创新可能延长这个窗口。",
+          "alt": "AI 参与研发，客户可能委托更多工作，对手也可能更快追上。横条分别对照采用滞后对收入预测的影响、用量与支出的变化。算例比较追赶与回本时间。",
+          "caption": "AI 生成示意图。收入对照来自基金的预测情景，回本月份是假设算例。第 2 月初开始采用，每月净增 20，到第 8 月初满六个月，才能收回 120。",
           "width": 1280,
           "height": 960
         }
@@ -211,8 +245,8 @@
         ],
         "review": {
           "src": "assets/images/blog/b2b-new-product-advantage/cognitive-recall.webp",
-          "alt": "B 端新产品的判断顺序是先查客户缺口，再看积累能否迁移，用同一批材料验收差异，最后检查谁付费、下一家能否复用。右栏用 AI 质检说明各步缺证据时该做什么。",
-          "caption": "AI 质检一期已能处理多模态材料。客户缺口、同等质量下的成本、采购与复用仍待验证。哪一环证据最弱，就先把投入用在那里。",
+          "alt": "从手工环节找出客户缺口，检验团队积累能否改善交付。用同一批材料比较质检效果，再看谁付费、下一家能否少做定制。",
+          "caption": "AI 生成示意图。报告中的 30% 和 18% 是假设数字，口径不明时要先补证据。AI 质检一期能处理多模态材料，付费和复用仍待验证。",
           "width": 1280,
           "height": 960
         }
@@ -281,8 +315,8 @@
         ],
         "review": {
           "src": "assets/images/blog/multi-agent-work-organization/knowledge-review.webp",
-          "alt": "同一试点商机由销售提出方案，资源安排与试点授权分别由经理和专业审批者决定；两项交接条件满足后按权限对客推进。右栏列出四个设计问题和两步验证。",
-          "caption": "AI 生成的假设试点场景。资源安排和试点授权可分别推进。先固定后台验证工作组织；若执行依赖、专业隔离或反馈复用仍有问题，再独立对比执行分工。本文提出设计判据，尚无同口径经营效果对照。",
+          "alt": "同一份试点方案中，经理安排资源，审批者核准试点。两项决定可以并行，缺授权时暂不对客承诺。下方比较先改协作入口、再调整执行分工的两组方案。",
+          "caption": "AI 生成的销售试点假设场景。Actively 披露了部分工作改按销售动作组织的做法。图中两组对照是设计建议，效果仍待验证。",
           "width": 1280,
           "height": 960
         }
@@ -298,7 +332,8 @@
         "决策框架"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "企业AI"
       ],
       "concepts": [
         "Agent 可靠性",
@@ -345,8 +380,8 @@
         ],
         "review": {
           "src": "assets/images/blog/agent-business-value-measurement/knowledge-review.webp",
-          "alt": "客服工单扩围示意，两条队列共用复核人手。复杂工单省 300 元，原队列多花 400 元，合计多花 100 元。",
-          "caption": "假设算例。先按同一口径比较交付；扩围时再核算两条队列的总成本。即使省钱，原队列的等待时间和质量也须达标。",
+          "alt": "工单改由人和 Agent 协作，沿验收结果追查接管和重开。20 件复杂工单省下 300 元，原队列若多花 400 元，合计反而多花 100 元。",
+          "caption": "AI 生成示意图。算例假设每周增加 20 件复杂工单，在同等质量下比较两种方案的变动支出。即使合计省钱，两条队列的等待时间和结案质量也要达标。",
           "width": 1280,
           "height": 960
         }
@@ -395,8 +430,8 @@
         ],
         "review": {
           "src": "assets/images/blog/ai-chat-vs-other-interfaces/knowledge-review.webp",
-          "alt": "同一文档的一级标题统一改蓝示意：用聊天表达目标，直接调整样式，核对保存状态，再检查结果，必要时回到修改。",
-          "caption": "AI 生成的假设任务示意。比较时优先同屏，精确修改时保留直接操作，持续观察时显示来源与更新状态。图中时刻仅为示例。",
+          "alt": "文档改色从意图、选择、执行走到核验。聊天有助于澄清目标，并排卡片方便比较，控件方便微调，看板帮助核对任务状态。",
+          "caption": "AI 生成界面示意。文档改色和质检规则是设计举例。聊天也能接入实时数据，看板也可能延迟，要核对来源、更新时间和操作权限。",
           "width": 1280,
           "height": 960
         }
@@ -461,8 +496,8 @@
         ],
         "review": {
           "src": "assets/images/blog/agentic-commerce-transaction-control/knowledge-review.webp",
-          "alt": "购物者通过 Agent 联系商家、支付与配送的一笔交易。沿同一场景追问需求入口、交易协调和持续收益各归谁。",
-          "caption": "AI 生成的购物概念场景。入口、交易协调与商业价值可分别迁移。支付并不自动转移履约责任；判断商业增量要区分新增成交与渠道替代，并扣除全链路新增成本。",
+          "alt": "以购买剪辑电脑为例，沿八个交易环节追问谁串联、谁拍板、谁兜底。用户授权后，发卡行与商家仍可分别拒绝支付和接单。再比较渠道变化与新增订单。",
+          "caption": "AI 生成购物示意图。购机和每月消费五次均为假设。判断是否多卖了一单，要问没有 AI 时交易是否仍会发生，还要算上接入、风控和售后成本。",
           "width": 1280,
           "height": 960
         }
@@ -510,8 +545,8 @@
         ],
         "review": {
           "src": "assets/images/blog/ai-riemann-math-milestone/knowledge-review.webp",
-          "alt": "数学家与 AI 合作的证明手稿经过多方独立核验，再由研究者继续解释、简化和推广。重要问题、强验证与后续研究共同支撑里程碑判断。",
-          "caption": "AI 生成的概念插画。独立核验支持证明的可靠性，正式认定仍取决于发表要求及数学界的接受；后续观察能否简化、提炼方法并在其他问题上复现。",
+          "alt": "数学家与 AI 合作证明黎曼猜想，同行逐项复核命题、代码、公理和证明。对照此前成果，数学家已开始解释这份证明，能否提炼出新方法仍待研究。",
+          "caption": "AI 生成概念插画。书页、屏幕和检查器 A、B、C 仅作示意。同行核验证明、理解数学思路和克雷研究所的正式认定是三件事。",
           "width": 1280,
           "height": 960
         }
@@ -528,7 +563,7 @@
         "技术判断"
       ],
       "topics": [
-        "Agent"
+        "技术生命周期"
       ],
       "concepts": [
         "Agent 规模化开发",
@@ -570,8 +605,8 @@
         ],
         "review": {
           "src": "assets/images/blog/agent-scale-git-infrastructure/knowledge-review.webp",
-          "alt": "大量 Agent 并行写代码时，工程师在保留 Git 接口改后台和重建内部核心之间选择。两条路线都要用可靠交付的速度检验。",
-          "caption": "AI 生成概念插画。AI 可能提高旧系统负载，也可能降低部分实现成本。以实际瓶颈、兼容性与迁移代价决定改造范围，最后比较验证后的可靠交付和全周期成本。",
+          "alt": "多个在线 Agent 反复读写和测试。对照 Scion 重建内部系统、Pando 改造后台和 Rubicon 分阶段迁移。金额单位冲突说明合并后仍需验证。",
+          "caption": "AI 生成示意图。办公场景和金额例子均为演绎。高并发拖慢交付时，先找出瓶颈，再比较兼容性、迁移风险和全周期成本。三家方案的对照不代表性能排名。",
           "width": 1280,
           "height": 960
         }
@@ -629,8 +664,8 @@
         ],
         "review": {
           "src": "assets/images/blog/fsd-optimus/knowledge-review.webp",
-          "alt": "车绕开路锥，而通用机器人在工作台抓住同样的路锥。视觉与工程体系可作起点，机器人仍要学习接触和操作。",
-          "caption": "AI 生成的概念对照。控制硬件、机器人数据和训练投入，比较新任务表现与开发效率，再看稳定性、人工干预和交付成本。已有公开披露支持部分复用，独立收益未量化。",
+          "alt": "汽车避开障碍，机器人要接触杯子并控制力度。对照可以复用的视觉网络和仿真工具、抓取所需的新训练，以及学习速度和交付成本的检验条件。",
+          "caption": "AI 生成示意图。上表对照两种任务的差异。三项研究讨论各自实验条件下的迁移，均未直接验证 FSD 给 Optimus 带来的收益。能否更快、更经济地稳定交付仍需实测。",
           "width": 1280,
           "height": 960
         }
@@ -699,8 +734,8 @@
         ],
         "review": {
           "src": "assets/images/blog/ai-innovation-value-capture/knowledge-review.webp",
-          "alt": "从实验台、算力和产品到交付成交。并列比较客户收益、经营回报与市场估值，再追问谁掌握互补资源、谁有可信替代、谁承担成本和风险。",
-          "caption": "AI 生成的一条商业化路径示意。客户收益、企业保留的回报和估值应分别核对；依赖融资或股权支付时，估值才可能改变下一轮经营选择。",
+          "alt": "路牌指向模型、算力、应用、渠道和客户。拼图展示技术怎样与配套资源结合，合同对照解释议价权和付款风险，回路展示估值怎样通过融资影响投资。",
+          "caption": "AI 生成场景示意。客户节省的开支、企业留下的回报和市场估值各有不同。两天的行情无法分清各项因素的影响，也不足以判断谁会长期获利。",
           "width": 1280,
           "height": 960
         }
@@ -775,7 +810,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-saas-build-vs-buy/knowledge-review.webp",
+          "alt": "讲者改期后，软件能否查冲突、更新状态并发出通知？图中比较共性变化和客户特有变化，展示审批、存储与通知何时适合分开自建或采购。",
+          "caption": "AI 生成业务场景示意。活动方复盘中，人工冠军在 AI 评审中仅列第 19。通过预设场景与实际人员愿意接手，是两种检验。自建能否促成降价还要看合同和竞争。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -821,7 +863,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/personal-agent/knowledge-review.webp",
+          "alt": "旅行计划变化后，比较自己跟进与代理持续协调。餐厅候补、订单退款和同行人授权说明哪些情况要继续办，什么时候该停。",
+          "caption": "AI 生成示意图。行程与候补是假设场景，财报误发群聊是文中另一则个案。六款产品按当时的公开定位举例。事务办对了，还要看你少花多少时间催办与补救。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -861,7 +910,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-work-value-loop/knowledge-review.webp",
+          "alt": "四个问题围绕调研和交付形成循环。目标改变会影响取材，验证证据帮助接收者行动，新反例可能要求修正旧判断。",
+          "caption": "AI 生成调研与交付示意。环形箭头展示一种走法，四问可反复追问。客服研究衡量每小时解决量，开发者实验衡量短期理解。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -892,7 +948,17 @@
           "type": "builds_on"
         }
       ],
-      "url": "posts/video-world-model.html"
+      "url": "posts/video-world-model.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/video-world-model/knowledge-review.webp",
+          "alt": "用同一起点下的推、提两种动作比较实测与预测。方块实际右移时模型预测正确，实际提起时却预测未动。最后对照规划与训练两种用途。",
+          "caption": "AI 生成示意图。方块分支是一个假设，两个画面画的是模型预测。提起时，实物已离开桌面，模型却预测它仍在原处。预测有用与否，还要看行动能否因此改善。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-industry-history-mechanisms",
@@ -930,7 +996,17 @@
           "slug": "ai-software-operator-shift",
           "type": "companion"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-industry-history-mechanisms/knowledge-review.webp",
+          "alt": "用网站目录和模型路由对照供给增加后的选择难题，再用车间布局、人机分工和数据中心耗电检验技术进步的影响。",
+          "caption": "AI 生成概念示意。产业阶段是文章在 2026 年 9 月的判断。模型下载量按 Hugging Face 夏季报告统计，指截至当时的累计次数。2030 年全球数据中心用电量是预测值。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-software-operator-shift",
@@ -960,7 +1036,17 @@
           "slug": "claude-design-blog",
           "type": "revises"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-software-operator-shift/knowledge-review.webp",
+          "alt": "个人直接改代码可以绕过 Figma，团队仍需设计组件和生产代码的映射。三条路径区分人工操作减少、入口迁移和软件退出。",
+          "caption": "AI 生成场景示意。图中「软件退出」只指这项设计任务不再需要 Figma。假设 Agent 已有能力、数据和授权，移除软件后仍需重建的对象、关系和权限，能说明它在做什么。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-film-industry",
@@ -990,7 +1076,17 @@
           "slug": "video-model-evolution",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-film-industry/knowledge-review.webp",
+          "alt": "海岸片场、三维预演和镜头调色串起制作流程。横店两幅场景示意与角色授权对照，说明分工如何改变。底部区分创作反馈和重复劳动。",
+          "caption": "AI 生成场景示意。横店片场变化有多重原因。自动化节省时间后，创作者仍要判断哪些尝试能改善作品，观众是否感受得到差异、愿不愿意为它买票。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "video-model-evolution",
@@ -1020,7 +1116,17 @@
           "slug": "multimodal-unification",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/video-model-evolution/knowledge-review.webp",
+          "alt": "用吃面时手和餐具的形状、软面条的声音说明画面与音效如何出错。图中对照单帧、跨帧、声音和局部编辑，最后按能力上限、可靠性与交付成本选模型。",
+          "caption": "AI 生成示意图，吃面和片场都不是实测截图。甲乙是假设的两款模型。两者都能达标时，试着只改第三镜的动作，看人物和光线能否保住，再算交片要重做多少次。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "multimodal-unification",
@@ -1055,7 +1161,14 @@
             "width": 1280,
             "height": 1024
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/multimodal-unification/knowledge-review.webp",
+          "alt": "多模态信息可以分别编码，再结合起来推理。图表问答与猫的跑动视频对照理解和生成。文件上传和调用绘图工具展示了产品和主模型的能力差异。",
+          "caption": "AI 生成示意图。输入、推理与输出的分工是一种理解方式。专做视频的模型可以按指令创作不同视频，这不代表它能完成任意任务。看产品还要查主模型收到了什么、哪些输出由其他工具完成。",
+          "width": 1280,
+          "height": 960
+        }
       }
     },
     {
@@ -1085,7 +1198,17 @@
           "slug": "rag-evolution",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-ai-wiki/knowledge-review.webp",
+          "alt": "新旧制度、两次会议结论和例外说明汇成一次回答。图中对照知识库与 Wiki 的职责，画出来源变化后复核、修订、确认和下游复用的循环。",
+          "caption": "AI 生成示意图。团队如果反复从五份材料推导同一条规则，就值得把依据和当前判断一起维护。只需查资料时，改进检索可能就够了。Slite 的例子仅指 AI 起草、人工审批。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "personal-harness",
@@ -1095,7 +1218,7 @@
       "share_quote": "真正的 AI 杠杆，不只是让一次任务做得更快，而是让每一次合作，都能成为下一次合作的起点。",
       "tags": [],
       "topics": [
-        "Agent",
+        "AI系统设计",
         "人机协作"
       ],
       "concepts": [
@@ -1116,7 +1239,14 @@
           "width": 1200,
           "height": 630
         },
-        "inline": []
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/personal-harness/knowledge-review.webp",
+          "alt": "工作台旁的资料堆、分层装置与文件检索流程，说明个人 Harness 如何按任务找回背景。摊开的笔记记录从方案 A 改选 B 的理由，锁具标出读取历史与代人行动的权限差别。",
+          "caption": "AI 生成示意图。跨天任务反复丢失进度时，先保留项目状态和当时的判断依据。情况改变后仍要重评，读取历史也不自动获得行动权限。",
+          "width": 1280,
+          "height": 960
+        }
       },
       "relations": [
         {
@@ -1158,7 +1288,14 @@
             "width": 1280,
             "height": 720
           }
-        ]
+        ],
+        "review": {
+          "src": "assets/images/blog/alignment-under-change/knowledge-review.webp",
+          "alt": "山顶的人和机器人并肩而坐。笔记本演示把临时要求误记为长期偏好，天平呈现规则与审议，人机双向箭头展示相互影响。新方法通过独立验证门后分流，底部按用途列出保存位置及复查撤回的循环。",
+          "caption": "AI 生成示意图。赶时间只想看短答是假设情境。越可能长期影响用户的变化，越要用独立证据复核，并保留撤回的办法。",
+          "width": 1280,
+          "height": 960
+        }
       },
       "relations": [
         {
@@ -1207,7 +1344,17 @@
           "slug": "automated-research",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-rd-self-acceleration-rsi/knowledge-review.webp",
+          "alt": "山路上的路牌提出工具提效、自我加速和递归式自我改进三种可能。中间并排比较研发辅助、自动实验、自我加速和完整 RSI，铜色边框标出已有早期信号的自我加速。右侧用路标、问号和天平追问谁决定方向、解释失败和修订标准。下方并列三项厂商案例。",
+          "caption": "AI 生成示意图。按文章发表时的公开材料，实验结果已能反过来加快下一代模型的研发。判断系统能否自主迭代，还要看谁选研究方向、解释结果和修订评测标准。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "enterprise-agent-governance",
@@ -1240,7 +1387,17 @@
           "slug": "enterprise-agent-fde",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-agent-governance/knowledge-review.webp",
+          "alt": "四个团队的 Agent 分别连到同一套 CRM。中央盾牌把企业身份、授权、审批、审计和撤权连在一起，右侧展示部署回滚审批等案例。底部拼图和棋子对照平台选择与业务分工。",
+          "caption": "AI 生成示意图。四个团队共用 CRM 是假设情境。统一授权规则后，销售和客服仍可看到不同的数据，关键是换岗后旧权限能否在各平台及时失效。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-work-system-competition",
@@ -1265,7 +1422,17 @@
         "垂直 AI Builder"
       ],
       "category": "行业",
-      "url": "posts/ai-work-system-competition.html"
+      "url": "posts/ai-work-system-competition.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-work-system-competition/knowledge-review.webp",
+          "alt": "从 Claude Code 改代码到 Cowork 处理文件，两台电脑与一条标出国内厂商调整时间的山路相邻。四块拼图呈现企业交付所需的能力，天平对照通用操作与业务记录，右侧演示客户沟通准备稿如何查证、审核和写回。",
+          "caption": "AI 生成示意图。约半年指 Cowork 研究预览到国内厂商集中整合的时间窗口，先后顺序不能证明因果。客户沟通备稿是假设任务，须按授权查证，由客户经理审核后写回。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-poc-financial-b2b-guide",
@@ -1289,7 +1456,17 @@
         "正式项目转化"
       ],
       "category": "产品",
-      "url": "posts/ai-poc-financial-b2b-guide.html"
+      "url": "posts/ai-poc-financial-b2b-guide.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-poc-financial-b2b-guide/knowledge-review.webp",
+          "alt": "金融 AI 概念验证决策图。中间用靶心、服务器、天平和文件串起客户目标、评测、补测或停止、达标后讨论投入的路径，左右对照演示、验收、失真证据与证券营销材料预审中的漏检和复核成本。",
+          "caption": "AI 生成示意图。以证券营销材料预审为例，初筛省下的时间可能被误报复核抵消。关键风险漏检还要单独设门槛。即使通过验证，上线前仍需补齐生产条件。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "agent-boundary",
@@ -1314,7 +1491,17 @@
         "协调成本"
       ],
       "category": "产品",
-      "url": "posts/agent-boundary.html"
+      "url": "posts/agent-boundary.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/agent-boundary/knowledge-review.webp",
+          "alt": "投顾业务流程与逐步设立 Agent 的方案并排对照。服务器和机器人分别代表确定性计算与自主追问，笔记本列出结果、信息和行动三项约定，天平比较拆分收益与协调成本。下方画出投顾 Agent 调用服务、按需接入研究与审核的方案。",
+          "caption": "AI 生成示意图。假设投顾系统需要同时研究多个方向，可先让子 Agent 临时并行探索。等多项业务持续复用研究结果、交付和评测要求稳定，再考虑长期独立。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ontology-business-semantic-layer",
@@ -1338,7 +1525,17 @@
         "语义资产治理"
       ],
       "category": "技术",
-      "url": "posts/ontology-business-semantic-layer.html"
+      "url": "posts/ontology-business-semantic-layer.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ontology-business-semantic-layer/knowledge-review.webp",
+          "alt": "车险理赔材料和查询屏幕并排展示两种误读，甲的申请配上乙的保单，或把出险地错当成客户所在地。双层模型和五组标签说明怎样共用业务定义，下方用理赔流程展示程序校验、权限审批和企业对不同口径的管理。",
+          "caption": "AI 生成示意图。车险案例为假设。多个应用共用定义，既能减少临时猜测，也会放大定义本身的错误。企业要明确口径适用的场景和权威来源。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "enterprise-agent-fde",
@@ -1368,7 +1565,17 @@
           "slug": "fde-blog-v3",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-agent-fde/knowledge-review.webp",
+          "alt": "三台电脑对照代码测试、成品审查与团队反馈。中间以会后协作为例，会议内容经纪要形成待办，再写入系统、回传进度。木块标出权限、审批和出错责任。下方对照订阅与项目收费、FDE 的考核方向，用分离与接合的插头区分客户专属代码和标准连接器在下次交付中的作用。",
+          "caption": "AI 生成示意图。ChatGPT Work 按 2026 年 7 月的产品形态举例。会后派任务是检验协作流程的设想。判断现场经验能否复用，可比较同类客户的部署工时与交付成本。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "physical-world-llm",
@@ -1391,7 +1598,17 @@
         "数字化程度"
       ],
       "category": "技术",
-      "url": "posts/physical-world-llm.html"
+      "url": "posts/physical-world-llm.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/physical-world-llm/knowledge-review.webp",
+          "alt": "左侧用代码测试回路对照机械臂抓杯时视频缺少的握力、重量与摩擦信息。中间六层剖面串起观测、映射、仿真、预测、执行与验证，右侧对照遮挡预测和电路板排障，底部区分可先由 AI 辅助的任务与需要工程师判断的任务。",
+          "caption": "AI 生成示意图。抓杯和调板是两种假设情境。六种能力是本文的分析框架，车队采集的驾驶经验能否迁移到其他任务仍要单独验证。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "llm-customer-service-tech-guide",
@@ -1415,7 +1632,17 @@
         "PM 与算法分工"
       ],
       "category": "技术",
-      "url": "posts/llm-customer-service-tech-guide.html"
+      "url": "posts/llm-customer-service-tech-guide.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/llm-customer-service-tech-guide/knowledge-review.webp",
+          "alt": "客服坐席旁的流程图把大额退款交给人工，退货规则指向文档，订单状态指向本人记录。左侧对照银行和电商，右侧按错因排查，下方列出评估指标、团队分工和修复后的回归流程。",
+          "caption": "AI 生成示意图。以文本客服的三条常见路径为例。冷启动可以先做单轮或多轮问答，把转人工和收集反馈的规则一起定下来。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "llm-reshapes-software-roles",
@@ -1438,7 +1665,17 @@
         "职业重构"
       ],
       "category": "行业",
-      "url": "posts/llm-reshapes-software-roles.html"
+      "url": "posts/llm-reshapes-software-roles.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/llm-reshapes-software-roles/knowledge-review.webp",
+          "alt": "左侧用编程、讨论与握手区分三类任务。中间画出从测试用例到修正再测的过程，右侧对照汇总进度和协调人手。下方拆解产品经理、项目经理和 PMO 的工作，提示按时间分配判断哪些环节可以交给模型。",
+          "caption": "AI 生成示意图。同样是管进度，汇总台账可以按记录核对，协调人手还得看双方能否达成共识并行动。两种 PMO 分工来自作者观察和访谈，不能据此推断整个行业。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-arbitration-layer",
@@ -1460,13 +1697,23 @@
         "C 端与 B 端差异"
       ],
       "category": "产品",
-      "url": "posts/ai-arbitration-layer.html"
+      "url": "posts/ai-arbitration-layer.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-arbitration-layer/knowledge-review.webp",
+          "alt": "账目异常、会议纪要、项目方案和日程冲突四条请求汇入电脑上的仲裁层，只递出一条请人决定。下方对照应用内推荐与主动提醒、个人助手与财务审查，并区分缺少信息和签字责任。",
+          "caption": "AI 生成示意图。多条请求经筛选后交人拍板是作者设想的场景。团队汇总通知和财务系统标记异常，都不足以证明跨产品统一排序已经实现。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "spacex-ai-infrastructure-valuation",
       "date": "2026.06",
       "title": "一份招股书里，两种不同节奏的“AI”",
-      "summary": "SpaceX 招股书把 AI 写成了估值核心—26.5万亿的TAM里AI占92.9%。但拆开其中最可验证的一角（AI基础设施，2.4万亿），会发现这个标签下装着两种验证节奏完全不同的东西：一层已签合同、有审计数字，另一层招股书自己写着「技术未经证实」。两层被压进同一个数字，这个数字描述的就不再是现在，而是一种把未来提前折算进当下的计价方式。",
+      "summary": "SpaceX 在招股书中估算，总潜在市场为 28.5 万亿美元，其中 AI 为 26.5 万亿，约占 93%。单看 AI 基础设施这 2.4 万亿，地面算力已有租赁合同，太空算力的关键技术仍待验证。把两者压进同一个数字，会让人误以为它们离兑现一样近。",
       "share_quote": "这几种东西一旦被压进同一个标签、同一个数字，这个数字本身就不再是对“现在”的描述，而变成了一种把未来提前折算进当下的计价方式。",
       "tags": [],
       "topics": [
@@ -1481,7 +1728,17 @@
         "未来折现"
       ],
       "category": "商业",
-      "url": "posts/spacex-ai-infrastructure-valuation.html"
+      "url": "posts/spacex-ai-infrastructure-valuation.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/spacex-ai-infrastructure-valuation/knowledge-review.webp",
+          "alt": "SpaceX 发射场下方，环图标出 AI 约占总潜在市场的 93%。机房和轨道卫星并排对照已签算力租约和待验证的部署计划，右侧比较北京规划的不同里程碑，底部用 Cerebras 的估值与芯片良率说明同类风险。",
+          "caption": "AI 生成示意图。按 SpaceX 2026 年 5 月招股书估算，总潜在市场为 28.5 万亿美元，其中 AI 占 26.5 万亿，基础设施在 AI 四项中排第二。租约按足额月费折算，实际收费受分期交付和解约条款影响。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "llm-saas-moat-disruption",
@@ -1504,7 +1761,17 @@
         "买与建"
       ],
       "category": "商业",
-      "url": "posts/llm-saas-moat-disruption.html"
+      "url": "posts/llm-saas-moat-disruption.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/llm-saas-moat-disruption/knowledge-review.webp",
+          "alt": "办公室电脑旁，开发任务叠成的石块与 AI 编程工具并排，齿轮旁列出长期维护责任。下方把简单表单与多家企业的流程档案对照，用拼图展示定制与通用体验的取舍，最后以断崖和城堡比喻两类软件面临的替代压力。",
+          "caption": "AI 生成示意图。20 分钟是个人重做自用功能的个案。企业决定是否自研，还要算长期维护成本，判断团队能否处理同行积累下来的流程例外。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "perplexity-analysis",
@@ -1527,7 +1794,17 @@
         "基础模型厂商"
       ],
       "category": "产品",
-      "url": "posts/perplexity-analysis.html"
+      "url": "posts/perplexity-analysis.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/perplexity-analysis/knowledge-review.webp",
+          "alt": "三台电脑依次显示试用、认可和停用，旁边对照网页链接与带出处的综合答案。下方以检索流程、助手竞争和 Cursor 项目配置解释不同工具的更换成本。",
+          "caption": "AI 生成示意图。按 2026 年 6 月的判断，偶尔查资料的人可以顺手问常用助手，经常核查来源的人仍可能专门打开 Perplexity。棋子仅示意竞争关系。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "human-ai-boundary-shift",
@@ -1555,7 +1832,17 @@
           "slug": "agent-vs-workflow",
           "type": "builds_on"
         }
-      ]
+      ],
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/human-ai-boundary-shift/knowledge-review.webp",
+          "alt": "左侧数据管道中，模型在人工预设的路径间选择。中央透镜把模糊任务收束成执行步骤，山路标出能力上限和验证速度。下方对照文件编辑、删库与查价下单，展示人工把关怎样逐步转为监督。",
+          "caption": "AI 生成示意图。能自动执行的操作，仍要按授权范围、能否撤销及验证机会来确定人在哪一步介入。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "training-vs-inference",
@@ -1578,7 +1865,17 @@
         "内存价格"
       ],
       "category": "技术",
-      "url": "posts/training-vs-inference.html"
+      "url": "posts/training-vs-inference.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/training-vs-inference/knowledge-review.webp",
+          "alt": "服务器与对话电脑对照训练和推理。蓝色矩阵可分块并行，生成回答要逐步读取上下文。下方用堆叠内存、机房、晶圆和普通内存条说明，推理需求扩大后，若厂商将共用产能转向 HBM，普通内存供应可能收紧。",
+          "caption": "AI 生成示意图。按华为公布的路线，昇腾 950PR 侧重推理预填充和推荐，950DT 侧重推理解码和训练。普通内存承受多大涨价压力，还取决于产能分配和扩产进度。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-chips-explainer",
@@ -1602,7 +1899,17 @@
         "DPU"
       ],
       "category": "技术",
-      "url": "posts/ai-chips-explainer.html"
+      "url": "posts/ai-chips-explainer.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-chips-explainer/knowledge-review.webp",
+          "alt": "芯片分工地图以任务覆盖范围和部署后能改什么为线索，比较 CPU、GPU 的编程、FPGA 的电路重配置和专用电路的定型。两侧是六种芯片图解，下方以手机、数据中心和工业控制说明如何分工。",
+          "caption": "AI 生成示意图。训练、推理、网络处理可由不同芯片承担。图中按典型用途分组，专用电路定型后，整颗芯片仍可能支持编程。选型还要考虑软件迁移和业务规模。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-benchmark-failure",
@@ -1625,7 +1932,17 @@
         "第三方评测生态"
       ],
       "category": "技术",
-      "url": "posts/ai-benchmark-failure.html"
+      "url": "posts/ai-benchmark-failure.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-benchmark-failure/knowledge-review.webp",
+          "alt": "山间的发光轨迹越过评测边界。Yupp.ai 关门牌旁，屏幕用 228 个点标出仅 5 项长任务，再对照单步判分和智能体多步交付。下方用选题清单、选择性披露示意和天平比较大厂自评与外部监督，列出重建评测的三种可能。",
+          "caption": "AI 生成示意图。图中 16 小时按人类专家完成任务的用时计算。评估智能体能否交付，还需核对评分标准、结果披露和独立监督。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "llm-soft-quality",
@@ -1648,7 +1965,17 @@
         "benchmark 盲区"
       ],
       "category": "技术",
-      "url": "posts/llm-soft-quality.html"
+      "url": "posts/llm-soft-quality.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/llm-soft-quality/knowledge-review.webp",
+          "alt": "两台电脑对照单轮跑分与多轮体验，棋子和盾牌分别指向主动质疑和抵抗迎合。闲聊与方案评审并排，天平两端提示执行任务看效率，参与判断看立场稳定性。",
+          "caption": "AI 生成示意图。评审方案时，可以在不补充新依据的情况下坚持原看法，观察模型会不会把刚才指出的漏洞一笔带过。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "automated-research",
@@ -1672,7 +1999,17 @@
         "人机分工"
       ],
       "category": "技术",
-      "url": "posts/automated-research.html"
+      "url": "posts/automated-research.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/automated-research/knowledge-review.webp",
+          "alt": "左侧电脑展示 FARS 从查文献、提出假设到运行代码、写论文的流程，右侧路牌对照可行方向与值得投入的方向。中部比较 AI 和专家回顾突破、预判前沿时的分歧，下方用产品、投资和用人情境说明判断失误的代价。",
+          "caption": "AI 生成示意图。FARS 的自动化依赖可用代码完成的实验。论文评分难以回答该选题是否值得继续投入，人机分工还要考虑纠错成本与责任归属。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "ai-coding-hardware",
@@ -1695,7 +2032,17 @@
         "推理链条"
       ],
       "category": "技术",
-      "url": "posts/ai-coding-hardware.html"
+      "url": "posts/ai-coding-hardware.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/ai-coding-hardware/knowledge-review.webp",
+          "alt": "笔记本周围的箭头串起读代码、运行、读报错和复测，旁边的电路板连着示波器。下方对比同一团队做官网演示和调试硬件的选择，右侧并列机械臂的仿真模型与真机。",
+          "caption": "AI 生成示意图。2026 年 5 月，作者从朋友团队的经历讨论 AI 独立排错的条件。读数异常时，先查明能否复现故障、排除硬件因素，再判断该不该改代码。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "fde-blog-v3",
@@ -1718,7 +2065,17 @@
         "模型厂商服务化"
       ],
       "category": "行业",
-      "url": "posts/fde-blog-v3.html"
+      "url": "posts/fde-blog-v3.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/fde-blog-v3/knowledge-review.webp",
+          "alt": "左侧把演示电脑和生产车间并排，中间两人对着系统共同排查问题，Echo 与 Delta 分别找问题和做原型。右侧握手示意厂商与投资机构合资。下方三类团队的分工与登山路标对应，标出业务规则、组织变革和决策责任。",
+          "caption": "AI 生成示意图。驻场工程师能帮客户把模型接进系统，考核和责任仍要企业自己定。若这些组织难题很快消退，作者对转型周期的估计也要重看。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "llm-second-half",
@@ -1742,7 +2099,17 @@
         "模型与框架协同"
       ],
       "category": "技术",
-      "url": "posts/llm-second-half.html"
+      "url": "posts/llm-second-half.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/llm-second-half/knowledge-review.webp",
+          "alt": "电脑、机房与芯片对照预训练、后训练和推理。两张饼图比较训练侧研究、预训练、后训练用卡示例和设想，分别为 3∶5∶1 和 3∶1∶1。Yupp 停运牌旁比较选答案和完成任务，右侧环形箭头串起模型改框架、框架补短板、任务产生反馈、后训练改模型。",
+          "caption": "AI 生成示意图。训练用卡比例来自罗福莉的举例与设想，不含推理卡。要判断框架能否改善表现，可以固定模型、更换框架，再看同一项多步任务能否稳定完成。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "enterprise-ai-data-security",
@@ -1763,7 +2130,17 @@
         "合规约束"
       ],
       "category": "产品",
-      "url": "posts/enterprise-ai-data-security.html"
+      "url": "posts/enterprise-ai-data-security.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-ai-data-security/knowledge-review.webp",
+          "alt": "天平两端分别标出事前验证和事后追责。金融项目与开放办公区对照，旁边的分层图显示敏感数据留在本地，允许外发的非敏感数据可交给公有云模型，网关检查外发内容。",
+          "caption": "AI 生成示意图。金融项目取自作者经历，办公场景为示意。先确认哪些数据可以外发，再分别约束厂商的数据用途与员工的发送行为。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "agent-vs-workflow",
@@ -1787,7 +2164,17 @@
         "生产环境"
       ],
       "category": "行业",
-      "url": "posts/agent-vs-workflow.html"
+      "url": "posts/agent-vs-workflow.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/agent-vs-workflow/knowledge-review.webp",
+          "alt": "招聘页上的“智能体”被放大镜圈出。中央用传送带、机械臂和机器人对照预设路径、选工具和按结果调整策略三种方式。下方用金融知识库、客服分类与代码审查说明何时需要自主选路。",
+          "caption": "AI 生成示意图。判断一个系统有多自主，可以看谁决定下一步，以及结果未达标时系统能否自行调整策略。固定流程也能交付可验证的业务价值。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "claude-design-blog",
@@ -1810,7 +2197,17 @@
         "独立产品护城河"
       ],
       "category": "产品",
-      "url": "posts/claude-design-blog.html"
+      "url": "posts/claude-design-blog.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/claude-design-blog/knowledge-review.webp",
+          "alt": "用户看着笔记本上的原型，旁边将拖动图片与对话换图并列。箭头从提出想法指向生成原型、交接开发和审查结果。图下比较 Figma、Canva 和 Lovart 留住用户的条件，并对照短片试剪与按钮左移 3 像素。",
+          "caption": "AI 生成示意图。按 2026 年 4 月发布时的功能讨论。对话适合反复探索，精确调整可能直接动手更快。各家工具面临的风险是作者判断。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "manus-agent-analysis",
@@ -1834,7 +2231,17 @@
         "产品演进"
       ],
       "category": "产品",
-      "url": "posts/manus-agent-analysis.html"
+      "url": "posts/manus-agent-analysis.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/manus-agent-analysis/knowledge-review.webp",
+          "alt": "左侧笔记本勾出作者没付费的两个理由，中间把写报告与跨站填表并列，右侧山路串起 2025 年的演示、改进和收购公告。下方用可接手的屏幕、硬币、链条和芯片说明执行成本、错误累积与模型依赖，并列出作者对 Meta 收购动机的判断。",
+          "caption": "AI 生成示意图。写报告和跨站填表有不同的完成标准。图中复盘的是 2025 年收购公告，收入采用 Manus 自报口径，交易动机是作者的判断。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "openclaw-brand-creation",
@@ -1857,7 +2264,17 @@
         "基础设施吞并"
       ],
       "category": "产品",
-      "url": "posts/openclaw-brand-creation.html"
+      "url": "posts/openclaw-brand-creation.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/openclaw-brand-creation/knowledge-review.webp",
+          "alt": "OpenClaw 试用经历从自费部署推迟到大厂降低门槛。龙虾旁的电脑展示模型、调度、工具和技能，手机、开源协作与锁对应三组取舍。右栏对照企业补齐的管理能力和操作系统可能内置的能力。",
+          "caption": "AI 生成示意图。开创个人 Agent 品类的团队未必能守住入口。假如操作系统能接管配置和授权，独立框架仍可能凭定制能力留住开发者。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "enterprise-ai-three-stages",
@@ -1880,7 +2297,17 @@
         "产品化飞轮"
       ],
       "category": "产品",
-      "url": "posts/enterprise-ai-three-stages.html"
+      "url": "posts/enterprise-ai-three-stages.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/enterprise-ai-three-stages/knowledge-review.webp",
+          "alt": "山路三块路牌分别写着探索期目标未定、交付期交付不稳、迭代期效果停滞。左侧台阶展示按工具给企业分级的误区，三组办公场景分别展示场景筛选、客服工作流排查和从用户反馈中找出改进方向的循环。",
+          "caption": "AI 生成示意图。三块路牌标出团队眼前的难题。即便两家企业都用同一款工具，一家可能还在选场景，另一家已经需要排查交付为什么不稳定。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "memory-system",
@@ -1892,7 +2319,8 @@
         "决策框架"
       ],
       "topics": [
-        "产品设计"
+        "产品设计",
+        "AI系统设计"
       ],
       "concepts": [
         "AI 记忆系统",
@@ -1903,7 +2331,17 @@
         "记忆架构"
       ],
       "category": "产品",
-      "url": "posts/memory-system.html"
+      "url": "posts/memory-system.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/memory-system/knowledge-review.webp",
+          "alt": "同一位职业规划用户调整目标，左屏继续沿用财务自由，右屏追问后更新为家庭时间。下方对照四个演进阶段、五个框架的事实与推断，以及有无记忆的回访试验和投入条件。",
+          "caption": "AI 生成示意图。职业规划回访是假设场景。试验需比较同类任务中的建议质量与实际采纳，并计入用户纠错和系统维护的成本。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "harness-engineering",
@@ -1915,7 +2353,8 @@
         "工程演进"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Harness",
@@ -1926,7 +2365,17 @@
         "工程关注层次"
       ],
       "category": "技术",
-      "url": "posts/harness-engineering.html"
+      "url": "posts/harness-engineering.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/harness-engineering/knowledge-review.webp",
+          "alt": "笔记本、分层文件夹与机械臂旁的工具模块，依次表示单次回答、上下文组织和系统可靠性。下方用单次问答和多步执行的对照，指出工具调用、中间结果传递与失败恢复会影响任务能否完成。",
+          "caption": "AI 生成示意图。三个时期按原文的工程判断划分。评估多步 Agent 时，可以沿一次任务检查工具权限、出错后的恢复方式、人工介入点和系统状态。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "agent-three-problems",
@@ -1936,7 +2385,8 @@
       "share_quote": "即使是最强的 Agent，如果 Harness 设计差，生产环境依然不稳定。",
       "tags": [],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Agent 可靠性",
@@ -1947,7 +2397,17 @@
         "评测缺口"
       ],
       "category": "技术",
-      "url": "posts/agent-three-problems.html"
+      "url": "posts/agent-three-problems.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/agent-three-problems/knowledge-review.webp",
+          "alt": "木牌在一次出错后接连倒下，金币堆对照逐步调用不同模型的成本，屏幕标出大额转账和清空数据前的审批要求。下方三组装置对应检查点恢复、按需选模型和人工审批。",
+          "caption": "AI 生成示意图。转账和删数据是假设情境，金币堆只表示费用高低。评估 Agent 能否上线，还要看出错后从哪里恢复、哪些步骤值得用强模型、哪些动作先由人批准。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "market-landscape-2026",
@@ -1970,7 +2430,17 @@
         "封闭生态"
       ],
       "category": "行业",
-      "url": "posts/market-landscape-2026.html"
+      "url": "posts/market-landscape-2026.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/market-landscape-2026/knowledge-review.webp",
+          "alt": "左侧四幅插画分别呈现工作流、协作、角色分工和检索。中间的锁链隔开 OpenClaw 与 Claude 订阅额度，标出调整前后的付费变化。右侧对照缓存复用与资源开销，下方岔路对应平台自有产品、API 直连和第三方框架。",
+          "caption": "AI 生成示意图。2026 年 4 月，OpenClaw 调用 Claude 的费用不再由订阅额度覆盖。图中缓存与成本的关系是作者对重度使用情境的推测。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "tech-obsolescence",
@@ -1993,7 +2463,17 @@
         "合规规则"
       ],
       "category": "技术",
-      "url": "posts/tech-obsolescence.html"
+      "url": "posts/tech-obsolescence.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/tech-obsolescence/knowledge-review.webp",
+          "alt": "望远镜旁的公式比较弥补模型缺陷和传递业务知识的价值占比。下方用机器人的分步推理图与天平旁的公司风控清单对照，说明哪些提示可以省，哪些规则仍须提供。",
+          "caption": "AI 生成示意图。换用更强的模型后，试着去掉分步提示，再试着去掉内部规则，看看模型还缺什么。杠杆上限和审批要求均为文中假设的公司规定。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "rag-evolution",
@@ -2017,7 +2497,17 @@
         "知识库架构"
       ],
       "category": "技术",
-      "url": "posts/rag-evolution.html"
+      "url": "posts/rag-evolution.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/rag-evolution/knowledge-review.webp",
+          "alt": "放大镜下的回报率文档与上月买入记录相隔，旁边的对话缺少 Tom 的身份和项目信息。办公室到城市住宅的箭头示意怎样接着查房价，叠放的文档显示版本冲突。下方图解展示系统如何理解问题、按需再查、综合多种线索、选择信息源和维护知识。",
+          "caption": "AI 生成示意图。要查公司设有办公室的城市的平均房价，先得查清办公室在哪些城市。第一轮结果决定下一轮该查什么。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "skill-system-and-harness",
@@ -2029,7 +2519,8 @@
         "技术判断"
       ],
       "topics": [
-        "Agent"
+        "Agent",
+        "AI系统设计"
       ],
       "concepts": [
         "Skill",
@@ -2040,7 +2531,17 @@
         "Discovery Layer"
       ],
       "category": "技术",
-      "url": "posts/skill-system-and-harness.html"
+      "url": "posts/skill-system-and-harness.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/skill-system-and-harness/knowledge-review.webp",
+          "alt": "金属积木把 Skill 标成 Harness 的标准执行单元。钢笔与积木并排，对照单次输出和任务执行。下方把格式提示与机构合规规则分开，地图展示从任务需求到选用 Skill 的理想路径。",
+          "caption": "AI 生成示意图。若模型已经能按要求输出格式，专为此写的 Skill 可能失去作用。机构合规规则仍需明确写入，使用时还要能找到并调用合适的 Skill。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "finetuning-evolution",
@@ -2064,7 +2565,17 @@
         "模型定制"
       ],
       "category": "技术",
-      "url": "posts/finetuning-evolution.html"
+      "url": "posts/finetuning-evolution.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/finetuning-evolution/knowledge-review.webp",
+          "alt": "微调选型对照图。左侧对话、盾牌和钢笔标出可用基模、示例或检索解决的任务，右侧芯片、秒表和控制杆对应推理成本、延迟与行为约束。下方并列三种选型条件和 LoRA 冻结基座、只训练低秩矩阵的示意。",
+          "caption": "AI 生成示意图。模仿一次写作风格可以先给范文。若要持续按指定偏好输出，再看示例与检索能否满足要求，决定是否值得微调。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     },
     {
       "slug": "prompt-engineering-lifecycle",
@@ -2088,7 +2599,17 @@
         "可复用知识"
       ],
       "category": "技术",
-      "url": "posts/prompt-engineering-lifecycle.html"
+      "url": "posts/prompt-engineering-lifecycle.html",
+      "visuals": {
+        "inline": [],
+        "review": {
+          "src": "assets/images/blog/prompt-engineering-lifecycle/knowledge-review.webp",
+          "alt": "背着行囊的机器人站在岔路口。左路指向补救缺陷，旁边是格式提醒和分步提示。右路指向定义约束，旁边是标出优先级的文件夹和平台禁推竞品的例子。上方天平提示换用更强模型后删掉一句提示，比较效果是否相同。",
+          "caption": "AI 生成示意图。换用更强的模型后，若删掉提醒仍能得到相同结果，就可以省掉这句。平台禁止推荐竞品一类的内部规则，即使改用模板传达，也得写清楚。",
+          "width": 1280,
+          "height": 960
+        }
+      }
     }
   ]
 }

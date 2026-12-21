@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+<title id="t">金门大桥短片的 70 次渲染共花了 154.27 美元的 GPU 费用</title>
+<desc id="d">两次完整 4K 渲染合计 108.37 美元，其他试片与修补等费用 34.91 美元，三轮运镜修改 6.31 美元，十五组六帧 4K 静帧测试合计 4.68 美元。各条长度与费用成正比。</desc>
+<path fill="#faf7ef" d="M0 0H1280V720H0Z"/>
+<path fill="#17263a" d="M0 0H1280V142H0Z"/>
+<g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#17263a">
+<text x="640" y="92" fill="#fffaf0" text-anchor="middle" font-weight="bold" font-size="56">70 次渲染，GPU 费用合计 154.27 美元</text>
+<g font-size="51" font-weight="bold">
+<text x="68" y="226">完整渲染 4K 短片两次</text>
+<text x="68" y="362">其他试片与修补等</text>
+<text x="68" y="498">三轮运镜修改</text>
+<text x="68" y="634">15 组静帧测试，每组 6 张 4K 图</text>
+</g>
+<g font-size="54" font-weight="bold" text-anchor="end">
+<text x="1212" y="226">108.37</text>
+<text x="1212" y="362">34.91</text>
+<text x="1212" y="498">6.31</text>
+<text x="1212" y="634">4.68</text>
+</g>
+</g>
+<path d="M68 252H1212V280H68Z" fill="#187366"/>
+<path d="M68 388H436.525V416H68Z" fill="#77828a"/>
+<path d="M68 524H134.611V552H68ZM68 660H117.404V688H68Z" fill="#c74f26"/>
+</svg>

@@ -5,6 +5,12 @@
     <link>https://marktian-long.github.io/tools/blog/</link>
     <description>Leo Liu 关于 AI 技术、产品、商业、行业与实践的长期思考。</description>
     <item>
+      <title>GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html</guid>
+      <description>看笔杆猜字时，GPT-6.3 Astra 能回看关键几秒，做三维短片时，它还能写代码改动场景，再看效果。拿一份明早要用的汇报来说，哪些步骤现在能交给它，哪些还得自己查？</description>
+    </item>
+    <item>
       <title>当智能开始扩张自身供给，价值会流向哪里？</title>
       <link>https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/ai-acceleration-outlook.html</guid>
@@ -117,12 +123,6 @@
       <link>https://marktian-long.github.io/tools/blog/posts/multimodal-unification.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/multimodal-unification.html</guid>
       <description>多模态不是一种固定架构，也不意味着文字、图片、声音和视频最终都要塞进一个万能模型。更有用的理解方式，是分别看模型能理解哪些模态、能生成哪些模态，不同信息怎样逐渐进入同一个理解过程，以及最终的能力由一个模型还是整个系统完成。</description>
-    </item>
-    <item>
-      <title>已经有知识库了，企业 AI 为什么又开始做 Wiki？</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/enterprise-ai-wiki.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/enterprise-ai-wiki.html</guid>
-      <description>Wiki 并不是知识库或 RAG 的替代品。更值得关注的变化是：当 AI 开始长期参与工作，知识产品除了让模型“找到资料”，还开始尝试管理已经形成的知识怎样被确认、更新和继续复用，而今天不同产品口中的 Wiki，远不是同一种东西。</description>
     </item>
   </channel>
 </rss>

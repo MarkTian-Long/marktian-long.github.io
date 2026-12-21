@@ -1,11 +1,11 @@
 ---
 category: 商业
 tags: ["决策框架"]
-topics: ["Agent"]
+topics: ["Agent", "企业AI"]
 concepts: ["Agent 可靠性", "Agent 评测", "企业工作系统", "人机分工", "指标口径", "价值捕获", "结果核验"]
 share_quote: "扩围要证明新增任务值得交给 Agent，也要证明原有队列还能按标准交付。"
 relations: []
-review_map: {"src":"assets/images/blog/agent-business-value-measurement/knowledge-review.webp","alt":"客服工单扩围示意，两条队列共用复核人手。复杂工单省 300 元，原队列多花 400 元，合计多花 100 元。","caption":"假设算例。先按同一口径比较交付；扩围时再核算两条队列的总成本。即使省钱，原队列的等待时间和质量也须达标。"}
+review_map: {"src":"assets/images/blog/agent-business-value-measurement/knowledge-review.webp","alt":"工单改由人和 Agent 协作，沿验收结果追查接管和重开。20 件复杂工单省下 300 元，原队列若多花 400 元，合计反而多花 100 元。","caption":"AI 生成示意图。算例假设每周增加 20 件复杂工单，在同等质量下比较两种方案的变动支出。即使合计省钱，两条队列的等待时间和结案质量也要达标。"}
 ---
 
 # Agent 上线后，怎样量出真实业务价值？
