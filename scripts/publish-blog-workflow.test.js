@@ -83,3 +83,14 @@ test('legacy migration no longer offers template or writing-guide overwrite comm
     assert.match(result.stderr, /Usage:.*--write\|--check/);
   }
 });
+
+test('all public builds run published-baseline guard before artifact upload', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/deploy.yml'), 'utf8');
+  const verifyJob = workflow.slice(workflow.indexOf('  verify:'), workflow.indexOf('  deploy:'));
+  assert.match(verifyJob, /name: Verify published history[\s\S]*?if: needs\.classify\.outputs\.public_changed == 'true'[\s\S]*?run: node scripts\/pages-release-guard\.js/);
+  assert.ok(verifyJob.indexOf('Verify published history') < verifyJob.indexOf('Upload verified Pages artifact'));
+  assert.match(workflow, /workflow_dispatch:\s+inputs:[\s\S]*?expected_base_sha:[\s\S]*?expected_head_sha:/);
+  const deployJob = workflow.slice(workflow.indexOf('  deploy:'));
+  assert.match(deployJob, /name: Verify current main before deployment[\s\S]*?git ls-remote --exit-code[\s\S]*?Target is no longer current main/);
+  assert.doesNotMatch(deployJob, /actions\/checkout|node scripts\//);
+});

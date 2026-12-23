@@ -4,6 +4,25 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      expected_base_sha:
+        description: "Reviewed published baseline (complete 40-character SHA)"
+        required: true
+        type: string
+      expected_head_sha:
+        description: "Reviewed main target (complete 40-character SHA)"
+        required: true
+        type: string
+      expected_historical_slugs:
+        description: "Exact changed historical article slugs, comma-separated (empty if none)"
+        required: false
+        default: ''
+        type: string
+
+# Serialize verification and deployment together; a queued old artifact must not overwrite newer main.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -11,30 +30,43 @@ permissions:
 jobs:
   classify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
     outputs:
       public_changed: ${{ steps.classify.outputs.public_changed }}
       full_check: ${{ steps.classify.outputs.full_check }}
       blog_release_changed: ${{ steps.classify.outputs.blog_release_changed }}
+      published_base: ${{ steps.baseline.outputs.published_base }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - name: Resolve successfully published Pages baseline
+        id: baseline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/pages-release-guard.js --resolve-base
+
       - name: Classify changed files
         id: classify
+        env:
+          PUBLISHED_BASE: ${{ steps.baseline.outputs.published_base }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "public_changed=true" >> "$GITHUB_OUTPUT"
             echo "full_check=true" >> "$GITHUB_OUTPUT"
             echo "blog_release_changed=true" >> "$GITHUB_OUTPUT"
           else
-            node scripts/classify-public-changes.js --base "${{ github.event.before }}" --head "${{ github.sha }}"
+            node scripts/classify-public-changes.js --base "$PUBLISHED_BASE" --head "$GITHUB_SHA"
           fi
 
   verify:
     needs: classify
-    if: needs.classify.outputs.full_check == 'true' || needs.classify.outputs.blog_release_changed == 'true'
+    if: needs.classify.outputs.public_changed == 'true' || needs.classify.outputs.full_check == 'true' || needs.classify.outputs.blog_release_changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -48,6 +80,15 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: scripts/package-lock.json
+
+      - name: Verify published history
+        if: needs.classify.outputs.public_changed == 'true'
+        env:
+          PUBLISHED_BASE: ${{ needs.classify.outputs.published_base }}
+          EXPECTED_BASE: ${{ inputs.expected_base_sha }}
+          EXPECTED_HEAD: ${{ inputs.expected_head_sha }}
+          EXPECTED_HISTORY: ${{ inputs.expected_historical_slugs }}
+        run: node scripts/pages-release-guard.js
 
       - name: Install verification dependencies
         working-directory: scripts
@@ -108,9 +149,6 @@ jobs:
     needs: [classify, verify]
     if: needs.classify.outputs.public_changed == 'true' && needs.verify.result == 'success'
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -118,6 +156,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Do not run repository scripts with the deployment job's write token.
+      - name: Verify current main before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/heads/main" ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          current="$(git ls-remote --exit-code "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main)"
+          [[ "$current" == "$GITHUB_SHA"$'\t'"refs/heads/main" ]] || {
+            echo "Target is no longer current main; refuse stale deployment."
+            exit 1
+          }
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

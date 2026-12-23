@@ -108,6 +108,12 @@ git push origin <branch>
 5. 若授权审查在命令启动前报 `Unknown parameter: input[...].namespace`，停止重复推送。说明这是 Codex 授权通道故障，建议重启 Codex 并以本仓库为工作区恢复；恢复后从状态核对继续。
 6. 未配置 SSH key 时不自动切换 SSH。
 
+### 已发布文章的定向修订
+
+- 普通自动部署使用 GitHub Pages 成功部署回执与相符的 Actions 发布作业里的实际发布 commit 作为累计比较基准，而不是简单复用上一条 push；无可核验基准、非祖先版本或历史 HTML 正文变化时停止，不能通过混入工程文件、修改检查器、补写提交或伪造审批记录来发布。
+- 已获作者明确批准的历史文章修订沿用原有 GitHub Actions 手动发布入口。先核对实际 Pages 基准 SHA、当前 main 目标 SHA、两者之间完整的文件差异及历史正文变化名单；比对作者批准的**准确版本与完整范围**，若包含任何其他尚未批准的变更或基准已变，停下来重新确认。不要把发布失败后当前 main 当作已发布基准。
+- 在上述确认覆盖后、执行手动 Run workflow 时选择 main，填入已核对的 `expected_base_sha`、`expected_head_sha`（完整 40 位 SHA）与 `expected_historical_slugs`（历史 HTML 正文变化的精确 slug 列表，以逗号分隔；无变化则空）。这些输入只校验版本和声明范围，**不等于作者审批**，必须另有真实授权。执行全量检查、构建、Smoke Test 和线上核验；过时目标不得重新部署。未配置独立人工审查机制时，自动修订豁免仍关闭。其他既有人工全量运维发布也需要填入这两个准确 SHA；无历史正文变化时 slug 留空。
+
 ## 5. 远端与线上验证
 
 1. 确认 `git status --short --branch` 不再显示 `ahead`。
