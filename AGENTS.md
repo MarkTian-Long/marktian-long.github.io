@@ -117,7 +117,7 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 | 新建功能/组件 | /brainstorming 然后 /writing-plans，不要直接写代码 |
 | 实现已有 plan | /executing-plans 或 /subagent-driven-development |
 | 遇到 bug | /systematic-debugging 或 /investigate，禁止不调查直接改代码 |
-| Follow Builders 或 AIHOT 日报 | /blog-daily-briefing，按来源分别执行 |
+| AI 早报、Follow Builders 或 AIHOT | /blog-daily-briefing，默认双源合报，明确指定时单查 |
 | Blog 研究复盘 | 按 [Blog 治理入口](tools/blog/governance/README.md#研究复盘) 执行，只读 |
 | 个人网站综合维护 | 按 [综合维护](docs/agent-context/maintenance.md#综合维护) 分派标签巡检、/code-health-check 和到期的 /monthly-review |
 | 博客候选预览、公开预览或正式发布 | /publish-blog |
@@ -142,7 +142,7 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 |-------|------|----------|
 | `add-tool` | 新建工具页面完整流程 | 2026-04 |
 | `analyze-product` | 联网采集 AI 产品数据→写入 products.json | 2026-04 |
-| `blog-daily-briefing` | 两份独立日报的信源核验、研究候选索引与交付检查 | 2026-12-21 |
+| `blog-daily-briefing` | 双源独立核验、精简合报与统一研究候选索引 | 2026-12-24 |
 | `blog-human-writing` | 博客写作阶段与人工表达规范 | 见规范源 |
 | `blog-image-prompting` | 博客图片简报、Prompt 与质检交接 | 2026-12-08 |
 | `brand-design-md` | 获取品牌 DESIGN.md 规范并生成 UI | 2026-04 |

@@ -54,3 +54,17 @@ Use this rule:
 
 Private Claude or Codex memory may still exist, but it should point back to this
 folder for shared project facts.
+
+## Scheduled workflows
+
+The scheduler controls enablement, timezone and delivery. Check the default branch at the start of each run, then read related files at that same revision. All times below use Asia/Shanghai. This index contains no account identifiers, run history or private learning records.
+
+| Routine | Reference time | Instructions |
+| --- | --- | --- |
+| AI 早报 | Daily 08:10 | [Site briefing](../../.agents/skills/blog-daily-briefing/SKILL.md) and [reusable reference](https://github.com/MarkTian-Long/ai-daily-radar). One report across both sources. |
+| 每日认知拓展 | Daily 08:30 | [Independent lesson template](https://github.com/MarkTian-Long/ai-daily-radar/blob/main/prompts/daily-learning.zh-CN.md). No dependency on a successful briefing. |
+| Blog 研究复盘 | Sunday 11:00 | [Weekly review and monthly catch-up](../../tools/blog/governance/README.md#研究复盘). Read only. |
+| 个人网站综合维护 | Monday 10:00 | [Maintenance and permissions](maintenance.md#综合维护). Keep separate acceptance records. |
+| Codex Reset Watch | Hourly | [Codex Work Watch](https://github.com/MarkTian-Long/codex-work-watch). Notify only on a qualifying change. |
+
+When a rule changes, edit its owning document and check its callers. Keep private identifiers in the scheduler. Public examples do not create or change any scheduled task.
