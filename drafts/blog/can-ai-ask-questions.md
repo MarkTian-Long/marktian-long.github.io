@@ -5,6 +5,7 @@ topics: ["模型能力","评测体系"]
 concepts: ["主动探索","因果推断","问题发现","信息增益","科研选题"]
 share_quote: "如果一个问题的得分取决于有多少专家已经想到了它，我们很可能会低估那些恰好被专家漏掉的好问题。"
 relations: [{"slug":"automated-research","type":"revises"}]
+review_map: {"src":"assets/images/blog/can-ai-ask-questions/knowledge-review.webp","alt":"从亮灯机器的四种接法到专家投票，回顾人和 AI 怎样选实验、漏掉线索、检验问题的价值。","caption":"拿走 B，能排除哪些解释？换一台机器，还能找到关键条件吗？"}
 ---
 
 # AI 真的不会提问题吗？

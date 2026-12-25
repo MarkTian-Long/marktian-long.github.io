@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+status:  unpublished-preview
+title:   AI 真的不会提问题吗？
+tags:    [概念解析]
+slug:    can-ai-ask-questions
+summary: 同一台机器亮了一万次，可能还不如拿走一个零件再试一次。人和 AI 都能这样找出决定性的证据，也都可能漏掉原先没想到的解释。要判断 AI 问得好不好，得看这一问让我们多知道了什么。遇到尚无答案的研究选题，专家意见可以帮我们取舍，分歧本身却判不了输赢。
+category: 技术
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 真的不会提问题吗？ — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="同一台机器亮了一万次，可能还不如拿走一个零件再试一次。人和 AI 都能这样找出决定性的证据，也都可能漏掉原先没想到的解释。要判断 AI 问得好不好，得看这一问让我们多知道了什么。遇到尚无答案的研究选题，专家意见可以帮我们取舍，分歧本身却判不了输赢。" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="AI 真的不会提问题吗？" />
+<meta property="og:description" content="同一台机器亮了一万次，可能还不如拿走一个零件再试一次。人和 AI 都能这样找出决定性的证据，也都可能漏掉原先没想到的解释。要判断 AI 问得好不好，得看这一问让我们多知道了什么。遇到尚无答案的研究选题，专家意见可以帮我们取舍，分歧本身却判不了输赢。" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI 真的不会提问题吗？" />
+<meta name="twitter:description" content="同一台机器亮了一万次，可能还不如拿走一个零件再试一次。人和 AI 都能这样找出决定性的证据，也都可能漏掉原先没想到的解释。要判断 AI 问得好不好，得看这一问让我们多知道了什么。遇到尚无答案的研究选题，专家意见可以帮我们取舍，分歧本身却判不了输赢。" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<!-- search-foundation:end -->
+<meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<style>
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/hidden-rule.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/four-rules.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
+</style>
+<meta name="robots" content="noindex, nofollow" />
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/can-ai-ask-questions/knowledge-review.webp" data-review-alt="从亮灯机器的四种接法到专家投票，回顾人和 AI 怎样选实验、漏掉线索、检验问题的价值。" data-review-caption="拿走 B，能排除哪些解释？换一台机器，还能找到关键条件吗？">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、两根压杆，分开按一次</a></li><li><a href="#section-2">二、就算世界完全确定，还需要问吗？</a></li><li><a href="#section-3">三、把选择下一次实验的权利交给 AI</a></li><li><a href="#section-4">四、知道得多，也可能漏掉同一处</a></li><li><a href="#section-5">五、AI 会挑题，哪些题值得花时间？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-6"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-6">六、和专家问得不一样，谁错了？</a></div><ul class="toc-sublist" id="toc-section-6" hidden><li><a href="#section-7">一张投票表能告诉我们什么</a></li><li><a href="#section-8">让结果来检验，得等多久</a></li></ul></li><li><a href="#section-9">七、如果它问出了我们还听不懂的问题</a></li><li><a href="#section-10">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">概念解析</span><span class="tag">模型能力</span><span class="tag">评测体系</span></span></div><h1 class="post-title">AI 真的不会提问题吗？</h1><p class="post-summary">同一台机器亮了一万次，可能还不如拿走一个零件再试一次。人和 AI 都能这样找出决定性的证据，也都可能漏掉原先没想到的解释。要判断 AI 问得好不好，得看这一问让我们多知道了什么。遇到尚无答案的研究选题，专家意见可以帮我们取舍，分歧本身却判不了输赢。</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/hidden-rule.svg" alt="A 和 B 同放在测试台上，指示灯亮了。拿走 B，只留下 A，灯还会亮吗？" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>同一个亮灯结果，可以有几种不同的解释。</figcaption>
+</figure>
+<p>AI 越会答题，人越要学会提问。这句话我赞成。可要说提问是人类能一直独占的本领，我就有点怀疑了。</p>
+<p>假如一个孩子盯着图里的机器看了一会儿，伸手拿走 B，等着看灯还亮不亮，我会觉得，这孩子已经想到了一个好问题。现在把孩子换成一个能操作机器的 AI，它做了同样的事。我要看到什么额外的证据，才肯承认它也会问？</p>
+<p>这个问题也绕回了我自己。我写过一篇<a href="https://marktian-long.github.io/tools/blog/posts/automated-research.html" target="_blank" rel="noopener noreferrer">《AI能大量生产方向，但还不会判断什么重要》</a>。这次回看，里面有一处从实验结果走到结论，我走得太快了。</p>
+<h2 id="section-1">一、两根压杆，分开按一次</h2>
+<p>心理学家劳拉·舒尔茨和伊丽莎白·博纳维茨做过一个<a href="https://eccl.scripts.mit.edu/papers/bonawitzandschulzseriousfun.pdf" target="_blank" rel="noopener noreferrer">很接近这个场景的实验</a>。一个红盒子上有两根压杆，研究者和孩子一人负责一根。一起按下去，盒子中间弹出一只小鸭和一个小人偶。松手，它们缩回去。重复三次。</p>
+<p>两根杆始终一起动，光看这三次，分不出哪根杆管哪个玩偶。接下来可以自由玩了，旁边还摆着一个没见过的玩具。在刚才两根杆总是一起按的那组，<a href="https://eccl.scripts.mit.edu/papers/bonawitzandschulzseriousfun.pdf" target="_blank" rel="noopener noreferrer">16 个孩子里有 12 个</a>在自由玩耍时把两根杆各自单独试过。</p>
+<p>研究者没有直接测这 12 个孩子最后有没有弄清机关。我们也不知道孩子心里有没有一句完整的“为什么”。能观察到的是，孩子改变了玩法，给自己创造了看出差别的机会。</p>
+<p>当然，瞎按也能碰巧按对一次。怎么分辨？我会看下一步。假如单按左杆，小鸭和人偶全弹了出来，和单按左杆什么都没发生，孩子接下来还会用同一种方法玩吗？对 AI，我也想看它会不会根据上一次得到的答案，改变下一次的问法。</p>
+<p>人也会因为事情没按预期发生而发问。钥匙转了，锁舌却没动。只知道门打不开的人，和知道锁芯怎样带动锁舌的人，目光可能落在不同的地方。在一项<a href="https://digitalcommons.memphis.edu/facpubs/17154/" target="_blank" rel="noopener noreferrer">设备故障与眼动研究</a>里，对装置理解更深的参与者，提出的问题质量更高，视线也更容易停在能解释故障的部件上。</p>
+<p>锁坏了，异常很显眼。玩具可一次都没坏。<strong>有时让人起疑的，恰恰是一切都很顺利，可眼前的结果用好几种道理都说得通。</strong></p>
+<h2 id="section-2">二、就算世界完全确定，还需要问吗？</h2>
+<p>先把世界缩小到开头那台机器。假定它从不出故障，没有随机性，规则也永远不变。手头有一万条记录，每条都是 A 和 B 一起放上去，灯亮。</p>
+<p>如果下一次照旧，我敢押灯亮。可你让我替工厂省掉 B，我就不敢签字了。</p>
+<p>先只考虑四种接线方式。可能只有 A 管用，可能只有 B 管用，也可能放上任意一个就行，或者两个缺一不可。四种接法都能把过去一万次解释得分毫不差。再录一万次同样的操作，对省掉 B 这件事也没什么帮助。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/four-rules.svg" alt="只放 A，若灯亮，排除只看 B 和两者缺一不可；若灯灭，排除只看 A 和任一个都行。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>限定在这四种规则里，无论灯亮还是灭，一次新测试都能排除两种解释。</figcaption>
+</figure>
+<p>现在只放 A。假如唯一的要求是灯亮，亮了就可以省掉 B，灭了就得把 B 放回去。至于四种接法究竟用了哪一种，还要再单放一次 B 才知道。</p>
+<p>这里有两个容易混在一起的判断。规则是否确定，是机器的性质。凭手头的记录能不能认出这条规则，取决于我们做过哪些观察。给四种接法各算一个概率也行，但只要它们对全部旧记录给出的预测完全一样，谁更可信就得靠额外的知识或假设来分。</p>
+<p>还有个更容易漏掉的差别。<strong>同样是单放一次 B，对想画出电路图的人很有价值，对只想知道能否省掉 B 的人，可能已经多余。</strong> 评价一个问题，先得知道提问者接下来要做什么。</p>
+<h2 id="section-3">三、把选择下一次实验的权利交给 AI</h2>
+<p><a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">Samiei 等人的一项预印本研究</a>把机器做得稍微复杂了一点。四件物体里有两件能起作用。有的机器只要放上其中一件就启动，有的要求两件一起上。人可以挑物体、换组合、看结果，自己决定什么时候停。研究者也给六个语言模型提供了同样一组操作。</p>
+<p>最有意思的是，单件测试连续失败以后怎么办。机器始终没动，可能是手上这件东西没用，也可能它缺了个搭档。研究者看到，在需要配对的环境里，成年人逐渐从单件转向两件组合，GPT-5 等模型也表现出了类似的调整。</p>
+<p>研究者把 306 名成年参与者分成三组。<a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">论文表 2</a>列出了那些能自己做实验的人和模型的成绩。在需要配对的条件下，51 名成年人有 34 人同时找对了物体和规则。GPT-5 在 24 次试验里成功 22 次，o4-mini 成功 6 次。模型的 24 次来自六种物体配置各重复四次，和 24 个独立受试者有区别。</p>
+<p>还有一组人，每一步都能选，却看不到自己那一手的结果。他们收到的是另一位参与者试出来的结果。还是那种需要配对的机器，<a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">这次只考认出两件物体</a>，自己试、自己看结果的一组答对了 69%，旁观完整操作的一组是 45%，想好实验却看别人操作的一组只有 12%。额外任务可能干扰注意力，不能把差距全算到反馈上。</p>
+<p>把场景换成排查线上故障。模型怀疑缓存里存着旧数据，建议绕开缓存重试。执行工具只返回一句“还是错的”。到底是请求绕过了缓存、结果依旧错，还是绕过缓存的操作压根没执行成功？前一种结果值得去查数据源，后一种连缓存有没有问题都还没试出来。评测这样的助手，我会把同一条建议接上两种反馈，看它下一步查哪里。</p>
+<p><strong>在这项找机关的实验里，至少有些模型已经能自己决定下一步向环境索取什么证据。</strong> 至于没人告诉它这里有个机关时，它会不会自己停下来研究，实验没有测。</p>
+<h2 id="section-4">四、知道得多，也可能漏掉同一处</h2>
+<p>回到锁芯。懂锁的人知道该往哪儿看。如果厂商恰好换了一种从没见过的结构呢？</p>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0075796" target="_blank" rel="noopener noreferrer">一项棋局眼动实验</a>发现，棋盘上有一步熟悉、够好但并非最优的棋时，棋手的注意力会被它牵住，更好的走法却在棋盘另一边。熟悉的走法明显很差时，人反而比较容易脱身。</p>
+<p>AI 也会在认真检验假设的过程中漏掉线索。<a href="https://arxiv.org/abs/2611.19841" target="_blank" rel="noopener noreferrer">一项模拟科研的预印本</a>让两个 AI 系统根据测量结果猜一条曲线，每轮可以再选两个条件做测量，一共 12 轮。出题者藏了一处很窄的尖峰，初始的四个测量点全部避开了它。</p>
+<p>一种很有道理的做法是，先拟合几条曲线，找它们预测相差最大的地方去测。假如一条说会升，另一条说会降，测一次就很划算。麻烦在于，这几条曲线可能都很平滑，在真正藏着尖峰的那段空白里意见高度一致。</p>
+<p><a href="https://arxiv.org/abs/2611.19841" target="_blank" rel="noopener noreferrer">32 组配对试验里</a>，Claude Sonnet 5.5 有 19 次测到了尖峰区域，GPT-6.1-Sol 只有 1 次。按论文设定，随机选点到第 12 轮至少碰到一次的理论概率约为 82%。碰到也未必能认出来，最后达到拟合标准的分别只有 7 次和 0 次。这项研究没有安排人类对照。</p>
+<p>棋手和模型为什么漏看，内部过程未必相同。两件事放在一起，提醒我区分两个问题。一个是“眼下哪两种解释分歧最大”，另一个是“<strong>大家都同意的地方，有多少其实谁也没去看过</strong>”。</p>
+<p>如果允许我给开头那台机器再加一道题，我会请你把 A 和 B 全拿走，看看空台。最初那四种接法都预测灯灭。万一灯亮了呢？</p>
+<h2 id="section-5">五、AI 会挑题，哪些题值得花时间？</h2>
+<p>如果空台也亮，就得另找解释。也许灯接通电源就一直亮着，两个零件全是摆设。可探索的时间总是有限的。工厂等着下单，工程师要不要为这个听起来不大可能的情况再做一次测试？如果空台随手就能试，当然值得。如果要为此停产一周，恐怕得先问问，万一看漏了，代价有多大。</p>
+<p><a href="https://sequoiacap.com/podcast/openai%E2%80%99s-noam-brown-why-game-theory-didn%E2%80%99t-lead-to-general-intelligence-%28live-at-no-limit-finals%29" target="_blank" rel="noopener noreferrer">Noam Brown 在一次访谈中</a>谈到，模型实现一种叫 CFR 的博弈算法时，有时会花上好几个小时抠数值误差。按他的经验，这个算法在当时的任务里能容忍小误差。依我看，这里最省时间的一问是，小数点后这几位，究竟会不会改变最后选的策略？</p>
+<p>这是一位研究者的观察。它不能证明模型永远分不清轻重。它倒是暴露了评价方式的麻烦。如果只要缩小误差就得分，模型有理由一直做下去。按最终决策有没有改善来算，这几个小时可能全白费了。</p>
+<p>给 AI 更大的选题自由又会怎样？<a href="https://arxiv.org/abs/2610.39620" target="_blank" rel="noopener noreferrer">一组自主科研实验</a>给定了选题流程，要求系统利用公开数据研究社会问题。具体做什么，由系统自己拟题、筛选、计算、写作，再由其他 AI 评审。五次正式运行累计列出 77 个候选问题，跨次有重复。最后五项研究里，有四项用到了年度卫星影像的特征数据。</p>
+<p>有个<a href="https://arxiv.org/abs/2610.39620" target="_blank" rel="noopener noreferrer">落选的题目</a>更能说明问题。把一段野外录音里的声音分开以后，微弱的鸟鸣还在吗？这个问题在最后一次运行中得分排第二。系统拿不到相应模型的权重和输出，放弃了它。</p>
+<p>鸟鸣这个问题，系统想到了，却没法做。<strong>只看最后五篇论文，资源不够造成的淘汰，很容易被误读成提问能力的边界。</strong> 反过来，单看那 77 个题目，也不知道其中有多少经得住实验。</p>
+<h2 id="section-6">六、和专家问得不一样，谁错了？</h2>
+<p>我在<a href="https://marktian-long.github.io/tools/blog/posts/automated-research.html" target="_blank" rel="noopener noreferrer">那篇谈自动化科研的文章</a>里，把 AI 和人类专家对未来研究方向的分歧，作为 AI 即使掌握足够信息、也判断不了方向重要性的证据。现在我想收回这一步推断。</p>
+<h3 id="section-7">一张投票表能告诉我们什么</h3>
+<p>重新看 <a href="https://arxiv.org/html/2602.03849v1" target="_blank" rel="noopener noreferrer">HybridQuestion 论文的第四节</a>，有个候选问题很能说明分歧。大意是，怎样设计一套跨领域的评测标准，让推理、感知和行动的成绩能反映系统在现实中的可靠性？人工智能领域第二轮投票中，人类专家投了 7 票，扮演专家的 AI 一票没投。</p>
+<p>如果我的工作是帮评审会预判哪些提案能得到支持，漏掉这 7 票就是个问题。可如果我的工作是决定把未来五年的经费投向哪里，点一遍票数就能知道谁判断得更准吗？</p>
+<p><a href="https://arxiv.org/html/2602.03849v1" target="_blank" rel="noopener noreferrer">论文表 4</a>还比较了两组投票分布的距离。数字越小，意见越接近。</p>
+<div class="blog-table"><table><thead><tr><th>人工智能领域</th><th>第一轮</th><th>第二轮</th></tr></thead><tbody><tr><td>回看已有突破</td><td>0.394</td><td>0.209</td></tr><tr><td>前瞻未来问题</td><td>0.370</td><td>0.352</td></tr></tbody></table></div>
+<p>第二轮里，人和 AI 对未来的分歧确实比回顾过去时大。第一轮却略微反了过来。更关键的是，研究测量的是双方选得有多像，还没有用这些方向日后产生的成果判过输赢。</p>
+<p>专家意见当然有分量。专家可能知道某个长年困扰同行的难点，也可能恰好共享一个未经检验的前提。<strong>如果一个问题的得分取决于有多少专家已经想到了它，我们很可能会低估那些恰好被专家漏掉的好问题。</strong> 这条提醒同样适用于年轻研究者。它也不给少数意见加分，冷门的问题完全可能毫无价值。</p>
+<h3 id="section-8">让结果来检验，得等多久</h3>
+<p>有些问题很快就能判。比如一个人描述画面，另一个系统按描述摆放图形。听到“这里有一棵树”，画图的系统可以追问树有多大。最后把它摆出的树和原图比一比，尺寸对不对一目了然。</p>
+<p><a href="https://aclanthology.org/2024.eacl-long.16.pdf" target="_blank" rel="noopener noreferrer">CoDraw 上的一项研究</a>给同一个绘图系统换了几种决定何时开口的办法。照着人类玩家询问尺寸的时机问，尺寸准确率是 77.3%。根据系统自己对尺寸的把握决定何时问，最高达到 87.3%。</p>
+<p><a href="https://aclanthology.org/2024.eacl-long.16.pdf" target="_blank" rel="noopener noreferrer">这两组的提问次数</a>不一样，不能把十个百分点全算成选时机的功劳。研究者又对照了平均提问次数相近的情况，按自身不确定性发问仍优于随机发问和用另一个模型预测人类何时会问。问句套用模板，回答取自标注。这个系统没有发明一句新问法。它占到的便宜，是能在自己拿不准的时候问，哪怕人恰好觉得这一步再清楚不过。</p>
+<p>换到科研选题，可能要等上几年。<a href="https://arxiv.org/abs/2608.16795" target="_blank" rel="noopener noreferrer">Hui Mao 的一项天文学研究方案</a>在 2026 年 8 月提前封存了 200 个问题，计划用 2027 到 2030 年的文献追踪，看看哪些问题后来被其他人独立提出，哪些得到了解答，哪些连前提都被推翻。现在还没有这轮检验的结果。</p>
+<p>即便等到了 2031 年，也得小心。望远镜推迟升空，一个好问题就可能几年无人能答。更麻烦的是，今天投票的人有时也决定了明天谁能拿到观测时间。拿后来发表了多少论文给当初的投票打分，可能只是又数了一遍当年的票。</p>
+<p>资源有限，选题当然要听专家意见。<strong>专家可以决定今天把观测时间分给谁。这个决定本身，证明不了落选的问题明天没有价值。</strong></p>
+<h2 id="section-9">七、如果它问出了我们还听不懂的问题</h2>
+<p><a href="https://www.chaincatcher.com/article/2314973" target="_blank" rel="noopener noreferrer">胡泳在《被大模型加速的“廉价”知识》里</a>提出，评价科学进步时，得把新知识增加了多少和人类的理解加深了多少分开看。这让我想到，开头那台机器还可以多做一轮实验。</p>
+<p>假设 AI 试过许多组合，能准确预告拆掉哪块零件灯还会亮。工厂据此改了设计，可工程师依然画不出电路图。我们至少知道，工厂省下了一块零件。我们还不知道，AI 究竟找到了可迁移的接线规律，还是记住了这台机器的全部组合。</p>
+<p>我会换一台外壳、颜色和零件位置都不同的机器，保留接线逻辑，让它事先预告拿掉哪个零件灯会灭。再换一台外观一模一样、内部恰好改了一根线的机器。看看它把哪些旧经验带过去，遇到第一次意外时，又挑哪两处重新测。如果它能设计一个让工程师也看懂差别的实验，下一次工程师自己也知道该从哪里查起。</p>
+<p>预测得准不准，换一台机器还能不能找出关键条件，工程师听完能不能自己查，完全可以分开打分。最后一项对人很重要。即便这项没过，前几项的成绩仍然算数。</p>
+<p>至于它在等灯亮的那一刻，有没有和孩子一样的好奇心，操作记录回答不了。要比较一个孩子和一个用芯片运行的系统怎样探索，我们也不必先解决意识能寄托在哪种材料上。</p>
+<p><strong>AI 已经能在一些任务里自己提出有用的问题。判断这一问好不好，要看它帮我们分清了哪些可能、改变了什么决定。人类会不会问同一个问题，只能提供一条线索。</strong></p>
+<p>还有个实验我想看。把这台机器放进一条运转正常的生产线，给人和 AI 同样的记录、试验机会和成本约束，只说“看看生产线有没有改进的余地”。这回，谁会先伸手，把 B 拿下来？</p>
+<h2 id="section-10">参考资料</h2>
+<h3 id="section-11">认知心理学与对话研究</h3>
+<ul><li><a href="https://eccl.scripts.mit.edu/papers/bonawitzandschulzseriousfun.pdf" target="_blank" rel="noopener noreferrer">Schulz 与 Bonawitz，儿童如何探索因果关系不明的玩具</a></li><li><a href="https://digitalcommons.memphis.edu/facpubs/17154/" target="_blank" rel="noopener noreferrer">Graesser 等，设备故障、眼动与提问质量</a></li><li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0075796" target="_blank" rel="noopener noreferrer">Sheridan 与 Reingold，熟悉解法如何影响棋手的注意力</a></li><li><a href="https://aclanthology.org/2024.eacl-long.16.pdf" target="_blank" rel="noopener noreferrer">CoDraw，澄清问题的时机与任务表现（EACL 2024）</a></li></ul>
+<h3 id="section-12">主动探索与科研选题预印本</h3>
+<ul><li><a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">Samiei 等，人类与语言模型的主动因果探索（预印本）</a></li><li><a href="https://arxiv.org/abs/2611.19841" target="_blank" rel="noopener noreferrer">隐藏尖峰与连续假设检验中的探索盲区（预印本）</a></li><li><a href="https://arxiv.org/abs/2610.39620" target="_blank" rel="noopener noreferrer">让 AI 自主拟定研究问题的五次实验（预印本）</a></li><li><a href="https://arxiv.org/html/2602.03849v1" target="_blank" rel="noopener noreferrer">HybridQuestion，科研问题的提名与投票（预印本，第 4 节）</a></li><li><a href="https://arxiv.org/abs/2608.16795" target="_blank" rel="noopener noreferrer">Hui Mao，用未来文献检验科学问题的天文学试点（预印本）</a></li></ul>
+<h3 id="section-13">访谈与相关讨论</h3>
+<ul><li><a href="https://sequoiacap.com/podcast/openai%E2%80%99s-noam-brown-why-game-theory-didn%E2%80%99t-lead-to-general-intelligence-%28live-at-no-limit-finals%29" target="_blank" rel="noopener noreferrer">Noam Brown 谈模型在算法实现上的取舍（Sequoia 访谈）</a></li><li><a href="https://www.chaincatcher.com/article/2314973" target="_blank" rel="noopener noreferrer">胡泳《被大模型加速的“廉价”知识》（腾讯科技，ChainCatcher 转载）</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/automated-research.html" target="_blank" rel="noopener noreferrer">本站《AI能大量生产方向，但还不会判断什么重要》</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

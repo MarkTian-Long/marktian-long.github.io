@@ -3,6 +3,10 @@ const path = require('node:path');
 const { collectPostImagePaths, validateImageContract } = require('./blog-image-contract');
 
 const PUBLIC_FILES = [
+  'tools/blog/previews/can-ai-ask-questions.html',
+  'assets/images/blog/can-ai-ask-questions/hidden-rule.svg',
+  'assets/images/blog/can-ai-ask-questions/four-rules.svg',
+  'assets/images/blog/can-ai-ask-questions/knowledge-review.webp',
   'tools/blog/previews/gpt-6-3-astra.html',
   'tools/blog/previews/ai-model-program-division.html',
   'assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp',
