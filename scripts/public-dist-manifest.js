@@ -3,6 +3,8 @@ const path = require('node:path');
 const { collectPostImagePaths, validateImageContract } = require('./blog-image-contract');
 
 const PUBLIC_FILES = [
+  'assets/images/blog/can-ai-ask-questions/red-restart.svg',
+  'assets/images/blog/can-ai-ask-questions/unexpected-signal.webp',
   'tools/blog/previews/can-ai-ask-questions.html',
   'assets/images/blog/can-ai-ask-questions/hidden-rule.svg',
   'assets/images/blog/can-ai-ask-questions/four-rules.svg',
