@@ -5,14 +5,23 @@ const path = require('node:path');
 const test = require('node:test');
 const { chromium } = require('@playwright/test');
 
-const { BLOCKED_BROWSER_PORTS, createStaticServer } = require('./equivalence/servers');
+const { BLOCKED_BROWSER_PORTS } = require('./equivalence/servers');
+const http = require('node:http');
 
 const repoRoot = path.resolve(__dirname, '..');
 const proxyPattern = /https:\/\/(?:corsproxy\.io|api\.allorigins\.win|api\.codetabs\.com)\//;
 
 function startServer() {
   return new Promise((resolve, reject) => {
-    const server = createStaticServer({ rootDir: repoRoot, label: 'stock-workflow' });
+    const server = http.createServer((req, res) => {
+      if (!['/tools/stock/index.html', '/tools/stock/app.js'].includes(req.url)) {
+        res.writeHead(404).end();
+        return;
+      }
+      const mime = req.url.endsWith('js') ? 'text/javascript' : 'text/html';
+      res.writeHead(200, { 'Content-Type': mime + '; charset=utf-8' });
+      res.end(fsSync.readFileSync(path.join(repoRoot, req.url)));
+    });
     server.once('error', reject);
     function listen() {
       server.listen(0, '127.0.0.1', () => {
@@ -112,6 +121,7 @@ test('stock browser controls disclose data risks and keep explicit market succes
       if (proxyPattern.test(request.url())) proxyRequests += 1;
     });
     await page.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
 
     const sessionId = await page.evaluate(() => window.StockResearch.getResearchSession().sessionId);
     assert.match(sessionId, /^session-local-/);
@@ -263,6 +273,7 @@ test('mobile browser keeps RAG/Agent last-write-wins, reloads private KB, escape
       }
     });
     await page.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
 
     assert.equal(await page.locator('#networkDisclosure').isVisible(), true);
     assert.match(await page.locator('#networkDisclosure').textContent(), /私有资料流程.*不发起第三方请求/);
@@ -279,6 +290,7 @@ test('mobile browser keeps RAG/Agent last-write-wins, reloads private KB, escape
     await page.locator('.kb-upload-btn').click();
     assert.match(await page.locator('#privateKbList').textContent(), /secret-private-note/);
     await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
     await page.locator('[data-tab=report]').click();
     await page.locator('#kbTabPrivate').click();
     assert.doesNotMatch(await page.locator('#privateKbList').textContent(), /secret-private-note/);
@@ -355,6 +367,8 @@ test('mobile browser keeps RAG/Agent last-write-wins, reloads private KB, escape
     await page.waitForTimeout(750);
     const agentText = await page.locator('#agentProcess').textContent();
     assert.match(agentText, /宁德时代/);
+    assert.doesNotMatch(agentText, /等待人工确认|→ 人工确认/);
+    assert.match(agentText, /研究任务.*逐句/);
     assert.doesNotMatch(agentText, /茅台近期走势/);
     assert.equal(await page.locator('#runAgentButton').isDisabled(), false);
     const agentRuns = await page.evaluate(() => window.StockResearch.getResearchSession().runs.filter((run) => run.scenario === 'agent-evidence'));
@@ -387,6 +401,7 @@ test('diagnosis controls enforce last-write-wins and abort the stale market requ
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
     await page.locator('[data-tab=diagnosis]').click();
     await page.locator('#dataModeMarket').click();
     let requestCount = 0;
@@ -436,6 +451,7 @@ test('diagnosis failure retry reruns the current diagnosis input instead of the 
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
     await page.locator('[data-tab=diagnosis]').click();
     await page.locator('#dataModeMarket').click();
     await page.route(proxyPattern, async (route) => route.abort());
@@ -485,6 +501,7 @@ test('switching to demo cancels an active chat market generation without stale D
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#legacyMode').click();
     await page.locator('#dataModeMarket').click();
     await page.route(proxyPattern, async (route) => {
       await delay(1000);
@@ -510,3 +527,160 @@ test('switching to demo cancels an active chat market generation without stale D
     await stopServer(server);
   }
 });
+
+for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+  test('research desk: scoped evidence, rerun, historical edits and isolation at '+viewport.width, {timeout:60000}, async () => {
+    const {server,url} = await startServer();
+    let browser;
+    try {
+      browser = await launchBrowser({headless:true});
+      const page = await browser.newPage({viewport});
+      const failures=[];
+      page.on('pageerror', error=>failures.push(error.message));
+      await page.route('**/*', route=>{
+        if(route.request().url().startsWith(url+'/')) return route.continue();
+        failures.push(route.request().url());
+        return route.abort();
+      });
+      page.setDefaultTimeout(3600);
+      const desk=page.locator('[data-demo-workspace="stock"]');
+      const action=key=>desk.locator('[data-do="'+key+'"]:visible').first();
+      const check=async(label)=>{
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label);
+        if(process.env.STOCK_VISUAL==='1') {
+          const dir=path.join(repoRoot,'.codex-tmp');
+          await fs.mkdir(dir,{recursive:true});
+          await page.screenshot({path:path.join(dir,viewport.width+'-'+label+'.png'),fullPage:true});
+        }
+      };
+      const response=await page.goto(url+'/tools/stock/index.html');
+      assert.equal(response.status(),200);
+      const start=page.locator('[data-demo-start]');
+      assert.ok(await start.isVisible());
+      await check('start');
+      await start.focus();
+      await page.keyboard.press('Enter');
+      await action('supplement').waitFor();
+      assert.match(await desk.innerText(),/高出 3 个百分点/);
+      assert.doesNotMatch(await desk.innerText(),/18:00|12 万台/);
+      await check('prices');
+      await action('fail').click();
+      assert.match(await desk.innerText(),/补查失败/);
+      await action('supplement').click();
+      await action('report').waitFor();
+      await desk.getByText(/18:00/).first().waitFor();
+      await check('timeline');
+      await action('report').click();
+      const confirmAll=async()=>{
+        for (const key of ['market','relative','delivery','yoy','capacity'])
+          await desk.locator('[data-do=confirm][data-key="'+key+'"]').click();
+      };
+      await confirmAll();
+      const draft=desk.locator('#deskBody');
+      assert.match(await draft.innerText(),/跑赢/);
+      await check('report');
+      await action('source').focus();
+      await page.keyboard.press('Enter');
+      assert.match(await desk.locator('#deskReader').innerText(),/前收/);
+      await page.keyboard.press('Escape');
+      assert.ok(await desk.locator('#deskReader').isHidden());
+      if(viewport.width===390){
+        await action('files').click();
+        assert.ok(await desk.locator('.d-aside').evaluate(node=>node.getBoundingClientRect().top<innerHeight));
+        await action('top').click();
+      }
+      await action('undo').click();
+      assert.doesNotMatch(await draft.innerText(),/年产能/);
+      await desk.locator('[data-do=confirm][data-key=capacity]').click();
+      const change=key=>desk.locator('#deskUpdate').selectOption(key);
+      await change('index');
+      assert.doesNotMatch(await draft.innerText(),/跑赢/);
+      assert.match(await draft.innerText(),/增长 50%/);
+      await check('correction');
+      for(const zone of ['chat','diagnosis','agent','radar','compliance','report']) {
+        await page.locator('[data-tab='+zone+']').click();
+        assert.match(await desk.innerText(),/落后 1 个百分点/);
+      }
+      await desk.locator('#deskVersion').selectOption('0');
+      assert.match(await desk.innerText(),/高出 3 个百分点/);
+      assert.equal(await desk.locator('[data-do=confirm]').count(),0);
+      await desk.locator('#deskVersion').selectOption('current');
+      await change('delivery');
+      assert.match(await desk.innerText(),/下降 25%/);
+      for(const [value,text] of [['missing','待补证'],['conflict','来源冲突'],['zero','计算不适用']]){
+        await change(value);
+        assert.ok((await desk.innerText()).includes(text));
+        assert.doesNotMatch(await draft.innerText(),/增长|下降|Infinity|NaN/);
+      }
+      await check('zero');
+      await desk.locator('#deskCompany').selectOption('hai');
+      assert.equal(await desk.locator('#deskCompany').inputValue(),'hai');
+      assert.doesNotMatch(await desk.locator('.d-intro').innerText(),/岚桥|由零增至/);
+      await start.click();
+      await action('supplement').waitFor();
+      assert.match(await desk.locator('.d-work').innerText(),/海棠精工/);
+      assert.doesNotMatch(await desk.locator('.d-work').innerText(),/岚桥|由零增至/);
+      await desk.locator('#deskCompany').selectOption('lan');
+      assert.match(await desk.innerText(),/计算不适用/);
+      await action('reset').click();
+      await desk.locator('[value=manual]').check();
+      await start.click();
+      await action('manualPrice').click();
+      await action('manualIndex').click();
+      await action('manualNotes').click();
+      await desk.getByText(/18:00/).first().waitFor();
+      await action('report').click();
+      const relative=desk.locator('[data-line=relative]');
+      await relative.locator('summary').click();
+      const binding=relative.locator('[value=index]');
+      await binding.uncheck();
+      await relative.locator('[data-do=bind]').click();
+      assert.ok(await relative.locator('[data-do=confirm]').isDisabled());
+      await relative.locator('summary').click();
+      await binding.check();
+      await relative.locator('[data-do=bind]').click();
+      await relative.locator('[data-do=confirm]').click();
+      assert.match(await draft.innerText(),/跑赢/);
+      await relative.locator('[data-do=return]').click();
+      assert.doesNotMatch(await draft.innerText(),/跑赢/);
+      await action('undo').click();
+      assert.match(await draft.innerText(),/跑赢/);
+      await desk.locator('#deskDays').selectOption('1');
+      assert.doesNotMatch(await draft.innerText(),/跑赢/);
+      await check('day');
+      await action('reset').click();
+      await start.click();
+      await action('skip').click();
+      await action('report').click();
+      assert.equal(await desk.locator('[data-line]').count(),2);
+      assert.doesNotMatch(await desk.innerText(),/18:00|12 万台/);
+      await action('reset').click();
+      await desk.locator('[value=all]').check();
+      await start.click();
+      await desk.getByText(/18:00/).first().waitFor();
+      await page.locator('#legacyMode').click();
+      const dayQuery='上证指数最近一个交易日行情';
+      await page.locator('#inputBox').fill(dayQuery);
+      await page.locator('#sendBtn').click();
+      await page.locator('#messages .market-provenance').waitFor();
+      assert.match(await page.locator('#messages').innerText(),/1 条记录/);
+      assert.doesNotMatch(await page.locator('#messages').innerText(),/区间变化 0.00%/);
+      await page.locator('[data-tab=agent]').click();
+      await page.locator('#agentInput').fill(dayQuery);
+      await page.locator('#runAgentButton').click();
+      await page.locator('.agent-evidence-summary').waitFor();
+      assert.match(await page.locator('#agentProcess').innerText(),/1 条记录/);
+      await page.locator('[data-tab=diagnosis]').click();
+      await page.locator('#diagInput').fill(dayQuery);
+      await page.locator('#runDiagnosisButton').click();
+      await page.locator('#diagContent .diag-card').waitFor();
+      assert.equal(await page.locator('#diagContent tbody tr').count(),1);
+      await page.locator('#taskMode').click();
+      assert.match(await desk.innerText(),/18:00/);
+      assert.deepEqual(failures,[]);
+    } finally {
+      if(browser) await browser.close();
+      await stopServer(server);
+    }
+  });
+}

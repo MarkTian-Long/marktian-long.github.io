@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A股 AI 助手</title>
+  <title>A 股 AI 研究助手</title>
 <!-- search-foundation-tool:start -->
-<meta name="description" content="A 股 AI 研究助手原型，展示固定行情快照、证据卡、关键词检索、任务型 Agent 与金融 AI 合规边界；联网行情仅在用户主动切换并提交后尝试请求。" />
+<meta name="description" content="用模拟行情和公告开展研究，核对事件时点、补查资料、复算指标，维护带引用的研究稿。默认使用固定快照，联网行情需主动选择并提交。不提供投资建议。" />
 <link rel="canonical" href="https://marktian-long.github.io/tools/stock/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="A股 AI 助手" />
-<meta property="og:description" content="A 股 AI 研究助手原型，展示固定行情快照、证据卡、关键词检索、任务型 Agent 与金融 AI 合规边界；联网行情仅在用户主动切换并提交后尝试请求。" />
+<meta property="og:title" content="A 股 AI 研究助手" />
+<meta property="og:description" content="用模拟行情和公告开展研究，核对事件时点、补查资料、复算指标，维护带引用的研究稿。默认使用固定快照，联网行情需主动选择并提交。不提供投资建议。" />
 <meta property="og:url" content="https://marktian-long.github.io/tools/stock/" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="A股 AI 助手" />
-<meta name="twitter:description" content="A 股 AI 研究助手原型，展示固定行情快照、证据卡、关键词检索、任务型 Agent 与金融 AI 合规边界；联网行情仅在用户主动切换并提交后尝试请求。" />
+<meta name="twitter:title" content="A 股 AI 研究助手" />
+<meta name="twitter:description" content="用模拟行情和公告开展研究，核对事件时点、补查资料、复算指标，维护带引用的研究稿。默认使用固定快照，联网行情需主动选择并提交。不提供投资建议。" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A股 AI 助手","description":"A 股 AI 研究助手原型，展示固定行情快照、证据卡、关键词检索、任务型 Agent 与金融 AI 合规边界；联网行情仅在用户主动切换并提交后尝试请求。","url":"https://marktian-long.github.io/tools/stock/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A 股 AI 研究助手","description":"用模拟行情和公告开展研究，核对事件时点、补查资料、复算指标，维护带引用的研究稿。默认使用固定快照，联网行情需主动选择并提交。不提供投资建议。","url":"https://marktian-long.github.io/tools/stock/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
 <!-- search-foundation-tool:end -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234f8fff'/><stop offset='1' stop-color='%239b6dff'/></linearGradient></defs><rect width='32' height='32' rx='6' fill='%230d1224'/><text x='16' y='23' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='url(%23g)'>股</text></svg>" />
   <script>
@@ -35,10 +35,10 @@ const STATIC_RUNTIME_MODE = 'mock';
       --border:       rgba(0,0,0,0.08);
       --border-hover: rgba(37,99,235,0.35);
       --accent:       #2563eb;
-      --accent-purple:#7c3aed;
-      --accent-cyan:  #0891b2;
-      --accent-green: #059669;
-      --accent-red:   #dc2626;
+      --accent-purple:#6431ba;
+      --accent-cyan:  #086779;
+      --accent-green: #126347;
+      --accent-red:   #a32422;
       --accent-soft:  rgba(37,99,235,0.09);
       --surface-soft: rgba(0,0,0,0.025);
       --danger-soft:  rgba(220,38,38,0.08);
@@ -545,14 +545,189 @@ const STATIC_RUNTIME_MODE = 'mock';
   .input-area, .diagnosis-input-bar, .rag-input-bar, .agent-input-bar { padding:10px; }
   .send-btn { padding-left:14px; padding-right:14px; }
 }
+
+/* Research desk, scoped to the self-contained Stock page. */
+:root {
+  --paper:#fffefa; --bg:#f7f6f0; --bg-sec:var(--paper); --text:#202620;
+  --text-sec:#515851; --text-muted:#60665f; --rule:#d9dbd1; --border:var(--rule);
+  --blue:#2258b6; --accent:var(--blue); --blue-light:#edf3ff;
+  --clay:#a0462d; --wash:#f6ede6; --positive:#16614f; --soft:#efefe7;
+  --font:'Source Sans 3','Microsoft YaHei UI','PingFang SC',system-ui,sans-serif;
+  --font-serif:'Libre Baskerville',Georgia,'Songti SC','SimSun',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --gutter:max(5vw,calc((100% - 1176px) / 2));
+  --border-hover:var(--blue); --radius-md:12px;
+}
+body {font-family:var(--font);accent-color:var(--blue);caret-color:var(--blue)}
+body.in-desk {display:block;height:auto;overflow:auto}
+body:not(.in-desk) #desk,.in-desk :is(.mode-strip,.network-disclosure,.tab-panel,.disclaimer-bar){display:none}
+::selection {background:var(--blue-light);color:var(--blue)}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+.header {padding:var(--s4) var(--gutter);display:flex;gap:var(--s6);background:var(--paper)}
+.brand,.desk-switch,.d-actions,.d-heading,.d-linehead,.d-summary,.d-chart figcaption,.d-times {display:flex;align-items:center;gap:var(--s3)}
+.brand {margin-right:auto}
+.brand svg {width:34px;height:34px;color:var(--blue)}
+.brand h1 {font-size:20px;font-weight:650;white-space:nowrap}
+.desk-switch {gap:0;border-radius:var(--radius-sm);padding:3px;background:var(--soft)}
+.desk-switch button,#deskBadge button {font:inherit;color:var(--text-sec);background:transparent;cursor:pointer;border:1px solid transparent;padding:6px var(--s4);border-radius:6px}
+.desk-switch [aria-pressed=true] {background:var(--paper);border-color:var(--rule);color:var(--text);font-weight:650}
+.desk-switch button:hover,#deskBadge button:hover {color:var(--blue)}
+#deskBadge:empty {display:none}
+#deskBadge button {padding:var(--s2) 0;color:var(--clay);font-size:13px}
+#deskBadge button::before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--clay);margin:0 var(--s2) 1px 0}
+.tab-nav {padding:0 var(--gutter);gap:var(--s8);background:var(--paper);border-bottom:1px solid var(--rule)}
+.tab-btn,.tab-btn.active {display:block;font:inherit;color:var(--text-sec);padding:var(--s3) 0;background:none;border:none;border-bottom:3px solid transparent;border-radius:0}
+.tab-btn:hover,.tab-btn.active {color:var(--blue);border-color:var(--blue)}
+.tab-btn:focus-visible {outline-offset:-3px}
+#desk {margin:auto;width:min(90%,1176px);font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+#desk :is(h2,h3,h4){line-height:1.44;text-wrap:balance}
+#desk h2 {font-size:clamp(24px,2.25vw,34px);font-weight:650;letter-spacing:-.02em}
+#desk h3 {font-size:18px;font-weight:650}
+#desk h4 {font-size:16px;font-weight:600}
+#desk p {margin:var(--s2) 0;color:var(--text-sec)}
+#desk small,.d-heading span,#desk footer,.d-diff {display:block;color:var(--text-muted);font-size:13px}
+.d-bar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6);padding:var(--s5) 0;color:var(--text-sec);font-size:14px}
+.d-bar label,.d-date {display:flex;gap:var(--s2);align-items:center}
+.d-date {margin-left:auto}
+#desk select {border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--text);font:inherit;font-weight:550;padding:var(--s2);cursor:pointer;max-width:100%}
+.d-intro,.d-work {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6%;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius-md);padding:clamp(24px,3vw,44px)}
+.d-intro>*,.d-work>* {min-width:0}
+.d-plan>p {max-width:30em}
+.d-plan fieldset {border:0;margin:var(--s6) 0 var(--s5)}
+.d-plan legend {font-size:14px;font-weight:650;margin-bottom:var(--s2)}
+.d-plan label,.d-bind label {display:flex;align-items:center;gap:var(--s3);min-height:40px;cursor:pointer}
+.d-plan label {padding:var(--s3) var(--s4);border:1px solid var(--rule);border-radius:var(--radius-sm);margin-bottom:var(--s2)}
+.d-plan label:has(:checked) {background:var(--blue-light);border-color:var(--blue);color:var(--blue)}
+.d-plan input,.d-bind input {width:17px;height:17px;flex-shrink:0}
+.d-btn {display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font:inherit;font-size:14px;line-height:1.45;font-weight:550;padding:var(--s2) var(--s4);min-height:40px;background:var(--paper);color:var(--blue);border:1px solid var(--rule);border-radius:var(--radius-sm);cursor:pointer}
+.d-btn.primary {color:var(--paper);background:var(--blue);border-color:var(--blue)}
+.d-btn.start {font-size:16px;gap:var(--s5);min-height:48px;padding-inline:var(--s6)}
+.d-btn.bare {border:0;background:none;padding-inline:var(--s1)}
+.d-btn:disabled {color:var(--text-muted);background:var(--soft);border-color:transparent;cursor:default}
+.d-btn:hover:not(:disabled),.d-plan label:hover,#desk select:hover:not(:disabled) {border-color:var(--blue);background:var(--blue-light);color:var(--blue)}
+.d-btn.primary:hover:not(:disabled){background:var(--text);color:var(--paper)}
+.d-heading,.d-linehead,.d-summary {justify-content:space-between;flex-wrap:wrap}
+.d-preview {padding-top:var(--s2)}
+.d-chart {margin-top:var(--s5)}
+.d-chart figcaption {flex-wrap:wrap;gap:var(--s2) var(--s6);font-size:14px}
+.d-chart strong {font-family:var(--font-serif);font-size:22px;margin-left:var(--s1)}
+.d-chart svg {display:block;width:100%;max-height:256px;font-size:14px;fill:var(--text-muted);margin:var(--s2) 0}
+#desk summary {color:var(--blue);cursor:pointer;min-height:36px;padding-block:6px;font-size:14px}
+.d-chart table {width:100%;text-align:right;font-size:13px}
+.d-caption {font-size:13px}
+.d-outline {border-top:1px solid var(--rule);margin-top:var(--s6);padding-top:var(--s5)}
+.d-summary {padding:var(--s5) 0;border-block:1px solid var(--rule);margin-bottom:var(--s5)}
+.d-relative {font-size:13px;color:var(--text-sec);text-align:right}
+.d-relative b {display:block;font-size:21px;color:var(--clay)}
+.d-work {padding:var(--s8);grid-template-columns:minmax(0,1fr) 31%;gap:var(--s8)}
+.d-aside {border-left:1px solid var(--rule);padding-left:var(--s8)}
+.d-aside h3,.d-content>h3:not(:first-child) {margin-top:var(--s6)}
+.d-aside h3:first-child {margin:0}
+.d-aside h3 span {color:var(--clay);margin-left:var(--s1)}
+.d-updates label {font-weight:650}
+.d-updates select {display:block;width:100%;margin:var(--s2) 0}
+.d-source {padding:var(--s2) 0;border-bottom:1px solid var(--rule)}
+.d-source summary b {float:right;color:var(--text)}
+.d-query {border-block:1px solid var(--rule);padding-block:var(--s4);margin:var(--s4) 0}
+.d-actions,.d-times {flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.d-times {gap:var(--s2) var(--s6)}
+.d-times b,.d-diff {color:var(--clay)}
+.d-times b {margin-right:var(--s2)}
+.d-log {list-style:none}
+.d-log li {margin:var(--s3) 0}
+.d-log time {color:var(--clay);margin-right:var(--s4)}
+.d-line {border-top:1px solid var(--rule);padding:var(--s4) 0}
+.d-linehead span {font-size:14px;color:var(--clay)}
+.d-linehead .ok {color:var(--positive)}
+.d-line .d-actions .d-actions {margin:0 0 0 auto}
+.d-btn.ref {font-size:13px;border:none;background:var(--blue-light);min-height:34px;padding:6px var(--s3)}
+.d-bind {margin-top:var(--s1)}
+.d-output {border-top:2px solid var(--text);padding-top:var(--s5)}
+#deskBody {white-space:pre-line;line-height:1.95;font-size:16px;padding:var(--s4);background:var(--bg);margin:var(--s3) 0}
+.d-read {display:block;color:var(--blue);margin-top:var(--s6);text-underline-offset:4px}
+#desk footer {text-align:center;padding:var(--s5) 0}
+.desk-notice:not(:empty) {position:fixed;bottom:var(--s5);left:50%;max-width:90%;width:max-content;transform:translateX(-50%);border-radius:var(--radius-sm);background:var(--text);color:var(--paper);padding:var(--s3) var(--s5);z-index:5;pointer-events:none}
+@media(max-width:900px){
+  .d-work,.d-intro {gap:var(--s6);padding:var(--s6)}
+  .d-work {grid-template-columns:1fr 36%}
+  .d-aside {padding-left:var(--s4)}
+  .d-date {margin-left:0}
+  .header,.tab-nav {gap:var(--s4)}
+}
+@media(max-width:760px){
+  .header {gap:var(--s2);padding:var(--s3) var(--s4)}
+  .brand {gap:var(--s2)}
+  .brand h1 {font-size:16px}
+  .brand svg {width:25px;height:25px}
+  .desk-switch button {font-size:13px;padding:var(--s2)}
+  #deskBadge {position:absolute;top:125px;right:var(--s4)}
+  #deskBadge button {font-size:12px}
+  .tab-nav {padding:0 var(--s4);gap:var(--s5);scrollbar-width:thin}
+  .tab-btn {font-size:13px;min-height:44px}
+  #desk {width:100%;padding:0 var(--s4)}
+  .d-bar {gap:var(--s2) var(--s4);font-size:13px;padding:var(--s3) 0}
+  .d-bar label:first-child {width:100%}
+  .d-date {width:100%}
+  .d-intro,.d-work {display:flex;flex-direction:column;gap:var(--s5);padding:var(--s5) var(--s4)}
+  .d-intro>*,.d-work>* {width:100%}
+  #desk h2 {font-size:clamp(19px,5vw,23px)}
+  #desk h3 {font-size:16px}
+  .d-plan fieldset {margin:var(--s4) 0}
+  .d-preview,.d-aside {padding:var(--s5) 0 0;border:0;border-top:1px solid var(--rule)}
+  .d-summary {padding:var(--s3) 0;gap:var(--s2);margin-bottom:var(--s3)}
+  .d-relative {display:flex;text-align:left;gap:var(--s2);align-items:center}
+  .d-relative b {font-size:16px}
+  .d-chart table {font-size:11px}
+  .d-chart figcaption {gap:var(--s3);font-size:13px}
+  .d-chart strong {font-size:17px}
+  .d-btn,.d-btn.ref,#desk summary {min-height:44px}
+  .d-btn.start {width:100%}
+  .d-line .d-actions .d-actions {width:100%;margin:0}
+  .d-work .d-content > [data-do=report] {display:none}
+  .d-heading {gap:var(--s2)}
+  .d-times {display:block}
+  .d-bar label:has(#deskVersion){flex:1}
+}
+@media(max-width:355px){.brand svg{display:none}.desk-switch button{padding:var(--s1)}}
+
+.d-limit {margin-top:var(--s3)}
+#deskReader {margin:auto;padding:var(--s6);width:min(90%,440px);background:var(--paper);color:var(--text);border:1px solid var(--rule);border-radius:var(--radius-md)}
+#deskReader::backdrop {background:rgba(29,33,29,.42)}
+#deskReader .d-btn {margin-top:var(--s5)}
+.d-quick,.d-back {display:none}
+#deskTitle:focus,.d-aside:focus {outline:none}
+@media(max-width:760px){
+  .d-quick {display:flex;gap:var(--s2);justify-content:space-between;align-items:center;padding:var(--s2) 0;border-top:1px solid var(--rule)}
+  .d-back {display:inline-flex;margin-bottom:var(--s2)}
+  .d-aside {scroll-margin-top:var(--s2)}
+  .d-bar {display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2)}
+  .d-bar label {justify-content:space-between;grid-column:1/-1}
+  .d-bar label:first-child {justify-content:flex-start}
+  .d-bar label:nth-child(2) {justify-content:flex-start;gap:var(--s2)}
+  .d-date {width:auto;grid-column:1;white-space:nowrap}
+  .d-bar [data-do=reset] {grid-column:2;grid-row:3;justify-self:end;min-height:36px}
+  .d-quick .d-btn {font-size:13px}
+  .d-bar [data-do=current] {grid-column:1/-1}
+  #desk .d-bar select {min-height:40px}
+  .d-summary {border-top:none;padding-top:var(--s1)}
+  .d-row .d-actions {width:auto}
+  .d-chart svg {font-size:18px}
+  .d-line .d-actions .d-actions {margin-left:0}
+}
   </style>
 </head>
-<body>
+<body class="in-desk">
 
 <div class="header">
-  <div class="header-icon">📊</div>
-  <div class="header-title">A股 AI 研究助手</div>
-  <div class="header-badge">AI 产品能力展示台</div>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M7 25V10m0 16h22M11 20l5-6 5 3 7-9m-6 0h6v6" stroke="var(--paper)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>A 股 AI 研究助手</h1>
+  </div>
+  <div class="desk-switch">
+    <button id="taskMode" type="button" aria-pressed="true">研究任务</button>
+    <button id="legacyMode" type="button" aria-pressed="false">独立工具</button>
+  </div>
+  <div id="deskBadge"></div>
 </div>
 
 <div class="mode-strip" aria-label="数据模式">
@@ -573,33 +748,17 @@ const STATIC_RUNTIME_MODE = 'mock';
   <span>私有资料流程：仅本页内存，不发起第三方请求</span>
 </div>
 
-<nav class="tab-nav">
-  <button class="tab-btn active" onclick="switchTab('chat')" data-tab="chat">
-    <span class="tab-icon">💬</span>行情助手
-    <span class="tab-tech">Deterministic Rules</span>
-  </button>
-  <button class="tab-btn" onclick="switchTab('diagnosis')" data-tab="diagnosis">
-    <span class="tab-icon">🔬</span>个股诊断
-    <span class="tab-tech">Evidence Card</span>
-  </button>
-  <button class="tab-btn" onclick="switchTab('report')" data-tab="report">
-    <span class="tab-icon">📄</span>研报生成
-    <span class="tab-tech">Keyword RAG</span>
-  </button>
-  <button class="tab-btn" onclick="switchTab('radar')" data-tab="radar">
-    <span class="tab-icon">📡</span>市场雷达
-    <span class="tab-tech">Fixed Snapshot</span>
-  </button>
-  <button class="tab-btn" onclick="switchTab('agent')" data-tab="agent">
-    <span class="tab-icon">🤖</span>Agent 实验室
-    <span class="tab-tech">Task Tools</span>
-  </button>
-  <button class="tab-btn" onclick="switchTab('compliance')" data-tab="compliance">
-    <span class="tab-icon">🛡️</span>合规设计
-    <span class="tab-tech">Governance</span>
-  </button>
+<nav class="tab-nav" aria-label="六个研究功能区">
+  <button class="tab-btn active" type="button" data-tab="chat">行情助手</button>
+  <button class="tab-btn" type="button" data-tab="diagnosis">个股诊断</button>
+  <button class="tab-btn" type="button" data-tab="report">研报工作台</button>
+  <button class="tab-btn" type="button" data-tab="radar">市场雷达</button>
+  <button class="tab-btn" type="button" data-tab="agent">研究 Agent</button>
+  <button class="tab-btn" type="button" data-tab="compliance">合规与溯源</button>
 </nav>
 
+<main id="desk" data-demo-workspace="stock" aria-label="研究任务"></main>
+<div id="deskNotice" class="desk-notice" role="status"></div>
 <div class="tab-panel active" id="tab-chat">
 <div class="quick-bar">
   <button class="quick-btn" onclick="sendQuick('上证指数最近一个交易日行情')">上证最近交易日</button>

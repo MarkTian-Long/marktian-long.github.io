@@ -3,46 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASCI 科研文献综述工具</title>
+  <title>ASCI 科研任务执行系统</title>
 <!-- search-foundation-tool:start -->
-<meta name="description" content="通过固定演示数据包体验科研文献综述的节点编排、模拟工具调用、人工决策与安全过程导出；不触发真实论文检索。" />
+<meta name="description" content="用内置研究案例编排文献综述，选择资料范围，定向补查缺失证据，重跑相关步骤并复核研究成果。使用虚构材料，不检索真实论文。" />
 <link rel="canonical" href="https://marktian-long.github.io/tools/asci/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="ASCI 科研文献综述工具" />
-<meta property="og:description" content="通过固定演示数据包体验科研文献综述的节点编排、模拟工具调用、人工决策与安全过程导出；不触发真实论文检索。" />
+<meta property="og:title" content="ASCI 科研任务执行系统" />
+<meta property="og:description" content="用内置研究案例编排文献综述，选择资料范围，定向补查缺失证据，重跑相关步骤并复核研究成果。使用虚构材料，不检索真实论文。" />
 <meta property="og:url" content="https://marktian-long.github.io/tools/asci/" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="ASCI 科研文献综述工具" />
-<meta name="twitter:description" content="通过固定演示数据包体验科研文献综述的节点编排、模拟工具调用、人工决策与安全过程导出；不触发真实论文检索。" />
+<meta name="twitter:title" content="ASCI 科研任务执行系统" />
+<meta name="twitter:description" content="用内置研究案例编排文献综述，选择资料范围，定向补查缺失证据，重跑相关步骤并复核研究成果。使用虚构材料，不检索真实论文。" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ASCI 科研文献综述工具","description":"通过固定演示数据包体验科研文献综述的节点编排、模拟工具调用、人工决策与安全过程导出；不触发真实论文检索。","url":"https://marktian-long.github.io/tools/asci/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ASCI 科研任务执行系统","description":"用内置研究案例编排文献综述，选择资料范围，定向补查缺失证据，重跑相关步骤并复核研究成果。使用虚构材料，不检索真实论文。","url":"https://marktian-long.github.io/tools/asci/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
 <!-- search-foundation-tool:end -->
 <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232563eb'/><text x='16' y='23' text-anchor='middle' font-family='Arial' font-size='18' font-weight='bold' fill='%23ffffff'>A</text></svg>" />
   <link rel="stylesheet" href="./asci.css" />
+  <link rel="stylesheet" href="./workspace.css" />
 </head>
-<body>
+<body class="research-mode">
+  <main id="courseWorkspace" data-demo-workspace="asci" aria-label="ASCI 科研任务执行系统"></main>
+  <noscript>此演示需要启用 JavaScript 以计算研究结果。</noscript>
 
   <!-- ========== SCREEN 1: 流程配置器 ========== -->
-  <div id="screen1" class="asci-screen">
+  <div id="screen1" class="asci-screen hidden">
     <div class="asci-topbar">
-      <span class="asci-topbar-title">🔬 ASCI · 科研文献综述工具</span>
+      <button type="button" class="back-to-study" id="backToStudy">← 返回综述案例</button>
+      <span class="asci-topbar-title legacy-title">ASCI · 自定义流程</span>
       <span class="asci-badge asci-badge-running">固定数据包演示</span>
     </div>
     <div class="s1-wrap">
       <div>
         <div class="s1-title">ASCI 科研文献综述<br><span>配置你的研究流程</span></div>
-        <div class="s1-sub" style="margin-top:8px">选择预设模板或自定义节点组合，体验非线性科研任务执行过程</div>
+        <div class="s1-sub" style="margin-top:8px">选择预设模板或自定义节点组合，查看固定资料包的节点演示</div>
       </div>
 
       <!-- 研究主题输入 -->
       <div class="s1-topic-wrap">
-        <div class="s1-topic-label">研究主题</div>
+        <label for="topicInput" class="s1-topic-label">任务标题（仅用于显示）</label>
         <input class="s1-topic-input" id="topicInput" type="text"
           placeholder="输入你的研究主题…" value="Transformer in Drug Discovery" />
         <div class="s1-topic-hint">使用固定演示数据包；修改主题只改变任务标题，不会触发真实论文检索。</div>
@@ -53,7 +57,7 @@
       <div class="s1-configurator">
         <!-- 左：节点网格 -->
         <div class="s1-node-grid-wrap">
-          <div class="s1-node-grid-title">可选节点（点击切换）</div>
+          <div class="s1-node-grid-title">14 个节点 · 点击切换</div>
           <div id="nodeGridContainer"></div>
         </div>
 
@@ -161,8 +165,8 @@
   <!-- ========== SCREEN 3: 结果评估 ========== -->
   <div id="screen3" class="asci-screen hidden">
     <div class="asci-topbar">
-      <span class="asci-topbar-title">✅ 任务完成 · 固定演示结果</span>
-      <span class="asci-badge asci-badge-done">已完成</span>
+      <span class="asci-topbar-title" id="legacyResultHeading">✅ 任务完成 · 固定演示结果</span>
+      <span class="asci-badge asci-badge-done">示例结果</span>
     </div>
     <div class="s3-wrap">
       <div class="s3-topbar">
@@ -214,6 +218,8 @@
   <script src="./main.js"></script>
   <script src="./engine.js"></script>
   <script src="./ui.js"></script>
+  <script src="./research.js"></script>
+  <script src="./workspace.js"></script>
 
 <script src="/assets/js/analytics.js" defer></script>
 </body>

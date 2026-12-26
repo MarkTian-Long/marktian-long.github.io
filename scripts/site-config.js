@@ -29,13 +29,13 @@ module.exports = Object.freeze({
     },
     {
       "path": "/tools/asci/",
-      "title": "ASCI 科研文献综述工具",
-      "description": "通过固定演示数据包体验科研文献综述的节点编排、模拟工具调用、人工决策与安全过程导出；不触发真实论文检索。"
+      "title": "ASCI 科研任务执行系统",
+      "description": "用内置研究案例编排文献综述，选择资料范围，定向补查缺失证据，重跑相关步骤并复核研究成果。使用虚构材料，不检索真实论文。"
     },
     {
       "path": "/tools/esop-extractor/",
-      "title": "ESOP 数据提取器",
-      "description": "演示从招股书片段到字段结构化、证据定位、规则校验与人工复核的工作台；默认仅运行版本化合成夹具，不读取 PDF 正文。"
+      "title": "股权激励数据工作台",
+      "description": "用模拟招股书提取股权激励（ESOP）字段，核对原文、修正错误，追溯两家公司的预留比例和对标依据。默认使用内置资料，不读取 PDF 正文。"
     },
     {
       "path": "/tools/radar/",
@@ -44,13 +44,13 @@ module.exports = Object.freeze({
     },
     {
       "path": "/tools/service-agent/",
-      "title": "智能客服产品设计沙盘 · AI PM 决策推演",
-      "description": "交互式 AI 智能客服产品设计沙盘，比较银行、电商与 FAQ 场景下的产品决策、请求链路和人工介入；Agent 输出与业务数据为预设 Mock。"
+      "title": "智能客服产品设计沙盘",
+      "description": "比较银行、电商与创业团队的客服设计。调整分流策略，用同一批模拟咨询检查风险漏分、人工接管和故障处理。意图识别结果由样例预设。"
     },
     {
       "path": "/tools/stock/",
-      "title": "A股 AI 助手",
-      "description": "A 股 AI 研究助手原型，展示固定行情快照、证据卡、关键词检索、任务型 Agent 与金融 AI 合规边界；联网行情仅在用户主动切换并提交后尝试请求。"
+      "title": "A 股 AI 研究助手",
+      "description": "用模拟行情和公告开展研究，核对事件时点、补查资料、复算指标，维护带引用的研究稿。默认使用固定快照，联网行情需主动选择并提交。不提供投资建议。"
     },
     {
       "path": "/tools/trends/",

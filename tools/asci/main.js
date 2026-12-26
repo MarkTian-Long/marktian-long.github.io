@@ -10,6 +10,9 @@ var currentNodeIdx = -1;       // 管线中当前位置（-1 = 尚未开始）
 var isRunning = false;
 var awaitingCheckpoint = false;
 var degradeMode = false;
+var customRunId = 0;
+var originalDraft = '';
+var draftSubmitted = false;
 var humanEdited = false;
 var draftContent = '';
 var confHistory = [];           // [{ nodeId, val }]
@@ -168,20 +171,20 @@ function renderNodeGrid() {
       var isSelected = activePipeline.indexOf(node.id) >= 0;
       var classes = 's1-node-card';
       if (node.required) classes += ' required selected';
-      else if (node.demoUnavailable) classes += ' demo-unavailable';
       else if (isSelected) classes += ' selected';
 
       var lockHtml = node.required ? '<span class="s1-card-lock">🔒</span>' : '';
       var desc = node.desc || '';
 
-      html += '<div class="' + classes + '" onclick="toggleNode(\'' + node.id + '\')">' +
+      html += '<button type="button" class="' + classes + '" aria-pressed="' + isSelected + '" ' +
+        (node.required ? 'disabled ' : '') + 'onclick="toggleNode(\'' + node.id + '\')">' +
         '<div class="s1-card-top">' +
         '<span class="s1-card-icon">' + node.icon + '</span>' +
         '<span class="s1-card-name">' + escHtml(node.name) + '</span>' +
         lockHtml +
         '</div>' +
         '<div class="s1-card-desc">' + escHtml(desc) + '</div>' +
-        '</div>';
+        '</button>';
     });
     html += '</div>';
   });
@@ -239,19 +242,18 @@ function toggleNode(nodeId) {
     showToast('「' + node.name + '」是必选节点，不可移除');
     return;
   }
-  // 演示版不可用节点
-  if (node.demoUnavailable) {
-    showToast('演示版暂不支持，实际产品中可启用');
-    return;
-  }
   var idx = activePipeline.indexOf(nodeId);
   if (idx >= 0) {
     activePipeline.splice(idx, 1);
   } else {
-    activePipeline.push(nodeId);
+    var order = PIPELINE_GROUPS.reduce(function (all,g) { return all.concat(g.nodeIds); }, []);
+    var next = activePipeline.findIndex(function (id) { return order.indexOf(id) > order.indexOf(nodeId); });
+    activePipeline.splice(next < 0 ? activePipeline.length : next, 0, nodeId);
   }
   s1SelectedTemplate = null;
   renderNodeGrid();
+  var selectedCard = document.querySelector('.s1-node-card[onclick*="' + nodeId + '"]');
+  if (selectedCard) selectedCard.focus();
   renderTemplateButtons();
   updateStartBtn();
 }
@@ -269,6 +271,7 @@ function ensureRequiredNodes() {
 // ---- 启动任务 ----
 
 function startTask() {
+  customRunId++;
   var topicInput = document.getElementById('topicInput');
   if (topicInput) {
     researchTopic = topicInput.value.trim() || DEMO_META.defaultTopic;
@@ -310,12 +313,18 @@ function startTask() {
   if (ctrlProgress) ctrlProgress.textContent = '准备就绪 · 共 ' + activePipeline.length + ' 个节点';
 
   showScreen(2);
+  const shortcut = document.getElementById('degradeDemoBtn');
+  if (shortcut) shortcut.hidden = activePipeline[activePipeline.length - 1] !== 'review-write';
+  updateCustomProgress();
   renderTree();
 }
 
 // ---- restart（完整重置）----
 
 function restart() {
+  customRunId++;
+  originalDraft = '';
+  draftSubmitted = false;
   currentNodeIdx = -1;
   isRunning = false;
   awaitingCheckpoint = false;
@@ -433,7 +442,8 @@ function sendChatMsg() {
     resp = '已记录问题，实际产品中将由 LLM 实时响应。';
   }
 
-  setTimeout(function () { appendChatMsg('agent', '🤖', resp); }, 400);
+  var chatRun = customRunId;
+  setTimeout(function () { if (chatRun === customRunId) appendChatMsg('agent', '🤖', resp); }, 400);
 }
 
 function appendChatMsg(role, avatar, text) {

@@ -261,3 +261,44 @@ test('generator check accepts CRLF and CR artifacts without changing generated c
 
   assert.deepEqual(fs.readFileSync(artifactPath), artifactBefore);
 });
+
+function trialEngine() {
+  const script = readArtifact().match(/<script id="trial-engine">([\s\S]*?)<\/script>/);
+  assert.ok(script, 'generated artifact has executable trial logic');
+  return require('node:vm').runInNewContext(script[1] + '\ntrialEngine()');
+}
+
+test('routing trial separates intent, policy, permission and independent expected route', () => {
+  const engine = trialEngine();
+  const opts = { source: 'ai', scenario: 'bank', expanded: false, omission: true };
+  const run = (policy, changes = {}) => engine.run({ ...opts, policy, ...changes });
+  assert.deepEqual(['query','risk','except'].map(key => run(key).passed), [2,4,5]);
+  const risk = run('risk',{ expanded: true });
+  const miss = run('except',{ expanded: true });
+  assert.deepEqual([risk.passed,risk.missed,risk.extra],[5,0,1]);
+  assert.deepEqual([miss.passed,miss.missed,miss.extra],[5,1,0]);
+  assert.equal(miss.rows[5].route, 'faq');
+  assert.equal(miss.rows[5].final, 'human');
+  assert.equal(miss.rows[5].caught, true);
+  assert.equal(miss.rows[3].final,'deny');
+  assert.equal(miss.safe, false);
+  const fixedInput = run('except',{ expanded: true, omission: false });
+  const fixedRule = run('review',{ expanded: true });
+  assert.equal(fixedInput.passed, 6);
+  assert.equal(fixedRule.passed, 6);
+  assert.equal(fixedInput.recognized, 6);
+  assert.equal(fixedRule.recognized, 5);
+  assert.equal(run('except',{source:'form'}).passed,5);
+  assert.equal(run('except',{expanded:true,source:'keywords'}).rows[5].route,'human');
+  // Mutate the consultation, keeping the same ID. The engine must not route from an answer key.
+  const raw = { ...engine.samples.bank[1], text:'防盗刷指南在哪里？昨晚这笔扣款我根本没买过东西。' };
+  assert.equal(engine.process(raw,{...opts,policy:'review'}).route,'human');
+  assert.equal(engine.process(raw,{...opts,policy:'except'}).route,'faq');
+  assert.equal(run('review',{scenario:'ecom'}).rows[0].route,'human');
+});
+
+test('return eligibility fails closed when evidence is missing', () => {
+  const src = readSource();
+  assert.equal(src.includes('parseJsonOutput(raw,{eligible:true})'),false);
+  assert.ok(src.includes('签收日期') && src.includes('商品状态'));
+});

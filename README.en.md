@@ -47,10 +47,12 @@ Before adding a GitHub project, use the [homepage project selection guidelines](
 
 | Tool | Path | Description |
 | --- | --- | --- |
-| ESOP field extraction demo | [`tools/esop-extractor/`](tools/esop-extractor/) | A workbench for field evidence checks, human review, offline evaluation, and session-scoped custom endpoints |
-| A-share AI assistant | [`tools/stock/`](tools/stock/) | A financial research prototype with explicit Mock/network boundaries, per-claim citations, feedback regression, and tool traces |
-| Intelligent customer service design sandbox | [`tools/service-agent/`](tools/service-agent/) | A decision sandbox with three-scenario acceptance, fault injection, human-in-the-loop review, run retrospectives, and safe export |
-| ASCI research task execution system | [`tools/asci/`](tools/asci/) | A 14-node research protocol with audit traces, human checkpoints, and a recoverable fallback pipeline |
+| Equity incentive data workbench | [`tools/esop-extractor/`](tools/esop-extractor/) | Check extracted fields against prospectuses, trace corrections into a two-company comparison, or review a single document and explore offline evaluation. |
+| AI research assistant for A-shares | [`tools/stock/`](tools/stock/) | Carry one research question across six tools. Check market data and announcement times, gather missing evidence and revise a cited brief. |
+| Intelligent customer service design sandbox | [`tools/service-agent/`](tools/service-agent/) | Compare three industries. Change routing rules, introduce recognition errors and replay the same cases to assess missed risks and human handoffs. |
+| ASCI research task execution system | [`tools/asci/`](tools/asci/) | Decide when to follow up on missing evidence, rerun affected steps and review the findings. Custom workflows retain 14 nodes and three templates. |
+
+By default the prototypes use fictional materials and preset model responses. The browser runs the calculations, routing rules, review actions and updates. These examples cannot establish model accuracy or business impact. Custom extraction endpoints and network market queries each require an explicit user choice.
 
 ### Information tools
 

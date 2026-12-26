@@ -362,3 +362,41 @@ test('resolving the last screening decision clears the stale blocked status', ()
   assert.equal(context.document.getElementById('nextBtn').disabled, false);
   assert.equal(context.document.getElementById('ctrlProgress').textContent, '节点完成 · 请确认后继续');
 });
+
+test('excluding all three records changes the result, summary and exported count', () => {
+  const c = loadRuntime();
+  c.doneSets.add('abstract-screen');
+  for (let i = 0; i < 3; i++) c.transitionScreeningDecision('abstract-screen', i, 'exclude');
+  c.document.querySelector = () => null;
+  c.renderScreen3();
+  assert.match(c.document.getElementById('s3Abstract').textContent, /18 条/);
+  assert.doesNotMatch(c.document.getElementById('s3Abstract').textContent, /21 条/);
+  assert.equal(c.buildProcessManifest().resultSummary.included, 18);
+  assert.doesNotMatch(c.document.getElementById('s3TableBody').innerHTML, /Attention Is All You Need/);
+  assert.equal(c.buildProcessManifest().resultSummary.sourceCount, 5);
+  c.transitionScreeningDecision('abstract-screen', 0, 'include');
+  c.renderScreen3();
+  assert.equal(c.buildProcessManifest().resultSummary.included, 19);
+  assert.match(c.document.getElementById('s3TableBody').innerHTML, /Attention Is All You Need/);
+  assert.match(c.document.getElementById('s3Abstract').textContent, /19 条/);
+});
+
+test('a skipped checkpoint cannot become an executed step in the manifest', () => {
+  const c = loadRuntime();
+  c.jumpToDegradeDemo();
+  const m = c.buildProcessManifest();
+  assert.equal(m.execution.nodes.filter(x => x.executed).length, 0);
+  assert.equal(m.execution.nodes.filter(x => x.status === 'skipped').length, 5);
+  assert.equal(m.resultSummary.included, null);
+});
+
+test('unchanged handoff is distinguished from an edit of equal length', () => {
+  const c = loadRuntime();
+  c.showDraftEditor('review-write');
+  const original = c.draftContent;
+  c.transitionHumanDraft('review-write', original);
+  assert.equal(c.buildProcessManifest().execution.humanEditing.used, false);
+  assert.equal(c.buildProcessManifest().execution.humanEditing.submitted, true);
+  c.transitionHumanDraft('review-write', 'X' + original.slice(1));
+  assert.equal(c.buildProcessManifest().execution.humanEditing.used, true);
+});

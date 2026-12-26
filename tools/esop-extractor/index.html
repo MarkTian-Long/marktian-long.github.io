@@ -3,1311 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESOP 数据提取器</title>
+  <title>股权激励数据工作台</title>
 <!-- search-foundation-tool:start -->
-<meta name="description" content="演示从招股书片段到字段结构化、证据定位、规则校验与人工复核的工作台；默认仅运行版本化合成夹具，不读取 PDF 正文。" />
+<meta name="description" content="用模拟招股书提取股权激励（ESOP）字段，核对原文、修正错误，追溯两家公司的预留比例和对标依据。默认使用内置资料，不读取 PDF 正文。" />
 <link rel="canonical" href="https://marktian-long.github.io/tools/esop-extractor/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="ESOP 数据提取器" />
-<meta property="og:description" content="演示从招股书片段到字段结构化、证据定位、规则校验与人工复核的工作台；默认仅运行版本化合成夹具，不读取 PDF 正文。" />
+<meta property="og:title" content="股权激励数据工作台" />
+<meta property="og:description" content="用模拟招股书提取股权激励（ESOP）字段，核对原文、修正错误，追溯两家公司的预留比例和对标依据。默认使用内置资料，不读取 PDF 正文。" />
 <meta property="og:url" content="https://marktian-long.github.io/tools/esop-extractor/" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="ESOP 数据提取器" />
-<meta name="twitter:description" content="演示从招股书片段到字段结构化、证据定位、规则校验与人工复核的工作台；默认仅运行版本化合成夹具，不读取 PDF 正文。" />
+<meta name="twitter:title" content="股权激励数据工作台" />
+<meta name="twitter:description" content="用模拟招股书提取股权激励（ESOP）字段，核对原文、修正错误，追溯两家公司的预留比例和对标依据。默认使用内置资料，不读取 PDF 正文。" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ESOP 数据提取器","description":"演示从招股书片段到字段结构化、证据定位、规则校验与人工复核的工作台；默认仅运行版本化合成夹具，不读取 PDF 正文。","url":"https://marktian-long.github.io/tools/esop-extractor/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"股权激励数据工作台","description":"用模拟招股书提取股权激励（ESOP）字段，核对原文、修正错误，追溯两家公司的预留比例和对标依据。默认使用内置资料，不读取 PDF 正文。","url":"https://marktian-long.github.io/tools/esop-extractor/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
 <!-- search-foundation-tool:end -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c96442'/><text x='16' y='23' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='bold' fill='%23faf9f5'>L</text></svg>" />
   <style>
-    /* ===== CSS Variables (tool-private) ===== */
     :root {
-      --bg:           #f5f4ed;
-      --bg-sec:       #f0eee6;
-      --card:         #faf9f5;
-      --card-hover:   #f0eee6;
-      --border:       #e8e6dc;
-      --border-hover: rgba(201,100,66,0.4);
-      --accent:       #c96442;
-      --accent-purple:#d97757;
-      --accent-cyan:  #277853;
-      --grad:         var(--accent);
-      --text:         #141413;
-      --text-sec:     #5e5d59;
-      --text-muted:   #87867f;
-      --green:        #059669;
-      --yellow:       #d97706;
-      --red:          #dc2626;
-      --radius-sm:    8px;
-      --radius-md:    16px;
-      --transition:   0.25s cubic-bezier(0.4,0,0.2,1);
-      --overlay:      rgba(245,244,237,0.88);
-      --overlay-modal:rgba(245,244,237,0.80);
-    }
-
-    /* ===== Reset ===== */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, 'PingFang SC', system-ui, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      overflow: hidden;
-    }
-
-    /* ===== App Layout ===== */
-    #app {
-      display: grid;
-      grid-template-columns: 40fr 60fr;
-      height: 100vh;
-    }
-
-    /* ===== Panels ===== */
-    .panel-input,
-    .panel-output {
-      height: 100vh;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-
-    .panel-input {
-      border-right: 1px solid var(--border);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      background: var(--bg-sec);
-    }
-
-    .panel-output {
-      position: relative;
-      padding: 24px;
-      background: var(--bg);
-    }
-
-    /* ===== Scrollbar ===== */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
-
-    /* ===== Panel Header ===== */
-    .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.02em;
-    }
-
-    .panel-title span {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* ===== Collapsible Section ===== */
-    .collapsible {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      transition: border-color var(--transition);
-    }
-
-    .collapsible:focus-within,
-    .collapsible:hover {
-      border-color: var(--border-hover);
-    }
-
-    .collapsible-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      cursor: pointer;
-      user-select: none;
-      gap: 8px;
-    }
-
-    .collapsible-header:hover {
-      background: var(--card-hover);
-    }
-
-    .collapsible-header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      color: var(--text-sec);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .collapsible-arrow {
-      color: var(--text-muted);
-      font-size: 10px;
-      transition: transform var(--transition);
-      flex-shrink: 0;
-    }
-
-    .collapsible.open .collapsible-arrow {
-      transform: rotate(180deg);
-    }
-
-    .collapsible-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .collapsible.open .collapsible-body {
-      max-height: 3000px;
-    }
-
-    .collapsible-body-inner {
-      padding: 0 14px 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ===== API Key Section ===== */
-    .key-label {
-      display: block;
-      margin-top: 12px;
-      margin-bottom: 6px;
-      color: var(--text-sec);
-      font-size: 12px;
-    }
-
-    .key-input-wrap {
-      display: flex;
-      gap: 8px;
-    }
-
-    .key-input {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 8px 12px;
-      font-size: 13px;
-      font-family: monospace;
-      transition: border-color var(--transition);
-      outline: none;
-    }
-
-    .key-input:focus { border-color: var(--accent); }
-    .key-input.error { border-color: var(--red); }
-
-    .key-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
-    .key-hint a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .key-hint a:hover { text-decoration: underline; }
-
-    /* ===== API Mode Toggle ===== */
-    .api-mode-toggle {
-      display: flex;
-      gap: 6px;
-      margin: 12px 0 10px;
-    }
-
-    .mode-btn {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 7px 10px;
-      cursor: pointer;
-      transition: all var(--transition);
-      font-family: inherit;
-    }
-
-    .mode-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
-
-    .mode-btn.active {
-       background: var(--accent-soft, var(--card-hover));
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* ===== Textarea ===== */
-    .input-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text-sec);
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-
-    .char-count {
-      color: var(--text-muted);
-      font-size: 11px;
-    }
-
-    .textarea-main {
-      width: 100%;
-      min-height: 260px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 12px 14px;
-      font-size: 13px;
-      font-family: Inter, 'PingFang SC', system-ui, sans-serif;
-      line-height: 1.7;
-      resize: vertical;
-      transition: border-color var(--transition);
-      outline: none;
-    }
-
-    .textarea-main:focus { border-color: var(--accent); }
-    .textarea-main.error { border-color: var(--red); }
-    .textarea-main::placeholder { color: var(--text-muted); }
-
-    /* ===== Buttons ===== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 8px 14px;
-      transition: all var(--transition);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-ghost {
-      background: var(--card);
-      color: var(--text-sec);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--card-hover);
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: var(--grad);
-      color: #fff;
-      width: 100%;
-      padding: 11px 20px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: none;
-      letter-spacing: 0.02em;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      opacity: 0.88;
-      transform: translateY(-1px);
-       box-shadow: 0 6px 20px rgba(201,100,66,0.3);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    .btn-export {
-      background: var(--card);
-      color: var(--accent-cyan);
-       border: 1px solid var(--border-hover);
-      font-size: 12px;
-      padding: 6px 12px;
-    }
-
-    .btn-export:hover:not(:disabled) {
-       background: var(--accent-faint, var(--card-hover));
-      border-color: var(--accent-cyan);
-    }
-
-    /* ===== Prompt Preview ===== */
-    .prompt-block {
-      margin-top: 10px;
-    }
-
-    .prompt-block-title {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .prompt-pre {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 11px;
-      font-family: 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
-      color: var(--text-sec);
-      white-space: pre-wrap;
-      word-break: break-all;
-      max-height: 200px;
-      overflow-y: auto;
-      line-height: 1.55;
-    }
-
-    /* ===== Error Tip ===== */
-    .error-tip {
-      font-size: 11px;
-      color: var(--red);
-      margin-top: 4px;
-      display: none;
-    }
-
-    .error-tip.visible { display: block; }
-
-    /* ===== Loading Overlay ===== */
-    .loading-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--overlay);
-      backdrop-filter: blur(4px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      z-index: 100;
-      border-radius: 0;
-    }
-
-    .loading-overlay.hidden { display: none; }
-
-    .spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .loading-text {
-      color: var(--text-sec);
-      font-size: 14px;
-    }
-
-    .loading-sub {
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    /* ===== Output Placeholder ===== */
-    .output-placeholder {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 40px;
-    }
-
-    .output-placeholder.hidden { display: none; }
-
-    .placeholder-icon {
-      font-size: 48px;
-      opacity: 0.3;
-    }
-
-    .placeholder-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-sec);
-    }
-
-    .placeholder-desc {
-      font-size: 13px;
-      line-height: 1.7;
-      max-width: 300px;
-    }
-
-    /* ===== Output Content ===== */
-    .output-content { }
-    .output-content.hidden { display: none; }
-
-    /* ===== Result Header ===== */
-    .result-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .result-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .result-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .result-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stat-item {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .stat-item strong {
-      color: var(--text-sec);
-    }
-
-    .warn-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(239,68,68,0.12);
-      border: 1px solid rgba(239,68,68,0.3);
-      color: var(--red);
-      border-radius: 20px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* ===== Tabs ===== */
-    .tabs {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 8px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-      cursor: pointer;
-      transition: all var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: -1px;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover { color: var(--text-sec); }
-
-    .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .tab-warn-dot {
-      color: var(--yellow);
-      font-size: 8px;
-      line-height: 1;
-    }
-
-    /* ===== Field Table ===== */
-    .field-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    .field-table th {
-      text-align: left;
-      padding: 8px 10px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-sec);
-    }
-
-    .field-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .field-table tr:hover td {
-      background: var(--card-hover);
-    }
-
-    .field-table tr:last-child td { border-bottom: none; }
-
-    .col-name  { width: 130px; color: var(--text-sec); font-weight: 500; }
-    .col-value { min-width: 120px; color: var(--text); }
-    .col-conf  { width: 90px; }
-    .col-src   { color: var(--text-muted); font-size: 11.5px; line-height: 1.5; }
-    .col-action{ width: 50px; text-align: center; }
-
-    .value-null { color: var(--text-muted); }
-
-    /* ===== Confidence Badge ===== */
-    .conf-badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 20px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .conf-high {
-      background: rgba(0,229,160,0.12);
-      color: var(--green);
-      border: 1px solid rgba(0,229,160,0.25);
-    }
-
-    .conf-medium {
-      background: rgba(245,158,11,0.12);
-      color: var(--yellow);
-      border: 1px solid rgba(245,158,11,0.25);
-    }
-
-    .conf-low {
-      background: rgba(239,68,68,0.12);
-      color: var(--red);
-      border: 1px solid rgba(239,68,68,0.25);
-    }
-
-    /* ===== Verified Tag ===== */
-    .verified-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 10px;
-      color: var(--green);
-      font-weight: 600;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    /* ===== Edit Button ===== */
-    .btn-edit {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 4px;
-      padding: 3px 6px;
-      cursor: pointer;
-      font-size: 11px;
-      transition: all var(--transition);
-    }
-
-    .btn-edit:hover {
-      border-color: var(--border-hover);
-      color: var(--accent);
-       background: var(--accent-faint, var(--card-hover));
-    }
-
-    /* ===== Grantee Section ===== */
-    .grantee-section {
-      margin-bottom: 24px;
-    }
-
-    .grantee-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sec);
-      margin-bottom: 10px;
-      padding: 6px 10px;
-      background: var(--card);
-      border-radius: var(--radius-sm);
-      border-left: 3px solid var(--accent-purple);
-    }
-
-    .no-grantees {
-      text-align: center;
-      padding: 32px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    /* ===== Table Wrapper (scroll) ===== */
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    /* ===== Modal ===== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--overlay-modal);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-    }
-
-    .modal-overlay.hidden { display: none; }
-
-    .modal-card {
-      width: 480px;
-      max-width: 95vw;
-      background: var(--card);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
-    }
-
-    .modal-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .modal-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .modal-label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-sec);
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    .modal-source-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 14px;
-      min-height: 44px;
-      font-style: italic;
-    }
-
-    .modal-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 13px;
-      font-family: inherit;
-      transition: border-color var(--transition);
-      outline: none;
-      margin-bottom: 20px;
-    }
-
-    .modal-input:focus { border-color: var(--accent); }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
-    /* ===== Utility ===== */
-    .hidden { display: none !important; }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ===== Save indicator in key section ===== */
-    .key-saved-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--green);
-      background: rgba(0,229,160,0.1);
-      border: 1px solid rgba(0,229,160,0.2);
-      border-radius: 20px;
-      padding: 2px 8px;
-    }
-
-    /* ===== Icon dots for header ===== */
-    .section-icon {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--grad);
-      flex-shrink: 0;
-    }
-
-    /* ===== PDF Drop Zone ===== */
-    .pdf-drop-zone {
-      border: 2px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      cursor: pointer;
-      transition: all var(--transition);
-      line-height: 1.8;
-    }
-
-    .pdf-drop-zone:hover,
-    .pdf-drop-zone.drag-over {
-      border-color: var(--accent);
-      color: var(--text-sec);
-       background: var(--accent-faint, var(--card-hover));
-    }
-
-    .pdf-drop-zone-icon {
-      font-size: 28px;
-      display: block;
-      margin-bottom: 6px;
-      opacity: 0.6;
-    }
-
-    /* ===== PDF Info Card ===== */
-    .pdf-info-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-       background: var(--accent-faint, var(--card-hover));
-       border: 1px solid var(--border-hover);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-
-    .pdf-info-card.hidden { display: none !important; }
-
-    .pdf-file-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .pdf-file-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pdf-file-name {
-      color: var(--text);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pdf-file-meta {
-      color: var(--text-muted);
-      font-size: 11px;
-      margin-top: 1px;
-    }
-
-    .pdf-clear-btn {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text-muted);
-      font-size: 11px;
-      padding: 3px 7px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all var(--transition);
-    }
-
-    .pdf-clear-btn:hover {
-      border-color: var(--red);
-      color: var(--red);
-    }
-
-    /* ===== Bad Case Checkbox Group ===== */
-    .modal-section-title {
-      font-size: 12px;
-      color: var(--text-sec);
-      font-weight: 500;
-      margin-bottom: 8px;
-      margin-top: 14px;
-    }
-
-    .error-type-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-bottom: 4px;
-    }
-
-    .error-type-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      padding: 5px 8px;
-      border-radius: 6px;
-      transition: background var(--transition);
-    }
-
-    .error-type-item:hover {
-      background: var(--card-hover);
-    }
-
-    .error-type-item input[type="checkbox"] {
-      width: 14px;
-      height: 14px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .error-type-item span {
-      font-size: 12.5px;
-      color: var(--text-sec);
-    }
-
-    .modal-note-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      padding: 7px 10px;
-      font-size: 12px;
-      font-family: inherit;
-      resize: none;
-      outline: none;
-      transition: border-color var(--transition);
-      margin-top: 8px;
-    }
-
-    .modal-note-input:focus { border-color: var(--accent); }
-
-    .modal-error-tip {
-      font-size: 11px;
-      color: var(--red);
-      margin-top: 5px;
-      display: none;
-    }
-
-    .modal-error-tip.visible { display: block; }
-
-    /* bad case 标记在表格中的显示 */
-    .badcase-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 10px;
-      color: var(--red);
-      font-weight: 600;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    /* bad case 导出按钮 */
-    .btn-export-bad {
-      background: rgba(239,68,68,0.1);
-      border: 1px solid rgba(239,68,68,0.3);
-      color: var(--red);
-      border-radius: var(--radius-sm);
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-export-bad:hover {
-      background: rgba(239,68,68,0.18);
-      border-color: rgba(239,68,68,0.5);
-    }
-
-    .btn-export-bad.hidden { display: none !important; }
-
-    /* ===== Validation Warning ===== */
-    .validation-warn {
-      display: block;
-      font-size: 11px;
-      color: var(--yellow);
-      font-weight: 500;
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    /* ===== Source Cell (PDF mode) ===== */
-    .src-location {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .src-snippet {
-      color: var(--text-muted);
-      font-size: 11px;
-      margin-top: 2px;
-    }
-  </style>
-  <style>
-    /* ===== Depth workbench visual system ===== */
-    :root {
-      --bg: #f4f1e8;
-      --bg-sec: #ebe7db;
-      --card: #fbfaf6;
-      --card-hover: #f1eee5;
-      --border: #d8d1c2;
-      --border-hover: #c96442;
-      --text: #24231f;
-      --text-sec: #5f5c53;
-      --text-muted: #817b6e;
-      --accent: #c96442;
-      --accent-strong: #4d4c48;
-      --accent-purple: #d97757;
-      --accent-cyan: #277853;
-      --accent-soft: #f6e5dc;
-      --accent-faint: #fcf3ed;
-      --green: #277853;
-      --green-soft: #e5f2e9;
-      --yellow: #a56516;
-      --yellow-soft: #fff0d5;
-      --red: #b53333;
-      --red-soft: #fae7e2;
-      --grad: var(--accent);
-      --focus-blue: #3898ec;
-      --overlay: rgba(244, 241, 232, 0.9);
-      --overlay-modal: rgba(244, 241, 232, 0.84);
-      --shadow-card: 0 10px 28px rgba(36, 35, 31, 0.06);
-      --shadow-modal: 0 22px 70px rgba(36, 35, 31, 0.18);
-      --font-tool: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: "Cascadia Code", "Fira Code", "Courier New", monospace;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-tool);
-      font-size: 16px;
-      line-height: 1.55;
-      overflow: hidden;
-    }
-    button, input, textarea, select { font: inherit; }
-    button, [role="button"] { cursor: pointer; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 3px solid var(--focus-blue);
-      outline-offset: 2px;
-    }
-    #app { grid-template-columns: minmax(360px, 0.42fr) minmax(560px, 0.58fr); gap: 0; }
-    .panel-input, .panel-output { height: 100vh; }
-    .panel-input { padding: 24px 22px 34px; gap: 14px; background: var(--bg-sec); }
-    .panel-output { padding: 24px 28px 40px; background: var(--bg); }
-    .panel-input > * { flex: 0 0 auto; }
-    .panel-input .collapsible { flex-shrink: 0; }
-    .panel-title, .result-title, .placeholder-title { font-family: Georgia, "Songti SC", serif; font-weight: 500; }
-    .panel-title { font-size: 21px; letter-spacing: -0.02em; }
-    .panel-title span { background: none; color: var(--accent-strong, var(--accent)); -webkit-text-fill-color: initial; }
-    .subtle-lead { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
-    .trust-card, .legacy-notice, .result-section, .evaluation-panel, .metrics-grid .metric-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-card);
-    }
-    .trust-card { padding: 14px 16px; }
-    .trust-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .trust-heading strong { font-size: 13px; }
-    .mode-boundary-label, .result-mode-badge {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border-hover);
-      border-radius: 999px;
-      padding: 3px 9px;
-      color: var(--accent);
-      background: var(--accent-faint);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .trust-copy { color: var(--text-sec); font-size: 13px; line-height: 1.55; margin-top: 8px; }
-    .trust-meta { color: var(--text-muted); font-size: 11px; margin-top: 8px; }
-    .process-card { padding: 2px 0 0; }
-    .process-title { color: var(--text-sec); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .process-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-    .process-step { min-width: 0; color: var(--text-muted); text-align: center; }
-    .process-step-marker { display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 4px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--text-muted); font-size: 11px; font-weight: 700; }
-    .process-step-label { display: block; font-size: 11px; font-weight: 700; }
-    .process-step-detail { display: block; font-size: 10px; line-height: 1.3; margin-top: 2px; }
-    .process-step[data-state="active"] { color: var(--accent); }
-    .process-step[data-state="active"] .process-step-marker { border-color: var(--accent); background: var(--accent); color: var(--card); }
-    .process-step[data-state="done"] { color: var(--green); }
-    .process-step[data-state="done"] .process-step-marker { border-color: var(--green); background: var(--green-soft); color: var(--green); }
-    .collapsible { background: var(--card); border-color: var(--border); box-shadow: none; }
-    .collapsible-header { width: 100%; min-height: 44px; padding: 10px 14px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
-    .collapsible-header-left { color: var(--text-sec); font-size: 13px; letter-spacing: 0; text-transform: none; }
-    .section-icon { background: var(--accent); }
-    .collapsible-body-inner { border-top-color: var(--border); }
-    .api-mode-toggle { gap: 8px; }
-    .mode-btn { min-height: 44px; padding: 8px 10px; background: var(--bg); border-color: var(--border); color: var(--text-sec); transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition); }
-    .mode-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong, var(--accent)); }
-    .key-input, .textarea-main, .modal-input, .modal-note-input, .select-input { background: var(--bg); border-color: var(--border); color: var(--text); font-family: var(--font-tool); }
-    .key-input, .modal-input, .select-input { min-height: 44px; }
-    .key-label.spaced { margin-top: 10px; }
-    .key-hint-tight { margin-top: 8px; }
-    .full-width-input { width: 100%; }
-    .demo-tag { font-size: 10px; opacity: 0.6; }
-    .sample-action { align-self: flex-start; }
-    .textarea-main { min-height: 280px; font-size: 15px; line-height: 1.7; }
-    .textarea-main.readonly-input { background: var(--accent-faint); color: var(--text-sec); }
-    .btn { min-height: 44px; transition: background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition), opacity var(--transition); }
-    .btn-primary { background: var(--grad); color: var(--card); box-shadow: 0 8px 18px rgba(201, 100, 66, 0.16); }
-    .btn-primary:hover:not(:disabled) { opacity: 0.92; box-shadow: 0 10px 22px rgba(201, 100, 66, 0.22); }
-    .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text-sec); }
-    .btn-ghost:hover:not(:disabled) { background: var(--card-hover); border-color: var(--border-hover); color: var(--text); }
-    .key-hint, .input-boundary-note, .pdf-boundary-note { color: var(--text-muted); font-size: 12px; line-height: 1.55; }
-    .input-boundary-note, .pdf-boundary-note { margin-top: 8px; padding: 8px 10px; border-left: 2px solid var(--accent); background: var(--accent-faint); }
-    .api-target-box { margin-top: 12px; padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--accent-faint); }
-    .api-target-label { color: var(--text-muted); font-size: 11px; }
-    .api-target-origin { color: var(--accent-strong, var(--accent)); font-family: var(--font-mono); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
-    .origin-confirm { display: flex; align-items: flex-start; gap: 8px; margin-top: 9px; color: var(--text-sec); font-size: 12px; }
-    .origin-confirm input { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--accent); }
-    .scenario-heading { color: var(--text-sec); font-size: 13px; font-weight: 700; margin: 14px 0 8px; }
-    .scenario-picker { display: grid; gap: 7px; }
-    .scenario-card { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); text-align: left; transition: background var(--transition), border-color var(--transition), transform var(--transition); }
-    .scenario-card:hover { background: var(--card-hover); border-color: var(--border-hover); transform: translateY(-1px); }
-    .scenario-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
-    .scenario-card-title { display: block; font-size: 13px; font-weight: 700; }
-    .scenario-card-desc { display: block; color: var(--text-muted); font-size: 12px; line-height: 1.45; margin-top: 3px; }
-    .scenario-hint { color: var(--text-muted); font-size: 12px; margin: 8px 0 0; }
-    .pdf-drop-zone { border-color: var(--border-strong, var(--border)); background: var(--card); }
-    .pdf-drop-zone:hover, .pdf-drop-zone.drag-over { border-color: var(--accent); background: var(--accent-faint); }
-    .pdf-info-card { background: var(--accent-faint); border-color: var(--border-hover); }
-    .legacy-notice { padding: 11px 12px; border-color: var(--yellow); background: var(--yellow-soft); box-shadow: none; }
-    .legacy-notice strong { color: var(--yellow); font-size: 12px; }
-    .legacy-notice p { color: var(--text-sec); font-size: 12px; line-height: 1.5; margin: 4px 0 8px; }
-    .legacy-actions { display: flex; flex-wrap: wrap; gap: 7px; }
-    .legacy-actions .btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
-    .storage-notice { display: flex; align-items: flex-start; gap: 7px; padding: 10px 12px; border: 1px solid var(--border-hover); border-radius: var(--radius-sm); background: var(--accent-faint); color: var(--text-sec); font-size: 12px; line-height: 1.5; }
-    .storage-notice > span:first-child { color: var(--accent); font-weight: 700; }
-    .synonym-row { margin-bottom: 8px; padding: 9px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
-    .synonym-standard { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 5px; }
-    .synonym-variants { display: flex; flex-wrap: wrap; gap: 4px; }
-    .synonym-variants span { padding: 2px 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text-sec); font-size: 11px; }
-    .prompt-pre { color: var(--text-sec); font-family: var(--font-mono); }
-    .output-placeholder { align-items: flex-start; justify-content: center; text-align: left; padding: 40px 8%; }
-    .placeholder-icon { color: var(--accent); font-size: 38px; opacity: 0.35; }
-    .placeholder-title { color: var(--text); font-size: 24px; letter-spacing: -0.02em; }
-    .placeholder-desc { max-width: 520px; color: var(--text-sec); font-size: 15px; line-height: 1.7; }
-    .result-header { align-items: center; margin-bottom: 14px; }
-    .result-title { font-size: 21px; letter-spacing: -0.02em; }
-    .result-subtitle { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
-    .result-run-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--text-muted); font-size: 11px; margin-top: 8px; }
-    .result-run-meta code { color: var(--text-sec); font-family: var(--font-mono); }
-    .result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
-    .result-actions .btn { min-height: 40px; }
-    .metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .metrics-grid .metric-card { min-height: 92px; padding: 11px 12px; box-shadow: none; }
-    .metric-label { color: var(--text-muted); font-size: 11px; line-height: 1.35; }
-    .metric-value { color: var(--text); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 5px; }
-    .metric-kind { color: var(--text-muted); font-size: 10px; margin-top: 2px; }
-    .metric-card.metric-warning { border-color: var(--border); background: var(--card); }
-    .metric-card.metric-warning.has-anomaly { border-color: var(--yellow); background: var(--yellow-soft); }
-    .evaluation-panel, .result-section { padding: 13px 14px; box-shadow: none; margin-bottom: 12px; }
-    .evaluation-panel h3, .result-section h3 { color: var(--text); font-size: 13px; margin: 0; }
-    .evaluation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .evaluation-item { padding: 8px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
-    .evaluation-item span { display: block; color: var(--text-muted); font-size: 11px; }
-    .evaluation-item strong { display: block; color: var(--accent); font-size: 17px; margin-top: 2px; }
-    .evaluation-meta { color: var(--text-muted); font-size: 12px; margin-top: 9px; }
-    .review-queue-list { display: grid; gap: 6px; margin-top: 9px; }
-    .queue-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); text-align: left; transition: background var(--transition), border-color var(--transition); }
-    .queue-item:hover { background: var(--accent-faint); border-color: var(--accent); }
-    .queue-item strong, .queue-item small { display: block; }
-    .queue-item strong { font-size: 12px; }
-    .queue-item small { color: var(--text-muted); font-family: var(--font-mono); font-size: 10px; margin-top: 2px; }
-    .queue-reason { color: var(--yellow); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .anomaly-list { margin: 9px 0 0; padding-left: 18px; color: var(--yellow); font-size: 12px; line-height: 1.6; }
-    .empty-compact, .empty-state { color: var(--text-muted); font-size: 12px; }
-    .tabs { margin: 14px 0 12px; border-bottom-color: var(--border); overflow-x: auto; }
-    .tab-btn { min-height: 44px; padding: 8px 14px; color: var(--text-muted); }
-    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-    .table-wrap { overflow-x: auto; overflow-y: hidden; }
-    .field-table { min-width: 760px; font-size: 13px; }
-    .field-table th { background: var(--bg-sec); color: var(--text-muted); padding: 9px 10px; border-bottom-color: var(--border); white-space: nowrap; }
-    .field-table td { padding: 10px; border-bottom-color: var(--border); }
-    .field-table tr:hover td { background: var(--card-hover); }
-    .col-name { width: 150px; color: var(--text-sec); }
-    .col-name small { display: block; color: var(--text-muted); font-family: var(--font-mono); font-size: 10px; font-weight: 400; line-height: 1.35; margin-top: 3px; overflow-wrap: anywhere; }
-    .col-value { min-width: 150px; color: var(--text); }
-    .col-conf { width: 92px; }
-    .col-evidence { min-width: 210px; max-width: 300px; }
-    .col-review { width: 88px; }
-    .col-action { width: 62px; }
-    .original-value { color: var(--text); overflow-wrap: anywhere; }
-    .effective-value { display: flex; gap: 5px; align-items: baseline; color: var(--green); font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
-    .effective-value span { color: var(--green); font-size: 10px; font-weight: 500; }
-    .value-null { color: var(--text-muted); }
-    .conf-badge, .evidence-badge, .review-badge { border-radius: 999px; padding: 3px 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
-    .conf-high { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .conf-medium { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
-    .conf-low { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-    .evidence-exact { background: var(--green-soft); border: 1px solid var(--green); color: var(--green); }
-    .evidence-partial { background: var(--yellow-soft); border: 1px solid var(--yellow); color: var(--yellow); }
-    .evidence-missing { background: var(--red-soft); border: 1px solid var(--red); color: var(--red); }
-    .review-accepted { background: var(--green-soft); border: 1px solid var(--green); color: var(--green); }
-    .review-corrected { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
-    .review-unresolved, .review-pending { background: var(--yellow-soft); border: 1px solid var(--yellow); color: var(--yellow); }
-    .source-match { margin-bottom: 5px; }
-    .src-snippet { color: var(--text-sec); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-    .btn-edit { min-height: 44px; padding: 8px; border-color: var(--border); color: var(--accent); }
-    .btn-edit:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .grantee-section { margin-bottom: 16px; }
-    .grantee-section h3 { color: var(--text-sec); font-size: 14px; margin: 0 0 7px; }
-    .validation-warn { color: var(--yellow); font-size: 11px; line-height: 1.45; margin-top: 5px; }
-    .error-display { padding: 16px; border: 1px solid var(--red); border-radius: var(--radius-sm); background: var(--red-soft); color: var(--red); }
-    .error-display h3 { font-size: 16px; margin: 0; }
-    .error-display p { color: var(--text-sec); font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
-    .error-action { color: var(--text-muted); font-size: 12px; margin-top: 8px; }
-    .modal-overlay { background: var(--overlay-modal); }
-    .modal-overlay.hidden { display: none; }
-    .modal-card { width: min(560px, 95vw); max-height: 92vh; overflow-y: auto; padding: 22px; background: var(--card); border-color: var(--border-hover); box-shadow: var(--shadow-modal); }
-    .modal-title { font-size: 18px; }
-    .modal-subtitle { font-family: var(--font-mono); font-size: 11px; overflow-wrap: anywhere; }
-    .modal-source-box { color: var(--text-sec); background: var(--bg); border-color: var(--border); font-style: normal; }
-    .modal-readonly-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .modal-readonly-item { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
-    .modal-readonly-item span { display: block; color: var(--text-muted); font-size: 11px; }
-    .modal-readonly-item strong { display: block; color: var(--text); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
-    .select-input { width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); }
-    .error-type-item { min-height: 36px; padding: 5px 8px; }
-    .error-type-item span { color: var(--text-sec); font-size: 13px; }
-    .modal-section-title { display: block; color: var(--text-sec); margin-top: 13px; }
-    .modal-value-input { margin-bottom: 0; }
-    .modal-save-btn { width: auto; padding: 8px 20px; }
-    .modal-actions { margin-top: 16px; }
-    .btn-export-bad { background: var(--red-soft); border-color: var(--red); color: var(--red); min-height: 44px; }
-    .btn-export { color: var(--accent); border-color: var(--border-hover); min-height: 44px; }
-    .btn-export:hover:not(:disabled) { background: var(--accent-faint); border-color: var(--accent); }
-    .mode-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .error-type-item { min-height: 44px; }
-    fieldset.error-type-group { border: 0; padding: 0; }
-    .loading-overlay { background: var(--overlay); }
-    @media (max-width: 980px) {
-      body { overflow: auto; }
-      #app { display: block; height: auto; }
-      .panel-input, .panel-output { height: auto; min-height: 0; overflow: visible; }
-      .panel-input { border-right: 0; border-bottom: 1px solid var(--border); }
-      .panel-output { min-height: 640px; }
-    }
-    @media (max-width: 620px) {
-      .panel-input, .panel-output { padding: 18px 14px 28px; }
-      .process-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
-      .metrics-grid, .evaluation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .result-header { align-items: flex-start; }
-      .result-actions { justify-content: flex-start; width: 100%; }
-      .result-actions .btn { flex: 1 1 auto; }
-      .modal-readonly-grid { grid-template-columns: 1fr; }
-      .modal-card { padding: 18px; }
-      .placeholder-title { font-size: 21px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      --bg-primary:#f5f4ed; --bg-card:#faf9f5; --white:#fffefa; --text-primary:#20231f; --text-secondary:#5e5d59;
+      --text-muted:#706e66; --accent-clay:#c96442; --clay-text:#914327; --accent-blue:#2454ac; --blue-pale:#edf3ff;
+      --green:#196242; --green-soft:#e6f2e9; --yellow:#965113; --amber:#fcf1df; --mark:#f8e6cf;
+      --border:#dfdcd2; --border-warm:#cdc8bb; --paper:#eae8df; --shade:rgba(45,39,29,.07);
+      --overlay:rgba(29,32,26,.43); --focus:#2256b7;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+      --font:"Source Sans 3","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      --font-serif:"Libre Baskerville",Georgia,"Songti SC","STSong","SimSun",serif;
+      --resource-space-xs:4px; --resource-space-sm:8px; --resource-space-md:16px; --resource-space-lg:24px; --resource-space-xl:32px;
+      --xs:var(--resource-space-xs); --s:var(--resource-space-sm); --m:var(--resource-space-md);
+      --l:var(--resource-space-lg); --xl:var(--resource-space-xl); --gap:12px; --page:clamp(16px,4vw,64px);
+      --line:1px solid var(--border); --pad:clamp(20px,2.4vw,36px);
+    }
+    * {box-sizing:border-box}
+    [hidden],.hidden {display:none!important}
+    body {margin:0; background:var(--bg-primary); color:var(--text-primary); font:15px/1.65 var(--font); font-variant-numeric:tabular-nums}
+    h1,h2,h3,h4,p {margin:0}
+    h1 {font-size:clamp(28px,2.7vw,40px); letter-spacing:-.025em; line-height:1.3; font-weight:650}
+    h2 {font-size:clamp(20px,1.6vw,24px); line-height:1.45}
+    h3 {font-size:17px; line-height:1.5}
+    p {color:var(--text-secondary); overflow-wrap:anywhere}
+    p+p,.paper h2+p,.paper h3+p {margin-top:var(--s)}
+    .small,small,.result-subtitle,.input-boundary-note,.pdf-boundary-note,.key-hint,.demo-tag,.modal-subtitle {color:var(--text-muted); font-size:13px; line-height:1.65}
+    a {color:var(--accent-blue); text-underline-offset:3px}
+    button,select,textarea,input {color:inherit; font:inherit; max-width:100%; accent-color:var(--accent-blue)}
+    button,summary {cursor:pointer; touch-action:manipulation; font-weight:600; font-size:14px}
+    button {display:inline-flex; align-items:center; justify-content:center; gap:var(--s); background:var(--white); min-height:40px;
+      padding:var(--s) var(--m); border:1px solid var(--border-warm); border-radius:var(--radius-sm); line-height:1.48}
+    button:hover:not(:disabled),summary:hover {color:var(--accent-blue); border-color:var(--accent-blue)}
+    button:disabled {cursor:not-allowed; opacity:.55}
+    .btn-primary {color:var(--white); background:var(--accent-blue); border-color:var(--accent-blue)}
+    .btn-primary:hover:not(:disabled) {background:var(--text-primary); color:var(--white); border-color:var(--text-primary)}
+    :focus-visible {outline:3px solid var(--focus); outline-offset:3px}
+    .sr-only {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+    .wrap {width:min(1180px,100% - 2 * var(--page)); margin-inline:auto}
+    .mast {background:var(--bg-card); border-bottom:var(--line)}
+    .topbar,.spread,.page-head,.actions,.company-switch,.next-step,.input-label,.doc-heading,.sheet-meta,.factors,.tabs,.switcher,.api-mode-toggle {
+      display:flex; align-items:center; gap:var(--gap)
+    }
+    .spread,.page-head,.input-label,.doc-heading,.sheet-meta,.next-step {justify-content:space-between}
+    .topbar {min-height:72px; gap:clamp(30px,5vw,80px)}
+    .wordmark {display:flex; gap:var(--gap); align-items:center; font:600 24px var(--font-serif); letter-spacing:.025em}
+    .wordmark svg {color:var(--accent-clay)}
+    nav {display:flex; gap:var(--xl); align-self:stretch}
+    nav button,.settings,.tabs button,.company-switch button,.field-link,.btn-edit,.sample-action,.doc-heading button {
+      background:transparent; border:0; padding:var(--xs) 0; color:var(--text-secondary); border-radius:0
+    }
+    nav button,.tabs button {position:relative; font-size:15px}
+    nav [aria-current],.tabs .active {color:var(--text-primary)}
+    nav [aria-current]::after,.tabs .active::after {content:""; position:absolute; inset:auto 0 0; height:3px; background:var(--accent-clay)}
+    .settings {margin-left:auto}
+    .page-head {margin:clamp(26px,4.1vh,44px) 0 var(--l); flex-wrap:wrap}
+    .page-head p {margin-top:var(--s); font-size:15px}
+    .tag,.count {border-radius:var(--radius-sm); background:var(--paper); color:var(--text-secondary); font-size:13px; line-height:1.6; padding:var(--xs) var(--gap); white-space:nowrap}
+    .tag::before {content:""; display:inline-block; width:7px; height:7px; margin-right:var(--s); border-radius:50%; background:var(--accent-clay); vertical-align:2px}
+    .tag.valid {background:var(--green-soft); color:var(--green)}
+    .tag.valid::before {background:var(--green)}
+    .tag.caution {background:var(--amber); color:var(--yellow)}
+    .workspace,.paper,.ledger,.next-step,.verdict,.history {background:var(--white); border:var(--line); border-radius:var(--radius-md)}
+    .workspace {display:grid; grid-template-columns:44% minmax(0,1fr); box-shadow:0 4px 16px var(--shade); overflow:hidden}
+    .setup,.doc-panel {min-width:0; display:flex; flex-direction:column; padding:var(--pad)}
+    .switcher,.api-mode-toggle {padding:var(--xs); background:var(--bg-primary); gap:var(--xs); border-radius:var(--radius-md)}
+    .switcher button,.mode-btn {background:transparent; border:1px solid transparent; flex:1; min-width:0; white-space:nowrap; color:var(--text-secondary)}
+    .switcher button[aria-pressed=true],.mode-btn.active {border-color:var(--border); color:var(--text-primary); background:var(--white); box-shadow:0 2px 4px var(--shade)}
+    .setup h2 {margin:var(--l) 0 var(--s)}
+    .scenario-picker {display:grid; gap:var(--gap); margin:var(--l) 0}
+    .scenario-card {text-align:left; gap:var(--m); padding:var(--m); border-color:var(--border); color:var(--text-primary)}
+    .scenario-card[aria-pressed=true] {background:var(--blue-pale); border-color:var(--accent-blue)}
+    .scenario-card strong {font-size:16px}
+    .scenario-card small {display:block; font-weight:400}
+    .folio {font:italic 19px var(--font-serif); border:var(--line); background:var(--white); width:38px; height:44px; border-radius:var(--xs); display:grid; place-items:center; color:var(--text-secondary)}
+    .scenario-card[aria-pressed=true] .folio {color:var(--accent-blue)}
+    .arrow {margin-left:auto; color:var(--text-muted); font-weight:400; font-size:24px}
+    .starter {margin-top:auto}
+    .starter button {width:100%; min-height:50px; font-size:16px}
+    .starter button::after {content:"→"; font-weight:400; font-size:20px}
+    .starter p {margin-top:var(--gap); text-align:center}
+    .doc-panel {background:var(--paper); border-left:var(--line); padding-top:var(--l); gap:var(--m)}
+    .doc-heading {font-weight:600; font-size:14px; color:var(--text-secondary)}
+    .doc-heading button {padding:var(--xs) var(--gap); min-height:32px; font-size:13px; border-radius:var(--radius-sm)}
+    .doc-heading button[aria-pressed=true] {background:var(--white); color:var(--clay-text)}
+    #docPreview {min-height:390px; flex:1; position:relative; overflow:auto; scrollbar-width:thin; background:var(--white); box-shadow:0 2px 9px var(--shade)}
+    .document {inset:0; position:absolute; padding:var(--pad) clamp(20px,3vw,48px); font:16px/1.9 var(--font-serif)}
+    .document h3 {font-size:22px; text-align:center; margin:var(--l) auto}
+    .document p {color:var(--text-primary); text-indent:2em; text-align:justify}
+    .document h4 {margin:var(--l) 0 var(--s); color:var(--clay-text); font-size:17px}
+    .sheet-meta {border-bottom:1px solid var(--border-warm); color:var(--text-muted); font:13px var(--font); padding-bottom:var(--gap)}
+    mark {background:var(--mark); color:inherit}
+    #outputPlaceholder {margin:var(--m) 0}
+    .methods {margin:var(--l) 0 var(--xl); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:var(--line)}
+    .collapsible-header {width:100%; background:transparent; justify-content:space-between; border:0; padding:var(--m); color:var(--text-secondary)}
+    .collapsible.open {grid-column:1/-1; background:var(--white)}
+    .collapsible-arrow {font-size:10px}
+    .open .collapsible-arrow {transform:rotate(180deg)}
+    .collapsible-body-inner {padding:var(--m) var(--l) var(--l)}
+    .synonym-row {display:flex; gap:var(--m); border-top:var(--line); padding-block:var(--s); flex-wrap:wrap}
+    .synonym-standard {min-width:160px; font-weight:bold}
+    .synonym-variants span {margin-right:var(--m)}
+    pre {overflow:auto; max-height:380px; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg-primary); padding:var(--m)}
+    .single .workspace {grid-template-columns:1fr}
+    .single .setup {display:grid; gap:var(--m); grid-template-columns:minmax(280px,1fr) minmax(0,1.8fr); align-items:start}
+    .single .setup>* {grid-column:1}
+    .single .setup h2,.single .scenario-picker {margin:0}
+    .single #singleOptions {grid-area:1/2/6/3; border-left:var(--line); padding-left:var(--l)}
+    .single .scenario-card {padding:var(--s) var(--gap)}
+    .single .folio {height:38px}
+    .input-label,.key-label,.modal-label,.modal-section-title {display:block; margin:var(--m) 0 var(--xs); font-weight:600; font-size:14px}
+    .input-label {display:flex}
+    textarea,input:not([type=checkbox]),select {width:100%; min-width:0; padding:var(--s) var(--gap); border:1px solid var(--border-warm); border-radius:var(--radius-sm); background:var(--white)}
+    textarea {resize:vertical}
+    .textarea-main {min-height:310px; line-height:1.85}
+    .pdf-drop-zone {padding:var(--xl); text-align:center; border:1px dashed var(--accent-blue); margin-block:var(--l)}
+    .pdf-drop-zone:hover,.drag-over {background:var(--blue-pale)}
+    .pdf-file-name {overflow-wrap:anywhere}
+    .key-hint,.origin-confirm,.api-target-origin,.pdf-boundary-note {display:block; margin-top:var(--gap); overflow-wrap:anywhere}
+    .key-input-wrap {display:flex; gap:var(--gap)}
+    .key-saved-badge,.resolved {color:var(--green)}
+    .notice,.storage-notice,.legacy-notice,.error-display {margin-top:var(--m); padding:var(--gap) var(--m); background:var(--blue-pale); border-left:3px solid var(--accent-blue)}
+    .warn,.error-tip,#endpointErrorTip,#keyErrorTip {color:var(--clay-text)}
+    .notice.warn,.attention {background:var(--amber)}
+    .actions {flex-wrap:wrap; gap:var(--s)}
+    .company-switch {margin:0 0 var(--m)}
+    .company-switch button {padding:var(--s) var(--m); border-radius:var(--radius-sm)}
+    .company-switch .active {color:var(--white); background:var(--text-primary)}
+    .next-step,.verdict {padding:var(--m) var(--l); margin-bottom:var(--l); background:var(--bg-card); border-left:4px solid var(--accent-clay)}
+    .next-step p,.queue-item small {font-size:14px}
+    .next-step>button {flex-shrink:0}
+    .support {padding:var(--m); background:var(--bg-primary); border-radius:var(--radius-sm); margin-block:var(--gap)}
+    .next-step .support {max-width:54%; margin:0; padding:var(--s) var(--m)}
+    .support button,.impact button,.impact .actions {margin-top:var(--s)}
+    .results-layout,.comparison-grid {display:grid; grid-template-columns:minmax(0,2fr) minmax(300px,1fr); gap:var(--l); align-items:start}
+    .ledger {min-width:0; overflow:hidden}
+    .tabs {border-bottom:var(--line); padding-inline:var(--l); gap:var(--l)}
+    .tabs button {min-height:56px}
+    .tab-warn-dot {font-size:10px; color:var(--accent-clay)}
+    .field-table {border-collapse:collapse; text-align:left; width:100%; font-size:14px}
+    .field-table th,.field-table td {padding:var(--s) var(--gap); border-bottom:var(--line)}
+    .field-table thead th {color:var(--text-secondary); font-weight:500; font-size:13px; background:var(--bg-card); white-space:nowrap}
+    .field-table th:first-child {padding-left:var(--l); width:22%}
+    .field-table td:last-child {width:12%}
+    .field-table .signal {width:23%}
+    .field-table td:nth-child(4) {white-space:nowrap}
+    .field-link {text-align:left; color:var(--text-primary)}
+    .btn-edit,.sample-action {color:var(--accent-blue)}
+    .field-value,.modal-readonly-item,.modal-source-box,.excerpt,.queue-item,.case,.material,aside {overflow-wrap:anywhere; min-width:0}
+    .field-value {max-width:260px}
+    .signal small,.field-value small,.queue-item small {display:block}
+    .signal {color:var(--text-muted); font-size:12px}
+    .status {font-size:13px}
+    .grantee-section h3 {padding:var(--m) var(--l)}
+    aside {display:grid; gap:var(--gap)}
+    .paper,.history {padding:var(--l); min-width:0}
+    .paper+.paper {margin-top:var(--m)}
+    aside .paper,aside .history {padding:var(--m)}
+    aside .paper+.paper {margin-top:0}
+    aside h3+.queue-item,aside details[open]>summary {margin-bottom:var(--s)}
+    .count {font-size:12px; margin-left:var(--s)}
+    .queue-item {display:block; border:0; background:transparent; border-top:var(--line); border-radius:0; text-align:left; padding:var(--gap) 0; width:100%}
+    .queue-item small {font-weight:400; font-size:13px}
+    #reviewQueueList,.material,#sourceText {max-height:340px; overflow:auto; scrollbar-width:thin}
+    #sourceText,.material {white-space:pre-wrap}
+    .metrics-grid,.evaluation-grid,.modal-readonly-grid,.error-type-group {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+    .metric-card,.evaluation-grid>div,.modal-readonly-item {padding:var(--gap); background:var(--bg-primary); border-radius:var(--radius-sm); font-size:13px}
+    .metric-kind {color:var(--text-muted); font-size:12px}
+    .metric-value,.evaluation-grid strong {display:block; font-size:20px}
+    .evaluation-grid {grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:var(--m)}
+    .case {padding-block:var(--gap); border-top:var(--line)}
+    #caseList h3,#caseList p,#impactLog details,#impactLog button {margin-top:var(--gap)}
+    .comparison-grid {grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr); margin-bottom:var(--l)}
+    .rows {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0}
+    .compare-row {padding:var(--l); min-width:0}
+    .compare-row+.compare-row {border-left:var(--line)}
+    .ratio {display:flex; gap:var(--gap); align-items:baseline; flex-wrap:wrap; margin-top:var(--l); color:var(--text-muted); font-size:13px}
+    .ratio strong {font:600 34px var(--font); color:var(--text-primary)}
+    .track {height:7px; background:var(--paper); margin:var(--m) 0; border-radius:var(--radius-sm)}
+    .track div {height:100%; background:var(--accent-clay); border-radius:inherit}
+    .compare-row+.compare-row .track div {background:var(--accent-blue)}
+    .factors button {flex:1; display:block; text-align:left; min-width:0; padding:var(--s); overflow-wrap:anywhere}
+    .factors small {display:block; font-weight:400}
+    .compare-row details,.compare-row .warn,.compare-row details button,.compare-row details p {margin-top:var(--m)}
+    .compare-row details p,.history p,.impact p {font-size:14px}
+    .history p,.impact h3+p {margin-top:var(--s)}
+    .verdict h2 {font-size:24px}
+    .show-impact {display:none}
+    .impact .support+.support {margin-top:var(--m)}
+    .paper.impact>h3 {margin-bottom:var(--s)}
+    .editing {overflow:hidden}
+    .modal-overlay {position:fixed; inset:0; background:var(--overlay); display:grid; justify-items:end; z-index:10}
+    .modal-card {background:var(--white); width:min(100vw,560px); height:100dvh; padding:var(--l) var(--xl) 0; overflow:auto; overscroll-behavior:contain; scroll-padding-block:var(--xl) 92px}
+    .modal-title {font-weight:650; font-size:22px}
+    .excerpt,.modal-source-box {padding:var(--gap); border-radius:var(--radius-sm)}
+    .excerpt {background:var(--green-soft)}
+    .modal-source-box {background:var(--bg-primary)}
+    .modal-readonly-grid,#modalAdvice>* {margin-top:var(--gap)}
+    .modal-readonly-item strong {display:block; font-size:16px}
+    .error-type-group {margin:var(--gap) 0; padding:var(--gap); border:var(--line); border-radius:var(--radius-sm); min-width:0}
+    .error-type-item {font-size:13px}
+    .modal-actions {display:flex; justify-content:flex-end; gap:var(--gap); position:sticky; bottom:0; background:var(--white); border-top:var(--line); padding:var(--m) 0; margin-top:var(--m)}
+    #modalImpact,.more,#modalAdvice a {display:block; margin-top:var(--gap); font-size:14px}
+    #modalImpact {color:var(--clay-text)}
+    @media(max-width:1060px){
+      .results-layout,.comparison-grid {grid-template-columns:minmax(0,1fr)}
+      .next-step {flex-wrap:wrap}
+      .show-impact {display:inline-flex}
+      .verdict .actions {gap:var(--xs)}
+      .verdict .actions button {padding-inline:var(--s)}
+      .next-step .support {max-width:none}
+    }
+    @media(max-width:820px){
+      .topbar {flex-wrap:wrap; gap:0; padding-top:var(--s)}
+      .wordmark {font-size:20px}
+      .wordmark svg {width:28px}
+      nav {order:3; width:100%; justify-content:space-between; gap:var(--s)}
+      nav button,.tabs button {min-height:46px; font-size:14px}
+      .workspace,.single .setup,.methods {display:block}
+      .setup {padding:var(--m)}
+      .starter {margin-top:var(--m)}
+      .single .setup h2,.single .scenario-picker,.single #singleOptions {margin-top:var(--m)}
+      .single #singleOptions {padding:0; border:none}
+      .single:has(#modeText.active:not(:disabled)) .setup {display:flex; align-items:stretch; gap:0}
+      .single:has(#modeText.active:not(:disabled)) #singleOptions {order:1}
+      .single:has(#modeText.active:not(:disabled)) .starter {margin:0}
+      .single .scenario-picker {margin-bottom:var(--m)}
+      .doc-panel {padding:var(--m); border:0}
+      .page-head {margin:var(--l) 0 var(--m); gap:var(--s)}
+      .page-head p {font-size:14px}
+      .page-head .tag {font-size:12px; padding-inline:var(--s)}
+      .scenario-picker {margin:var(--m) 0; gap:var(--s)}
+      .scenario-card {padding:var(--gap)}
+      .setup h2 {margin-top:var(--m)}
+      .collapsible-header {padding:var(--gap) var(--s)}
+      .modal-card,.collapsible-body-inner {padding-inline:var(--m)}
+      .next-step,.paper,.verdict,.compare-row {padding:var(--m)}
+      .rows {display:block; padding:0}
+      .compare-row+.compare-row {border-left:0; border-top:var(--line)}
+      .tabs {padding-inline:var(--m); gap:var(--s); justify-content:space-between}
+      .evaluation-grid {grid-template-columns:1fr}
+      .spread,.company-switch {flex-wrap:wrap}
+      .actions button {font-size:13px; padding:var(--s) var(--gap)}
+      .switcher button {padding:var(--s)}
+      .textarea-main {min-height:150px}
+      .methods {margin-block:var(--m)}
+      .modal-actions {padding-bottom:max(var(--m),env(safe-area-inset-bottom))}
+    }
+    @media(max-width:640px){
+      .field-table,.field-table tbody {display:block}
+      .field-table thead {display:none}
+      .field-table tr {display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:var(--xs) var(--gap); align-items:center; padding:var(--gap) var(--m); border-bottom:var(--line)}
+      .field-table tr th:first-child,.field-table tr td {display:block; padding:0; width:auto; border:0; min-width:0; max-width:none}
+      .field-table tr td:last-child {width:auto; grid-row:1; grid-column:3}
+      .field-table td:nth-child(4) {grid-row:1; grid-column:2}
+      .field-value,.field-table tr td.signal {grid-column:1/-1; width:auto}
+      .signal small {display:inline; margin-right:var(--gap)}
+      .field-link,.btn-edit {min-height:40px}
+      .btn-edit {min-width:44px}
+      .field-value {font-size:16px}
+      .error-type-group {grid-template-columns:1fr}
+      .error-type-item {padding-block:var(--xs)}
+      .next-step button {width:100%}
+      .document {padding:var(--m)}
     }
   </style>
 </head>
 <body>
-
-<!-- ===== App Layout ===== -->
-<div id="app">
-
-  <!-- ============ LEFT PANEL: INPUT ============ -->
-  <div class="panel-input">
-
-    <!-- Title -->
-    <div>
-      <div class="panel-title"><span>ESOP 字段提取工作台</span></div>
-      <div class="subtle-lead">从招股书片段到可核查、可复核的字段结果</div>
+<main id="app" data-demo-workspace="esop-extractor">
+  <header class="mast">
+    <div class="wrap topbar">
+      <span class="wordmark"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="m9 14 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M9 24l9 5 9-5" stroke="var(--white)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>ESOP</span>
+      <nav aria-label="工作区">
+        <button id="goExtract" onclick="showView('extract')" aria-current="page">提取与复核</button>
+        <button id="goCompare" onclick="showView('compare')">对标表</button>
+        <button id="goQuality" onclick="showView('quality')">质量评估</button>
+      </nav>
+      <button class="settings" onclick="showMethods()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>模型与方法</button>
     </div>
-
-    <div class="trust-card" aria-label="模式与隐私边界">
-      <div class="trust-heading">
-        <strong>先看边界</strong>
-        <span class="mode-boundary-label" id="modeBoundaryLabel">Demo 夹具</span>
-      </div>
-      <p class="trust-copy" id="modeBoundaryText">只运行三个版本化合成夹具，不读取真实 PDF 内容，也不把结果自动写入浏览器存储。</p>
-      <div class="trust-meta">准确率目标 <span id="accuracyTargetLabel">≥95%</span> 仍是 target，模型高置信占比只是 proxy。</div>
-    </div>
-
-    <div class="process-card" aria-label="处理流程">
-      <div class="process-title">六步处理状态</div>
-      <div class="process-steps">
-        <div class="process-step" data-step="input" data-state="active"><span class="process-step-marker">1</span><span class="process-step-label">输入</span><span class="process-step-detail">选择来源</span></div>
-        <div class="process-step" data-step="extract" data-state="pending"><span class="process-step-marker">2</span><span class="process-step-label">抽取</span><span class="process-step-detail">运行模式</span></div>
-        <div class="process-step" data-step="structure" data-state="pending"><span class="process-step-marker">3</span><span class="process-step-label">结构化</span><span class="process-step-detail">校验 schema</span></div>
-        <div class="process-step" data-step="evidence" data-state="pending"><span class="process-step-marker">4</span><span class="process-step-label">证据</span><span class="process-step-detail">匹配引文</span></div>
-        <div class="process-step" data-step="rules" data-state="pending"><span class="process-step-marker">5</span><span class="process-step-label">规则</span><span class="process-step-detail">发现异常</span></div>
-        <div class="process-step" data-step="review" data-state="pending"><span class="process-step-marker">6</span><span class="process-step-label">复核</span><span class="process-step-detail">留下记录</span></div>
-      </div>
-    </div>
-
-    <div class="legacy-notice hidden" id="legacyNotice" role="status">
+  </header>
+  <div class="wrap">
+    <div id="statusNote" role="status" class="notice" hidden></div>
+        <div class="legacy-notice hidden" id="legacyNotice" role="status">
       <strong>发现旧版浏览器存储</strong>
       <p id="legacyNoticeText">系统不会自动读取或删除旧数据。</p>
       <div class="legacy-actions">
@@ -1319,7 +315,189 @@
       <span aria-hidden="true">ⓘ</span> <span id="storageNoticeText">浏览器存储当前不可用；仍可继续使用，本次模式偏好不会保存。</span>
     </div>
 
-    <!-- API Key Section -->
+
+    <section id="inputScreen">
+      <div class="page-head"><div>
+        <h1>股权激励数据工作台</h1>
+        <p>提取公司、计划和授予信息，核对原文并生成对标表。</p>
+      </div><span id="modeBoundaryLabel" class="tag"></span></div>
+      <div class="workspace">
+        <section class="setup">
+          <div class="switcher" aria-label="材料模式">
+            <button id="batchMode" onclick="setDataset(true)">双公司批次</button>
+            <button id="singleMode" onclick="setDataset(false)">单份材料提取</button>
+          </div>
+          <h2 id="scenarioHeading">本次研究材料</h2>
+          <p id="scenarioHint"></p>
+          <div id="scenarioPicker" class="scenario-picker" aria-label="选择材料"></div>
+          <div id="singleOptions" hidden>
+                  <div class="api-mode-toggle">
+        <button type="button" id="modeText" class="mode-btn active" onclick="setInputMode('text')">文本输入</button>
+        <button type="button" id="modePdf"  class="mode-btn"        onclick="setInputMode('pdf')">上传 PDF <span class="demo-tag">Demo</span></button>
+      </div>
+
+      <!-- Text Input Area -->
+      <div id="textInputArea">
+        <div class="input-label">
+          <span>招股书原文</span>
+          <span class="char-count" id="charCount">0 字</span>
+        </div>
+        <textarea
+          id="textInput"
+          class="textarea-main"
+          maxlength="200000"
+          placeholder="自定义 API 模式下，将招股书相关章节文字粘贴到此处"
+          oninput="onTextInput()"
+        ></textarea>
+        <div id="textErrorTip" class="error-tip hidden">请输入招股书原文后再开始提取</div>
+        <div class="input-boundary-note">Demo 文本来自虚构样例，不能代表真实招股书准确率。切换到自定义 API 后才允许编辑和外发自由文本。</div>
+      </div>
+
+      <!-- PDF Upload Area -->
+      <div id="pdfInputArea" class="hidden">
+        <div
+          id="pdfDropZone"
+          class="pdf-drop-zone"
+          role="button"
+          tabindex="0"
+          aria-controls="pdfFileInput"
+          aria-label="选择或拖拽 PDF 文件"
+          onclick="document.getElementById('pdfFileInput').click()"
+          onkeydown="onPdfDropZoneKeydown(event)"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDrop(event)"
+        >
+          <span class="pdf-drop-zone-icon">📎</span>
+          拖拽 PDF 文件到此处<br/>
+          <span>或点击选择文件（最大 50MB）</span><br/>
+          <span>⚠ Demo 模式：返回模拟数据，不读取文件内容</span>
+        </div>
+        <input
+          type="file"
+          id="pdfFileInput"
+          accept=".pdf"
+          style="display:none;"
+          onchange="onPdfFileSelect(event)"
+        />
+        <div id="pdfInfoCard" class="pdf-info-card hidden">
+          <span class="pdf-file-icon">📄</span>
+          <div class="pdf-file-details">
+            <div class="pdf-file-name" id="pdfFileName">—</div>
+            <div class="pdf-file-meta" id="pdfFileMeta">—</div>
+          </div>
+          <button class="pdf-clear-btn" onclick="clearPdf()">清除</button>
+        </div>
+        <div id="pdfErrorTip" class="error-tip hidden">请上传 PDF 文件后再开始处理</div>
+        <div class="pdf-boundary-note" id="pdfModeHint">固定 Demo 边界：只展示真实文件名和大小，不读取 PDF 内容，不推断页数。</div>
+      </div>
+
+    <!-- Sample Button (text mode only) -->
+    <div id="sampleBtnWrap">
+      <button type="button" class="btn btn-ghost sample-action" onclick="fillSampleText()">
+        回到标准样例
+      </button>
+    </div>
+
+
+          </div>
+          <div class="starter">
+            <button type="button" class="btn btn-primary" id="extractBtn" data-demo-start onclick="startExtraction()">开始模拟提取 2 家公司</button>
+            <p id="modeBoundaryText" class="small"></p>
+          </div>
+        </section>
+        <section id="docPanel" class="doc-panel" aria-label="原始材料预览">
+          <div class="doc-heading"><span>材料预览</span><div id="docTabs"></div></div>
+          <div id="docPreview" tabindex="0"></div>
+        </section>
+      </div>
+      <div id="outputPlaceholder" class="small">提取后可逐项复核、导出字段或回看错误案例。</div>
+      <div id="loadingOverlay" class="hidden notice" role="status">正在处理材料…</div>
+      <div id="errorDisplay" class="hidden notice warn" role="alert">
+        <strong id="errorTitle"></strong><p id="errorMessage"></p><p id="errorAction"></p>
+      </div>
+    </section>
+    <section id="outputContent" class="hidden" hidden>
+      <div class="page-head">
+        <div><h1 id="resultTitle" tabindex="-1">字段结果</h1>
+          <p><span id="resultModeHint"></span> · 核对原文后可修正字段</p>
+        </div>
+        <div class="actions">
+          <button id="changeInput" onclick="changeInput()">切换材料</button>
+          <button id="rerunCompany" onclick="rerunCompany()">重新提取本公司</button>
+          <button id="exportResult" onclick="exportJSON()">导出 JSON</button>
+        </div>
+      </div>
+      <div class="company-switch" id="companySwitch">
+        <button id="companyA" onclick="chooseCompany(0)">甲科技</button>
+        <button id="companyB" onclick="chooseCompany(1)">乙科技</button>
+      </div>
+      <div id="guide"></div>
+      <div class="results-layout">
+        <div class="ledger">
+                <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="结果分组">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tabContent" tabindex="0" class="tab-btn active" id="tab-basic" onclick="switchTab('basic')" onkeydown="onTabKeydown(event, 'basic')">
+          基本信息 <span class="tab-warn-dot hidden" id="dot-basic">●</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab-btn" id="tab-plan" onclick="switchTab('plan')" onkeydown="onTabKeydown(event, 'plan')">
+          激励计划 <span class="tab-warn-dot hidden" id="dot-plan">●</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab-btn" id="tab-grantees" onclick="switchTab('grantees')" onkeydown="onTabKeydown(event, 'grantees')">
+          授予信息 <span class="tab-warn-dot hidden" id="dot-grantees">●</span>
+        </button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div id="tabContent" role="tabpanel" tabindex="0" aria-live="polite"></div>
+
+
+        </div>
+        <aside>
+          <div id="currentReview" class="paper"></div>
+          <details id="queue" class="paper">
+            <summary>待复核队列 <span id="queueCount"></span></summary>
+            <div id="reviewQueueList"></div>
+          </details>
+          <details class="paper" id="sourcePanel"><summary>完整材料原文</summary><div id="sourceText"></div></details>
+          <details class="paper"><summary>字段指标与运行信息</summary>
+                  <div class="metrics-grid" aria-label="结果指标">
+        <div class="metric-card"><div class="metric-label">原始字段覆盖</div><div class="metric-value" id="metricFieldCoverage">—</div><div class="metric-kind">提取的非空字段</div></div>
+        <div class="metric-card"><div class="metric-label">模型自报高置信占比</div><div class="metric-value" id="metricHighConf">—</div><div class="metric-kind" id="metricHighConfKind">仅为自报信号</div></div>
+        <div class="metric-card"><div class="metric-label">来源声明覆盖</div><div class="metric-value" id="metricSourceCoverage">—</div><div class="metric-kind">有 source 声明</div></div>
+        <div class="metric-card"><div class="metric-label">可定位证据覆盖</div><div class="metric-value" id="metricEvidenceCoverage">—</div><div class="metric-kind">exact + partial</div></div>
+        <div class="metric-card"><div class="metric-label">复核进度</div><div class="metric-value" id="metricReviewProgress">—</div><div class="metric-kind">已记录复核意见</div></div>
+        <div class="metric-card metric-warning"><div class="metric-label">当前告警</div><div class="metric-value" id="metricAnomalyCount">—</div><div class="metric-kind">含依据与字段冲突</div></div>
+      </div>
+
+
+            <p class="small"><span id="resultRunId"></span> · <span id="resultSchema"></span> · <span id="resultTime"></span></p>
+          </details>
+          <div class="paper" id="impactLog"></div>
+          <button class="hidden" id="exportBadBtn" onclick="exportBadCases()">导出错误案例 (<span id="badCaseCount">0</span>)</button>
+        </aside>
+      </div>
+    </section>
+    <section id="comparison" hidden></section>
+    <section id="quality" hidden>
+      <div class="page-head"><div><h1>质量评估</h1><p>原始提取质量与当前复核记录分别统计。</p></div></div>
+      <section class="paper">
+        <h2>合成样例评估</h2>
+        <p>独立基线包含标准、缺失与歧义、逻辑冲突三份虚构材料。双公司批次与人工修正均不计入。</p>
+        <div id="evaluationPanel">
+          <div class="evaluation-grid">
+            <div>整份完全匹配<strong id="evaluationExact"></strong></div>
+            <div>字段值匹配<strong id="evaluationCompleteness"></strong></div>
+            <div>引文可定位<strong id="evaluationEvidence"></strong></div>
+          </div>
+          <p id="evaluationMeta" class="small"></p>
+          <p class="small">正确空值计入字段匹配。可定位含部分匹配，不能说明数值正确。真实招股书准确率目标 <span id="accuracyTargetLabel">≥95%</span>，尚未实测。</p>
+        </div>
+      </section>
+      <section class="paper"><h2>本次错误案例</h2><div id="caseList"></div></section>
+    </section>
+    <section class="methods" id="methods" aria-label="模型与方法">
+          <!-- API Key Section -->
     <div class="collapsible" id="keySection">
       <button type="button" class="collapsible-header" aria-expanded="false" aria-controls="keySectionBody" onclick="toggleCollapsible('keySection')">
         <div class="collapsible-header-left">
@@ -1341,7 +519,7 @@
             </button>
           </div>
           <div class="key-hint" id="defaultModeHint">
-            Demo 只运行下方三个版本化夹具，不会访问外部服务。
+            Demo 只运行内置的虚构样例，不会访问外部服务。
           </div>
           <div class="key-hint hidden" id="customModeHint">
             自定义 API 只接受自由文本。调用前会显示目标 origin，并要求你明确确认数据外发。
@@ -1360,7 +538,7 @@
               />
               <button class="btn btn-ghost" onclick="saveApiKey()">保存</button>
             </div>
-            <div id="keyErrorTip" class="error-tip">请输入 API Key 后再保存</div>
+            <div id="keyErrorTip" class="error-tip hidden">请输入 API Key 后再保存</div>
             <label class="key-label spaced" for="endpointInput">Endpoint</label>
             <input
               type="text"
@@ -1371,7 +549,7 @@
               autocomplete="off"
               oninput="onEndpointInput()"
             />
-            <div id="endpointErrorTip" class="error-tip">Endpoint 格式不正确</div>
+            <div id="endpointErrorTip" class="error-tip hidden">Endpoint 格式不正确</div>
             <label class="key-label spaced" for="modelInput">模型名称</label>
             <input
               type="text"
@@ -1395,89 +573,8 @@
       </div>
     </div>
 
-    <!-- Input Mode Toggle -->
-    <div>
-      <div class="api-mode-toggle" style="margin-bottom:0;">
-        <button type="button" id="modeText" class="mode-btn active" onclick="setInputMode('text')">文本输入</button>
-        <button type="button" id="modePdf"  class="mode-btn"        onclick="setInputMode('pdf')">上传 PDF <span class="demo-tag">Demo</span></button>
-      </div>
 
-      <div class="scenario-heading" id="scenarioHeading">Demo 场景</div>
-      <div id="scenarioPicker" class="scenario-picker" aria-label="Demo 场景选择"></div>
-      <p class="scenario-hint" id="scenarioHint">选择一个夹具后，文本会自动填入且只读。</p>
-
-      <!-- Text Input Area -->
-      <div id="textInputArea">
-        <div class="input-label" style="margin-top:10px;">
-          <span>招股书原文</span>
-          <span class="char-count" id="charCount">0 字</span>
-        </div>
-        <textarea
-          id="textInput"
-          class="textarea-main"
-          maxlength="200000"
-          placeholder="自定义 API 模式下，将招股书相关章节文字粘贴到此处"
-          oninput="onTextInput()"
-        ></textarea>
-        <div id="textErrorTip" class="error-tip">请输入招股书原文后再开始提取</div>
-        <div class="input-boundary-note">Demo 文本来自合成夹具，不能代表真实招股书准确率。切换到自定义 API 后才允许编辑和外发自由文本。</div>
-      </div>
-
-      <!-- PDF Upload Area -->
-      <div id="pdfInputArea" class="hidden" style="margin-top:10px;">
-        <div
-          id="pdfDropZone"
-          class="pdf-drop-zone"
-          role="button"
-          tabindex="0"
-          aria-controls="pdfFileInput"
-          aria-label="选择或拖拽 PDF 文件"
-          onclick="document.getElementById('pdfFileInput').click()"
-          onkeydown="onPdfDropZoneKeydown(event)"
-          ondragover="onDragOver(event)"
-          ondragleave="onDragLeave(event)"
-          ondrop="onDrop(event)"
-        >
-          <span class="pdf-drop-zone-icon">📎</span>
-          拖拽 PDF 文件到此处<br/>
-          <span style="font-size:11px;">或点击选择文件（最大 50MB）</span><br/>
-          <span style="font-size:11px;color:var(--yellow);opacity:0.8;">⚠ Demo 模式：返回模拟数据，不读取文件内容</span>
-        </div>
-        <input
-          type="file"
-          id="pdfFileInput"
-          accept=".pdf"
-          style="display:none;"
-          onchange="onPdfFileSelect(event)"
-        />
-        <div id="pdfInfoCard" class="pdf-info-card hidden" style="margin-top:8px;">
-          <span class="pdf-file-icon">📄</span>
-          <div class="pdf-file-details">
-            <div class="pdf-file-name" id="pdfFileName">—</div>
-            <div class="pdf-file-meta" id="pdfFileMeta">—</div>
-          </div>
-          <button class="pdf-clear-btn" onclick="clearPdf()">清除</button>
-        </div>
-        <div id="pdfErrorTip" class="error-tip">请上传 PDF 文件后再开始处理</div>
-        <div class="pdf-boundary-note" id="pdfModeHint">固定 Demo 边界：只展示真实文件名和大小，不读取 PDF 内容，不推断页数。</div>
-      </div>
-    </div>
-
-    <!-- Sample Button (text mode only) -->
-    <div id="sampleBtnWrap">
-      <button type="button" class="btn btn-ghost sample-action" onclick="fillSampleText()">
-        回到标准夹具
-      </button>
-    </div>
-
-    <!-- Extract Button -->
-    <button type="button" class="btn btn-primary" id="extractBtn" onclick="startExtraction()">
-      ▶ 开始处理
-    </button>
-
-    <div class="divider"></div>
-
-    <!-- Synonym Map Section -->
+          <!-- Synonym Map Section -->
     <div class="collapsible" id="synonymSection">
       <button type="button" class="collapsible-header" aria-expanded="false" aria-controls="synonymSectionBody" onclick="toggleCollapsible('synonymSection')">
         <div class="collapsible-header-left">
@@ -1487,9 +584,9 @@
         <span class="collapsible-arrow">▼</span>
       </button>
       <div class="collapsible-body" id="synonymSectionBody" hidden>
-        <div class="collapsible-body-inner" style="padding-top:12px;">
-          <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">
-            系统级配置，供所有模块 Prompt 复用。提取时自动识别以下术语变体。
+        <div class="collapsible-body-inner">
+          <div>
+            提取方法参考，便于核对不同披露中使用的近义术语。
           </div>
           <div id="synonymMapGrid"></div>
         </div>
@@ -1511,7 +608,7 @@
             <div class="prompt-block-title">System Prompt</div>
             <pre class="prompt-pre" id="previewSystem"></pre>
           </div>
-          <div class="prompt-block" style="margin-top:12px;">
+          <div class="prompt-block">
             <div class="prompt-block-title">User Prompt 模板</div>
             <pre class="prompt-pre" id="previewUser"></pre>
           </div>
@@ -1519,105 +616,10 @@
       </div>
     </div>
 
-  </div><!-- /panel-input -->
 
-
-  <!-- ============ RIGHT PANEL: OUTPUT ============ -->
-  <div class="panel-output" id="panelOutput">
-
-    <!-- Loading Overlay -->
-    <div class="loading-overlay hidden" id="loadingOverlay">
-      <div class="spinner"></div>
-      <div class="loading-text">AI 正在分析招股书…</div>
-      <div class="loading-sub">通常需要 10-30 秒，请耐心等待</div>
-    </div>
-
-    <!-- Placeholder -->
-    <div class="output-placeholder" id="outputPlaceholder">
-      <div class="placeholder-icon">⌁</div>
-      <div class="placeholder-title">结果会停留在这里</div>
-      <div class="placeholder-desc">
-        先选择一个 Demo 夹具查看证据和规则链，或切换到自定义 API，确认数据外发后再处理自己的文本。
-      </div>
-    </div>
-
-    <div class="error-display hidden" id="errorDisplay" role="alert">
-      <h3 id="errorTitle">处理未完成</h3>
-      <p id="errorMessage">—</p>
-      <div class="error-action" id="errorAction">—</div>
-    </div>
-
-    <!-- Result Content -->
-    <div class="output-content hidden" id="outputContent">
-
-      <!-- Result Header -->
-      <div class="result-header">
-        <div class="result-meta">
-          <div class="result-title">字段结果 <span class="result-mode-badge" id="resultModeHint">Demo · 标准样例</span></div>
-          <div class="result-subtitle">原始模型输出保留不动，有效值来自独立复核记录。</div>
-          <div class="result-run-meta">
-            <span>run <code id="resultRunId">—</code></span>
-            <span>schema <code id="resultSchema">—</code></span>
-            <span>完成于 <span id="resultTime">—</span></span>
-          </div>
-        </div>
-        <div class="result-actions">
-          <button class="btn-export-bad hidden" id="exportBadBtn" onclick="exportBadCases()">⚑ 导出 Bad Cases (<span id="badCaseCount">0</span>)</button>
-          <button class="btn btn-export" onclick="exportJSON()">⬇ 导出 JSON</button>
-        </div>
-      </div>
-
-      <div class="metrics-grid" aria-label="结果指标">
-        <div class="metric-card"><div class="metric-label">字段覆盖</div><div class="metric-value" id="metricFieldCoverage">—</div><div class="metric-kind">当前结果 · 非空字段</div></div>
-        <div class="metric-card"><div class="metric-label">模型自报高置信占比</div><div class="metric-value" id="metricHighConf">—</div><div class="metric-kind" id="metricHighConfKind">proxy，不是准确率</div></div>
-        <div class="metric-card"><div class="metric-label">来源声明覆盖</div><div class="metric-value" id="metricSourceCoverage">—</div><div class="metric-kind">有 source 声明</div></div>
-        <div class="metric-card"><div class="metric-label">可定位证据覆盖</div><div class="metric-value" id="metricEvidenceCoverage">—</div><div class="metric-kind">exact + partial</div></div>
-        <div class="metric-card"><div class="metric-label">复核进度</div><div class="metric-value" id="metricReviewProgress">—</div><div class="metric-kind">accepted / corrected / unresolved</div></div>
-        <div class="metric-card metric-warning"><div class="metric-label">规则异常</div><div class="metric-value" id="metricAnomalyCount">—</div><div class="metric-kind">跨字段，不等于模型错误</div></div>
-      </div>
-
-      <div class="evaluation-panel hidden" id="evaluationPanel">
-        <div class="section-heading"><h3>合成标注评估</h3><span class="mode-boundary-label">offline-measured</span></div>
-        <div class="evaluation-grid">
-          <div class="evaluation-item"><span>样例级 exact match</span><strong id="evaluationExact">—</strong></div>
-          <div class="evaluation-item"><span>字段值 exact match</span><strong id="evaluationCompleteness">—</strong></div>
-          <div class="evaluation-item"><span>可定位证据覆盖</span><strong id="evaluationEvidence">—</strong></div>
-        </div>
-        <div class="evaluation-meta" id="evaluationMeta">—</div>
-      </div>
-
-      <div class="result-section" id="reviewQueuePanel">
-        <div class="section-heading"><h3>待复核队列</h3><span class="result-subtitle">低置信、证据非 exact、未解决或规则异常</span></div>
-        <div class="review-queue-list" id="reviewQueueList"></div>
-      </div>
-
-      <div class="result-section" id="anomalyPanel">
-        <div class="section-heading"><h3>规则异常</h3><span class="result-subtitle">只提示矛盾，不替你改值</span></div>
-        <ul class="anomaly-list" id="anomalyList"></ul>
-      </div>
-
-      <!-- Tabs -->
-      <div class="tabs" role="tablist" aria-label="结果分组">
-        <button type="button" role="tab" aria-selected="true" aria-controls="tabContent" tabindex="0" class="tab-btn active" id="tab-basic" onclick="switchTab('basic')" onkeydown="onTabKeydown(event, 'basic')">
-          基本信息 <span class="tab-warn-dot hidden" id="dot-basic">●</span>
-        </button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab-btn" id="tab-plan" onclick="switchTab('plan')" onkeydown="onTabKeydown(event, 'plan')">
-          激励计划 <span class="tab-warn-dot hidden" id="dot-plan">●</span>
-        </button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="tabContent" tabindex="-1" class="tab-btn" id="tab-grantees" onclick="switchTab('grantees')" onkeydown="onTabKeydown(event, 'grantees')">
-          授予信息 <span class="tab-warn-dot hidden" id="dot-grantees">●</span>
-        </button>
-      </div>
-
-      <!-- Tab Panels -->
-      <div id="tabContent" role="tabpanel" tabindex="0" aria-live="polite"></div>
-
-    </div><!-- /output-content -->
-
-  </div><!-- /panel-output -->
-
-</div><!-- /app -->
-
+    </section>
+  </div>
+</main>
 
 <!-- ===== Edit Modal ===== -->
 <div class="modal-overlay hidden" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSubtitle" aria-hidden="true">
@@ -1625,14 +627,17 @@
     <div class="modal-title" id="modalTitle">复核字段</div>
     <div class="modal-subtitle" id="modalSubtitle">字段路径</div>
 
-    <label class="modal-label">原文来源（只读）</label>
+    <div class="modal-label">材料原文 · 当前字段</div>
+    <div class="excerpt" id="modalEvidence"></div>
+    <div class="modal-label">模型声称的引文</div>
     <div class="modal-source-box" id="modalSource">—</div>
 
     <div class="modal-readonly-grid">
       <div class="modal-readonly-item"><span>模型原始值</span><strong id="modalOriginalValue">—</strong></div>
-      <div class="modal-readonly-item"><span>模型原始 confidence</span><strong id="modalOriginalConfidence">—</strong></div>
+      <div class="modal-readonly-item"><span>模型自报置信度</span><strong id="modalOriginalConfidence">—</strong></div>
     </div>
 
+    <div id="modalAdvice"></div>
     <label class="modal-label" for="reviewStatusInput">复核状态</label>
     <select class="select-input" id="reviewStatusInput">
       <option value="unresolved">未解决</option>
@@ -1640,6 +645,8 @@
       <option value="accepted">已接受</option>
     </select>
 
+    <label class="modal-label" for="modalValueInput">修正值（含单位）</label>
+    <input id="modalValueInput" maxlength="500" placeholder="选择已修正后填写" />
     <fieldset class="error-type-group">
       <legend class="modal-section-title">错误类型（可多选）</legend>
       <label class="error-type-item">
@@ -1671,11 +678,9 @@
         <span>其他</span>
       </label>
     </fieldset>
-    <div class="modal-error-tip" id="modalErrorTypeTip">请至少选择一个错误类型</div>
+    <div class="hidden warn" role="alert" id="modalErrorTypeTip">请至少选择一个错误类型</div>
 
-    <label class="modal-section-title" for="modalValueInput">正确值（可选）</label>
-    <input type="text" class="modal-input modal-value-input" id="modalValueInput" placeholder="填入有效值，原始值不会被覆盖" />
-
+    <details class="more"><summary>根因与回归记录</summary>
     <label class="modal-section-title" for="rootCauseInput">根因分类</label>
     <select class="select-input" id="rootCauseInput">
       <option value="value_wrong">值或内容错误</option>
@@ -1708,7 +713,7 @@
     <label class="modal-section-title" for="modalNoteInput">备注（可选）</label>
     <textarea class="modal-note-input" id="modalNoteInput" rows="2" placeholder="描述错误原因，方便后续分析…"></textarea>
 
-    <div class="modal-actions">
+    </details><div id="modalImpact"></div><div class="modal-actions">
       <button type="button" class="btn btn-ghost" onclick="closeEditModal()">取消</button>
       <button type="button" class="btn btn-primary modal-save-btn" onclick="saveReview()">
         保存复核
@@ -1716,6 +721,7 @@
     </div>
   </div>
 </div>
+
 
 
 <script src="./app.js"></script>

@@ -19,7 +19,7 @@ function renderTree() {
     if (!groupNodes.length) return;
 
     // 判断组是否全部完成
-    var allDone = groupNodes.every(function (id) { return doneSets.has(id); });
+    var allDone = groupNodes.every(function (id) { return doneSets.has(id) && !outstandingCheck(id); });
 
     var groupDiv = document.createElement('div');
     groupDiv.className = 'tree-group';
@@ -37,8 +37,8 @@ function renderTree() {
       var isDone = doneSets.has(nodeId);
       var isRunningNode = (nodeState[nodeId] === 'running');
       var isActive = (idx === currentNodeIdx);
-      var statusKey = isDone ? 'done' : isRunningNode ? 'running' : 'pending';
-      var statusLabel = { pending: '待执行', running: '执行中', done: '已完成' }[statusKey];
+      var statusKey = nodeState[nodeId] === 'waiting' || nodeState[nodeId] === 'skipped' ? nodeState[nodeId] : isDone ? 'done' : isRunningNode ? 'running' : 'pending';
+      var statusLabel = { pending: '待执行', running: '执行中', done: '已完成', skipped:'已跳过', waiting:'待人工处理' }[statusKey];
 
       var div = document.createElement('div');
       div.className = 'tree-step' + (isActive ? ' active' : '');
@@ -90,7 +90,9 @@ function renderTree() {
     if (allDone && GROUP_SUMMARIES[group.id]) {
       var summaryDiv = document.createElement('div');
       summaryDiv.className = 'tree-group-summary';
-      summaryDiv.textContent = GROUP_SUMMARIES[group.id];
+      summaryDiv.textContent = group.id === 'filter' && nodeUserData['abstract-screen']
+        ? '质量筛选完成 · ' + NODE_SUMMARIES['abstract-screen'](nodeUserData['abstract-screen'])
+        : GROUP_SUMMARIES[group.id];
       groupDiv.appendChild(summaryDiv);
     }
 
@@ -106,8 +108,8 @@ function renderTree() {
     var isDone = doneSets.has(nodeId);
     var isRunningNode = (nodeState[nodeId] === 'running');
     var isActive = (idx === currentNodeIdx);
-    var statusKey = isDone ? 'done' : isRunningNode ? 'running' : 'pending';
-    var statusLabel = { pending: '待执行', running: '执行中', done: '已完成' }[statusKey];
+    var statusKey = nodeState[nodeId] === 'waiting' || nodeState[nodeId] === 'skipped' ? nodeState[nodeId] : isDone ? 'done' : isRunningNode ? 'running' : 'pending';
+    var statusLabel = { pending: '待执行', running: '执行中', done: '已完成', skipped:'已跳过', waiting:'待人工处理' }[statusKey];
     var div = document.createElement('div');
     div.className = 'tree-step' + (isActive ? ' active' : '');
     div.innerHTML = '<div class="tree-step-header">' +
@@ -301,11 +303,11 @@ function togglePreview(nodeId) {
 }
 
 function exportSearchResults(btn, count) {
-  showToast('已导出 ' + count + ' 条 BibTeX');
+  showToast('模拟导出 · ' + count + ' 条 BibTeX');
 }
 
 function exportIncludedPapers(btn, count) {
-  showToast('已导出 ' + count + ' 条纳入示例记录');
+  showToast('模拟导出 · ' + screeningTotal(nodeUserData['abstract-screen']) + ' 条纳入示例记录');
 }
 
 function reSearch(nodeId) {
@@ -325,14 +327,35 @@ function reSearch(nodeId) {
 }
 
 // ---- Phase 5.2: 摘要筛选结果（含阈值说明）----
-function renderScreeningResult(body, nodeId, ud) {
-  var incCount = 0, holdCount = 0, excCount = 0;
-  ud.borderline.forEach(function (p) {
-    if (p.decision === 'include') incCount++;
-    else if (p.decision === 'maybe') holdCount++;
-    else if (p.decision === 'exclude') excCount++;
+function screeningTotal(ud) {
+  if (!ud || !ud.borderline) return null;
+  return ud.included + ud.borderline.filter(function (p) { return p.decision === 'include'; }).length;
+}
+
+// Keep fixed source examples separate from excluded and deferred papers.
+function activeSourceExamples() {
+  var screening = nodeUserData['abstract-screen'];
+  if (!screening || !screening.borderline) return [];
+  return MOCK_RESULT.sources.filter(function (source) {
+    var paper = screening.borderline.find(function (item) {
+      return item.title === source.title && item.year === source.year;
+    });
+    return !paper || paper.decision === 'include';
   });
-  var totalInc = ud.included + incCount;
+}
+
+function screeningSummary() {
+  var ud = nodeUserData['abstract-screen'];
+  var count = screeningTotal(ud);
+  return count === null ? '未执行摘要筛选，暂无有效纳入数。' :
+    '本次筛选纳入 ' + count + ' 条示例记录，暂缓 ' +
+    ud.borderline.filter(function (p) { return p.decision === 'maybe'; }).length + ' 条。';
+}
+
+function renderScreeningResult(body, nodeId, ud) {
+  var totalInc = screeningTotal(ud);
+  var holdCount = ud.borderline.filter(function (p) { return p.decision === 'maybe'; }).length;
+  var excCount = ud.borderline.filter(function (p) { return p.decision === 'exclude'; }).length;
 
   var html = '<div class="decision-count-bar">' +
     '<span class="dc-badge dc-include">✅ 纳入 ' + totalInc + ' 条示例记录</span>' +
@@ -387,7 +410,7 @@ function renderScreeningResult(body, nodeId, ud) {
   var paperKeys = INCLUDED_PAPER_KEYS;
   var includedCount = Math.min(ud.included, paperKeys.length);
   html += '<details class="included-paper-list">' +
-    '<summary>查看已纳入 ' + ud.included + ' 条示例记录清单（展示 ' + includedCount + ' 条）</summary>' +
+    '<summary>已纳入 ' + totalInc + ' 条示例记录（展示其中 ' + includedCount + ' 条高分样例）</summary>' +
     '<div class="included-papers-inner">';
   for (var k = 0; k < includedCount; k++) {
     var p = PAPER_DATA[paperKeys[k]];
@@ -401,7 +424,7 @@ function renderScreeningResult(body, nodeId, ud) {
   }
   html += '</div>' +
     '<div class="export-row">' +
-    '<button class="export-btn" onclick="exportIncludedPapers(this,' + ud.included + ')">📋 导出纳入文献</button>' +
+    '<button class="export-btn" onclick="exportIncludedPapers(this,' + totalInc + ')">📋 导出纳入文献</button>' +
     '</div>' +
     '</details>';
 
@@ -434,6 +457,7 @@ function blDecide(nodeId, i, decision) {
   var nextUndecided = ud.borderline.findIndex(function (p, idx) { return idx > i && !p.decision; });
   if (nextUndecided >= 0) toggleBlDetail(nodeId, nextUndecided);
   updateNextBtnState();
+  refreshCheckStatus(nodeId);
 }
 
 function blBatchAction(nodeId, action) {
@@ -459,6 +483,7 @@ function blBatchAction(nodeId, action) {
   var body = document.getElementById('nodeBody_' + nodeId);
   renderScreeningResult(body, nodeId, ud);
   updateNextBtnState();
+  refreshCheckStatus(nodeId);
 }
 
 function updateThreshold(nodeId, val) {
@@ -471,6 +496,11 @@ function updateThreshold(nodeId, val) {
   var base = 18;
   var delta = Math.round((0.72 - ud.threshold) * 200);
   ud.included = Math.max(5, base + delta);
+  var body = document.getElementById('nodeBody_' + nodeId);
+  var total = screeningTotal(ud);
+  body.querySelector('.dc-include').textContent = '✅ 纳入 ' + total + ' 条示例记录';
+  body.querySelector('.included-paper-list summary').textContent = '已纳入 ' + total + ' 条示例记录（展示高分样例）';
+  renderTree();
   var includedCountEl = document.getElementById('includedCount_' + nodeId);
   if (includedCountEl) includedCountEl.innerHTML = '✓ 高分自动纳入：<strong>' + ud.included + ' 条示例记录</strong>（边界示例记录另行判断）';
   var preview = document.getElementById('threshPreview_' + nodeId);
@@ -490,7 +520,7 @@ function renderFulltextResult(body, nodeId, ud) {
     '</div>';
 
   html += '<div class="decision-count-bar">' +
-    '<span class="dc-badge dc-include">📄 已处理 21 条文档示例</span>' +
+    '<span class="dc-badge dc-include">📄 ' + screeningSummary() + '</span>' +
     '<span class="dc-badge dc-hold">📋 ' + ud.findings + ' 条 Findings</span>' +
     '</div>';
 
@@ -584,7 +614,7 @@ function toggleFindings(nodeId) {
 }
 
 function exportFindings(btn) {
-  showToast('已导出 Findings 列表');
+  showToast('模拟导出 · 固定包发现列表');
 }
 
 function contraDecide(nodeId, optId) {
@@ -597,6 +627,7 @@ function contraDecide(nodeId, optId) {
   var body = document.getElementById('nodeBody_' + nodeId);
   renderContradictionResult(body, nodeId, ud);
   updateNextBtnState();
+  refreshCheckStatus(nodeId);
 }
 
 // ---- 大纲结果 ----
@@ -740,7 +771,7 @@ function buildProcessManifest() {
         return {
           id: nodeId,
           name: node ? node.name : nodeId,
-          status: doneSets.has(nodeId) ? 'done' : nodeState[nodeId] || 'pending',
+          status: outstandingCheck(nodeId) ? 'waiting' : doneSets.has(nodeId) ? 'done' : nodeState[nodeId] || 'pending',
           executed: doneSets.has(nodeId)
         };
       }),
@@ -753,7 +784,8 @@ function buildProcessManifest() {
       reruns: cloneData(rerunHistory),
       humanEditing: {
         used: humanEdited,
-        characterCount: humanEdited ? String(draftContent || '').length : 0
+        submitted: draftSubmitted,
+        characterCount: draftSubmitted ? String(draftContent || '').length : 0
       },
       auditTrail: audit
     },
@@ -768,7 +800,8 @@ function buildProcessManifest() {
     resultSummary: {
       title: MOCK_RESULT.title,
       findingCount: MOCK_RESULT.findings.length,
-      sourceCount: MOCK_RESULT.sources.length,
+      sourceCount: activeSourceExamples().length,
+      included: screeningTotal(screening),
       humanEdited: humanEdited
     },
     security: {
@@ -846,13 +879,15 @@ function renderProcessManifestSummary() {
   summaryEl.textContent = manifest.task.protocol.name + ' · ' + manifest.demo.dataPackageId;
   factsEl.innerHTML = [
     '实际执行节点：' + completedCount + ' / ' + nodes.length + '（当前管线含 ' + nodes.length + ' 个）',
+    '跳过：' + nodes.filter(function (n) { return n.status === 'skipped'; }).length + ' 步',
+    screeningSummary(),
     '动态插入：' + manifest.execution.dynamicInsertions.length + ' 个',
     'HITL 决策：' + manifest.execution.hitlDecisions.length + ' 条',
     '排除项：' + manifest.execution.exclusions.length + ' 条',
     '矛盾处置：' + manifest.execution.contradictions.length + ' 条',
     '回退：' + manifest.execution.rollbacks.length + ' 次',
     '降级路径：' + fallbackLabel,
-    '人工编辑：' + (manifest.execution.humanEditing.used ? '已提交（仅导出字符数）' : '未使用')
+    '草稿处理：' + (humanEdited ? '人工修改后提交' : draftSubmitted ? '原样提交' : '未使用')
   ].map(function (fact) {
     return '<span class="s3-manifest-fact">' + escHtml(fact) + '</span>';
   }).join('');
@@ -861,19 +896,23 @@ function renderProcessManifestSummary() {
 // ---- Screen 3 渲染 ----
 function renderScreen3() {
   var r = MOCK_RESULT;
+  var sources = activeSourceExamples();
+  var skipped = activePipeline.some(function (id) { return nodeState[id] === 'skipped'; });
+  var resultHeading = document.getElementById('legacyResultHeading');
+  if (resultHeading) resultHeading.textContent = skipped ? '降级演示结束 · 已跳过前置检查' : '任务完成 · 固定演示结果';
   var titleEl = document.getElementById('s3Title');
   if (titleEl) {
     titleEl.textContent = r.title;
-    if (humanEdited) {
+    if (draftSubmitted) {
       var badge = document.createElement('span');
       badge.className = 'human-edited-badge';
-      badge.textContent = '✓ 已由人工修改';
+      badge.textContent = humanEdited ? '✓ 草稿已由人工修改' : '草稿原样提交';
       titleEl.appendChild(badge);
     }
   }
 
   var s3Abstract = document.getElementById('s3Abstract');
-  if (s3Abstract) s3Abstract.textContent = r.abstract;
+  if (s3Abstract) s3Abstract.textContent = screeningSummary() + r.abstract;
 
   var fl = document.getElementById('s3Findings');
   if (fl) {
@@ -886,13 +925,14 @@ function renderScreen3() {
   var tb = document.getElementById('s3TableBody');
   if (tb) {
     tb.innerHTML = '';
-    r.sources.forEach(function (s, idx) {
+    sources.forEach(function (s) {
+      var idx = r.sources.indexOf(s);
       tb.innerHTML += '<tr><td><span class="s3-paper-link" onclick="showPaperModal(\'s3_' + idx + '\')">' + s.title + '</span></td>' +
         '<td>' + s.authors + '</td><td>' + s.year + '</td><td>' + s.journal + '</td><td class="s3-score">' + s.score + '</td></tr>';
     });
     var footerEl = document.getElementById('s3TableFooter');
     if (footerEl) {
-      footerEl.innerHTML = '共展示 ' + r.sources.length + ' 条内置示例；相关性分数仅用于流程演示。' +
+      footerEl.innerHTML = !sources.length ? '未完成筛选，暂无可复制的引用。' : '共展示 ' + sources.length + ' 条内置示例；相关性分数仅用于流程演示。' +
         '&nbsp;&nbsp;<button class="s3-export-btn" onclick="exportReferences(this)">📋 复制示例引用（BibTeX）</button>';
     }
   }
@@ -949,12 +989,12 @@ function renderScreen3HitlSummary() {
     decisions.push({ step: '关键词提取', text: '最终检索词 ' + kwNode.keywords.length + ' 个' });
   }
 
+  var existing = document.getElementById('s3HitlCard');
+  if (existing) existing.remove();
   if (!decisions.length) return;
 
   var grid = document.querySelector('.s3-grid');
   if (!grid) return;
-  var existing = document.getElementById('s3HitlCard');
-  if (existing) existing.remove();
 
   var card = document.createElement('div');
   card.className = 's3-card s3-full';
@@ -975,7 +1015,7 @@ function acceptResult() {
 
 // ---- 导出参考文献 ----
 function exportReferences(btn) {
-  var bibtex = MOCK_RESULT.sources.map(function (s, i) {
+  var bibtex = activeSourceExamples().map(function (s, i) {
     return '@article{ref' + (i + 1) + ',\n' +
       '  title={' + s.title + '},\n' +
       '  author={' + s.authors + '},\n' +

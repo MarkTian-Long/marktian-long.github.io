@@ -531,3 +531,95 @@ function makeStorage(values) {
     snapshot() { return Object.fromEntries(data.entries()); },
   };
 }
+
+test('current checks follow corrections in either direction and preserve the original error', () => {
+  const result = minimalResult();
+  result.esopPlan.reservedShares = field('40,000,000股', 'high', '预留40,000,000股');
+  result.esopPlan.grantedShares = field('60,000,000股', 'high', '已授60,000,000股');
+  const path = 'esopPlan.reservedShares';
+  const correct = correctedValue => recordReview(result, path, { status: 'corrected', correctedValue, errorTypes: ['value_wrong'] });
+  assert.ok(runValidation(result)['esopPlan.grantedShares']);
+  correct('8,000万股');
+  assert.equal(runValidation(result)['esopPlan.grantedShares'], undefined);
+  assert.ok(result.originalWarnings['esopPlan.grantedShares']);
+  correct('5,000万股');
+  assert.ok(runValidation(result)['esopPlan.grantedShares']);
+  assert.equal(result.reviewHistory.length, 2);
+  assert.equal(result.esopPlan.reservedShares.value, '40,000,000股');
+  result.esopPlan.grantedShares.value = '60,000,000份';
+  assert.match(runValidation(result)['esopPlan.grantedShares'], /不能直接|无法直接/);
+  assert.equal(app.shareCount('60,000,000份'), null);
+  assert.equal(app.shareCount('8.5亿股'), 850000000);
+  assert.equal(app.shareCount('约8.5亿股或10亿股'), null);
+});
+
+test('conflicting money claim never becomes source text and correction clears only that issue', () => {
+  const result = createDemoResult('logical-conflict');
+  const text = FIXTURE_SCENARIOS[2].inputText;
+  const key = 'companyBasic.ipoMarketCap';
+  assert.match(runValidation(result, text)[key] || '', /不一致/);
+  assert.match(app.locateEvidence(result, key, text), /170亿元/);
+  recordReview(result, key, { status: 'corrected', correctedValue: '约人民币170亿元', errorTypes: ['value_wrong'] });
+  assert.equal(runValidation(result, text)[key], undefined);
+  assert.match(result.companyBasic.ipoMarketCap.source, /173亿元/);
+  assert.ok(runValidation(result, text)['grantees[0].grantDate']);
+});
+
+test('a correction must be supported by its own field, not a value elsewhere in the document', () => {
+  for (const [id, key, other] of [
+    ['logical-conflict', 'esopPlan.exercisePrice', '18.88元'],
+    ['standard', 'esopPlan.grantedShares', '20,000,000份'],
+    ['standard', 'grantees[0].name', '李明'],
+    ['standard', 'grantees[0].name', '张'],
+    ['standard', 'esopPlan.grantedShares', '0,000,000份'],
+  ]) {
+    const result = createDemoResult(id);
+    const input = FIXTURE_SCENARIOS.find(s => s.id === id).inputText;
+    assert.ok(input.includes(other));
+    recordReview(result, key, {status:'corrected', correctedValue:other});
+    assert.match(runValidation(result, input)[key] || '', /字段|依据/, key + ': ' + other);
+  }
+  const result = createDemoResult('standard');
+  const input = FIXTURE_SCENARIOS.find(s => s.id === 'standard').inputText;
+  recordReview(result, 'esopPlan.grantedShares', {status:'corrected', correctedValue:'60000000份'});
+  recordReview(result, 'grantees[0].name', {status:'corrected', correctedValue:'张伟'});
+  assert.equal(runValidation(result, input)['esopPlan.grantedShares'], undefined);
+  assert.equal(runValidation(result, input)['grantees[0].name'], undefined);
+});
+
+test('benchmark depends on verified effective fields, proof, project rule and company scope', () => {
+  assert.equal(typeof app.createBatch, 'function');
+  const batch = app.createBatch();
+  const [a, b] = batch.rows;
+  const current = () => app.compareBatch(batch);
+  const key = 'esopPlan.reservedShares';
+  assert.equal(current().lead, null);
+  assert.equal(current().values[1], 9);
+  assert.ok(a.originalWarnings[key]);
+  recordReview(a, key, { status: 'corrected', correctedValue: '8,000万股', errorTypes: ['value_wrong'] });
+  assert.equal(current().lead, null);
+  assert.equal(current().estimate, 8);
+  batch.confirmed = true;
+  assert.deepEqual(current().values, [8, 9]);
+  assert.equal(current().lead, 1);
+  batch.directOnly = true;
+  assert.equal(current().lead, null);
+  batch.directOnly = false;
+  recordReview(a, 'grantees[0].cashComp', { status: 'unresolved' });
+  assert.equal(current().lead, 1);
+  recordReview(a, 'companyBasic.totalSharesAfter', { status: 'corrected', correctedValue: '8.5亿股' });
+  assert.equal(current().lead, null);
+  assert.equal(current().estimate.toFixed(2), '9.41');
+  batch.amendment = true;
+  assert.equal(current().lead, 0);
+  assert.equal(current().gap.toFixed(2), '0.41');
+  batch.amendment = false;
+  assert.equal(current().lead, null);
+  assert.equal(app.getEffectiveField(b, 'companyBasic.totalSharesAfter').value, '500,000,000股');
+  assert.equal(app.createBatch().confirmed, false);
+  recordReview(a, 'companyBasic.totalSharesAfter', { status: 'corrected', correctedValue: '0股' });
+  assert.equal(current().estimate, null);
+  recordReview(b, 'esopPlan.reservedShareRatio', { status: 'corrected', correctedValue: '12%' });
+  assert.deepEqual(current().values, [null, null]);
+  assert.equal(evaluateFixtureSet().fieldExactMatch.numerator, 122);
+});
