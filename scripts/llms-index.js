@@ -83,7 +83,11 @@ function buildLlmsIndex(config, posts, featuredSlugs) {
   for (const post of posts) {
     for (const topic of (Array.isArray(post.topics) ? post.topics : [])) topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
   }
-  const topics = [...topicCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(entry => entry[0]);
+  // Break frequency ties by code unit so the published index is identical on all build hosts.
+  const topics = [...topicCounts.entries()]
+    .sort(([a, countA], [b, countB]) => countB - countA || (a < b ? -1 : a > b ? 1 : 0))
+    .slice(0, 10)
+    .map(([topic]) => topic);
   const lines = [
     '# Leo Liu — AI Builder', '',
     '> ' + escapeMarkdownText(config.siteDescription), '',

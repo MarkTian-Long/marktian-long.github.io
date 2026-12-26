@@ -20,10 +20,10 @@ const fallbackBrowserPaths = [
 
 const pages = [
   { id: 'home', route: '/index.html', ready: '#tools .works-item' },
-  { id: 'esop', route: '/tools/esop-extractor/index.html', ready: '#scenarioPicker .scenario-card' },
-  { id: 'stock', route: '/tools/stock/index.html', ready: '#dataModeDemo' },
-  { id: 'service-agent', route: '/tools/service-agent/index.html', ready: '#acceptance-card' },
-  { id: 'asci', route: '/tools/asci/index.html', ready: '#researchProtocolCard' },
+  { id: 'esop', route: '/tools/esop-extractor/index.html', workspace: 'esop-extractor', result: '#reviewReserve' },
+  { id: 'stock', route: '/tools/stock/index.html', workspace: 'stock', result: '[data-do="supplement"]' },
+  { id: 'service-agent', route: '/tools/service-agent/index.html', workspace: 'service-agent', result: '#trial-score' },
+  { id: 'asci', route: '/tools/asci/index.html', workspace: 'asci', result: '[data-act="start"]' },
   { id: 'ai-insights', route: '/tools/ai-insights/index.html', ready: '.product-card' },
   { id: 'radar', route: '/tools/radar/index.html', ready: 'body[data-radar-state="ready"]' },
   { id: 'trends', route: '/tools/trends/index.html', ready: '#app[data-state="ready"]' },
@@ -64,6 +64,13 @@ function startServer() {
 
 function stopServer(server) {
   return new Promise((resolve) => server.close(resolve));
+}
+
+async function localContext(browser, viewport) {
+  const context = await browser.newContext({ viewport, locale: 'zh-CN' });
+  // Keep shared navigation tests independent of external font availability.
+  await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
+  return context;
 }
 
 async function settleLayout(page) {
@@ -116,16 +123,31 @@ test('homepage and all eight public tools render through one HTTP origin at desk
   try {
     browser = await launchBrowser();
     for (const viewport of viewports) {
-      const context = await browser.newContext({ viewport, locale: 'zh-CN' });
+      const context = await localContext(browser, viewport);
       for (const pageSpec of pages) {
         const page = await context.newPage();
         const failures = trackRuntimeFailures(page);
 
         await page.goto(`${url}${pageSpec.route}`, { waitUntil: 'domcontentloaded' });
-        await page.locator(pageSpec.ready).first().waitFor({ state: 'visible' });
+        const ready = pageSpec.workspace
+          ? '[data-demo-workspace="' + pageSpec.workspace + '"] [data-demo-start]'
+          : pageSpec.ready;
+        const control = page.locator(ready).first();
+        await control.waitFor({ state: 'visible', timeout: 10000 });
         await assertHealthyState(page, failures, `${pageSpec.id}/${viewport.id}`);
         if (pageSpec.id === 'home') assert.equal(await page.locator('#tools .works-item').count(), 8);
         await capture(page, `${viewport.id}-${pageSpec.id}-default.png`);
+        if (pageSpec.workspace) {
+          const box = await control.boundingBox();
+          assert.ok(box && box.y >= 0 && box.y + box.height / 2 <= viewport.height,
+            `${pageSpec.id}: primary action must be in the opening viewport at ${viewport.width}px`);
+          assert.ok(await control.isEnabled());
+          await control.focus();
+          await page.keyboard.press('Enter');
+          await page.locator(pageSpec.result).first().waitFor({ state: 'visible', timeout: 10000 });
+          await assertHealthyState(page, failures, `${pageSpec.id}/${viewport.id}/first-action`);
+          await capture(page, `${viewport.id}-${pageSpec.id}-first-action.png`);
+        }
         await page.close();
       }
       await context.close();
@@ -141,11 +163,13 @@ test('ESOP and ASCI expose their core post-action states without a reload', { ti
   let browser;
   try {
     browser = await launchBrowser();
-    const context = await browser.newContext({ viewport: viewports[0], locale: 'zh-CN' });
+    const context = await localContext(browser, viewports[0]);
 
     const esop = await context.newPage();
     const esopFailures = trackRuntimeFailures(esop);
     await esop.goto(`${url}/tools/esop-extractor/index.html`, { waitUntil: 'domcontentloaded' });
+    await esop.locator('#singleMode').click();
+    await esop.locator('#scenarioPicker .scenario-card').first().waitFor();
     await esop.locator('#extractBtn').click();
     await esop.locator('#outputContent:not(.hidden)').waitFor({ state: 'visible' });
     assert.notEqual((await esop.locator('#metricFieldCoverage').textContent()).trim(), '—');
@@ -155,6 +179,8 @@ test('ESOP and ASCI expose their core post-action states without a reload', { ti
     const asci = await context.newPage();
     const asciFailures = trackRuntimeFailures(asci);
     await asci.goto(`${url}/tools/asci/index.html`, { waitUntil: 'domcontentloaded' });
+    await asci.locator('[data-act="custom"]').click();
+    await asci.locator('#researchProtocolCard').waitFor();
     await asci.locator('#startPipelineBtn').click();
     await asci.locator('#screen2:not(.hidden)').waitFor({ state: 'visible' });
     assert.match(await asci.locator('#taskBadge').textContent(), /任务执行中|等待人工|已完成/);
@@ -174,7 +200,7 @@ test('the six remaining tools expose representative decision states across deskt
   try {
     browser = await launchBrowser();
 
-    const desktop = await browser.newContext({ viewport: viewports[0], locale: 'zh-CN' });
+    const desktop = await localContext(browser, viewports[0]);
 
     const radar = await desktop.newPage();
     const radarFailures = trackRuntimeFailures(radar);
@@ -209,6 +235,8 @@ test('the six remaining tools expose representative decision states across deskt
     const serviceAgent = await desktop.newPage();
     const serviceFailures = trackRuntimeFailures(serviceAgent);
     await serviceAgent.goto(`${url}/tools/service-agent/index.html`, { waitUntil: 'domcontentloaded' });
+    await serviceAgent.locator('.scn-card[data-scn="ecom"]').click();
+    await serviceAgent.locator('#acceptance-card').waitFor();
     await serviceAgent.locator('#fault-select').selectOption('ecom:low-confidence-intent');
     await serviceAgent.locator('#run-fault-btn').click();
     await serviceAgent.locator('#hitl-card').waitFor({ state: 'visible' });
@@ -221,7 +249,7 @@ test('the six remaining tools expose representative decision states across deskt
 
     await desktop.close();
 
-    const mobile = await browser.newContext({ viewport: viewports[1], locale: 'zh-CN' });
+    const mobile = await localContext(browser, viewports[1]);
 
     const aiInsights = await mobile.newPage();
     const aiFailures = trackRuntimeFailures(aiInsights);
@@ -254,6 +282,8 @@ test('the six remaining tools expose representative decision states across deskt
     const stock = await mobile.newPage();
     const stockFailures = trackRuntimeFailures(stock);
     await stock.goto(`${url}/tools/stock/index.html`, { waitUntil: 'domcontentloaded' });
+    await stock.locator('#legacyMode').click();
+    await stock.locator('#dataModeDemo').waitFor();
     await stock.locator('[data-tab="report"]').click();
     await stock.locator('#ragInput').fill('宁德时代基本面与行业风险');
     await stock.locator('#runRagButton').click();

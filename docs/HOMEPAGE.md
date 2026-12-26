@@ -67,7 +67,7 @@
 
 ### 原型与研究（#tools）
 
-两组均为单列直链，点击后在新标签页打开。产品原型包括 ESOP 字段提取、A 股 AI 助手、智能客服沙盘和 ASCI。信息工具按首页顺序列出 AI 产品拆解、前沿雷达、热点快照和 Agent 认知全景。
+两组均为单列直链，点击后在新标签页打开。产品原型包括股权激励数据工作台、A 股 AI 研究助手、智能客服产品设计沙盘和 ASCI 科研任务执行系统。信息工具按首页顺序列出 AI 产品拆解、前沿雷达、热点快照和 Agent 认知全景。
 
 1. **改入口**　在对应 `.works-list` 中查找 `a.works-item`。核对 `href`、`data-portfolio-id`、`target="_blank"` 和 `rel="noopener"`。在 `.works-body` 内维护 `.works-title` 和 `.works-desc`，两侧保留 `.works-icon` 与 `.works-arrow`。按[直链示例](../CONVENTIONS.md#3-在首页注册工具直链)维护，保留[作品证据记录](portfolio-evidence.examples.json)的对应关系。
 2. **修改四个信息工具**　按[信息工具的共用界面](../CONVENTIONS.md#信息工具的共用界面)处理导航和视觉。四页顶部按「信源 → 信号 → 分析 → 方法」跳转，左上角返回 `#tools`。各页的筛选、档案和决策逻辑归各工具目录。产品原型按各自场景维护。

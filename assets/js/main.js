@@ -134,7 +134,7 @@ function renderCases() {
                 ${c.detail.decisions.map(d => `<li>${d}</li>`).join('')}
               </ul>
             </div>
-            ${c.detail.demoLink ? `<a class="detail-demo-link" href="tools/esop-extractor/index.html" target="_blank" rel="noopener">▶ 立即体验 ESOP 提取 Demo</a>` : ''}
+            ${c.detail.demoLink ? `<a class="detail-demo-link" href="tools/esop-extractor/index.html" target="_blank" rel="noopener">体验股权激励数据工作台 ↗</a>` : ''}
           </div>
         </div>
       </div>

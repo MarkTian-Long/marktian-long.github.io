@@ -59,6 +59,8 @@ function transitionRollback(targetIdx) {
   });
   if (removedNodeIds.indexOf('review-write') >= 0) {
     humanEdited = false;
+    originalDraft = '';
+    draftSubmitted = false;
     draftContent = '';
     degradeMode = false;
   }
@@ -116,6 +118,8 @@ function transitionRetry(nodeId) {
   });
   if (resetSet.indexOf('review-write') >= 0) {
     humanEdited = false;
+    originalDraft = '';
+    draftSubmitted = false;
     draftContent = '';
     degradeMode = false;
   }
@@ -155,11 +159,12 @@ function transitionHumanDraft(nodeId, draft) {
   var text = String(draft || '').trim();
   if (!text) return null;
   draftContent = draft;
-  humanEdited = true;
+  draftSubmitted = true;
+  humanEdited = String(draft) !== originalDraft;
   recordAuditEvent({
     node: nodeId,
     action: 'human-draft',
-    reason: '人工编辑并提交 AI 草稿，接回自动流程',
+    reason: humanEdited ? '人工编辑并提交 AI 草稿，接回自动流程' : '原样提交 AI 草稿，未修改内容',
     impactScope: '当前节点的文本交付物'
   });
   return { nodeId: nodeId, characterCount: text.length };
@@ -250,7 +255,10 @@ function updateHitlStatus(nodeId) {
   var box = document.getElementById('hitlStatusBox');
   if (!box || !node) return;
 
-  if (node.risk === 'high') {
+  if (nodeId === 'fulltext-read') {
+    box.className = 'hitl-status hitl-status-wait';
+    box.textContent = '请核对固定包示例，矛盾在检测节点处置';
+  } else if (node.risk === 'high') {
     box.className = 'hitl-status hitl-status-required';
     box.textContent = '⚠ 高风险步骤：必须完成人工处置才能继续';
   } else if (node.risk === 'medium') {
@@ -299,6 +307,55 @@ function updateNextBtnState() {
       ctrlProgress.textContent = '节点完成 · 请确认后继续';
     }
   }
+}
+
+function outstandingCheck(id) {
+  var ud = nodeUserData[id];
+  if (id === 'abstract-screen' && ud && ud.borderline) return ud.borderline.some(function (p) { return !p.decision; });
+  return !!(id === 'contradiction-detect' && ud && ud.contradiction && !ud.contradiction.decision);
+}
+
+function refreshCheckStatus(id) {
+  if (id !== 'abstract-screen' && id !== 'contradiction-detect') return;
+  var waiting = outstandingCheck(id);
+  nodeState[id] = waiting ? 'waiting' : 'done';
+  renderTree();
+  updateCustomProgress();
+  if (activePipeline[currentNodeIdx] !== id) return;
+  var box = document.getElementById('hitlStatusBox');
+  var badge = document.getElementById('taskBadge');
+  var last = currentNodeIdx === activePipeline.length-1;
+  box.className = 'hitl-status hitl-status-' + (waiting ? 'required' : 'done');
+  box.textContent = waiting ? '等待人工处置 · ' + NODE_REGISTRY[id].name : '人工处置已记录';
+  badge.textContent = waiting ? '等待人工处理' : last ? '执行完成' : '任务执行中';
+  badge.className = 'asci-badge asci-badge-' + (last && !waiting ? 'done' : 'running');
+  if (!waiting && last) {
+    document.getElementById('nextBtn').disabled = false;
+    document.getElementById('ctrlProgress').textContent = '处置完成 · 可查看结果';
+  }
+}
+
+function updateCustomProgress() {
+  var skipped = activePipeline.filter(function (id) { return nodeState[id] === 'skipped'; }).length;
+  var count = activePipeline.filter(function (id) { return doneSets.has(id) && !outstandingCheck(id); }).length;
+  document.getElementById('progressBar').style.width = (100 * count / activePipeline.length) + '%';
+  document.getElementById('progressText').textContent = '完成 ' + count + ' / ' + activePipeline.length +
+    (skipped ? ' · 跳过 ' + skipped : '');
+}
+
+function customStage(id, status, msg) {
+  nodeState[id] = status;
+  var box = document.getElementById('hitlStatusBox');
+  box.className = 'hitl-status hitl-status-' + (status === 'waiting' ? 'required' : 'wait');
+  box.textContent = msg;
+  document.getElementById('ctrlProgress').textContent = msg;
+  var badge = document.getElementById('taskBadge');
+  badge.textContent = status === 'waiting' ? '等待人工处理' : '任务执行中';
+  badge.className = 'asci-badge asci-badge-running';
+  var next = document.getElementById('nextBtn');
+  next.disabled = true;
+  next.textContent = status === 'waiting' ? '等待人工处理' : '执行中...';
+  renderTree();
 }
 
 // ---- 面板更新 ----
@@ -378,7 +435,10 @@ function updateConfMiniChart() {
 
 // ---- 执行节点 ----
 async function runNode(nodeId) {
-  nodeState[nodeId] = 'running';
+  var generation = ++customRunId;
+  customStage(nodeId,'running','正在执行：' + NODE_REGISTRY[nodeId].name);
+  var shortcut = document.getElementById('degradeDemoBtn');
+  if (shortcut) shortcut.hidden = true;
   document.getElementById('backBtn').disabled = true;
 
   var node = NODE_REGISTRY[nodeId];
@@ -394,6 +454,7 @@ async function runNode(nodeId) {
     var logEntry = node.logs[i];
     if (logEntry._resume_only) continue;
     await sleep(300 + Math.random() * 500);
+    if (generation !== customRunId) return;
     appendLog(logEntry.level, logEntry.text, nodeId);
 
     if (logEntry._trigger === 'error1') {
@@ -410,7 +471,7 @@ async function runNode(nodeId) {
     }
   }
 
-  finishNode(nodeId);
+  if (generation === customRunId) finishNode(nodeId);
 }
 
 // ---- 完成节点 ----
@@ -418,9 +479,10 @@ function finishNode(nodeId) {
   doneSets.add(nodeId);
   nodeState[nodeId] = 'done';
   isRunning = false;
+  renderNodeResult(nodeId);
   updatePanel(nodeId, 'done');
   renderTree();
-  renderNodeResult(nodeId);
+  updateCustomProgress();
 
   if (nodeId === 'data-source-config') {
     var dsResult = NODE_REGISTRY['data-source-config'].result;
@@ -433,33 +495,42 @@ function finishNode(nodeId) {
     );
   }
 
+  syncCompletedNodeControls(nodeId);
+  renderNonlinearActions(nodeId);
+}
+
+// Appending a node can turn the previously final step into a checkpoint.
+function syncCompletedNodeControls(nodeId) {
   var btn = document.getElementById('nextBtn');
+  var taskBadge = document.getElementById('taskBadge');
+  var isLast = currentNodeIdx >= activePipeline.length - 1;
+  var skipped = activePipeline.some(function (nid) { return nodeState[nid] === 'skipped'; });
   btn.disabled = false;
-
-  var isLast = (currentNodeIdx >= activePipeline.length - 1);
-
   if (!isLast) {
+    btn.onclick = handleNext;
     btn.textContent = '▶ 执行下一步';
+    if (taskBadge) {
+      taskBadge.textContent = '任务执行中';
+      taskBadge.className = 'asci-badge asci-badge-running';
+    }
     document.getElementById('ctrlProgress').textContent =
       '节点完成 · 请审核结果后继续';
     updateHitlStatus(nodeId);
   } else {
     btn.textContent = '✓ 查看结果';
     btn.onclick = function () { renderScreen3(); showScreen(3); };
-    document.getElementById('ctrlProgress').textContent = '全部完成 · 点击查看综述结果';
-    var taskBadge = document.getElementById('taskBadge');
+    document.getElementById('ctrlProgress').textContent = skipped ? '仅完成降级演示，前置检查已跳过' : '全部完成 · 点击查看综述结果';
     if (taskBadge) {
-      taskBadge.textContent = '执行完成';
+      taskBadge.textContent = skipped ? '降级演示结束' : '执行完成';
       taskBadge.className = 'asci-badge asci-badge-done';
     }
     updateHitlStatus(nodeId);
   }
 
-  document.getElementById('backBtn').disabled = false;
+  document.getElementById('backBtn').disabled = currentNodeIdx < 1 || !!skipped;
 
-  // 渲染非线性扩展按钮
-  renderNonlinearActions(nodeId);
   updateNextBtnState();
+  refreshCheckStatus(nodeId);
 }
 
 // ---- 非线性扩展按钮 ----
@@ -497,8 +568,11 @@ function renderNonlinearActions(nodeId) {
 
 // ---- 插入非线性节点 ----
 function insertNonlinearNode(nodeId, afterNodeId) {
+  if (isRunning || activePipeline[currentNodeIdx] !== afterNodeId || !doneSets.has(afterNodeId)) return;
   var insertion = transitionDynamicInsertion(nodeId, afterNodeId);
   if (!insertion) return;
+  syncCompletedNodeControls(afterNodeId);
+  updateCustomProgress();
   appendLog('INFO', '已插入节点：' + NODE_REGISTRY[nodeId].name + '（将在当前位置之后执行）');
   renderTree();
   showToast('已添加：' + NODE_REGISTRY[nodeId].name);
@@ -506,7 +580,7 @@ function insertNonlinearNode(nodeId, afterNodeId) {
 
 // ---- 执行下一步 ----
 function handleNext() {
-  if (isRunning) return;
+  if (isRunning || outstandingCheck(activePipeline[currentNodeIdx])) return;
   if (currentNodeIdx >= activePipeline.length - 1) return;
 
   isRunning = true;
@@ -522,6 +596,7 @@ function handleNext() {
 
 // ---- 显示某步骤结果（点击已完成步骤时）----
 function showStepInMain(nodeId) {
+  if (isRunning || (nodeState[activePipeline[currentNodeIdx]] === 'waiting' && !doneSets.has(activePipeline[currentNodeIdx]))) return;
   document.querySelectorAll('.tree-step').forEach(function (el) { el.classList.remove('active'); });
   // 高亮该节点
   var allSteps = document.getElementById('taskTree').querySelectorAll('.tree-step');
@@ -554,6 +629,7 @@ function handleBack() {
 }
 
 function doBack(targetIdx) {
+  customRunId++;
   var rollback = transitionRollback(targetIdx);
   if (!rollback) return;
 
@@ -597,6 +673,8 @@ function doBack(targetIdx) {
   }
 
   renderTree();
+  updateCustomProgress();
+  refreshCheckStatus(activePipeline[targetIdx]);
   var prevNode = activePipeline[targetIdx];
   appendLog('INFO', '← 已回退至节点"' + (prevNode && NODE_REGISTRY[prevNode] ? NODE_REGISTRY[prevNode].name : '起始') + '"，后续节点结果已清除');
 }
@@ -612,6 +690,7 @@ function appendDegradeWarningBanner() {
 
 function showDegradePanel(nodeId) {
   degradeMode = true;
+  customStage(nodeId, 'waiting', '等待人工选择恢复方式 · 连续 3 次模拟失败');
   appendDegradeWarningBanner();
   var main = document.getElementById('mainContent');
   main.innerHTML =
@@ -641,7 +720,7 @@ function showDegradePanel(nodeId) {
 }
 
 function handleDegrade(choice, nodeId) {
-  if (!transitionDegrade(choice, nodeId)) return;
+  if (isRunning || !transitionDegrade(choice, nodeId)) return;
   var label = choice === 'retry' ? '调整参数重试' : choice === 'model' ? '切换备用模型' : '人工接管';
   var nodeName = NODE_REGISTRY[nodeId] ? NODE_REGISTRY[nodeId].name : nodeId;
   appendHitlDecisionLog(nodeName + ' · 异常处理', label);
@@ -652,7 +731,7 @@ function handleDegrade(choice, nodeId) {
     var msg = choice === 'retry' ? '参数调整完成，重新执行...' : '已切换至备用模型，重新执行...';
     appendLog('INFO', msg, nodeId);
     isRunning = true;
-    sleep(1500).then(function () { resumeNode(nodeId); });
+    resumeAfterDelay(nodeId,1500);
   }
 }
 
@@ -668,13 +747,16 @@ function showDraftEditor(nodeId) {
     'REINVENT 变体；QED × SA 综合指标；3D 构象局限性。\n\n' +
     '## 5. 局限性与未来方向\n' +
     '可解释性不足；标注数据稀缺；多模态整合趋势。';
+  originalDraft = draft;
   draftContent = draft;
+  draftSubmitted = false;
+  customStage(nodeId, 'waiting', '人工接管 · 等待提交草稿');
 
   var main = document.getElementById('mainContent');
   main.innerHTML =
     '<div class="draft-header">' +
     '<div class="draft-title">📝 AI 草稿（可编辑）</div>' +
-    '<div class="draft-desc">请修改草稿内容后提交，系统将接回自动流程</div>' +
+    '<div class="draft-desc">可修改或原样提交，系统将分别记录</div>' +
     '</div>' +
     '<textarea class="draft-textarea" id="draftTextarea">' + escHtml(draft) + '</textarea>' +
     '<button class="draft-submit-btn" onclick="submitDraft(\'' + nodeId + '\')">✓ 确认提交，接回自动流程</button>';
@@ -682,6 +764,7 @@ function showDraftEditor(nodeId) {
 }
 
 function submitDraft(nodeId) {
+  if (isRunning || nodeState[nodeId] !== 'waiting') return;
   var ta = document.getElementById('draftTextarea');
   if (!ta || !ta.value.trim()) {
     alert('请输入内容后再提交');
@@ -690,13 +773,20 @@ function submitDraft(nodeId) {
   if (!transitionHumanDraft(nodeId, ta.value)) return;
   appendLog('INFO', '✓ 人工草稿已提交，接回自动流程', nodeId);
   var nodeName = NODE_REGISTRY[nodeId] ? NODE_REGISTRY[nodeId].name : nodeId;
-  appendHitlDecisionLog(nodeName + ' · 草稿编辑', '人工修改完成');
-  document.getElementById('nextBtn').disabled = false;
+  appendHitlDecisionLog(nodeName + ' · 草稿提交', humanEdited ? '人工修改完成' : '原样提交，未修改');
+  resumeAfterDelay(nodeId,800);
+}
+
+function resumeAfterDelay(nodeId, delay) {
   isRunning = true;
-  sleep(800).then(function () { resumeNode(nodeId); });
+  var generation = ++customRunId;
+  customStage(nodeId,'running','已选择恢复路径 · 正在继续执行');
+  document.getElementById('mainContent').textContent = '正在继续执行…';
+  sleep(delay).then(function () { if (generation === customRunId) resumeNode(nodeId); });
 }
 
 async function resumeNode(nodeId) {
+  var generation = customRunId;
   var node = NODE_REGISTRY[nodeId];
   if (!node) return;
   var startFromNormal = false;
@@ -705,40 +795,33 @@ async function resumeNode(nodeId) {
     if (logEntry._trigger === 'error3') { startFromNormal = true; continue; }
     if (!startFromNormal) continue;
     await sleep(300 + Math.random() * 500);
+    if (generation !== customRunId) return;
     appendLog(logEntry.level, logEntry.text, nodeId);
   }
-  finishNode(nodeId);
+  if (generation === customRunId) finishNode(nodeId);
 }
 
 // ---- 快速演示降级 ----
 function jumpToDegradeDemo() {
-  // 快速完成前 N-1 个节点（跳过 HITL）
-  var demoNodes = activePipeline.slice(0, activePipeline.length - 1);
-  demoNodes.forEach(function (nid) {
-    doneSets.add(nid);
-    nodeState[nid] = 'done';
-  });
-  currentNodeIdx = activePipeline.length - 2;
-
-  // 补齐模拟流程分数历史
-  confHistory = [];
-  demoNodes.forEach(function (nid) {
-    confHistory.push({ nodeId: nid, val: CONF_BY_NODE[nid] || 80 });
-  });
-  updateConfMiniChart();
-
-  var total = activePipeline.length;
-  document.getElementById('progressBar').style.width = ((total - 1) / total * 100) + '%';
-  document.getElementById('progressText').textContent = '节点 ' + (total - 1) + ' / ' + total;
-
+  if (currentNodeIdx !== -1 || activePipeline[activePipeline.length-1] !== 'review-write') return;
+  var demoNodes = activePipeline.slice(0, -1);
+  demoNodes.forEach(function (nid) { nodeState[nid] = 'skipped'; });
+  currentNodeIdx = demoNodes.length - 1;
+  recordAuditEvent({node:'task',action:'skip',reason:'演示异常恢复，跳过前置检查',impactScope:demoNodes.join(', ')});
+  var msg = '已跳过 ' + demoNodes.length + ' 步，未执行人工检查 · 下一步模拟撰写失败';
+  document.getElementById('ctrlProgress').textContent = msg;
+  document.getElementById('hitlStatusBox').textContent = msg;
+  document.getElementById('mainContent').textContent = msg;
+  var shortcut = document.getElementById('degradeDemoBtn');
+  if (shortcut) shortcut.hidden = true;
+  updateCustomProgress();
   renderTree();
-  document.getElementById('ctrlProgress').textContent = '前 ' + (total - 1) + ' 步已跳过 · 直接演示最后节点降级流程';
 
   var btn = document.getElementById('nextBtn');
   btn.disabled = false;
   btn.textContent = '▶ 执行下一步';
   btn.onclick = handleNext;
-  document.getElementById('backBtn').disabled = false;
+  document.getElementById('backBtn').disabled = true;
 }
 
 // ---- 确认 Modal ----
@@ -869,6 +952,7 @@ function initiateRetry(nodeId) {
 function confirmRetry(nodeId, overlay) {
   if (overlay) overlay.remove();
 
+  customRunId++;
   var retry = transitionRetry(nodeId);
   if (!retry) return;
   var nodeIdx = retry.nodeIdx;
@@ -880,11 +964,10 @@ function confirmRetry(nodeId, overlay) {
 
   // 写入重跑 mock 结果（深拷贝防止引用污染）
   if (MOCK_RETRY_RESULTS[nodeId]) {
-    NODE_REGISTRY[nodeId].result = JSON.parse(JSON.stringify(
+    nodeUserData[nodeId] = JSON.parse(JSON.stringify(
       Object.assign({}, NODE_REGISTRY[nodeId].result, MOCK_RETRY_RESULTS[nodeId])
     ));
-    // 确保 nodeUserData 被彻底清除，下次 renderNodeResult 会从新 result 重新初始化
-    delete nodeUserData[nodeId];
+    // 重跑结果只属于本轮，不修改全局模板。
   }
 
   updateConfMiniChart();

@@ -40,7 +40,7 @@ function resolveAllowedSymbol(value) {
   return null;
 }
 
-const STOCK_APP_VERSION = 'stock-assistant-v2';
+const STOCK_APP_VERSION = 'stock-assistant-v3.1';
 const DATA_MODE_DEMO = 'demo';
 const DATA_MODE_MARKET = 'market';
 const DEMO_SNAPSHOT_TIME = '2026-08-28T07:00:00.000Z';
@@ -355,12 +355,20 @@ async function handleSend() {
 //  Step 1: 本地规则意图解析（保留 JSON 适配器契约）
 // =============================================
 async function parseIntent(userQuery) {
+  const compactQuery = String(userQuery || '').replace(/\s+/g, '');
+  if (/\d{1,2}月\d{1,2}[日号]|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}/.test(compactQuery)) {
+    throw new RangeError('暂不支持按指定日期查询，请改用“最近一个交易日”或“近三日”等区间。');
+  }
+  const daySpan = compactQuery.match(/(?:近|过去)([一二两三四五六七八九十百零]+)(?:个)?(?:交易)?[日天]/);
+  if (daySpan && !/^[一两二三四五]$/.test(daySpan[1])) {
+    throw new RangeError('请改查最近 1 至 5 个交易日，或选择有数据覆盖的月份区间。');
+  }
   const symbolList = Object.entries(SYMBOL_MAP).map(([k,v])=>`${k}=${v}`).join(',');
   const systemPrompt = `解析A股/港股查询意图，只返回JSON，无其他文字。
 字段：symbol(Yahoo格式股票代码),range(数据范围:1d/5d/1mo/3mo/6mo/1y),interval(粒度:1d/1wk/1mo)
 代码映射：${symbolList}
 若用户提到的股票不在映射表，symbol必须为null并将unresolved设为true，不要猜测代码
-"今日/最近交易日/最近一个交易日"→range=1d,interval=1d；"近5日/一周"→range=5d,interval=1d；"近3日"→range=5d,interval=1d；"近一月"→range=1mo,interval=1d
+"今日/最近交易日/最近一个交易日"→range=1d,interval=1d；"近5日/一周"→range=5d,interval=1d；"近3日"→range=3d,interval=1d；"近一月"→range=1mo,interval=1d
 示例：{"symbol":"600519.SS","range":"5d","interval":"1d"}`;
 
   const resp = await callLLM(systemPrompt, userQuery);
@@ -409,16 +417,18 @@ function buildRowsFromCloses(closes) {
   });
 }
 
-function getDemoMarketSnapshot(symbol) {
+function getDemoMarketSnapshot(symbol, range = '5d', interval = '1d') {
   const closes = DEMO_CLOSES[symbol];
   if (!closes) throw new Error('演示快照没有该标的：请确认股票代码后重试');
+  const days = /^([1-5])d$/.exec(range);
+  if (!days || interval !== '1d') throw new Error('固定样本仅覆盖 8 月 24 至 28 日的日线，请改查最近 1 至 5 个交易日。');
   return {
     kind: 'market-snapshot',
     source: '演示快照',
     transport: 'local',
     marketAsOf: DEMO_SNAPSHOT_TIME,
     fetchedAt: DEMO_SNAPSHOT_TIME,
-    rows: cloneData(buildRowsFromCloses(closes)),
+    rows: buildRowsFromCloses(closes).slice(-Number(days[1])),
   };
 }
 
@@ -540,7 +550,13 @@ async function fetchMarketData(symbol, range, interval, options) {
   const opts = options || {};
   const mode = opts.mode || currentDataMode;
   if (mode === DATA_MODE_DEMO) return getDemoMarketSnapshot(symbol, range, interval);
-  if (mode === DATA_MODE_MARKET) return fetchYahoo(symbol, range, interval, opts);
+  if (mode === DATA_MODE_MARKET) {
+    if (/^[234]d$/.test(range)) {
+      const snapshot = await fetchYahoo(symbol, '5d', interval, opts);
+      return { ...snapshot, rows: snapshot.rows.slice(-parseInt(range, 10)) };
+    }
+    return fetchYahoo(symbol, range, interval, opts);
+  }
   throw new Error('未知数据模式：' + mode);
 }
 
@@ -597,6 +613,11 @@ async function interpretData(userQuery, params, data) {
   if (!rows.length) return '没有可用行情记录，无法生成摘要。';
   const first = rows[0];
   const last = rows[rows.length - 1];
+  if (rows.length === 1) {
+    return last.date + ' 收盘 ' + last.close + (Number.isFinite(last.changePct)
+      ? '，较前一交易日变化 ' + last.changePct + '%。'
+      : '。缺少前收盘价，不计算涨跌。');
+  }
   const change = first.close ? ((last.close - first.close) / first.close * 100).toFixed(2) : '0.00';
   const direction = Number(change) > 0 ? '上行' : Number(change) < 0 ? '下行' : '基本持平';
   return '本地规则摘要：' + params.symbol + ' 在 ' + rows.length + ' 条记录中' + direction + '，区间变化 ' + change + '%。这是对输入数据的机械汇总，不是模型结论，也不提供买卖建议。';
@@ -706,8 +727,11 @@ function inferMockIntent(userContent) {
   if (hongKongCode) symbol = resolveAllowedSymbol(hongKongCode[1].padStart(4, '0') + '.HK');
 
   let range = '5d';
-  if (/今日|最近(?:一个)?交易日/.test(query)) range = '1d';
-  else if (/近?一月|近?1个月/.test(query)) range = '1mo';
+  const dayWords = {一:1, 两:2, 二:2, 三:3, 四:4, 五:5};
+  const requestedDays = query.replace(/\s+/g, '').match(/(?:最近|近|过去)?(\d+|[一两二三四五])(?:个)?(?:交易)?[日天]/);
+  if (requestedDays) range = (dayWords[requestedDays[1]] || requestedDays[1]) + 'd';
+  else if (/今日|今天|最近交易日/.test(query)) range = '1d';
+  else if (/一(?:个)?月|1个月/.test(query)) range = '1mo';
   else if (/近?三月|近?3个月/.test(query)) range = '3mo';
   else if (/半年|近?6个月/.test(query)) range = '6mo';
   else if (/一年|近?1年/.test(query)) range = '1y';
@@ -744,7 +768,7 @@ function mockModelResponse(systemPrompt, userContent) {
   if (systemPrompt.includes('以JSON格式输出think和plan两段')) {
     return JSON.stringify({
       think: '静态演示先识别问题对象，再按问题选择可用证据工具。',
-      plan: '1. 识别对象\n2. 执行选定工具\n3. 标记证据来源\n4. 等待人工确认'
+      plan: '1. 识别对象\n2. 执行选定工具\n3. 标记证据来源\n4. 汇总待核查项'
     });
   }
   return '演示模式：本页未调用外部模型，也不会携带或暴露服务端密钥。请结合页面中的行情、模拟资料和引用状态理解产品链路。';
@@ -837,17 +861,20 @@ async function runDiagnosis() {
   const content = document.getElementById('diagContent');
   content.innerHTML = '<div class="diag-loading">⏳ 正在整理证据…</div>';
   try {
-    const params = await parseIntent(name + '近5日行情');
+    const params = await parseIntent(name);
     if (!isCurrentGeneration(DIAGNOSIS_RUN, generation.token)) return;
     if (params.unresolved) throw new Error('未识别股票代码：请使用股票名称或 6 位代码后重试');
     const symbol = params.symbol;
-    const snapshot = await fetchMarketData(symbol, '5d', '1d', { mode: requestMode, signal: generation.signal });
+    const snapshot = await fetchMarketData(symbol, params.range, params.interval, { mode: requestMode, signal: generation.signal });
     if (!isCurrentGeneration(DIAGNOSIS_RUN, generation.token)) return;
     const latest = snapshot.rows[snapshot.rows.length - 1];
     const first = snapshot.rows[0];
-    const pctChange = (latest && latest.close && first && first.close)
-      ? ((latest.close - first.close) / first.close * 100).toFixed(2)
-      : null;
+    let pctChange = null;
+    if (snapshot.rows.length === 1 && Number.isFinite(latest.changePct)) {
+      pctChange = latest.changePct.toFixed(2);
+    } else if (snapshot.rows.length > 1 && first.close) {
+      pctChange = ((latest.close - first.close) / first.close * 100).toFixed(2);
+    }
     const fundamentalEvidence = getFundamentalEvidence(symbol);
     const sentimentEvidence = getSentimentEvidence(symbol);
     const fundamental = fundamentalEvidence.data || DEFAULT_MOCK;
@@ -1404,11 +1431,17 @@ async function runAgent() {
   renderAgentTools(selectedNames, agentMode);
   try {
     addAgentStep(el, 'think', '🤔 THINK', '本地任务分解：先识别对象，再只取与「' + question + '」相关的证据。');
-    addAgentStep(el, 'plan', '📋 PLAN', '执行计划：\n1. 解析研究对象\n2. 调用：' + selectedNames.join('、') + '\n3. 汇总来源编号\n4. 保留待核查项并等待人工确认');
+    addAgentStep(el, 'plan', '📋 PLAN', '执行计划：\n1. 解析研究对象\n2. 调用：' + selectedNames.join('、') + '\n3. 汇总来源编号\n4. 列出待核查项');
     let params;
     try {
       params = await parseIntent(question);
     } catch (error) {
+      if (error instanceof RangeError) {
+        if (!isCurrentGeneration(AGENT_RUN, generation.token)) return;
+        recordResearchRun({ scenario: 'agent-evidence', dataMode: agentMode, sourceIds: [], status: 'partial' });
+        addAgentStep(el, 'observe', '范围待确认', error.message);
+        return;
+      }
       params = { symbol: null, name: question, unresolved: true };
     }
     if (!isCurrentGeneration(AGENT_RUN, generation.token)) return;
@@ -1438,7 +1471,7 @@ async function runAgent() {
       const callEl = addToolCall(actEl, tool.name, tool.status, agentMode);
       try {
         let args = {};
-        if (tool.name === 'get_price') args = { symbol: symbol, range: '5d', mode: agentMode, signal: generation.signal };
+        if (tool.name === 'get_price') args = { symbol: symbol, range: params.range, interval: params.interval, mode: agentMode, signal: generation.signal };
         else if (tool.name === 'get_valuation') args = { symbol: symbol, name: stockName };
         else if (tool.name === 'search_news') args = { query: stockName, topK: 3 };
         else if (tool.name === 'get_sentiment') args = { symbol: symbol };
@@ -1446,7 +1479,7 @@ async function runAgent() {
         if (!isCurrentGeneration(AGENT_RUN, generation.token)) return;
         (toolResults[tool.name].sourceIds || []).forEach(function(sourceId) { if (!sourceIds.includes(sourceId)) sourceIds.push(sourceId); });
         const toolSnapshot = toolResults[tool.name].snapshot;
-        markToolCall(callEl, 'success', toolSnapshot ? sourceLabel(toolSnapshot) : toolResults[tool.name].source || '未核验演示夹具');
+        markToolCall(callEl, 'success', toolSnapshot ? sourceLabel(toolSnapshot) + ' · ' + toolSnapshot.rows.length + ' 条记录' : toolResults[tool.name].source || '未核验演示夹具');
       } catch (e) {
         if (!isCurrentGeneration(AGENT_RUN, generation.token)) return;
         toolResults[tool.name] = { error: e.message };
@@ -1481,7 +1514,7 @@ async function runAgent() {
     finalEl.className = 'agent-conclusion agent-evidence-summary';
     finalEl.innerHTML = '<div class="agent-conclusion-title">📊 Agent 证据汇总 <span class="ai-tag">本地规则</span></div>'
       + '<div class="agent-conclusion-body">已围绕「' + escHtml(stockName) + '」完成 ' + selectedTools.length + ' 个任务相关工具调用，来源编号：' + escHtml(sourceIds.join('、') || '无') + '；来源：' + escHtml(sourceLabels.join('、') || '未标注') + '。结果仅用于研究流程展示，不输出交易方向。</div>'
-      + '<div class="agent-chain-note">推理链路：THINK → PLAN → ACT(' + selectedTools.length + '个工具) → OBSERVE → 人工确认 · ' + escHtml(run.runId) + '</div>';
+      + '<div class="agent-chain-note">本次独立查询已结束 · ' + escHtml(run.runId) + '。切换到「研究任务」后，可用内置案例逐句核对简报。本次查询不会自动带入。</div>';
     el.appendChild(finalEl);
   } finally {
     endGeneration(AGENT_RUN, generation.token, 'runAgentButton');
@@ -1508,8 +1541,8 @@ function buildDiagCard(name, symbol, snapshot, pctChange, fundamental, sentiment
     + '<div class="diag-provenance"><span class="source-badge">' + escHtml(sourceLabel(snapshot)) + '</span><span>已尝试：' + escHtml(attemptedTransportLabel(snapshot)) + '</span><span>市场时间：' + escHtml(snapshot.marketAsOf) + '</span><span>抓取时间：' + escHtml(snapshot.fetchedAt) + '</span>' + (run ? '<span>运行：' + escHtml(run.runId) + '</span>' : '') + '</div>'
     + '<div class="diag-panels">'
     + '<div class="diag-panel"><div class="diag-panel-title">📊 行情证据 <span class="' + (snapshot.source === 'Yahoo Finance' ? 'real-tag' : 'mock-tag') + '">' + escHtml(sourceLabel(snapshot)) + '</span></div>'
-    + '<table class="diag-mini-table"><tr><th>日期</th><th>收盘</th><th>涨跌</th></tr>' + trendRows + '</table>'
-    + (pctChange ? '<div class="diag-pct ' + (parseFloat(pctChange) >= 0 ? 'value-positive' : 'value-negative') + '">5日区间 ' + (pctChange >= 0 ? '+' : '') + escHtml(pctChange) + '%</div>' : '')
+    + '<table class="diag-mini-table"><thead><tr><th>日期</th><th>收盘</th><th>涨跌</th></tr></thead><tbody>' + trendRows + '</tbody></table>'
+    + (pctChange ? '<div class="diag-pct ' + (parseFloat(pctChange) >= 0 ? 'value-positive' : 'value-negative') + '">' + (snapshot.rows.length === 1 ? '较前收 ' : snapshot.rows.length + ' 条记录首末变化 ') + (pctChange >= 0 ? '+' : '') + escHtml(pctChange) + '%</div>' : '')
     + '</div>'
     + '<div class="diag-panel"><div class="diag-panel-title">🏢 基本面 <span class="mock-tag">' + (fundamentalMissing ? '缺失固定夹具' : '未核验演示夹具') + '</span></div>'
     + '<div class="diag-kv-list">'
@@ -1760,4 +1793,485 @@ if (typeof globalThis !== 'undefined') {
     setDataMode: setDataMode,
     getCurrentDataMode: getCurrentDataMode,
   };
+}
+
+// The six views below share one immutable set of fictional inputs. No path here calls fetch.
+StockResearch.desk = (function() {
+  const companies = {
+    lan: { name: '岚桥制造', sector: '装备制造', prices: [20,20.32,20.2,20.74,20.5,21],
+      benchmark: [1000,1006,1014,1009,1018,1020], revised: 1060, units: 12, corrected: 6, prior: 8, capacity: 12 },
+    hai: { name: '海棠精工', sector: '精密仪器', prices: [40,39.7,39.8,39.3,38.9,39.2],
+      benchmark: [1250,1240,1235,1241,1220,1200], revised: 1260, units: 9, corrected: 8, prior: 10, capacity: 16 }
+  };
+  const dates = ['08.21','08.24','08.25','08.26','08.27','08.28'];
+  const close = '2026-08-28 15:00';
+  const announcement = '2026-08-28 18:00';
+  const events = {
+    index: '行业指数更正', delivery: '交付量更正', missing: '同期交付缺失，仅有销量',
+    conflict: '两份同期记录冲突', zero: '同期交付修正为零', valid: '补齐有效同期记录'
+  };
+  const tools = {price:'个股行情',index:'行业指数',notes:'公告与经营记录'};
+  const pct = (a,b)=> b ? Number(((a-b)/b*100).toFixed(2)) : null;
+  const trend = value=>value===0 ? '持平' : (value>0?'上涨 ':'下跌 ')+Math.abs(value)+'%';
+  function create(id) {
+    return { id, asOf:'2026-08-31 07:40', days:5, mode:'prices', collected:[], revisions:{}, prior:'valid',
+      decisions:{}, links:{}, history:[], edits:[], log:[], started:false, issue:'', earlier:false };
+  }
+  function record(t,note) { t.log.push({at:t.asOf, note}); }
+  function run(t,method) {
+    t.started=true;
+    const add=method==='prices'?['price','index']:method==='all'?Object.keys(tools):[method];
+    for(const key of add){
+      if(!tools[key]) continue;
+      if(!t.collected.includes(key)) t.collected.push(key);
+      if(key==='notes') t.issue='';
+      record(t,'已查 '+tools[key]);
+    }
+  }
+  // A later correction can replace an earlier correction of the same record.
+  // Use the latest state available at the requested cutoff, including missing data.
+  function atCutoff(t) {
+    if (!t.history?.length || !Object.values(t.revisions).some(at=>at>t.asOf)) return t;
+    const previous=t.history.findLast(item=>item.asOf<=t.asOf);
+    return {...t, revisions:previous?.revisions || {}, prior:previous?.prior || 'valid'};
+  }
+  function timeline(task) {
+    const t=atCutoff(task);
+    const c=companies[t.id];
+    const start=dates.length-1-t.days;
+    const slot=dates[start+1]+' — 08.28';
+    const benchmark=c.benchmark.slice();
+    if(t.revisions.index && t.revisions.index<=t.asOf) benchmark[benchmark.length-1]=c.revised;
+    return {c,slot,prices:c.prices.slice(start),index:benchmark.slice(start),dates:dates.slice(start)};
+  }
+  function factsFor(t) {
+    const {c,slot,prices,index,dates:days}=timeline(t);
+    const facts=[];
+    function add(id, title, value, unit, period, at, rev, excerpt) {
+      if(!t.collected.includes(id==='price'||id==='index'?id:'notes')) return;
+      if(at>t.asOf) return;
+      const version = rev && rev<=t.asOf ? rev : at;
+      facts.push({id, title, value, unit, period, at:version, origin:at,
+        ref:[t.id,id,period,version,value].join('/'),
+        text:excerpt||period+'，'+title+'为 '+value+' '+unit+'。'});
+    }
+    function quotes(id, label, points, unit) {
+      add(id,label,pct(points.at(-1),points[0]),'%',slot,close,t.revisions[id],
+        days[0]+' 前收 '+points[0]+' '+unit+'，08.28 收盘 '+points.at(-1)+' '+unit+'。');
+    }
+    quotes('price',c.name+'股价',prices,'元');
+    quotes('index',c.sector+'指数',index,'点');
+    add('delivery','本期交付量',t.revisions.delivery && t.revisions.delivery<=t.asOf?c.corrected:c.units,'万台','2026 年上半年',announcement,t.revisions.delivery);
+    add('capacity','年产能',c.capacity,'万台','2026 年度','2026-03-20 10:00');
+    const prior=t.revisions.prior;
+    const condition=prior && prior<=t.asOf?t.prior:'valid';
+    const last='2025 年上半年';
+    if(condition!=='missing') add('prior','同期交付量',condition==='zero'?0:c.prior,'万台',last,'2025-08-25 17:00',prior);
+    if(condition==='conflict') add('alternate','同期交付量（另一记录）',c.prior+1,'万台',last,prior);
+    add('sales','同期销量',c.prior,'万台',last,'2025-08-27 18:00');
+    return facts;
+  }
+  function view(task) {
+    const t=atCutoff(task);
+    const series=timeline(t);
+    const facts=factsFor(t);
+    const byId=Object.fromEntries(facts.map(f=>[f.id,f]));
+    const {price,index,delivery,prior,alternate,capacity}=byId;
+    const lines=[];
+    const gap=price&&index&&price.period===index.period?Number((price.value-index.value).toFixed(2)):null;
+    const relative=gap===null?'缺少可比行情':gap===0?'与行业持平':(gap>0?'高出 ':'落后 ')+Math.abs(gap)+' 个百分点';
+    const period=t.days===5?'上周':'最近 '+t.days+' 个交易日';
+    function line(id,text,deps,formula,problem='',reason='') {
+      const links=t.links[id]||deps;
+      const signature=deps.map(key=>byId[key]?.ref||'').join('|');
+      const valid=links.length===deps.length&&deps.every(key=>links.includes(key)&&byId[key]);
+      const decision=t.decisions[id];
+      const enabled=valid&&(!problem||problem==='计算不适用');
+      const approved=enabled&&decision?.signature===signature&&decision.action==='confirm';
+      const state=approved?'已确认':decision?.action==='return'?'已退回':(!valid&&!problem?'关联不符':problem||'待确认');
+      lines.push({id,text,deps,links,signature,formula,enabled,approved,state,reason});
+    }
+    if(gap!==null){
+      line('market',period+'个股'+trend(price.value)+'，行业指数'+trend(index.value)+'。',['price','index'],
+        '（期末收盘 ÷ 前收 − 1）× 100%。个股 '+price.value+'%，行业 '+index.value+'%。');
+      line('relative',period+'公司'+(gap>0?'跑赢所属行业':gap<0?'跑输所属行业':'与行业持平')+'。',['price','index'],
+        price.value+'% − ('+index.value+'%) = '+gap+' 个百分点。');
+    }
+    let yoy=null;
+    if(delivery){
+      line('delivery','2026 年上半年交付量为 '+delivery.value+' 万台。',['delivery'],'按本期有效公告直接引用。');
+      let problem='', reason='';
+      if(!prior) {problem='待补证'; reason='缺少同期交付记录，销量不能替代交付量。';}
+      else if(alternate) {
+        problem='来源冲突';
+        reason=[prior,alternate].map(f=>f.value+' 万台对应 '+pct(delivery.value,f.value)+'%').join('，')+'。请核定有效记录。';
+      } else if(prior.value===0) {problem='计算不适用'; reason='分母为零，仅可确认绝对量表述。';}
+      else yoy=pct(delivery.value,prior.value);
+      const absolute=problem==='计算不适用';
+      const text=absolute?'交付量由零增至 '+delivery.value+' 万台。':yoy===null?'交付量同比暂不可用。':
+        '交付量较上年同期'+(yoy===0?'持平':(yoy>0?'增长 ':'下降 ')+Math.abs(yoy)+'%')+'。';
+      line('yoy',text,['delivery','prior'],yoy===null?reason:
+        '（'+delivery.value+' − '+prior.value+'）÷ '+prior.value+' × 100% = '+yoy+'%',problem,reason);
+      line('capacity','公司年产能为 '+capacity.value+' 万台。',['capacity'],'年产能取自独立资料，不随交付量更正。');
+    }
+    return {...series, facts, lines, byId, gap, relative, period, yoy, afterClose:!!delivery&&delivery.origin>close};
+  }
+  function checkpoint(t) {
+    t.edits.push(cloneData({links:t.links,decisions:t.decisions}));
+    if(t.edits.length>50)t.edits.shift();
+  }
+  function review(t,id,action) {
+    const row=view(t).lines.find(r=>r.id===id);
+    if(!row||action==='confirm'&&!row.enabled)return;
+    checkpoint(t);
+    t.decisions[id]={action,signature:row.signature};
+    record(t,(action==='confirm'?'确认 · ':'退回 · ')+row.text);
+  }
+  function bind(t,id,keys) {
+    const v=view(t);
+    if(!v.lines.some(r=>r.id===id)) return;
+    checkpoint(t);
+    t.links[id]=Array.from(new Set(keys.filter(k=>v.byId[k])));
+    delete t.decisions[id];
+    record(t,'调整关联 · '+v.lines.find(r=>r.id===id).text);
+  }
+  function undo(t) {
+    if(!t.edits.length)return false;
+    Object.assign(t,t.edits.pop());
+    record(t,'撤销上一次编辑');
+    return true;
+  }
+  function update(t,key) {
+    if(!Object.hasOwn(events,key)&&!/^days[135]$/.test(key))return;
+    const before=view(t);
+    const {history,edits,...snapshot}=t;
+    history.push(cloneData(snapshot));
+    edits.length=0;
+    if(key.startsWith('days')) {
+      t.days=Number(key.slice(-1));
+      record(t,'变更观察区间 · 重新计算行情及行业对照');
+    } else {
+      const next=Math.max(Date.parse('2026-08-31T07:52:00Z'), Date.parse(t.asOf.replace(' ','T')+':00Z')+60000);
+      t.asOf=new Date(next).toISOString().slice(0,16).replace('T',' ');
+      if(key==='delivery'||key==='index') t.revisions[key]=t.asOf;
+      else {t.revisions.prior=t.asOf; t.prior=key;}
+      record(t,events[key]+(key==='index'?' · 重新计算行业指数及相对表现':' · 重新核对相关经营记录'));
+    }
+    const after=view(t);
+    for(const row of after.lines){
+      const previous=before.lines.find(r=>r.id===row.id);
+      if(previous?.signature!==row.signature || previous?.reason!==row.reason) delete t.decisions[row.id];
+    }
+  }
+  function body(t) {
+    const v=view(t);
+    const sentences=v.lines.filter(r=>r.approved).map(r=>r.text);
+    if(!sentences.length)return '';
+    return [v.c.name+' · '+v.slot+'（模拟简报，截至 '+t.asOf+'）',...sentences].join('\n');
+  }
+  return {create,companies,events,run,view,review,bind,undo,update,body,timeline,close,announcement};
+})();
+
+if (typeof document !== 'undefined' && document.querySelector) initResearchDesk(StockResearch.desk);
+
+function initResearchDesk(model) {
+  const el = id=>document.getElementById(id);
+  const desk = el('desk');
+  if (!desk) return;
+  const tasks = new Map();
+  let task = model.create('lan');
+  tasks.set(task.id,task);
+  let zone='chat', historical=null, noticeTimer;
+  const tabs=Array.from(document.querySelectorAll('.tab-btn'));
+  const legacy=()=>!document.body.classList.contains('in-desk');
+  const btn=(action,label,kind='',key='',disabled=false)=>`<button type="button" class="d-btn ${kind}" data-do="${action}" data-key="${key}" ${disabled?'disabled':''}>${label}</button>`;
+  const opt=(key,label,selected)=>`<option value="${key}" ${selected?'selected':''}>${label}</option>`;
+  const optionList=(values,selected)=>Object.entries(values).map(([key,label])=>opt(key,label,String(selected)===key)).join('');
+  const names=Object.fromEntries(Object.entries(model.companies).map(([key,c])=>[key,c.name]));
+  const toolLabels={price:'个股行情',index:'行业基准',notes:'经营资料'};
+  function notify(text) {
+    const node=el('deskNotice');
+    clearTimeout(noticeTimer);
+    node.textContent=text;
+    noticeTimer=setTimeout(()=>node.textContent='',3000);
+  }
+  function quoteChart(data,ids) {
+    const series=ids.map(id=>{
+      const samples=id==='price'?data.prices:data.index;
+      return {label:id==='price'?data.c.name:data.c.sector+'指数',color:id==='price'?'var(--blue)':'var(--clay)',
+        points:samples.map(p=>Number(((p/samples[0]-1)*100).toFixed(2)))};
+    });
+    const values=series.flatMap(s=>s.points);
+    const lo=Math.floor(Math.min(...values)/2)*2;
+    const hi=Math.max(lo+2,Math.ceil(Math.max(...values)/2)*2);
+    const x=i=>48+430*i/(data.dates.length-1);
+    const y=v=>202-(v-lo)*174/(hi-lo);
+    const grid=Array.from({length:1+(hi-lo)/2},(_,i)=>{
+      const n=lo+i*2;
+      return `<path d="M48 ${y(n)}H478" stroke="var(--rule)" stroke-dasharray="${n?'4 4':'none'}"/><text x="34" y="${y(n)+5}" text-anchor="end">${n}%</text>`;
+    }).join('');
+    const paths=series.map(s=>{
+      const path=s.points.map((v,i)=>`${i?'L':'M'}${x(i)} ${y(v)}`).join('');
+      return `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round"/>`+
+        s.points.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--paper)" stroke="${s.color}" stroke-width="2.6"><title>${s.label} · ${data.dates[i]} · ${v}%</title></circle>`).join('');
+    }).join('');
+    const ticks=data.dates.map((d,i)=>`<text y="232" x="${x(i)}" text-anchor="middle">${d}</text>`).join('');
+    return `<figure class="d-chart"><figcaption>${series.map(s=>`<span style="color:${s.color}">${s.label} <strong>${s.points.at(-1)>0?'+':''}${s.points.at(-1)}%</strong></span>`).join('')}</figcaption>
+      <svg role="img" aria-label="以 ${data.dates[0]} 收盘为基准的累计涨跌幅" viewBox="0 0 510 246">${grid}${paths}${ticks}</svg>
+      <details><summary>查看收盘记录 · 首列为前收基准</summary><table><thead><tr><th>日期</th>${data.dates.map(d=>'<th>'+d+'</th>').join('')}</tr></thead>
+      <tbody>${ids.map(id=>`<tr><th>${id==='price'?'元':'点'}</th>${(id==='price'?data.prices:data.index).map(v=>'<td>'+v+'</td>').join('')}</tr>`).join('')}</tbody></table></details></figure>`;
+  }
+  function toolbar(t) {
+    const frozen=historical!==null;
+    const versions=task.history.map((h,i)=>opt(i,'历史 V'+(i+1)+' · '+h.asOf.slice(-5),historical===i)).join('');
+    return `<div class="d-bar">
+      <label>研究对象<select id="deskCompany">${optionList(names,t.id)}</select></label>
+      <label>观察区间<select id="deskDays" ${frozen?'disabled':''}>${optionList({'5':'08.24 — 08.28','3':'08.26 — 08.28','1':'08.28 · 最近一日'},t.days)}</select></label>
+      <span class="d-date">资料截至 <b>${t.asOf}</b></span>
+      ${versions?`<label>版本<select id="deskVersion">${versions}${opt('current','当前 V'+(task.history.length+1),!frozen)}</select></label>`:''}
+      ${frozen?btn('current','回到当前稿','primary'):t.started?btn('reset','重置本任务','bare'):''}
+    </div>`;
+  }
+  function intro(t,v) {
+    const choices=[['prices','行情与行业表现','先查收盘数据，再按需补查'],['all','行情、行业与公告','同步调取交付记录，核对事件时间'],['manual','手动研究','自行选择工具，逐项加入依据']];
+    return `<div class="d-intro">
+      <div class="d-plan">
+        <h2>${v.c.name}${v.period}的股价表现如何？<br>半年交付公告能解释这次${v.prices.at(-1)>v.prices[0]?'上涨':'下跌'}吗？</h2>
+        <p>为周一晨会准备简报。先选调查范围，再核对结论依据。</p>
+        <fieldset><legend>本次先调查什么？</legend>${choices.map(([key,label,note])=>`<label><input type="radio" name="plan" value="${key}" ${key===t.mode?'checked':''}><span><b>${label}</b><small>${note}</small></span></label>`).join('')}</fieldset>
+        <button class="d-btn primary start" data-do="start" data-demo-start>开始研究 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+        <small class="d-limit">虚构公司与固定快照 · 模拟 Agent · 浏览器本地计算</small>
+      </div>
+      <div class="d-preview">
+        <div class="d-heading"><h3>市场快照</h3><span>预览 · 未加入研究</span></div>
+        ${quoteChart(v,['price','index'])}
+        <p class="d-caption">${v.c.sector}行业 · 以 ${v.dates[0]} 收盘为比较基准</p>
+        <div class="d-outline"><h3>本次交付</h3>
+        <p>一份带逐句依据的晨会简报。形成初稿后，可以模拟数据更正，检查哪些结论仍然成立。</p></div>
+      </div>
+    </div>`;
+  }
+
+  function registry(t,v,frozen) {
+    const rows=v.facts.map(f=>`<details class="d-source" id="d-src-${f.id}"><summary>${f.title} <b>${f.value} ${f.unit}</b></summary>
+      <p>${f.text}</p><small>${v.c.name} · ${f.period}<br>${f.at===f.origin?'发布':'更新'} ${f.at}${f.id==='sales'?' · 不可替代交付量':''}</small>
+      </details>`).join('');
+    const gaps=[];
+    for (const key of Object.keys(toolLabels)) if(!t.collected.includes(key)) gaps.push('未查'+toolLabels[key]);
+    if(v.afterClose) gaps.push(t.earlier?'补查未命中更早披露，原因仍待核查。':'公告发布晚于收盘，不能确认涨跌原因。');
+    for(const r of v.lines) if(!r.enabled) gaps.push(r.state+' · '+(r.reason||'请调整引用'));
+    return `<aside class="d-aside">${btn('top','返回任务','bare d-back')}${frozen?'':updates(t)}<h3>已选依据 <span>${v.facts.length}</span></h3>${rows||'<p>尚未选择资料。</p>'}
+      <h3>待核查项</h3>${gaps.map(g=>'<p>'+g+'</p>').join('')||'<p>暂无缺项。</p>'}</aside>`;
+  }
+  function updates(t) {
+    const options=Object.entries(model.events).filter(([key])=>{
+      if(key==='index')return t.collected.includes('index')&&!t.revisions.index;
+      if(!t.collected.includes('notes'))return false;
+      if(key==='delivery')return !t.revisions.delivery;
+      return key!==t.prior;
+    });
+    if(!options.length)return '';
+    return `<div class="d-updates"><label>模拟资料更新<select id="deskUpdate"><option value="">选择更正或异常…</option>${options.map(([key,label])=>opt(key,label,false)).join('')}</select></label>
+      <small>选择后保存历史稿，受影响的句子需重新确认。</small></div>`;
+  }
+  function inquiry(t,v) {
+    const manual=t.mode==='manual';
+    const actions=manual?`<div class="d-actions">${[['price','manualPrice'],['index','manualIndex'],['notes','manualNotes']].map(([key,action])=>btn(action, (t.collected.includes(key)?'重查':'查')+toolLabels[key])).join('')}</div>`:'';
+    let msg='';
+    if(!v.byId.delivery) {
+      msg=`<h3>${t.issue==='failure'?'补查失败，请重试':manual?'选择研究工具':t.issue==='skip'?'已保留公告缺口':'建议补查公告与经营数据'}</h3>
+      <p>${t.issue==='failure'?'模拟资料读取失败，已保留行情结果。':'仅凭行情无法判断涨跌原因。需要核对公告发布时间、交付量和上年同期记录。'}</p>
+      ${manual?'':`<div class="d-actions">${btn('supplement',t.issue==='failure'?'重试补查':'补查公告与经营数据','primary')}${t.issue?'':btn('skip','暂不补查')+btn('fail','模拟补查失败','bare')}</div>`}`;
+    } else {
+      msg=`<h3>事件时间线</h3>
+        <div class="d-times"><p><b>08.28 15:00</b>市场收盘</p><p><b>08.28 18:00</b>半年交付公告发布</p>${t.revisions.delivery?`<p><b>08.31 ${t.revisions.delivery.slice(-5)}</b>交付量更正</p>`:''}</div>
+        <p>${v.afterClose?'公告发布时间晚于收盘，现有资料无法证明它推动了此前的股价变化。':''}</p>
+        ${t.earlier?'<p>未检索到更早披露，无法排除其他市场预期。</p>':btn('earlier','补查更早资料','bare')}`;
+    }
+    return `<section class="d-query">${msg}${actions}</section>`;
+  }
+  function trace(t) {
+    return `<ol class="d-log">${t.log.slice().reverse().map(item=>`<li><time>${item.at.slice(-5)}</time>${escHtml(item.note)}</li>`).join('')}</ol>`;
+  }
+  function report(t,v,frozen) {
+    const count=v.lines.filter(r=>r.approved).length;
+    const before=!frozen&&t.history.length?model.view(t.history.at(-1)):null;
+    const lines=v.lines.map((r,i)=>{
+      const prev=before?.lines.find(row=>row.id===r.id);
+      const changed=prev && (prev.signature!==r.signature||prev.reason!==r.reason);
+      const refs=r.links.map(key=>v.byId[key]).filter(Boolean);
+      const controls=frozen?'':`<div class="d-actions">
+        ${btn('confirm',r.approved?'已确认':r.state==='计算不适用'?'确认绝对量':'确认',r.approved?'bare':'',r.id,r.approved||!r.enabled)}
+        ${btn('return','退回','bare',r.id,r.state==='已退回')}
+        </div>`;
+      return `<div class="d-line" data-line="${r.id}">
+        <div class="d-linehead"><h4>${i+1}. ${r.text}</h4><span class="${r.approved?'ok':''}">${r.state}</span></div>
+        ${changed?`<div class="d-diff">上版 · ${prev.text} ${prev.reason}</div>`:''}
+        <p>${r.formula}</p>
+        <div class="d-actions d-row">${refs.map(f=>btn('source',f.title,'ref',f.id)).join('')}${controls}</div>
+        ${frozen?'':`<details class="d-bind"><summary>调整依据 · ${refs.length} 项</summary><p>请选择直接支持这句话的全部资料。取消勾选可解除关联。</p>
+          ${v.facts.map(f=>`<label><input type="checkbox" value="${f.id}" ${r.links.includes(f.id)?'checked':''}>${f.title} · ${f.value} ${f.unit}</label>`).join('')}
+          ${btn('bind','保存关联','',r.id)}</details>`}</div>`;
+    }).join('');
+    return `<div class="d-heading"><h3>逐句核对 · ${count} / ${v.lines.length} 已确认</h3>${frozen?'历史只读':btn('undo','撤销编辑','bare','',!t.edits.length)}</div>
+      ${lines||'<p>请先调取行情及基准，或查阅经营资料。</p>'}
+      <div class="d-output"><div class="d-heading"><h3>${frozen?'历史简报':'已确认正文'}</h3>${frozen?'':btn('copy','复制已确认正文','primary','',!count)}</div>
+        <div id="deskBody" tabindex="0">${model.body(t)||'尚未确认任何句子。'}</div>
+        <small>${v.afterClose?'发布晚于收盘，公告与行情的因果关系未证实。':'尚未核实公告与行情的关系。'}此项不进入正文。</small></div>
+      <a class="d-read" href="../blog/posts/enterprise-ai-wiki.html#section-5" target="_blank" rel="noopener">延伸阅读 · 资料更新后，已有判断还成立吗？</a>`;
+  }
+  function pane(t,v,frozen) {
+    const ids=['price','index'].filter(id=>v.byId[id]);
+    const chart=ids.length?quoteChart(v,ids):'';
+    const jump=!frozen&&v.lines.length?btn('report','核对研究稿',v.afterClose?'primary':''):'';
+    const query=frozen?'':inquiry(t,v);
+    switch(zone) {
+      case 'report':return report(t,v,frozen)+(!frozen&&t.collected.length<3?query:'');
+      case 'agent':return `<h3>${t.mode==='manual'?'手动研究':'模拟 Agent · 调查计划'}</h3><p>${Object.keys(toolLabels).map(k=>toolLabels[k]+'（'+(t.collected.includes(k)?'已查':'待查')+'）').join(' · ')}</p>${query}${jump}<h3>执行记录</h3>${trace(t)}`;
+      case 'compliance':return `<h3>本次引用检查</h3><p>${v.lines.filter(r=>r.approved).length} 句确认，${v.lines.filter(r=>!r.enabled).length} 句缺少可用依据。已确认仅代表当前样例的人工判断。</p>
+        ${v.lines.map(r=>`<p>${r.text} · ${r.state}<small>${r.links.map(key=>v.byId[key]?.title||'来源缺失').join(' + ')||'未绑定'}</small></p>`).join('')}
+        <h3>资料与人工操作</h3>${trace(t)}${jump}`;
+      case 'radar':return `<h3>${v.c.sector} · 相对表现线索</h3><p>${v.gap===null?'请补查同一时段的行情与基准。':v.gap>0?'个股表现强于行业，需调查同期事件。':v.gap===0?'与行业持平。':'个股表现弱于行业，不再列为跑赢线索。'}</p>${chart}${query}${jump}`;
+      case 'diagnosis':return `<h3>经营与市场证据</h3><p>${v.lines.map(r=>r.text).join(' ')||'等待调取资料。'}</p>
+        <p>${v.lines.find(r=>r.id==='yoy')?.formula||'未核实同比口径。'} 情绪及估值缺少同源资料，暂不评级。</p>${query}${jump}`;
+      default:return `<div class="d-heading"><h3>区间表现</h3><span>${v.slot} · 前收 ${v.dates[0]}</span></div>${chart}${query}${jump}`;
+    }
+  }
+
+  function paint(focus='',top=false) {
+    task.lastZone=zone;
+    const frozen=historical!==null;
+    const t=frozen?task.history[historical]:task;
+    const v=model.view(t);
+    for(const tab of tabs) {
+      const active=t.started && tab.dataset.tab===zone;
+      tab.classList.toggle('active',active);
+      tab.setAttribute('aria-pressed',String(active));
+    }
+    const heading=frozen?'历史稿 · 仅供复核':(t.mode==='manual'?'手动研究':'模拟 Agent')+' · '+tabs.find(b=>b.dataset.tab===zone).textContent;
+    const summary=`<div class="d-summary"><div><small>${heading}</small><h2 tabindex="-1" id="deskTitle">${v.c.name} · ${zone==='report'?'晨会简报':v.period+'研究'}</h2></div>
+      <div class="d-relative">${v.gap===null?'等待可比行情':v.c.sector+'指数对照'}<b>${v.relative}</b></div></div>`;
+    const quick=t.started?'<div class="d-quick">'+btn('files',frozen?'查阅依据':'依据与更正')+(zone==='report'?btn('body','查看正文','bare'):v.lines.length&&!frozen?btn('report','核对研究稿','primary'):'')+'</div>':'';
+    const taskHTML=t.started?summary+`<div class="d-work"><div class="d-content">${pane(t,v,frozen)}</div>${registry(t,v,frozen)}</div>`:intro(t,v);
+    desk.innerHTML=toolbar(t)+quick+taskHTML+'<dialog id="deskReader" aria-label="引用依据"></dialog>'+`<footer>虚构资料与固定快照 · 本地检索与计算 · AI 判断及初始关联预设 · 仅本页有效 · 不构成投资建议</footer>`;
+    if(top)window.scrollTo(0,0);
+    const target=focus?desk.querySelector(focus):null;
+    if(target) target.focus({preventScroll:top});
+  }
+  function switchMode(classic,name='chat'){
+    const demo=el('dataModeDemo');
+    const wasLegacy=legacy();
+    document.body.classList.toggle('in-desk',!classic);
+    el('taskMode').setAttribute('aria-pressed',String(!classic));
+    el('legacyMode').setAttribute('aria-pressed',String(classic));
+    if(classic){
+      document.querySelector('.mode-switch').prepend(demo);
+      switchTab(name);
+      tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.tab===name)));
+    }else{
+      if(wasLegacy)setDataMode('demo');
+      el('deskBadge').append(demo);
+      paint();
+    }
+    window.scrollTo(0,0);
+  }
+  el('taskMode').onclick=()=>switchMode(false);
+  el('legacyMode').onclick=()=>switchMode(true,zone);
+  el('dataModeDemo').addEventListener('click',()=>{
+    if(!legacy())notify('固定样本只在本页运行。独立工具的数据与当前研究任务分开。');
+  });
+  for(const tab of tabs)tab.addEventListener('click',()=>{
+    if(legacy()||!task.started){switchMode(true,tab.dataset.tab);return;}
+    zone=tab.dataset.tab;
+    paint('',true);
+  });
+  desk.addEventListener('change',event=>{
+    const input=event.target;
+    if(input.name==='plan'){ task.mode=input.value;return; }
+    if(input.type==='checkbox') return;
+    if(input.id==='deskCompany'){
+      if(!tasks.has(input.value)) tasks.set(input.value,model.create(input.value));
+      task=tasks.get(input.value);
+      historical=null;
+      zone=task.lastZone||'chat';
+    }else if(input.id==='deskVersion'){
+      historical=input.value==='current'?null:Number(input.value);
+    }else if(input.id==='deskDays'){
+      if(task.started)model.update(task,'days'+input.value);
+      else task.days=Number(input.value);
+    }else if(input.id==='deskUpdate'&&input.value){
+      model.update(task,input.value);
+      notify('已应用'+model.events[input.value]+'，旧稿已保留。');
+    }
+    paint(input.id==='deskUpdate'?'#deskTitle':'#'+input.id,true);
+  });
+  desk.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-do]');
+    if(!button)return;
+    const {do:action,key}=button.dataset;
+    if(action==='source'){
+      const t=historical===null?task:task.history[historical];
+      const fact=model.view(t).byId[key];
+      const reader=el('deskReader');
+      reader.innerHTML='<h3>'+fact.title+'</h3><p>'+fact.text+'</p><p>'+names[t.id]+' · '+fact.period+'</p><small>来源时间 '+fact.at+' · 原始发布 '+fact.origin+'</small>'+btn('closeReader','返回原句','primary');
+      reader.showModal();
+      return;
+    }
+    if(action==='closeReader'){el('deskReader').close();return;}
+    if(action==='body'){el('deskBody').focus();return;}
+    if(action==='files'){
+      const dest=desk.querySelector('.d-aside');
+      dest.tabIndex=-1;
+      dest.focus({preventScroll:true});
+      dest.scrollIntoView({block:'start'});
+      return;
+    }
+    if(action==='top'){el('deskTitle').focus();window.scrollTo(0,0);return;}
+    if(action==='current'){ historical=null;paint('#deskTitle',true);return; }
+    if(historical!==null)return;
+    if(action==='copy'){
+      try{
+        await navigator.clipboard.writeText(model.body(task));
+        notify('已复制当前确认的正文');
+      }catch{
+        const text=el('deskBody');
+        if(text){text.focus();window.getSelection().selectAllChildren(text);}
+        notify('请使用系统复制功能复制已选正文。');
+      }
+      return;
+    }
+    if(action==='reset'){
+      task=model.create(task.id);
+      tasks.set(task.id,task);
+      zone='chat';
+      paint('[data-demo-start]',true);
+      return;
+    }
+    const methods={start:task.mode,supplement:'notes',manualPrice:'price',manualIndex:'index',manualNotes:'notes'};
+    if(methods[action]){
+      model.run(task,methods[action]);
+      if(action==='start')zone=task.mode==='manual'?'agent':'chat';
+      paint('#deskTitle',true);
+      return;
+    }
+    if(action==='report'){ zone='report';paint('#deskTitle',true);return; }
+    if(action==='skip'||action==='fail'){
+      task.issue=action==='skip'?'skip':'failure';
+      task.log.push({at:task.asOf,note:action==='skip'?'保留缺口':'模拟补查失败 · 未新增依据'});
+    }
+    if(action==='earlier'){
+      const hits=model.view(task).facts.filter(f=>f.id==='delivery'&&f.origin<=model.close);
+      task.earlier=!hits.length;
+      task.log.push({at:task.asOf,note:'收盘前本期交付披露 · '+hits.length+' 条'});
+    }
+    if(action==='bind'){
+      const ids=Array.from(button.closest('details').querySelectorAll('input:checked'),box=>box.value);
+      model.bind(task,key,ids);
+      notify('已更新关联，请重新确认。');
+    }
+    if(action==='confirm'||action==='return')model.review(task,key,action);
+    if(action==='undo')model.undo(task);
+    paint(key?'[data-line="'+key+'"] summary':action==='undo'?'[data-do=undo]':'[data-do=supplement]');
+  });
+  switchMode(false);
 }

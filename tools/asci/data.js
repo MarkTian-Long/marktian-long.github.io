@@ -201,7 +201,6 @@ var NODE_REGISTRY = {
     icon: '🔗',
     name: '引文追踪',
     desc: '在固定演示数据包中模拟正向/反向引文链接，展示候选扩展',
-    demoUnavailable: true,
     category: 'discovery',
     categoryLabel: '发现',
     risk: 'low',
@@ -239,8 +238,7 @@ var NODE_REGISTRY = {
     icon: '🔭',
     name: '焦点扩展搜索',
     desc: '基于固定包中的已纳入示例识别相邻主题，展示扩展搜索路径',
-    demoUnavailable: true,
-    category: 'screening',
+    category: 'filter',
     categoryLabel: '筛选',
     risk: 'low',
     riskLabel: '低风险',
@@ -258,7 +256,7 @@ var NODE_REGISTRY = {
       type: 'simple',
       icon: '🔭',
       summary: '焦点扩展搜索完成',
-      details: '基于已纳入的 21 条示例记录，系统识别出 2 个高关联相邻主题：Graph Transformer（图神经网络+Transformer 融合）和 Protein Language Model（ESM 系列蛋白质语言模型）。在这两个方向扩展示例路径，新增 28 条候选示例，建议优先查看 ESM-2 相关示例。'
+      details: '基于固定包的相邻主题样例，系统识别出 2 个高关联相邻主题：Graph Transformer（图神经网络+Transformer 融合）和 Protein Language Model（ESM 系列蛋白质语言模型）。在这两个方向扩展示例路径，新增 28 条候选示例，建议优先查看 ESM-2 相关示例。'
     }
   },
   'abstract-screen': {
@@ -278,7 +276,7 @@ var NODE_REGISTRY = {
     subs: ['相关性打分', '阈值过滤', '👤 Human Checkpoint'],
     logs: [
       { level: 'INFO', text: '对 276 条示例记录进行相关性评分（模型：SciBERT-ft）' },
-      { level: 'INFO', text: '评分完成，阈值 0.72 过滤后剩余 21 条示例记录' },
+      { level: 'INFO', text: '评分完成，阈值 0.72 下有 18 条自动纳入、3 条待人工判断' },
       { level: 'WARN', text: '3 条示例记录的模拟评分处于边界区间 [0.72–0.75]，触发 Human Checkpoint' },
       { level: 'INFO', text: '⏸ 等待人工确认边界文献...' }
     ],
@@ -320,9 +318,9 @@ var NODE_REGISTRY = {
     tools: ['Mock Document Parser', 'Method Extractor', 'Contradiction Detector'],
     subs: ['方法论提取', '关键发现提取', '矛盾检测'],
     logs: [
-      { level: 'INFO', text: '读取固定包中的文档示例（21 条），解析结构化字段' },
-      { level: 'WARN', text: '示例字段覆盖率 67%（14/21 条含扩展字段），其余降级为摘要+元数据分析' },
-      { level: 'INFO', text: '提取方法论章节：21/21 条示例记录' },
+      { level: 'INFO', text: '读取本次纳入范围内的示例，解析结构化字段' },
+      { level: 'WARN', text: '部分示例含扩展字段，其余降级为摘要+元数据分析' },
+      { level: 'INFO', text: '提取固定包示例的方法论章节' },
       { level: 'INFO', text: '识别关键发现：共 47 条 findings' },
       { level: 'WARN', text: '发现潜在矛盾：Liu et al.(2022) 与 Wang et al.(2023) 在 AUROC 指标上结论相悖' },
       { level: 'INFO', text: '矛盾已标注，等待人工处置...' }
@@ -354,7 +352,7 @@ var NODE_REGISTRY = {
     tools: ['GRADE Scorer', 'Bias Detector'],
     subs: ['GRADE 评级', '偏倚风险评估'],
     logs: [
-      { level: 'INFO', text: '对 21 条固定包文档示例进行 GRADE 方法学评估...' },
+      { level: 'INFO', text: '对固定包文档示例进行 GRADE 方法学评估...' },
       { level: 'INFO', text: '评估维度：样本量、随机性、盲法、结局报告完整性' },
       { level: 'WARN', text: '3 条示例记录存在数据集重叠风险（相同 BindingDB 测试集）' },
       { level: 'INFO', text: '✓ 质量标签演示完成：A 级 8 条 / B 级 11 条 / C 级 2 条' }
@@ -363,7 +361,7 @@ var NODE_REGISTRY = {
       type: 'simple',
       icon: '🏅',
       summary: '方法学质量评估完成',
-      details: '基于 GRADE 框架对 21 条固定包示例记录进行质量标签演示。A 级：8 条；B 级：11 条；C 级：2 条。标签只用于展示流程分支，不代表真实证据等级或科研结论。'
+      details: '基于 GRADE 框架对固定包中的独立示例（与本次筛选数量无关）进行质量标签演示。A 级：8 条；B 级：11 条；C 级：2 条。标签只用于展示流程分支，不代表真实证据等级或科研结论。'
     }
   },
   'contradiction-detect': {
@@ -433,7 +431,7 @@ var NODE_REGISTRY = {
     tools: ['BERTopic', 'Cluster Viz'],
     subs: ['主题建模', '聚类可视化'],
     logs: [
-      { level: 'INFO', text: '对 21 条纳入示例记录进行主题建模（BERTopic）...' },
+      { level: 'INFO', text: '对固定主题样例进行主题建模（BERTopic）...' },
       { level: 'INFO', text: '识别 4 个主要主题聚类' },
       { level: 'INFO', text: '✓ 主题聚类完成：分子属性预测 / DTI / 从头生成 / 多组学' }
     ],
@@ -441,7 +439,7 @@ var NODE_REGISTRY = {
       type: 'simple',
       icon: '🗂️',
       summary: '主题聚类完成',
-      details: '基于 BERTopic 对 21 条示例摘要进行主题建模，识别 4 个高内聚主题：① 分子属性预测（8 条，核心：ChemBERTa/MolBERT 预训练范式）② 药物-靶点相互作用（5 条，核心：双编码器架构）③ 从头分子生成（5 条，核心：REINVENT 变体）④ 多组学整合（3 条，核心：跨模态注意力）。主题分布用于展示聚类组织方式，不代表真实研究分布。'
+      details: '基于 BERTopic 对独立示例摘要（与本次筛选数量无关）进行主题建模，识别 4 个高内聚主题：① 分子属性预测（8 条，核心：ChemBERTa/MolBERT 预训练范式）② 药物-靶点相互作用（5 条，核心：双编码器架构）③ 从头分子生成（5 条，核心：REINVENT 变体）④ 多组学整合（3 条，核心：跨模态注意力）。主题分布用于展示聚类组织方式，不代表真实研究分布。'
     }
   },
   'meta-analysis': {
@@ -449,7 +447,6 @@ var NODE_REGISTRY = {
     icon: '📊',
     name: '效应量汇总',
     desc: '汇总效应量，输出森林图数据和异质性统计',
-    demoUnavailable: true,
     category: 'analysis',
     categoryLabel: '分析',
     risk: 'medium',
@@ -486,7 +483,7 @@ var NODE_REGISTRY = {
     tools: ['Outline Generator'],
     subs: ['生成大纲', '结构优化'],
     logs: [
-      { level: 'INFO', text: '基于 21 条纳入示例记录生成综述大纲...' },
+      { level: 'INFO', text: '根据本次筛选结果展示预设大纲...' },
       { level: 'INFO', text: '结构优化：按主题聚类组织章节顺序' },
       { level: 'INFO', text: '✓ 综述大纲生成完成（5 节）' }
     ],
@@ -525,7 +522,7 @@ var NODE_REGISTRY = {
       { level: 'ERROR', text: '[ERROR-3] 模拟过程指标偏低（23%）：生成内容与矛盾处置结果不一致', _trigger: 'error3' },
       { level: 'INFO', text: '根据 47 条 findings 生成综述大纲（5 节）' },
       { level: 'INFO', text: '撰写各段落，自动插入 APA 引用格式' },
-      { level: 'INFO', text: '引用示例记录 21 条，精选核心示例 6 条进入摘要层' },
+      { level: 'INFO', text: '整理本次筛选摘要与预设示例来源' },
       { level: 'INFO', text: '✓ 综述生成完成，总字数约 2400 字' }
     ],
     result: {
@@ -545,7 +542,6 @@ var NODE_REGISTRY = {
     icon: '📚',
     name: '参考文献导出',
     desc: '导出所有纳入文献的 BibTeX 引用文件',
-    demoUnavailable: true,
     category: 'output',
     categoryLabel: '输出',
     risk: 'low',
@@ -617,15 +613,14 @@ var NODE_SUMMARIES = {
   'citation-chase': function () { return '+41 条（引文追踪示例）'; },
   'expand-search': function () { return '+28 条（焦点扩展示例）'; },
   'abstract-screen': function (ud) {
-    var inc = 18, hold = 0, exc = 0;
+    var inc = screeningTotal(ud), hold = 0, exc = 0;
     if (ud && ud.borderline) {
       ud.borderline.forEach(function (p) {
-        if (p.decision === 'include') inc++;
-        else if (p.decision === 'maybe') hold++;
+        if (p.decision === 'maybe') hold++;
         else if (p.decision === 'exclude') exc++;
       });
     }
-    return inc + ' 条示例纳入' + (hold > 0 ? ' · ' + hold + ' 条待定' : '');
+    return inc + ' 条示例纳入' + (hold ? ' · ' + hold + ' 条待定' : '') + (exc ? ' · 排除 ' + exc + ' 条' : '');
   },
   'fulltext-read': function () { return '47 条 Findings · 1 处矛盾'; },
   'quality-assess': function () { return '8 条 A / 11 条 B / 2 条 C'; },
@@ -640,7 +635,7 @@ var NODE_SUMMARIES = {
 // ---- Mock 最终结果 ----
 var MOCK_RESULT = {
   title: 'Transformer 架构在药物发现中的应用综述',
-  abstract: '固定演示摘要：以下内容来自内置示例文本，仅用于展示输出结构，不代表真实综述结论。Transformer 架构自 2017 年提出以来，凭借其自注意力机制在自然语言处理领域取得突破性进展，并迅速渗透至生物医学与药物发现领域。本示例梳理 2018–2024 年间 Transformer 在分子属性预测、药物-靶点相互作用识别、从头分子生成及多组学数据整合四个场景中的应用，汇总 21 条示例记录，重点展示模型架构演化路径、基准数据集选取策略及临床转化瓶颈。示例文本呈现预训练-微调范式、可解释性与标注数据等讨论线索，但不应被当作研究结论。',
+  abstract: '固定演示摘要：以下内容来自内置示例文本，仅用于展示输出结构，不代表真实综述结论。Transformer 架构自 2017 年提出以来，凭借其自注意力机制在自然语言处理领域取得突破性进展，并迅速渗透至生物医学与药物发现领域。本示例梳理 2018–2024 年间 Transformer 在分子属性预测、药物-靶点相互作用识别、从头分子生成及多组学数据整合四个场景中的应用，重点展示模型架构演化路径、基准数据集选取策略及临床转化瓶颈。示例文本呈现预训练-微调范式、可解释性与标注数据等讨论线索，但不应被当作研究结论。',
   findings: [
     '预训练 Transformer（如 ChemBERTa、MolBERT）在分子属性预测任务上平均 AUROC 提升 8.3%，优于传统 ECFP 指纹方法。',
     '药物-靶点相互作用（DTI）任务中，Transformer 双编码器架构在 BindingDB 数据集 AUROC 达 0.924，显著优于图神经网络基线。',
@@ -760,7 +755,7 @@ var PIPELINE_GROUPS = [
 var GROUP_SUMMARIES = {
   config:    '数据源配置就绪，3 个示例来源。',
   discovery: '文献发现完成，候选示例记录 276 条。',
-  filter:    '质量筛选完成，21 条示例记录纳入流程。',
+  filter:    '质量筛选完成。',
   analysis:  '深度分析完成，矛盾已处置，主题聚类清晰。',
   output:    '综述输出完成，可导出草稿与参考文献。'
 };

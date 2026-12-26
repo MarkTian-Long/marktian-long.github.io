@@ -8,7 +8,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { chromium } = require('@playwright/test');
 
-const { createStaticServer, BLOCKED_BROWSER_PORTS } = require('./equivalence/servers');
+const { BLOCKED_BROWSER_PORTS } = require('./equivalence/servers');
 const { FIXTURE_SCENARIOS } = require('../tools/esop-extractor/app.js');
 
 const repoRoot = path.resolve(__dirname, '..');
@@ -47,7 +47,12 @@ async function launchBrowserWithFallback() {
 
 function startStaticServer() {
   return new Promise((resolve, reject) => {
-    const server = createStaticServer({ rootDir: repoRoot, label: 'esop-depth-browser' });
+    const server = http.createServer((req, res) => {
+      const file = /^\/tools\/esop-extractor\/(index\.html|app\.js)$/.exec(req.url)?.[1];
+      if (!file || req.method !== 'GET') { res.writeHead(404); res.end(); return; }
+      res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8');
+      res.end(fs.readFileSync(path.join(repoRoot, 'tools/esop-extractor', file)));
+    });
     server.once('error', reject);
     const listen = () => server.listen(0, '127.0.0.1', () => {
       const address = server.address();
@@ -111,6 +116,7 @@ test('ESOP browser regression covers privacy, race safety, origin snapshot, sema
     const page = await context.newPage();
     page.on('request', (request) => { if (/analytics\.js|googletagmanager/i.test(request.url())) remoteRequests.push(request.url()); });
     await page.goto(`${staticServerUrl}/tools/esop-extractor/index.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('#singleMode').click();
     await page.locator('#keySection .collapsible-header').click();
     assert.equal(await page.locator('#keySection .collapsible-header').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator('#keySectionBody').getAttribute('hidden'), null);
@@ -176,6 +182,7 @@ test('ESOP browser regression covers privacy, race safety, origin snapshot, sema
     assert.equal(await page.locator('#editModal').isHidden(), true);
     assert.equal(await editButton.evaluate((element) => document.activeElement === element), true);
 
+    await page.locator('#changeInput').click();
     await page.locator('#modePdf').click();
     await page.locator('#pdfDropZone').waitFor({ state: 'visible' });
     await page.locator('#pdfDropZone').focus();
@@ -202,3 +209,127 @@ test('ESOP browser regression covers privacy, race safety, origin snapshot, sema
     if (browser) await browser.close();
   }
 });
+
+for (const viewport of [{width:1440,height:900}, {width:390,height:844}]) {
+  test('ESOP evidence, rerun, amendment and stale samples at ' + viewport.width, { timeout: 60000 }, async () => {
+    const browser = await launchBrowserWithFallback();
+    const {server, url} = await startStaticServer();
+    try {
+      const page = await browser.newPage({viewport, locale:'zh-CN', serviceWorkers:'block'});
+      page.setDefaultTimeout(3500);
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.route('**/*', route => {
+        if (new URL(route.request().url()).origin === url) return route.continue();
+        errors.push(route.request().url()); return route.abort();
+      });
+      const el = id => page.locator('#' + id);
+      const click = id => el(id).click();
+      const read = id => el(id).innerText();
+      const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      const shot = async label => {
+        await fits();
+        if (process.env.ESOP_VISUAL === '1') {
+          const dir = path.join(repoRoot, '.codex-tmp');
+          fs.mkdirSync(dir, {recursive:true});
+          await page.screenshot({path:path.join(dir, viewport.width + '-' + label + '.png')});
+        }
+      };
+      const response = await page.goto(url + '/tools/esop-extractor/index.html');
+      assert.equal(response.status(), 200);
+      assert.ok(await page.locator('[data-demo-workspace="esop-extractor"] [data-demo-start]').isVisible());
+      assert.ok((await el('extractBtn').boundingBox()).y < viewport.height);
+      await shot('start');
+      await el('extractBtn').press('Enter');
+      await el('reviewReserve').waitFor();
+      await shot('result');
+      await click('reviewReserve');
+      assert.match(await read('modalEvidence'), /80,000,000股/);
+      assert.match(await read('modalSource'), /60,000,000份/);
+      await shot('review');
+      await click('adoptEvidence');
+      await click('proof');
+      assert.match(await read('verdict'), /乙科技.*1 个百分点/);
+      await shot('compare');
+      await el('comparison').locator('.compare-row summary').first().click();
+      const record = await el('comparison').locator('.compare-row details').first().innerText();
+      assert.match(record, /80,000,000股/);
+      assert.match(record, /60,000,000份/);
+      assert.match(record, /1,000,000,000股/);
+      await el('comparison').locator('.compare-row summary').first().click();
+      await click('changeCapital');
+      assert.match(await read('impactPreview'), /乙科技/);
+      await click('commitCapital');
+      assert.match(await read('verdict'), /暂停/);
+      assert.match(await read('comparison'), /9\.41%/);
+      assert.equal(await el('copySheet').isEnabled(), false);
+      await shot('conflict');
+      await click('verifyCapital');
+      assert.match(await read('verdict'), /甲科技.*0\.41 个百分点/);
+      await shot('reversed');
+      await click('withdrawProof');
+      assert.match(await read('verdict'), /暂停/);
+      await click('proof');
+      assert.match(await read('verdict'), /甲科技.*0\.41 个百分点/);
+      await click('withdrawCapital');
+      assert.match(await read('verdict'), /暂停/);
+      await click('restoreCapital');
+      assert.match(await read('verdict'), /乙科技.*1 个百分点/);
+      await click('directRule');
+      assert.doesNotMatch(await read('verdict'), /百分点/);
+      await click('convertRule');
+      await click('withdrawProof');
+      assert.doesNotMatch(await read('verdict'), /百分点/);
+      await click('proof');
+      await click('goQuality');
+      assert.match(await read('caseList'), /60,000,000份/);
+      await shot('quality');
+      await click('goExtract');
+      await click('companyB');
+      const bRun = await el('resultRunId').textContent();
+      assert.match(bRun, /^batch-1-/);
+      await click('companyA');
+      await click('rerunCompany');
+      await click('companyB');
+      assert.equal(await el('resultRunId').textContent(), bRun);
+      await click('companyA');
+      await click('undoReserve');
+      await click('goQuality');
+      assert.match(await read('caseList'), /60,000,000份/);
+      await click('goExtract');
+      await el('reviewReserve').waitFor();
+      await click('changeInput');
+      await click('singleMode');
+      await shot('single');
+      const start = await el('extractBtn').boundingBox();
+      assert.ok(start.y + start.height <= viewport.height, 'single sample can start above the fold');
+      await click('extractBtn');
+      await page.locator('[data-scenario-id="logical-conflict"]').click();
+      await page.waitForTimeout(550);
+      assert.equal(await el('outputContent').isVisible(), false);
+      await click('extractBtn');
+      await page.getByRole('button', {name:/IPO 市值.*ipoMarketCap/}).click();
+      assert.match(await read('modalEvidence'), /170亿元/);
+      assert.match(await read('modalSource'), /173亿元/);
+      await click('adoptEvidence');
+      assert.match(await read('tabContent'), /170亿元/);
+      const [download] = await Promise.all([page.waitForEvent('download'),click('exportResult')]);
+      const exported = JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+      assert.equal(exported.companyBasic.ipoMarketCap.value, '约人民币173亿元');
+      assert.equal(exported.reviews['companyBasic.ipoMarketCap'].correctedValue, '人民币170亿元');
+      assert.equal(exported.warnings['companyBasic.ipoMarketCap'], undefined);
+      assert.match(exported.originalWarnings['companyBasic.ipoMarketCap'], /不一致/);
+      await click('changeInput');
+      await page.locator('[data-scenario-id="missing-ambiguous"]').click();
+      assert.equal(await el('exportBadBtn').isVisible(), false);
+      assert.equal(await el('outputContent').isVisible(), false);
+      await click('extractBtn');
+      await el('outputContent').waitFor();
+      assert.match(await read('resultModeHint'), /缺失/);
+      await page.getByText('字段指标与运行信息', {exact:true}).click();
+      assert.equal(await read('metricReviewProgress'), '0/41');
+      await fits();
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); await stopServer(server); }
+  });
+}

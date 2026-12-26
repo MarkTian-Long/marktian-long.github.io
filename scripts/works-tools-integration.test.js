@@ -6,6 +6,7 @@ const path = require('node:path');
 const test = require('node:test');
 const cheerio = require('cheerio');
 const { publicFiles } = require('./public-dist-manifest');
+const { toolPages } = require('./site-config');
 
 const repoRoot = path.resolve(__dirname, '..');
 
@@ -24,10 +25,10 @@ function resolveLocalHref(pagePath, href) {
 test('homepage exposes eight trustworthy tool links without unverified outcome claims', () => {
   const $ = cheerio.load(read('index.html'));
   const expected = new Map([
-    ['tools/esop-extractor/index.html', ['esop-extractor', /(?:证据|原文)核验/]],
-    ['tools/stock/index.html', ['financial-rag', /(?:证据来源|结论依据)/]],
-    ['tools/service-agent/index.html', ['service-agent', /(?:故障注入|模拟故障)/]],
-    ['tools/asci/index.html', ['asci-research-system', /14\s*个?\s*节点/]],
+    ['tools/esop-extractor/index.html', ['esop-extractor', /提取.*(?:核对|复核|核验).*对标/]],
+    ['tools/stock/index.html', ['financial-rag', /(?:行情|异动).*(?:依据|补查|核对).*(?:研究稿|简报|研报)/]],
+    ['tools/service-agent/index.html', ['service-agent', /分流.*(?:风险|漏分|接管|人工)/]],
+    ['tools/asci/index.html', ['asci-research-system', /(?:编排|计划).*(?:补查|补证).*(?:成果|综述|结论)/]],
     ['tools/ai-insights/index.html', ['ai-insights', /(?:证据账本|参考来源)/]],
     ['tools/radar/index.html', ['radar', /研究(?:意图|问题)/]],
     ['tools/trends/index.html', ['trends', /(?:可追溯|核对来源)/]],
@@ -36,6 +37,7 @@ test('homepage exposes eight trustworthy tool links without unverified outcome c
   const items = $('#tools .works-item').toArray();
 
   assert.equal(items.length, 8);
+  assert.equal(new Set(items.map(item => $(item).attr('href'))).size, 8);
   for (const item of items) {
     const href = $(item).attr('href');
     assert.ok(expected.has(href), `unexpected homepage tool href: ${href}`);
@@ -49,6 +51,29 @@ test('homepage exposes eight trustworthy tool links without unverified outcome c
   const sectionText = $('#tools').text();
   assert.doesNotMatch(sectionText, /≥\s*95%/);
   assert.doesNotMatch(sectionText, /5\s*步全链路/);
+});
+
+test('each prototype links to a matching page, evidence record and reading', () => {
+  const home = cheerio.load(read('index.html'));
+  const records = JSON.parse(read('docs/portfolio-evidence.examples.json')).portfolio;
+  const prototypes = records.filter(record =>
+    record.status === 'published' && ['interactive-demo', 'research-system'].includes(record.type)
+  );
+  assert.equal(prototypes.length, 4);
+  for (const { id, title, links } of prototypes) {
+    const card = home('#tools [data-portfolio-id="' + id + '"]');
+    const demo = cheerio.load(read(links.demo));
+    const route = '/' + path.posix.dirname(links.demo) + '/';
+    const config = toolPages.find(tool => tool.path === route);
+    assert.equal(card.attr('href'), links.demo);
+    assert.equal(card.find('.works-title').text().trim(), title);
+    assert.equal(config.title, title);
+    assert.equal(demo('title').text().trim(), title);
+    assert.equal(demo('meta[property="og:title"]').attr('content'), title);
+    assert.equal(demo('meta[name="description"]').attr('content'), config.description);
+    assert.match(links.article, /^tools\/blog\/posts\/[a-z0-9-]+\.html$/);
+    assert.ok(fs.existsSync(path.join(repoRoot, links.article)), links.article);
+  }
 });
 
 test('the four information tools expose one consistent workflow navigation contract', () => {

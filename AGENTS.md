@@ -54,10 +54,10 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 
 | 工具 | 路径 | 功能 | 分组 |
 |------|------|------|------|
-| ESOP 字段提取 Demo | `tools/esop-extractor/index.html` | 字段证据核验、人工复核、离线评估与会话级自定义接口 | 产品原型 |
-| A股 AI 助手 | `tools/stock/index.html` | 6-Tab 金融研究原型：显式数据模式、逐 Claim 引用、反馈回归、工具轨迹与合规边界 | 产品原型 |
-| 智能客服产品设计沙盘 | `tools/service-agent/index.html` | 三场景产品决策：验收卡、四类故障注入、节点状态、HITL、运行复盘与安全 JSON 导出；由 `gen_index.js` 生成 | 产品原型 |
-| ASCI 科研任务执行系统 | `tools/asci/index.html` | 14 节点研究协议、审计轨迹、人工检查点、失败回退和安全导出 | 产品原型 |
+| 股权激励数据工作台 | `tools/esop-extractor/index.html` | 单份与双公司模拟提取、字段核验、对标复核、离线评估与会话级自定义接口 | 产品原型 |
+| A 股 AI 研究助手 | `tools/stock/index.html` | 六区研究任务、行情与公告补查、逐句引用、版本复核、工具轨迹与合规边界 | 产品原型 |
+| 智能客服产品设计沙盘 | `tools/service-agent/index.html` | 三行业决策、分流策略对照、故障注入、人工接管与运行复盘，由 `gen_index.js` 生成 | 产品原型 |
+| ASCI 科研任务执行系统 | `tools/asci/index.html` | 研究协议、14 个节点、定向补查、局部重跑、人工检查与成果复现 | 产品原型 |
 | AI 产品拆解 | `tools/ai-insights/index.html` | 筛选档案，按决策核对取舍与来源，支持分区深链接和返回筛选列表 | 信息工具 |
 | 前沿雷达 | `tools/radar/index.html` | 按问题推荐信源，区分推荐总数与筛选匹配数，查看用途、盲区和复核状态 | 信息工具 |
 | 热点快照 | `tools/trends/index.html` | 按平台和行动筛选历史信号，回查指标来源、观察日期和判断依据 | 信息工具 |

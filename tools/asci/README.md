@@ -1,10 +1,27 @@
-# ASCI 科研文献综述工具 Demo
+# ASCI 科研任务执行系统
 
-## 功能描述
+默认入口为 [学习提醒综述](./index.html)。两套任务均为浏览器本地演示，使用内置虚构或示例材料，不连接科研数据库或真实模型。研究状态保存在本页，刷新即清除。界面中的角色仅模拟职责。请勿输入真实资料。
+
+## 学习提醒综述
+
+1. 选择「仅使用现有材料」或「允许追踪同一研究的补充报告」，查看九步深度分析计划并锁定协议。开课后 30 天的实际完播率按平台完播人数除以本组人数计算。两组的差值以百分点表示。
+2. 研究 A 的差值为 +10，B 的问卷不能证明实际观看，C 的访谈仅作背景。资料范围只允许当前材料时，或主动拒绝补查时，完成 A、C 和基础大纲后生成受限综述。B 保持待补证。
+3. 若允许且接受补查，在全文精读后插入一次指向 B2 的引文追踪。等待或失败时，可继续 A 的评估、C 的整理和大纲。重试增加执行次数，保留十个计划节点。B2 与 B1 属于同一研究。
+4. 取得报告后核对两组记录。B2 原版为 −10，两项方向相反。可直接确认，或选择模拟评阅分歧，由二审员先独立判断和填写理由，再查看两份意见并签收。撰稿人不能代签。
+5. 生成并确认综述，点击引用回看材料。普通复查失败保留有效证据。撤回 B2 原版会中止使用原比较，再次失败仍保留缺口。取得更正版时需重新核对，按新组别复算为 +10。只有人工确认后才可重新使用。撤销 B 的确认同样保留独立工作与历史。方向一致也不能据此证明因果。
+6. 导出 JSON 后，可在另一个页面展开「核验已有复现清单」，本地重放事件并核对材料、组别、计算、引用和成果历史。清单包括手填裁决理由。版本或内容不匹配时停止复现，校验不提供签名或身份认证。
+
+预置部分包括资料、研究问题、节点模板、检索词表、补查线索、异常及 AI 提示。程序按资料范围执行本地关键词匹配和结构化筛选，维护研究数、材料版本、分支状态、实际计算和引用。提示可关闭，不支持任意主题分析。范围变化需重置案例。切换自定义流程不会向它传入学习提醒研究的资料。
+
+## 自定义流程
+
+顶部「自定义流程」进入原三屏工作区。「返回综述案例」回到学习提醒案例。两者的计数口径和导出格式分别维护。
+
+### 原模板能力
 
 ASCI（Artificial Science Intelligence）科研任务执行系统的固定数据包演示，展示：
 - **非线性管线**：可自定义节点组合，动态插入引文追踪/焦点扩展等节点
-- **流程配置器**：Screen 1 提供节点网格 + 管线预览 + 三种预设模板
+- **流程配置器**：Screen 1 提供 14 个节点与三种预设模板
 - **Human-in-the-Loop**：摘要筛选（边界文献逐篇判断）、矛盾检测（必须处置才能继续）
 - **降级策略**：连续 3 次 ERROR → 三条路径（重试/换模型/人工接管）
 - **过程指标**：Screen 3 展示节点覆盖、人工闭环和过程一致性，不把它们解释为科研正确率
@@ -13,7 +30,7 @@ ASCI（Artificial Science Intelligence）科研任务执行系统的固定数据
 
 ## 演示边界与研究协议
 
-ASCI 当前是纯前端、Mock-only 的固定数据包演示。默认数据包为
+自定义流程使用原有的固定数据包
 `asci-transformer-drug-discovery-v1`，包含内置节点日志、论文摘要/元数据示例、结构化结果和预设失败路径。
 主题输入只写入任务标题；即使输入自定义主题，协议、节点结果和数据包也不会变化，不会发起真实论文检索、全文下载或生产凭证调用。
 
@@ -24,8 +41,11 @@ Screen 1 的“研究协议预检”会展示研究问题、年份范围、来�
 
 ```
 tools/asci/
-├── index.html    — HTML 骨架（三屏布局，约 192 行）
-├── asci.css      — 全部样式（浅色配色，约 2811 行）
+├── index.html    — 两套工作区的独立入口
+├── research.js   — 学习提醒协议、内置材料、条件执行、计算与复现
+├── workspace.js  — 研究设计、任务执行、研究成果与本地交接界面
+├── workspace.css — 研究工作区与自定义流程的样式适配
+├── asci.css      — 自定义流程基础样式
 ├── data.js       — 数据层：演示边界、研究协议、14 节点、模拟流程指标、PIPELINE_TEMPLATES（3 模板）和 MOCK 数据
 ├── main.js       — 全局状态 + Screen 1 流程配置器逻辑
 ├── engine.js     — 执行引擎：runNode/finishNode/handleBack/降级策略/非线性扩展
@@ -43,7 +63,7 @@ tools/asci/
 | 发现 | `keyword-extract` | 关键词提取 | 是（可增删关键词） |
 | 发现 | `db-search` | 数据库检索 | 是（年份筛选 + 预览） |
 | 发现 | `citation-chase` | 引文追踪 | 简单文字（可非线性插入） |
-| 发现 | `expand-search` | 焦点扩展搜索 | 简单文字（可非线性插入） |
+| 筛选 | `expand-search` | 焦点扩展搜索 | 简单文字（可非线性插入） |
 | 筛选 | `abstract-screen` | 摘要筛选 | 是（HITL 边界文献 + 阈值说明） |
 | 筛选 | `fulltext-read` | 全文精读 | 是（HITL + 全文边界说明） |
 | 筛选 | `quality-assess` | 方法学质量评估 | 简单文字 |
@@ -58,9 +78,9 @@ tools/asci/
 
 | 模板 | 节点序列 |
 |------|---------|
-| 快速综述（默认） | keyword-extract → db-search → abstract-screen → outline-gen → review-write |
+| 快速综述（自定义流程默认） | data-source-config → keyword-extract → db-search → abstract-screen → outline-gen → review-write |
 | 深度分析 | data-source-config → keyword-extract → db-search → abstract-screen → fulltext-read → quality-assess → contradiction-detect → outline-gen → review-write |
-| 文献地图 | keyword-extract → db-search → citation-chase → abstract-screen → theme-cluster → bibtex-export → outline-gen |
+| 文献地图 | data-source-config → keyword-extract → db-search → citation-chase → abstract-screen → theme-cluster → bibtex-export → outline-gen |
 
 ## 人工审计与回退语义
 
@@ -72,16 +92,18 @@ tools/asci/
 
 | 设计问题 | 覆盖方式 |
 |--------|---------|
-| Q1：最容易出错的环节 | 节点风险分级（低/中/高），高风险节点强制 HITL |
+| Q1：最容易出错的环节 | 节点风险分级（低/中/高），摘要筛选和矛盾检测要求人工处置 |
 | Q2：连续 3 次出错如何处理 | review-write 节点：三次 ERROR → 降级面板 → 三条路径（重试/换模型/人工接管） |
 | Q3：用户为什么审查结果 | Screen 3 模拟流程指标 + 人工决策摘要 + 可复现过程清单；不声称论文真实性或综述正确率 |
-| Q4：哪步必须由人来做 | abstract-screen（边界文献）、fulltext-read/contradiction-detect（矛盾处置必须完成才能继续） |
+| Q4：哪步必须由人来做 | abstract-screen（边界文献）、contradiction-detect（矛盾处置必须完成才能继续） |
 
 ## 过程清单与安全导出
 
 Screen 3 的“本次过程清单”包含研究协议、当前管线和执行状态、动态插入、HITL 决策、排除项、矛盾处置、回退/重跑、降级和人工编辑字符数。
 `buildProcessManifest()` 只输出演示过程和结构化摘要，不输出原始论文全文/摘要、生产凭证或真实外部 API 响应。
 导出使用可注入下载适配器；浏览器下载失败时会恢复按钮状态并提示“导出失败，请重试；过程状态已保留”。
+
+原流程的筛选摘要、步骤树、结果与清单按实际纳入和排除重算。被排除或暂缓的同名同年来源不会进入引用表与 BibTeX 复制内容。固定研究示例与真实检索无关。降级演示区分跳过、等待、原样提交、修改后提交。
 
 “模拟流程指标”只用于表达固定数据包中的过程状态变化，不能作为论文真实性、综述正确率、检索召回率或模型科学结论的证据。
 
@@ -94,3 +116,13 @@ Screen 3 的“本次过程清单”包含研究协议、当前管线和执行�
 - 修改 Mock 数据：编辑 `data.js` 中 `NODE_REGISTRY` 和 `MOCK_RESULT`
 - 新增节点：在 `NODE_REGISTRY` 中添加定义，在 `PIPELINE_TEMPLATES` 中引用
 - 样式修改：编辑 `asci.css`（所有颜色使用 CSS 变量）
+
+## 专属验证
+
+已具备仓库脚本依赖和 Chromium 时，在仓库根目录运行以下命令。浏览器回归仅提供本地模块所需资源，关闭分析脚本，结束后关闭临时服务。可用 `PLAYWRIGHT_EXECUTABLE_PATH` 指定现有浏览器。
+
+```sh
+node --test scripts/asci-depth.test.js scripts/asci-research.test.js scripts/asci-research.browser.test.js
+```
+
+默认入口为 `[data-demo-workspace="asci"]`，起步按钮为 `[data-demo-start]`，执行协议为 `[data-act="start"]`。原流程先点击 `[data-act="custom"]`，之后沿用 `#researchProtocolCard`、`#startPipelineBtn`、`#screen2` 等选择器。

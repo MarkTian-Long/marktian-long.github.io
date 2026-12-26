@@ -381,3 +381,101 @@ test('stock page keeps private material flow free of page analytics and third-pa
   assert.doesNotMatch(page, /<script[^>]+(?:src=["'][^"']*analytics\.js|analytics\.js[^>]*src=)/i);
   assert.match(page, /私有资料流程[：:]?[^<]*(?:不发起|不加载)第三方请求/);
 });
+
+test('one session cannot cite five days or silently stand in for a month', async () => {
+  const api = loadStockApi();
+  for (const [input, count] of [['上证指数最近一个交易日行情', 1], ['中证500指数最近3日走势', 3]]) {
+    const args = await api.parseIntent(input);
+    const data = await api.fetchMarketData(args.symbol, args.range, args.interval);
+    assert.equal(data.rows.length, count);
+    assert.equal(data.rows.at(-1).date, '2026-08-28');
+    assert.ok(Number.isFinite(data.rows.at(-1).changePct));
+  }
+  await assert.rejects(api.fetchMarketData('000001.SS', '1mo', '1d'), /覆盖|范围/);
+});
+
+test('calendar dates are not trading-day counts and two-day requests stay scoped', async () => {
+  const api = loadStockApi();
+  for (const input of ['上证指数近两日','上证指数过去两个交易日','上证指数近 2 天']) {
+    assert.equal((await api.parseIntent(input)).range, '2d');
+  }
+  for (const input of ['上证指数8月28日行情','上证指数 2026-08-28 行情']) {
+    await assert.rejects(api.parseIntent(input), /指定日期/);
+  }
+  await assert.rejects(api.parseIntent('上证指数近十个交易日'), /交易日/);
+});
+
+test('a later replacement cannot supply evidence at an earlier cutoff', () => {
+  const context = { STATIC_RUNTIME_MODE: 'mock' };
+  vm.runInNewContext(fs.readFileSync(path.join(repoRoot, 'tools/stock/app.js'), 'utf8'), context);
+  const d = context.StockResearch.desk;
+  const t = d.create('lan');
+  d.run(t,'all');
+  const events = ['index','missing','valid','conflict','zero','valid','index'];
+  const seen = [];
+  for (const event of events) {
+    d.update(t,event);
+    const v=d.view(t);
+    seen.push({at:t.asOf, gap:v.gap, state:v.lines.find(line=>line.id==='yoy').state, yoy:v.yoy});
+  }
+  for (const prior of seen) {
+    const v=d.view({...t,asOf:prior.at});
+    assert.equal(v.yoy,prior.yoy,prior.at);
+    assert.equal(v.lines.find(line=>line.id==='yoy').state,prior.state,prior.at);
+    assert.equal(v.gap,prior.gap,prior.at);
+    assert.ok(v.facts.every(f=>f.at<=prior.at));
+  }
+});
+
+test('only requested, available evidence supports sentences at the active cutoff', () => {
+  const context = { STATIC_RUNTIME_MODE: 'mock' };
+  vm.runInNewContext(fs.readFileSync(path.join(repoRoot, 'tools/stock/app.js'), 'utf8'), context);
+  const desk = context.StockResearch.desk;
+  assert.ok(desk);
+  const task = desk.create('lan');
+  desk.run(task, 'prices');
+  assert.equal(desk.view(task).lines.length, 2);
+  assert.equal(desk.view(task).facts.length, 2);
+  desk.run(task, 'all');
+  const v1 = desk.view(task);
+  assert.equal(v1.gap, 3);
+  assert.equal(v1.yoy, 50);
+  assert.ok(v1.afterClose);
+  assert.ok(v1.facts.every(row => row.at <= task.asOf));
+  const beforeRelease=desk.view({...task,asOf:'2026-08-28 17:00'});
+  assert.ok(!beforeRelease.byId.delivery);
+  assert.equal(beforeRelease.yoy,null);
+  const day=desk.view({...task,days:1});
+  assert.equal(day.byId.price.value,2.44);
+  assert.equal(day.byId.index.value,0.2);
+  assert.equal(day.gap,2.24);
+  for (const row of v1.lines) desk.review(task, row.id, 'confirm');
+  assert.match(desk.body(task), /跑赢/);
+  desk.update(task, 'index');
+  assert.equal(desk.view(task).gap, -1);
+  assert.doesNotMatch(desk.body(task), /跑赢|跑输|行业/);
+  assert.match(desk.body(task), /增长 50%/);
+  assert.equal(desk.view(task.history[0]).gap, 3);
+  assert.match(desk.body(task.history[0]), /跑赢/);
+  desk.review(task, 'relative', 'confirm');
+  desk.bind(task, 'relative', ['price']);
+  desk.review(task, 'relative', 'confirm');
+  assert.doesNotMatch(desk.body(task), /跑输/);
+  desk.bind(task, 'relative', ['price','index']);
+  desk.review(task, 'relative', 'confirm');
+  assert.match(desk.body(task), /跑输/);
+  desk.update(task, 'delivery');
+  assert.equal(desk.view(task).yoy, -25);
+  assert.doesNotMatch(desk.body(task), /50%/);
+  assert.match(desk.body(task), /年产能.*12 万台/);
+  assert.equal(desk.undo(task), false);
+  for (const [source, reason] of [['missing','待补证'],['conflict','来源冲突'],['zero','计算不适用'],['valid','待确认']]) {
+    desk.update(task, source);
+    const line = desk.view(task).lines.find(l=>l.id==='yoy');
+    assert.equal(line.state, reason);
+    assert.doesNotMatch(desk.body(task), /增长|下降|零增|Infinity|NaN/);
+    desk.review(task, 'yoy', 'confirm');
+    if(source==='zero') assert.match(desk.body(task), /由零增至 6 万台/);
+    if(source==='valid') assert.match(desk.body(task), /下降 25%/);
+  }
+});

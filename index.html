@@ -174,16 +174,16 @@
                     <a class="works-item" data-portfolio-id="esop-extractor" href="tools/esop-extractor/index.html" target="_blank" rel="noopener">
                         <span class="works-icon">📄</span>
                         <div class="works-body">
-                            <span class="works-title">ESOP 字段提取 Demo</span>
-                            <span class="works-desc">用模拟文档演示字段提取、原文核验与人工复核，查看离线评估结果</span>
+                            <span class="works-title">股权激励数据工作台</span>
+                            <span class="works-desc">从模拟招股书提取字段，核对原文，看一次修正如何改变两家公司的对标结果。</span>
                         </div>
                         <span class="works-arrow">↗</span>
                     </a>
                     <a class="works-item" data-portfolio-id="financial-rag" href="tools/stock/index.html" target="_blank" rel="noopener">
                         <span class="works-icon">📊</span>
                         <div class="works-body">
-                            <span class="works-title">A股 AI 助手</span>
-                            <span class="works-desc">A 股研究原型：查看结论依据、审查引用，并追踪每一步工具调用</span>
+                            <span class="works-title">A 股 AI 研究助手</span>
+                            <span class="works-desc">从模拟行情追查到公司公告，核对事件时间和数据来源，写出能随资料更新的研究稿。</span>
                         </div>
                         <span class="works-arrow">↗</span>
                     </a>
@@ -191,7 +191,7 @@
                         <span class="works-icon">🤖</span>
                         <div class="works-body">
                             <span class="works-title">智能客服产品设计沙盘</span>
-                            <span class="works-desc">在客服场景中推演产品决策，模拟故障与人工接管，复盘处理过程</span>
+                            <span class="works-desc">调整客服分流策略，重跑同一批模拟咨询，比较漏掉的风险和不必要的人工接管。</span>
                         </div>
                         <span class="works-arrow">↗</span>
                     </a>
@@ -199,7 +199,7 @@
                         <span class="works-icon">🔬</span>
                         <div class="works-body">
                             <span class="works-title">ASCI 科研任务执行系统</span>
-                            <span class="works-desc">模拟科研任务的 14 个节点，查看研究协议、人工检查点与失败回退</span>
+                            <span class="works-desc">编排文献综述任务，决定是否补查缺失的证据，看看哪些研究结论需要重审。</span>
                         </div>
                         <span class="works-arrow">↗</span>
                     </a>
@@ -309,11 +309,12 @@
         const recentRoot = document.getElementById('writingRecent');
         const archiveLink = document.getElementById('writingArchiveLink');
         if (!root || !recommendationRoot || !recentRoot) return;
-        // Article rows change the height above an incoming resources deep link.
-        let preserveResourceAnchor = location.hash === '#resources';
+        // Article rows load above the two tool sections. Respect manual scrolling.
+        const incomingHash = location.hash;
+        let preserveAnchor = incomingHash === '#resources' || incomingHash === '#tools';
         const anchorInputEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-        const cancelAnchorRestore = () => { preserveResourceAnchor = false; };
-        if (preserveResourceAnchor) {
+        const cancelAnchorRestore = () => { preserveAnchor = false; };
+        if (preserveAnchor) {
             anchorInputEvents.forEach(type => window.addEventListener(type, cancelAnchorRestore, { once: true, passive: true }));
         }
         try {
@@ -366,10 +367,10 @@
         } catch (e) {
             root.innerHTML = '<p style="color:var(--text-muted,#87867f);font-size:14px;padding:20px 0">文章加载中，请稍后刷新。</p>';
         } finally {
-            if (preserveResourceAnchor) {
+            if (preserveAnchor) {
                 if (document.fonts) await document.fonts.ready;
-                if (preserveResourceAnchor && location.hash === '#resources') {
-                    document.getElementById('resources')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+                if (preserveAnchor && location.hash === incomingHash) {
+                    document.getElementById(incomingHash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
                 }
             }
             anchorInputEvents.forEach(type => window.removeEventListener(type, cancelAnchorRestore));
