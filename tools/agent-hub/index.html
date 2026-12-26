@@ -25,647 +25,475 @@
 <link rel="icon" type="image/png" href="../../assets/images/og-cover.png">
 <style>
 :root {
-  --canvas: #f5f7fb;
-  --paper: #ffffff;
-  --paper-soft: #f8fafc;
-  --ink: #172033;
-  --muted: #667085;
-  --faint: #98a2b3;
-  --line: #e4e9f0;
-  --line-strong: #cbd5e1;
-  --brand: #3157d5;
-  --brand-deep: #203b9b;
-  --brand-soft: #edf2ff;
-  --teal: #087f83;
-  --teal-soft: #e7f7f6;
-  --amber: #a15c00;
-  --amber-soft: #fff4df;
-  --rose: #b4234d;
-  --rose-soft: #fff0f3;
-  --violet: #6741b7;
-  --violet-soft: #f2edff;
-  --brand-line: #cbd8ff;
-  --brand-border: #b8c8ff;
-  --brand-outline: rgba(49, 87, 213, .28);
-  --hero-wash: rgba(49, 87, 213, .08);
-  --paper-wash: rgba(255, 255, 255, .72);
-  --paper-glass: rgba(255, 255, 255, .92);
-  --dark-text: #c8d0e0;
-  --dark-text-bright: #dbe4ff;
-  --dark-line: #3b4964;
-  --dark-button-line: #44536f;
-  --dark-button-text: #e9edfa;
-  --dark-button-hover: #293756;
-  --teal-line: #9dd8d3;
-  --amber-line: #f0c179;
-  --amber-paper: #fffaf0;
-  --topology-line: #bac8f7;
-  --rose-line: #efb4c4;
-  --shadow-sm: 0 0.35rem 1.2rem rgba(30, 42, 70, .06);
-  --shadow-lg: 0 1.5rem 4rem rgba(30, 42, 70, .1);
-  --radius-sm: .55rem;
-  --radius-md: .9rem;
-  --radius-lg: 1.35rem;
-  --space-1: .35rem;
-  --space-2: .55rem;
-  --space-3: .8rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.6rem;
-  --space-7: 2rem;
-  --space-8: 2.6rem;
-  --space-9: 3.6rem;
-  --max-width: 76rem;
+  --tabs-offset: calc(var(--it-hit) + 1px);
+  --questions-offset: calc(var(--tabs-offset) + var(--it-hit) + var(--it-xl) + var(--it-lg));
+  --option-inset: calc(var(--it-md) * 2 + var(--it-body));
+  --reading-size: .9375rem;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  min-width: 20rem;
-  margin: 0;
-  background:
-    radial-gradient(circle at 8% 0%, var(--hero-wash), transparent 29rem),
-    var(--canvas);
-  color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  line-height: 1.65;
-}
 button, input { font: inherit; }
+button, input, label, a { -webkit-tap-highlight-color: color-mix(in srgb, var(--it-clay) 18%, transparent); }
 button { cursor: pointer; }
-a { color: inherit; }
 [hidden] { display: none !important; }
-.site-shell { width: min(calc(100% - 2rem), var(--max-width)); margin: 0 auto; }
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  min-height: 4.5rem;
-  border-bottom: 1px solid var(--line);
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--ink);
-  font-weight: 800;
-  text-decoration: none;
-  letter-spacing: -.02em;
-}
-.brand-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: .65rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: .74rem;
-  letter-spacing: 0;
-}
-.header-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--muted);
-  font-size: .78rem;
-}
-.header-meta a { color: var(--brand-deep); font-weight: 700; text-decoration: none; }
-.hero { padding: var(--space-9) 0 var(--space-8); }
-.eyebrow, .kicker {
-  margin: 0 0 var(--space-3);
-  color: var(--brand);
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-.hero h1 {
-  max-width: 46rem;
-  margin: 0;
-  font-size: clamp(2.25rem, 6vw, 4.7rem);
-  line-height: 1.04;
-  letter-spacing: -.07em;
-}
-.hero h1 em { color: var(--brand); font-style: normal; }
-.hero-copy {
-  max-width: 45rem;
-  margin: var(--space-5) 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2vw, 1.18rem);
-}
-.boundary-note {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  max-width: 55rem;
-  margin-top: var(--space-6);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--brand-line);
-  border-radius: var(--radius-md);
-  background: var(--brand-soft);
-  color: var(--brand-deep);
-  font-size: .88rem;
-}
-.boundary-note::before {
-  content: "i";
-  display: grid;
-  flex: 0 0 auto;
-  width: 1.3rem;
-  height: 1.3rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--brand);
-  color: var(--paper);
-  font-size: .74rem;
-  font-weight: 800;
-}
-.chain {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
-  margin-top: var(--space-7);
-}
-.chain-step {
-  position: relative;
-  display: block;
-  min-height: 6.8rem;
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper-wash);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border .2s ease, transform .2s ease, background .2s ease;
-}
-.chain-step:hover, .chain-step:focus-visible { border-color: var(--brand); transform: translateY(-2px); }
-.chain-step[aria-current="step"] { border-color: var(--brand); background: var(--brand-soft); }
-.chain-step:not(:last-child)::after {
-  content: "→";
-  position: absolute;
-  top: 50%;
-  right: -.75rem;
-  z-index: 1;
-  color: var(--brand);
-  font-size: 1.1rem;
-  font-weight: 800;
-}
-.chain-index {
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--brand);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-}
-.chain-step strong { display: block; font-size: .98rem; }
-.chain-step span:last-child { color: var(--muted); font-size: .8rem; }
+
 .tab-nav {
   position: sticky;
   top: 0;
   z-index: 5;
-  display: flex;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-  padding: var(--space-2);
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper-glass);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(1rem);
+  margin-bottom: var(--it-xl);
+  background: var(--it-bg);
 }
-.tab {
-  flex: 1 0 auto;
-  min-height: 2.8rem;
-  padding: var(--space-3) var(--space-5);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--muted);
-  font-size: .87rem;
-  font-weight: 750;
-  text-align: left;
+input:focus-visible + .option-label, .result-head h3:focus-visible, .panel:focus-visible {
+  outline: 2px solid var(--it-accent);
+  outline-offset: 3px;
 }
-.tab:hover, .tab:focus-visible { color: var(--brand-deep); }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.tab:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible + .option-label {
-  outline: 3px solid var(--brand-outline);
-  outline-offset: 2px;
-}
-.panel {
-  margin-bottom: var(--space-8);
-  padding: clamp(1.1rem, 3vw, 2.2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  box-shadow: var(--shadow-lg);
-}
+.panel { scroll-margin-top: calc(var(--tabs-offset) + var(--it-md)); margin-bottom: var(--it-section); }
 .panel-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: var(--space-7);
+  gap: var(--it-lg);
+  margin-bottom: var(--it-lg);
 }
 .panel-head h2 {
   margin: 0;
-  font-size: clamp(1.45rem, 3vw, 2.2rem);
-  letter-spacing: -.045em;
-  line-height: 1.15;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -.02em;
+  line-height: 1.35;
 }
-.panel-head p { max-width: 34rem; margin: 0; color: var(--muted); font-size: .9rem; }
+.panel-head p { max-width: 34rem; margin: 0; color: var(--it-muted); font-size: var(--it-small); }
 .question-layout {
   display: grid;
   grid-template-columns: minmax(12rem, .72fr) minmax(0, 2fr);
-  gap: var(--space-7);
+  gap: var(--it-section);
   align-items: start;
 }
 .question-rail {
   position: sticky;
-  top: 5.5rem;
-  padding: var(--space-5);
-  border-radius: var(--radius-md);
-  background: var(--ink);
-  color: var(--paper);
+  top: calc(var(--tabs-offset) + var(--it-lg));
+  padding: var(--it-lg);
+  border: var(--it-rule);
+  border-radius: var(--it-radius);
+  background: var(--it-surface);
 }
-.question-rail h3 { margin: 0; font-size: 1rem; }
-.question-rail p { margin: var(--space-3) 0 0; color: var(--dark-text); font-size: .82rem; }
+.question-rail h3 { margin: 0; font-size: var(--it-body); }
+.question-rail p { margin: var(--it-xs) 0 0; color: var(--it-muted); font-size: var(--it-small); }
+.decision-body { min-width: 0; }
 .progress {
+  position: sticky;
+  top: var(--tabs-offset);
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-  color: var(--dark-text-bright);
-  font-size: .8rem;
+  gap: var(--it-sm);
+  min-height: calc(var(--it-hit) + 2 * var(--it-sm));
+  padding: var(--it-sm) var(--it-md);
+  border-radius: var(--it-control-radius);
+  color: var(--it-ink);
+  background: var(--it-subtle);
+  font-size: var(--it-small);
 }
-.progress-track { height: .3rem; flex: 1; overflow: hidden; border-radius: 1rem; background: var(--dark-line); }
-.progress-bar { width: 0; height: 100%; background: var(--brand-line); transition: width .2s ease; }
-.preset-box {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--dark-line);
+.progress-state { display: flex; align-items: center; gap: var(--it-md); font-variant-numeric: tabular-nums; }
+.progress-track { height: var(--it-xs); flex: 1; overflow: hidden; border-radius: var(--it-control-radius); background: var(--it-line); }
+.progress-bar { display: block; width: 0; height: 100%; background: var(--it-accent); }
+.decision-jump, .review-answers {
+  flex-shrink: 0;
+  min-height: var(--it-hit);
+  padding: var(--it-xs) var(--it-md);
+  border: 1px solid var(--it-accent);
+  border-radius: var(--it-control-radius);
+  background: var(--it-accent);
+  color: var(--it-on-accent);
+  font-size: var(--it-small);
+  font-weight: 700;
 }
-.preset-box strong { display: block; margin-bottom: var(--space-3); font-size: .8rem; }
-.preset-list { display: grid; gap: var(--space-2); }
-.preset-button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--dark-button-line);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--dark-button-text);
-  font-size: .78rem;
-  text-align: left;
-}
-.preset-button:hover, .preset-button:focus-visible { border-color: var(--brand-line); background: var(--dark-button-hover); }
-.question-grid { display: grid; gap: var(--space-4); }
+.review-answers { background: var(--it-surface); color: var(--it-accent); }
+.decision-jump:hover, .review-answers:hover { background: var(--it-hover); color: var(--it-on-accent); }
+.preset-box { margin-top: var(--it-lg); }
+.preset-list { display: grid; gap: var(--it-sm); }
+.preset-button { width: 100%; text-align: left; }
+.question-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--it-lg); }
+.question-card, .option-wrap { scroll-margin-top: var(--questions-offset); }
 .question-card {
+  min-width: 0;
   margin: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper-soft);
+  padding: var(--it-lg);
+  border: var(--it-rule);
+  border-radius: var(--it-radius);
+  background: var(--it-surface);
 }
-.question-card legend { width: 100%; padding: 0; font-weight: 800; line-height: 1.35; }
+.question-card legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--it-xs);
+  font-weight: 700;
+  line-height: 1.45;
+}
 .question-number {
-  display: inline-grid;
-  width: 1.65rem;
-  height: 1.65rem;
-  margin-right: var(--space-2);
-  place-items: center;
-  border-radius: .5rem;
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-size: .75rem;
+  margin-right: var(--it-sm);
+  color: var(--it-accent);
+  font-size: var(--it-small);
+  font-variant-numeric: tabular-nums;
 }
-.question-help { margin: var(--space-2) 0 var(--space-4); color: var(--muted); font-size: .78rem; }
-.option-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-.option-wrap { position: relative; }
+.question-help { clear: both; margin: 0 0 var(--it-md); color: var(--it-muted); font-size: var(--it-small); }
+.option-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--it-sm); }
+.option-wrap { position: relative; scroll-margin-bottom: var(--it-sm); }
 .option-wrap input {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+  top: 50%;
+  left: var(--it-md);
+  transform: translateY(-50%);
+  margin: 0;
+  width: var(--it-body);
+  height: var(--it-body);
+  cursor: pointer;
+  accent-color: var(--it-accent);
 }
 .option-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: var(--it-hit);
   height: 100%;
-  padding: var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: .82rem;
+  padding: var(--it-md);
+  padding-left: var(--option-inset);
+  border: var(--it-rule);
+  border-radius: var(--it-control-radius);
+  background: var(--it-surface);
+  color: var(--it-ink);
+  font-size: var(--reading-size);
 }
-.option-label:hover { border-color: var(--brand); }
+.option-wrap:hover .option-label { border-color: var(--it-accent); }
 .option-wrap input:checked + .option-label {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  color: var(--brand-deep);
-  box-shadow: inset 0 0 0 1px var(--brand);
+  border-color: var(--it-accent);
+  background: var(--it-tint);
+  color: var(--it-accent);
 }
 .empty-state {
-  margin-top: var(--space-5);
-  padding: var(--space-5);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-md);
-  color: var(--muted);
-  font-size: .86rem;
+  margin-top: var(--it-lg);
+  padding: var(--it-lg);
+  border: 1px dashed var(--it-edge);
+  border-radius: var(--it-radius);
+  color: var(--it-muted);
+  font-size: var(--it-small);
   text-align: center;
 }
 .result {
-  margin-top: var(--space-6);
-  padding: clamp(1.1rem, 3vw, 1.8rem);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--brand-soft), var(--paper));
+  scroll-margin-top: calc(var(--tabs-offset) + var(--it-md));
+  margin-top: var(--it-xl);
+  padding: var(--it-xl);
+  border: var(--it-rule);
+  border-radius: var(--it-radius);
+  background: var(--it-surface);
+  font-size: var(--reading-size);
+  overflow-wrap: anywhere;
 }
-.result.needs-input { border-color: var(--amber-line); background: linear-gradient(135deg, var(--amber-soft), var(--paper)); }
+.result.needs-input { border-color: var(--it-amber); }
 .result-head {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-5);
+  gap: var(--it-sm);
 }
 .result-head h3 { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); line-height: 1.2; letter-spacing: -.035em; }
-.result-status {
-  flex: 0 0 auto;
-  padding: var(--space-1) var(--space-3);
-  border-radius: 2rem;
-  background: var(--brand);
-  color: var(--paper);
-  font-size: .72rem;
-  font-weight: 800;
+.result-status { margin: var(--it-xs) 0 0; color: var(--it-accent); font-size: var(--it-small); }
+.needs-input .result-status { color: var(--it-amber); }
+.result-summary { margin: var(--it-md) 0 0; }
+.decision-issues { margin-top: var(--it-lg); }
+.decision-issues p { margin: var(--it-xs) 0; }
+.review-questions { display: grid; gap: var(--it-sm); margin-top: var(--it-md); }
+.review-question {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--it-sm);
+  align-items: baseline;
+  min-height: var(--it-hit);
+  padding: var(--it-sm) var(--it-md);
+  text-align: left;
+  font-size: var(--it-small);
+  background: var(--it-surface);
+  color: var(--it-ink);
+  border: 1px solid var(--it-edge);
+  border-radius: var(--it-control-radius);
 }
-.needs-input .result-status { background: var(--amber); }
-.result-summary { max-width: 54rem; margin: var(--space-3) 0 0; color: var(--muted); font-size: .88rem; }
+.review-question strong { color: var(--it-amber); }
+.review-question:hover { border-color: var(--it-accent); background: var(--it-tint); }
 .result-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-top: var(--space-5);
+  gap: var(--it-lg) var(--it-xl);
+  margin-top: var(--it-lg);
 }
-.detail-card {
-  padding: var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--paper-wash);
-}
-.detail-card.wide { grid-column: 1 / -1; }
-.detail-card h4 { margin: 0 0 var(--space-2); font-size: .8rem; color: var(--brand-deep); }
-.detail-card p { margin: 0; color: var(--muted); font-size: .82rem; }
-.explanation-list { display: grid; gap: var(--space-2); }
-.explanation-item {
+.result-grid > div { padding-top: var(--it-lg); border-top: var(--it-rule); }
+.result-grid .wide { grid-column: 1 / -1; }
+.result h4 { margin: 0 0 var(--it-sm); font-size: var(--it-body); color: var(--it-accent); }
+.result.needs-input h4 { color: var(--it-amber); }
+.result-grid p, .result-grid ul { margin: 0; }
+.result-grid ul { padding-left: var(--it-lg); }
+.result-grid li + li, .result-grid p + p { margin-top: var(--it-sm); }
+.result-grid p strong + span { display: block; }
+.risk-answers {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--space-2);
-  align-items: start;
+  gap: var(--it-xs) var(--it-md);
+  margin: 0 0 var(--it-md);
 }
-.rule-tag, .metric-kind, .source-status, .freshness-tag, .judgment-kind {
+.risk-answers dt { font-weight: 650; }
+.risk-answers dd { margin: 0; }
+.metric-kind, .source-status, .judgment-kind {
   display: inline-flex;
   align-items: center;
-  min-height: 1.35rem;
-  padding: 0 var(--space-2);
-  border-radius: .35rem;
-  background: var(--teal-soft);
-  color: var(--teal);
-  font-size: .68rem;
-  font-weight: 800;
+  padding: var(--it-xs) var(--it-sm);
+  border-radius: var(--it-control-radius);
+  background: var(--it-subtle);
+  color: var(--it-muted);
+  font-size: var(--it-small);
+  font-weight: 600;
   white-space: nowrap;
 }
-.rule-tag { background: var(--violet-soft); color: var(--violet); }
-.result-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.result-controls { display: flex; flex-wrap: wrap; gap: var(--it-xs); margin-top: var(--it-md); }
 .control-chip {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  background: var(--paper);
-  color: var(--faint);
-  font-size: .75rem;
-  font-weight: 750;
+  padding: var(--it-xs) var(--it-sm);
+  border: var(--it-rule);
+  border-radius: var(--it-control-radius);
+  background: var(--it-surface);
+  color: var(--it-muted);
+  font-size: var(--it-small);
 }
-.control-chip.is-on { border-color: var(--teal-line); background: var(--teal-soft); color: var(--teal); }
-.metric-table { display: grid; gap: var(--space-2); }
+.control-chip.is-on { border-color: var(--it-green-soft); background: var(--it-green-soft); color: var(--it-green); font-weight: 650; }
+.metric-table { display: grid; gap: var(--it-sm); }
 .metric-row {
   display: grid;
   grid-template-columns: minmax(7rem, .65fr) minmax(0, 2fr) minmax(5rem, .7fr);
-  gap: var(--space-3);
+  gap: var(--it-md);
   align-items: start;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--it-md) 0;
+  border-bottom: var(--it-rule);
 }
 .metric-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.metric-row strong { font-size: .78rem; }
-.metric-row span, .metric-row small { color: var(--muted); font-size: .73rem; }
-.metric-row small { display: block; margin-top: var(--space-1); }
-.framework-wrap { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--line); }
-.section-label { margin: 0 0 var(--space-4); font-size: .8rem; font-weight: 800; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.metric-row strong, .metric-row span, .metric-row small { font-size: var(--it-small); }
+.metric-row strong { display: block; }
+.metric-row small { display: block; margin-top: var(--it-xs); color: var(--it-muted); }
+.metric-row .metric-kind { margin: var(--it-xs) 0 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.framework-wrap { margin-top: var(--it-section); padding-top: var(--it-xl); border-top: var(--it-rule); }
+.section-label { margin: 0 0 var(--it-lg); font-size: var(--it-body); font-weight: 700; }
 .framework-grid, .topology-grid, .scene-grid, .judgment-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--it-lg);
 }
 .framework-card, .topology-card, .scene-card, .judgment-card {
   min-width: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper-soft);
+  padding: var(--it-lg);
+  border: var(--it-rule);
+  border-radius: var(--it-radius);
+  background: var(--it-surface);
 }
-.framework-card[data-freshness="archive-only"] { border-color: var(--amber-line); background: var(--amber-paper); }
-.framework-card[data-freshness="unavailable"] { border-color: var(--rose-line); background: var(--rose-soft); }
+.framework-card[data-freshness="unavailable"] { border-color: var(--it-danger); }
 .card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--it-md);
   min-width: 0;
 }
 .card-top > div { min-width: 0; }
-.card-top h3 { margin: 0; font-size: 1.03rem; letter-spacing: -.02em; line-height: 1.25; }
-.card-top p { margin: var(--space-1) 0 0; color: var(--muted); font-size: .75rem; }
-.framework-card > p, .topology-card > p, .scene-card > p, .judgment-card > p { margin: var(--space-4) 0; color: var(--muted); font-size: .82rem; }
-.framework-card[data-freshness="archive-only"] .source-status { background: var(--amber-soft); color: var(--amber); }
-.framework-card[data-freshness="unavailable"] .source-status { background: var(--rose-soft); color: var(--rose); }
-.card-facts { display: grid; gap: var(--space-2); }
-.card-fact { display: grid; grid-template-columns: 5.2rem 1fr; gap: var(--space-2); font-size: .76rem; }
-.card-fact strong { color: var(--ink); }
-.card-fact span { color: var(--muted); }
+.card-top h3 { margin: 0; font-size: var(--it-body); line-height: 1.4; overflow-wrap: anywhere; }
+.card-top p { margin: var(--it-xs) 0 0; color: var(--it-muted); font-size: var(--it-small); }
+.framework-card > p, .topology-card > p, .scene-card > p, .judgment-card > p { margin: var(--it-lg) 0; font-size: var(--reading-size); }
+.card-facts { display: grid; gap: var(--it-sm); }
+.card-fact { display: grid; grid-template-columns: 6em 1fr; gap: var(--it-sm); font-size: var(--it-small); }
+.card-fact span { color: var(--it-muted); }
 .source-status { white-space: normal; text-align: right; }
-.source-link {
+.source-link, .related-links a, .site-footer a {
   display: inline-flex;
-  margin-top: var(--space-4);
-  color: var(--brand-deep);
-  font-size: .76rem;
-  font-weight: 750;
+  align-items: center;
+  min-height: var(--it-hit);
+  color: var(--it-accent);
+  font-size: var(--it-small);
+  font-weight: 600;
   text-decoration: none;
 }
-.source-link:hover { text-decoration: underline; }
+.source-link { margin-top: var(--it-sm); margin-inline-end: var(--it-lg); }
+.source-link:hover, .related-links a:hover, .site-footer a:hover { color: var(--it-hover); text-decoration: underline; }
 .topology-diagram {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  margin: var(--space-5) 0;
+  gap: var(--it-sm);
+  margin: var(--it-lg) 0;
 }
 .topology-node {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--topology-line);
-  border-radius: var(--radius-sm);
-  background: var(--brand-soft);
-  color: var(--brand-deep);
-  font-size: .73rem;
+  padding: var(--it-sm) var(--it-md);
+  border: var(--it-rule);
+  border-radius: var(--it-control-radius);
+  background: var(--it-tint);
+  color: var(--it-accent);
+  font-size: var(--it-small);
   font-weight: 750;
 }
-.topology-arrow { color: var(--faint); font-weight: 800; }
-.card-detail-list { display: grid; gap: var(--space-3); }
-.card-detail-list div { padding-top: var(--space-3); border-top: 1px solid var(--line); }
-.card-detail-list strong { display: block; margin-bottom: var(--space-1); font-size: .75rem; }
-.card-detail-list span { color: var(--muted); font-size: .78rem; }
+.topology-arrow { color: var(--it-muted); font-weight: 800; }
+.card-detail-list { font-size: var(--it-small); margin-top: var(--it-md); }
+.card-detail-list > div { padding-top: var(--it-md); border-top: var(--it-rule); }
+.card-detail-list strong { display: block; margin-bottom: var(--it-xs); }
+.card-detail-list ul { margin: 0; padding-inline-start: var(--it-lg); }
+.card-detail-list span { color: var(--it-muted); }
 .scene-card { display: flex; flex-direction: column; }
-.scene-card .scene-action { margin-top: auto; padding-top: var(--space-5); }
+.scene-card .scene-action { margin-top: auto; padding-top: var(--it-lg); }
 .scene-action button {
   width: 100%;
-  padding: var(--space-3);
-  border: 1px solid var(--brand);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--brand-deep);
-  font-size: .78rem;
+  padding: var(--it-md);
+  border: 1px solid var(--it-accent);
+  border-radius: var(--it-control-radius);
+  background: var(--it-surface);
+  color: var(--it-accent);
+  font-size: var(--it-small);
   font-weight: 800;
 }
-.scene-action button:hover { background: var(--brand-soft); }
-.related-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
-.related-links a { color: var(--brand-deep); font-size: .74rem; font-weight: 750; text-decoration: none; }
-.related-links a:hover { text-decoration: underline; }
-.judgment-card { background: linear-gradient(160deg, var(--violet-soft), var(--paper-soft) 52%); }
-.judgment-card .judgment-kind { background: var(--paper); color: var(--violet); }
-.judgment-card .statement { margin: var(--space-4) 0; color: var(--ink); font-size: 1.02rem; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; }
+.scene-action button:hover { background: var(--it-tint); }
+.related-links { display: flex; flex-wrap: wrap; gap: var(--it-md); margin-top: var(--it-lg); }
+.judgment-card .judgment-kind { background: var(--it-tint); color: var(--it-accent); }
+.judgment-card .statement { font-size: var(--it-body); font-weight: 650; }
 .data-error {
-  padding: var(--space-6);
-  border: 1px solid var(--rose-line);
-  border-radius: var(--radius-md);
-  background: var(--rose-soft);
-  color: var(--rose);
+  padding: var(--it-xl);
+  border: 1px solid var(--it-danger);
+  border-radius: var(--it-radius);
+  background: var(--it-danger-soft);
+  color: var(--it-danger);
 }
 .site-footer {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding: 0 0 var(--space-8);
-  color: var(--muted);
-  font-size: .75rem;
+  align-items: center;
+  gap: var(--it-lg);
+  border-top: var(--it-rule);
+  padding-block: var(--it-lg);
+  color: var(--it-muted);
+  font-size: var(--it-small);
 }
-.site-footer a { color: var(--brand-deep); font-weight: 750; text-decoration: none; }
 @media (max-width: 66rem) {
-  .question-layout { grid-template-columns: 1fr; }
+  .question-layout { grid-template-columns: minmax(0, 1fr); gap: var(--it-lg); }
   .question-rail { position: static; }
   .preset-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .preset-box { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; }
-  .preset-box strong { margin: var(--space-2) 0 0; }
+  .preset-button { text-align: center; }
 }
 @media (max-width: 48rem) {
-  .site-header { min-height: 4rem; }
-  .header-meta span { display: none; }
-  .hero { padding-top: var(--space-8); }
-  .chain { grid-template-columns: repeat(2, 1fr); }
-  .chain-step:not(:last-child)::after { display: none; }
+  .info-tool .tab-nav.info-tabs { justify-content: space-between; }
+  .tab-nav .tab { white-space: nowrap; }
+  .tab-nav { margin-bottom: var(--it-lg); }
   .panel-head { display: block; }
-  .panel-head p { margin-top: var(--space-3); }
+  .panel-head p { margin-top: var(--it-sm); }
+  .question-rail, .question-card, .result { padding: var(--it-md); }
   .framework-grid, .topology-grid, .scene-grid, .judgment-grid { grid-template-columns: 1fr; }
-  .result-grid { grid-template-columns: 1fr; }
-  .detail-card.wide { grid-column: auto; }
-  .preset-list { grid-template-columns: 1fr; }
-  .preset-box { display: block; }
-  .preset-box strong { margin-bottom: var(--space-3); }
+  .result-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 35rem) {
+  .progress { justify-content: space-between; padding: var(--it-xs) var(--it-sm) var(--it-sm); overflow: hidden; }
+  .progress-state { flex-direction: column; align-items: flex-start; gap: 0; }
+  .progress-track { position: absolute; inset: auto 0 0; }
+  .option-list, .metric-row { grid-template-columns: 1fr; }
+  .metric-row { gap: var(--it-xs); }
+  .preset-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 26.25rem) {
-  .site-shell { width: min(calc(100% - 1.1rem), var(--max-width)); }
-  .header-meta { display: none; }
-  .hero h1 { font-size: 2.3rem; }
-  .boundary-note { padding: var(--space-3); font-size: .78rem; }
-  .panel { padding: var(--space-4); border-radius: var(--radius-md); }
-  .option-list { grid-template-columns: 1fr; }
-  .result-head { display: block; }
-  .result-status { display: inline-flex; margin-top: var(--space-3); }
-  .metric-row { grid-template-columns: 1fr; gap: var(--space-1); }
-  .metric-row .metric-kind { width: max-content; }
-  .card-fact { grid-template-columns: 4.7rem 1fr; }
-  .site-footer { display: block; }
-  .site-footer span { display: block; margin-top: var(--space-2); }
+  .site-footer { flex-direction: column; align-items: flex-start; gap: var(--it-xs); }
+  .card-top { flex-wrap: wrap; }
 }
 </style>
+<link rel="stylesheet" href="../../assets/css/information-tools.css" />
 </head>
-<body>
-<div id="agentHubApp" class="site-shell">
-  <header class="site-header">
-    <a class="brand" href="../../index.html" aria-label="返回 Leo Liu 主页">
-      <span class="brand-mark">LL</span>
-      <span>Agent 认知全景</span>
-    </a>
-    <div class="header-meta">
-      <span>静态判断工具 · 2026.08.30</span>
-      <a href="../../index.html">返回主页 ↗</a>
+<body class="info-tool">
+<div id="agentHubApp">
+  <header class="info-header">
+    <div class="info-frame info-masthead">
+      <a class="info-brand" href="../../index.html#tools" aria-label="Leo Liu · 返回主页工具区"><span class="info-wordmark">Leo</span><span class="info-brand-label">信息工具</span></a>
+      <nav class="info-steps" data-workflow-nav aria-label="信息工具导航">
+        <a class="chain-step" href="../radar/index.html"><span class="chain-index">1 信源</span></a>
+        <a class="chain-step" href="../trends/index.html"><span class="chain-index">2 信号</span></a>
+        <a class="chain-step" href="../ai-insights/index.html"><span class="chain-index">3 分析</span></a>
+        <a class="chain-step" href="../agent-hub/index.html" aria-current="step"><span class="chain-index">4 方法</span></a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">AGENT COGNITION / FIELD GUIDE 01</p>
-      <h1 id="page-title">Agent 认知全景：<em>先判断任务，再决定 Agent。</em></h1>
-      <p class="hero-copy">把“要不要上 Agent”拆成六个可回答的问题：先识别任务边界，再选择自动化、检索增强、工具型单 Agent、并行多 Agent或人工评审。</p>
-      <div id="boundary-note" class="boundary-note" role="note">这是静态规则判断：不调用模型、不接入生产数据，也不代表生产数据或效果。结论只用于帮助你形成方案假设，最终上线前仍需用真实数据复核。</div>
-      <nav class="chain" data-workflow-nav aria-label="跨页认知流程">
-        <a class="chain-step" href="../radar/index.html"><span class="chain-index">1 信源</span><strong>先找信源</strong><span>观察输入来自哪里</span></a>
-        <a class="chain-step" href="../trends/index.html"><span class="chain-index">2 信号</span><strong>再看信号</strong><span>确认变化是否值得响应</span></a>
-        <a class="chain-step" href="../ai-insights/index.html"><span class="chain-index">3 分析</span><strong>拆解分析</strong><span>把问题还原成任务事实</span></a>
-        <a class="chain-step" href="../agent-hub/index.html" aria-current="step"><span class="chain-index">4 方法</span><strong>形成方法</strong><span>决定是否需要 Agent</span></a>
-      </nav>
-    </section>
+  <section class="info-frame info-intro" aria-labelledby="page-title">
+    <div class="info-heading">
+      <h1 id="page-title">Agent 认知全景</h1>
+      <p class="info-deck">六问判断是否需要 Agent、何时转人工。</p>
+    </div>
+    <div id="boundary-note" class="info-meta" role="note">
+      <p><strong>静态判断</strong> · 不调用模型、不接入生产数据、不保存答案</p>
+      <p>档案整理于 2026-08-30。建议不代表生产数据或实测效果，上线前请复核。</p>
+    </div>
+  </section>
 
+  <main class="info-frame info-content">
     <div id="data-error" class="data-error" role="alert" hidden>决策模型暂时不可用。请检查本地静态服务器是否完整提供了 data/decision-model.js 与 decision-engine.js。</div>
 
     <div id="data-ready">
-      <nav class="tab-nav" role="tablist" aria-label="Agent 认知全景分区">
-        <button id="tab-decision" class="tab" role="tab" aria-selected="true" aria-controls="decision-panel" tabindex="0">⚖️ 决策与框架</button>
-        <button id="tab-arch" class="tab" role="tab" aria-selected="false" aria-controls="architecture-panel" tabindex="-1">⌘ 架构与故障</button>
-        <button id="tab-enterprise" class="tab" role="tab" aria-selected="false" aria-controls="enterprise-panel" tabindex="-1">▦ 企业场景</button>
-        <button id="tab-views" class="tab" role="tab" aria-selected="false" aria-controls="judgments-panel" tabindex="-1">◇ 判断框架</button>
+      <nav class="info-tabs tab-nav" role="tablist" aria-label="Agent 认知全景分区">
+        <button id="tab-decision" class="tab" role="tab" aria-selected="true" aria-controls="decision-panel" tabindex="0">决策与框架</button>
+        <button id="tab-arch" class="tab" role="tab" aria-selected="false" aria-controls="architecture-panel" tabindex="-1">架构与故障</button>
+        <button id="tab-enterprise" class="tab" role="tab" aria-selected="false" aria-controls="enterprise-panel" tabindex="-1">企业场景</button>
+        <button id="tab-views" class="tab" role="tab" aria-selected="false" aria-controls="judgments-panel" tabindex="-1">判断框架</button>
       </nav>
 
       <section id="decision-panel" class="panel" role="tabpanel" aria-labelledby="tab-decision" tabindex="0">
         <div class="panel-head">
-          <div><p class="kicker">01 / make the call</p><h2>六问决策器</h2></div>
-          <p>每道题都在收集一个会改变方案的事实。结果不仅告诉你“选什么”，也会说明“为什么”和“什么时候停”。</p>
+          <h2>六问决策器</h2>
+          <p>按实际情况选择，改答后会立即重新判断。</p>
         </div>
         <div class="question-layout">
           <aside class="question-rail">
-            <h3>从任务事实开始</h3>
-            <p>不要从模型能力倒推场景。先回答真实流程中的重复性、知识边界、拆解方式和风险。</p>
-            <div class="progress" aria-live="polite"><span id="progress-text">0 / 6 已回答</span><span class="progress-track"><span id="progress-bar" class="progress-bar"></span></span></div>
+            <h3>场景预设</h3>
+            <p>选择预设会替换六个答案，仍可改答。</p>
             <div id="scene-presets" class="preset-box"></div>
           </aside>
-          <div>
+          <div class="decision-body">
             <form id="decision-form" class="question-grid" novalidate>
-              <div id="question-list"></div>
+              <div class="progress">
+                <div class="progress-state" role="status" aria-atomic="true">
+                  <span id="progress-text">0 / 6 已回答</span>
+                  <strong id="progress-summary"></strong>
+                </div>
+                <span class="progress-track" aria-hidden="true"><span id="progress-bar" class="progress-bar"></span></span>
+                <button type="button" id="decision-jump" class="decision-jump" aria-controls="decision-result" hidden>查看结果</button>
+              </div>
+              <div id="question-list" class="question-grid"></div>
             </form>
-            <div id="decision-empty" class="empty-state">回答任意一题，先看当前证据是否足够；回答完整后，建议会更稳定。</div>
-            <section id="decision-result" class="result" aria-live="polite" hidden>
-              <div class="result-head"><div><p class="kicker">recommendation / explainable</p><h3 id="decision-mode"></h3></div><span id="decision-status" class="result-status"></span></div>
+            <div id="decision-empty" class="empty-state">选答后可查看还缺哪些信息。六问都明确且互不冲突时，这里会显示方案建议。</div>
+            <section id="decision-result" class="result" aria-labelledby="decision-mode" hidden>
+              <div class="result-head">
+                <h3 id="decision-mode" tabindex="-1" aria-describedby="decision-status"></h3>
+                <button type="button" id="review-answers" class="review-answers">核对六问</button>
+              </div>
+              <p id="decision-status" class="result-status"></p>
               <p id="decision-summary" class="result-summary"></p>
+              <div id="decision-issues" class="decision-issues" hidden>
+                <h4>需要补充或核对哪些信息？</h4>
+                <div id="decision-conflicts"></div>
+                <div id="review-questions" class="review-questions"></div>
+              </div>
               <div class="result-grid">
-                <div class="detail-card wide"><h4>命中的规则</h4><div id="decision-rules" class="explanation-list"></div></div>
-                <div class="detail-card"><h4>被排除的替代方案</h4><div id="decision-exclusions" class="explanation-list"></div></div>
-                <div class="detail-card"><h4>正常路径</h4><p id="decision-normal-path"></p></div>
-                <div class="detail-card"><h4>风险与 HITL</h4><p id="decision-controls"></p></div>
-                <div class="detail-card"><h4>失败回退</h4><p id="decision-fallback"></p></div>
-                <div class="detail-card"><h4>停止条件</h4><p id="decision-stop"></p></div>
-                <div class="detail-card wide"><h4>控制面板</h4><div id="control-chips" class="result-controls"></div></div>
-                <div class="detail-card wide"><h4>应测量什么</h4><div id="decision-metrics" class="metric-table"></div></div>
+                <div class="wide" id="decision-normal-path"><h4>下一步与正常链路</h4><p id="decision-steps"></p></div>
+                <div class="wide" id="decision-controls">
+                  <h4>风险与人工接管（HITL）</h4>
+                  <dl class="risk-answers">
+                    <dt>外部风险</dt><dd id="decision-risk"></dd>
+                    <dt>结果评估</dt><dd id="decision-evaluation"></dd>
+                  </dl>
+                  <div id="decision-handoff"></div>
+                  <div id="control-chips" class="result-controls"></div>
+                </div>
+                <div id="decision-rules"><h4>为什么这样选 · 命中规则</h4><div id="rule-reasons"></div></div>
+                <div id="decision-exclusions"><h4>为什么排除这些替代方案？</h4><div id="excluded-reasons"></div></div>
+                <div id="decision-stop"><h4>停止条件</h4><div id="stop-items"></div></div>
+                <div id="decision-fallback"><h4>失败回退</h4><div id="fallback-items"></div></div>
+                <div class="wide"><h4>试点时应测量什么？</h4><div id="decision-metrics" class="metric-table"></div></div>
               </div>
             </section>
           </div>
@@ -678,7 +506,7 @@ a { color: inherit; }
 
       <section id="architecture-panel" class="panel" role="tabpanel" aria-labelledby="tab-arch" tabindex="0" hidden>
         <div class="panel-head">
-          <div><p class="kicker">02 / design for failure</p><h2>架构不是拓扑图，是故障边界。</h2></div>
+          <h2>架构与故障边界</h2>
           <p>四种常见组合都标出适用条件、故障传播、重试边界和停止边界。越复杂的拓扑，越需要先证明它值得维护。</p>
         </div>
         <div id="topology-grid" class="topology-grid"></div>
@@ -686,7 +514,7 @@ a { color: inherit; }
 
       <section id="enterprise-panel" class="panel" role="tabpanel" aria-labelledby="tab-enterprise" tabindex="0" hidden>
         <div class="panel-head">
-          <div><p class="kicker">03 / scene presets</p><h2>场景预设：让判断落到业务。</h2></div>
+          <h2>企业场景预设</h2>
           <p>预设不是答案，而是一组可以被替换的起点。点击“用此场景预填”，回到六问决策器检查假设是否成立。</p>
         </div>
         <div id="scene-grid" class="scene-grid"></div>
@@ -694,7 +522,7 @@ a { color: inherit; }
 
       <section id="judgments-panel" class="panel" role="tabpanel" aria-labelledby="tab-views" tabindex="0" hidden>
         <div class="panel-head">
-          <div><p class="kicker">04 / product judgment</p><h2>把观点写成可复核的判断。</h2></div>
+          <h2>把观点写成可复核的判断</h2>
           <p>每条判断都带适用条件、反例和下一条证据需求，避免把漂亮的 Agent 叙事误当成通用规律。</p>
         </div>
         <div id="judgment-grid" class="judgment-grid"></div>
@@ -702,7 +530,7 @@ a { color: inherit; }
     </div>
   </main>
 
-  <footer class="site-footer"><a href="../../index.html">Leo Liu · AI Builder</a><span>静态页面 · 不保存问卷 · 候选框架资料待人工事实复核</span></footer>
+  <footer class="info-frame site-footer"><a href="../../index.html">Leo Liu · AI Builder</a><span>静态页面 · 不保存问卷 · 候选框架资料待人工事实复核</span></footer>
 </div>
 <script src="data/decision-model.js"></script>
 <script src="decision-engine.js"></script>

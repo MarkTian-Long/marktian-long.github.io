@@ -247,6 +247,19 @@ test('metrics require a legal kind, explicit as_of and an HTTPS source URL', () 
   }
 });
 
+test('a second metric may predate the observation and link to its own source, but never postdate the snapshot', () => {
+  const snapshot = validSnapshot();
+  const { metrics } = snapshot.boards[0].items[0];
+  const earlier = {
+    ...metrics[0], label: 'Earlier proxy', kind: 'proxy',
+    as_of: '2026-08-28', source_url: 'https://example.org/metric/42',
+  };
+  metrics.push(earlier);
+  assert.doesNotThrow(() => contract.assertValidSnapshot(snapshot, { now: '2026-09-01' }));
+  earlier.as_of = '2026-08-31';
+  assert.throws(() => contract.assertValidSnapshot(snapshot, { now: '2026-09-01' }), /metric\.as_of.*snapshot\.as_of/);
+});
+
 test('deep dive actions require a next research question and item ids stay unique', () => {
   const item = validItem({
     judgment: { ...validItem().judgment, next_question: '' },

@@ -1,4 +1,4 @@
-# AI 产品研究档案
+# AI 产品拆解
 
 ## 这是什么
 
@@ -8,12 +8,15 @@
 
 ## 使用方式
 
-1. 在类别或决策主题中筛选档案，组合筛选可缩小比较范围。
-2. 打开一条档案，使用五个分区阅读：决策摘要、产品机制、竞争取舍、证据账本、演化与边界。
-3. 通过 `?product=<id>&tab=<tab-id>` 直接打开指定产品和分区；无效参数会保留列表并给出提示。
-4. 在档案内使用 Tab 移动焦点、方向键切换分区、Esc 关闭弹窗；关闭后焦点回到打开按钮。
+1. 按产品类别、决策主题或两者的组合筛选。结果标题显示匹配数量，卡片列出全部决策主题。清除筛选会回到全部产品。
+2. 打开档案后，可在决策摘要、产品机制、竞争取舍、证据账本、演化与边界五区之间切换。读到页面底部时，分区与关闭按钮仍可操作。
+3. 在「竞争取舍」逐项对照收益、代价、适用边界和作者分析，点参考资料可在新标签页查看对应原文。进入「证据账本」查看指标定义、限制和完整来源。Sora 的「记录时可用」仅指所列日期的状态。
+4. 地址栏的 `?product=<id>&tab=<tab-id>` 仍可直达详情。筛选时还会保留 `category`（类别名称）和 `theme`（主题 ID），例如 [AI 创作中关于分发的两份档案，直接看 Sora 的取舍](index.html?category=AI+%E5%88%9B%E4%BD%9C&theme=distribution&product=sora&tab=tradeoffs)。无法识别的产品会在列表提示，未知分区会在弹窗内提示并打开摘要。与目标产品冲突的筛选项会被忽略。
+5. 用 Tab 移动焦点，焦点在分区按钮时用方向键、Home 或 End 切换。浏览器前进和后退可重访已读分区。点击关闭或按 Esc 直接回到筛选列表并聚焦对应产品，刷新后也能恢复。
 
-页脚工作流按固定顺序连接：`1 信源 → 2 信号 → 3 分析 → 4 方法`。四项均使用工具目录内的相对链接，本页 `3 分析` 是唯一带 `aria-current="step"` 的步骤，导航保留 `nav[data-workflow-nav]` 契约。
+顶栏左侧的 Leo 链接可返回主页工具区，右侧按 `1 信源 → 2 信号 → 3 分析 → 4 方法` 导航。四项均使用工具目录内的相对链接，本页 `3 分析` 是唯一带 `aria-current="step"` 的步骤。页面保留唯一的 `nav[data-workflow-nav]`，打开档案后顶栏和列表一起进入不可交互状态。
+
+本页保留独立的筛选、档案卡片和详情逻辑。最后加载的 [信息工具共用样式](../../assets/css/information-tools.css) 提供页头、内容宽度、系统字体栈、颜色和控件样式。私有 [style.css](style.css) 负责卡片、弹窗及窄屏分区排版，无需加载主页样式或远程字体。
 
 ## 数据契约
 
@@ -22,7 +25,7 @@
 - `id`、`name`、`company`、`category`、`lifecycle`、`archiveDate`、`factReviewStatus`
 - `thesis`：作者判断及其 `evidenceRefs`
 - `decisionThemes`：用于主题筛选的稳定主题 ID
-- `decisions`：至少三条，每条包含选择、原因、取舍和来源引用
+- `decisions`：至少三条，每条包含选择、原因、取舍和来源引用。摘要按 `tabs.summary.decisionIds` 渲染，取舍按 `tabs.tradeoffs.rows[].decision` 关联同一决策的原因、代价分析与 `evidenceRefs`，两区以 ID 一一对应，允许顺序不同。
 - `uncertainties`：至少两条，明确开放问题、观察状态或边界
 - `keyMetrics`：每项包含定义、`kind`、`asOf`、`sourceRefs` 和 caveat；本档案的定性 `external-research` 指标中，`asOf` 也表示档案整理日期，不是性能测量日期；`kind` 只能是 `target`、`proxy`、`offline-measured`、`production-result`、`external-research`
 - `sources`：带唯一 ID、标题、日期、类型和 HTTPS URL 的来源账本；`date` 的语义是档案整理日期，不是来源发布日期，也不代表该 URL 已在该日被访问核验
@@ -48,14 +51,14 @@ cd scripts
 node --test ai-insights-depth.test.js
 ```
 
-浏览器测试使用 Node 内置 `node:test`、Playwright Chromium 和项目的 `createStaticServer`：
+浏览器测试使用 Node 内置 `node:test`、Playwright Chromium 和项目的 `createStaticServer`，拦截非本地请求。
 
 ```powershell
 cd scripts
-npm test -- ai-insights-depth.browser.test.js
+node --test ai-insights-depth.browser.test.js
 ```
 
-浏览器测试覆盖筛选、空结果、五个分区深链（逐个从全新 URL 打开并覆盖刷新）、无效深链、键盘可用性、焦点恢复、history Back、工作流链接以及 404、非法 JSON、部分无效记录、重复 ID、恶意文本、非法 URL 和重试恢复。默认先启动 Playwright bundled Chromium；若其因 `spawn EPERM` 启动失败，测试会自动回退到本机 Edge。仍可用 `PLAYWRIGHT_EXECUTABLE_PATH` 显式指定浏览器路径，且优先级最高。
+浏览器测试覆盖组合筛选与空结果、五区深链与无效参数、刷新和前进后退后的列表及焦点恢复、键盘操作、窄屏滚动和触控、调换取舍顺序后的来源对应、工作流链接，以及 404、非法 JSON、部分无效记录、重复 ID、恶意文本、非法 URL 和重试恢复。默认使用 Playwright 自带的 Chromium。若遇到 `spawn EPERM` 会回退到本机 Edge，也可优先通过 `PLAYWRIGHT_EXECUTABLE_PATH` 指定浏览器路径。
 
 ## 维护边界
 

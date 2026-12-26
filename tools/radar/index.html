@@ -25,109 +25,80 @@
 <!-- search-foundation-tool:end -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d3557'/><path d='M8 22 16 7l8 15h-4l-2-4h-5l-2 4H8Zm6-7h4l-2-4-2 4Z' fill='%23f4b183'/></svg>" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../assets/css/information-tools.css" />
 </head>
 
-<body data-radar-state="loading">
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand-link" href="../../index.html" aria-label="回到 Leo Liu 个人主页">
-                <span class="brand-mark" aria-hidden="true">↗</span>
-                <span>Leo Liu / WORKS</span>
+<body class="info-tool" data-radar-state="loading">
+    <header class="info-header">
+        <div class="info-frame info-masthead">
+            <a class="info-brand" href="../../index.html#tools" aria-label="Leo Liu · 返回主页工具区">
+                <span class="info-wordmark">Leo</span><span class="info-brand-label">信息工具</span>
             </a>
-            <nav class="semantic-nav" data-radar-nav data-workflow-nav aria-label="信息工作台导航">
-                <ol class="semantic-nav-list">
-                    <li><a href="../radar/index.html" aria-current="step">1 信源</a></li>
-                    <li><a href="../trends/index.html">2 信号</a></li>
-                    <li><a href="../ai-insights/index.html">3 分析</a></li>
-                    <li><a href="../agent-hub/index.html">4 方法</a></li>
-                </ol>
+            <nav class="info-steps" data-workflow-nav data-radar-nav aria-label="信息工具导航">
+                <a href="../radar/index.html" aria-current="step">1 信源</a>
+                <a href="../trends/index.html">2 信号</a>
+                <a href="../ai-insights/index.html">3 分析</a>
+                <a href="../agent-hub/index.html">4 方法</a>
             </nav>
-            <div class="header-meta">
-                <span class="eyebrow">AI · PRODUCT · BUILDER</span>
-                <span class="review-chip">人工整理 · 待逐条复核</span>
-            </div>
         </div>
     </header>
 
-    <main class="radar-main">
-        <section class="hero-block" aria-labelledby="pageTitle">
-            <div class="hero-copy">
-                <p class="section-kicker">SIGNAL DESK / 01</p>
-                <h1 id="pageTitle">前沿雷达</h1>
-                <p class="hero-lede">把“我该看什么”变成一条可复核的研究路线。</p>
-                <p class="hero-description">按研究意图选择入口，再用语言、类型、主题和优先级收窄信源。这里保存的是我的编辑判断与复核状态，不会在浏览器里实时探测外链。</p>
-            </div>
-            <div class="hero-note" aria-label="使用边界">
-                <span class="note-index">BOUNDARY</span>
-                <strong>这是编辑过的入口，不是可达性监控。</strong>
-                <span>链接是否可访问、内容是否更新，打开后由你现场确认。</span>
-            </div>
-        </section>
+    <section class="info-frame info-intro" aria-labelledby="pageTitle">
+        <div class="info-heading">
+            <h1 id="pageTitle">前沿雷达</h1>
+            <p class="info-deck">按研究问题选 AI 信源，了解用途和盲区。</p>
+        </div>
+        <div class="info-meta">
+            <p>
+                <strong id="coverageSummary"></strong>
+                <span id="dataStatus" class="info-badge is-caution">正在载入本地清单…</span>
+            </p>
+            <p>清单更新于 <time id="lastUpdated">—</time> · 建议<span id="reviewCadence">—</span>复核 · 不实时检测外链</p>
+        </div>
+    </section>
 
-        <section class="trust-panel" aria-labelledby="trustTitle">
-            <div class="trust-icon" aria-hidden="true">◎</div>
-            <div class="trust-copy">
-                <div class="trust-heading">
-                    <h2 id="trustTitle">覆盖摘要</h2>
-                    <span id="dataStatus" class="status-label">正在载入本地清单…</span>
-                </div>
-                <p id="coverageSummary">页面只读取同目录的静态数据文件；来源状态由逐条复核日期和状态字段表达，未复核项会明确标记。</p>
-            </div>
-            <div class="trust-facts" aria-label="维护信息">
-                <span class="fact-label">最近更新</span>
-                <strong id="lastUpdated">—</strong>
-                <span class="fact-label">复核节奏</span>
-                <strong id="reviewCadence">—</strong>
-            </div>
-        </section>
-
+    <main class="info-frame info-content">
         <div id="dataError" class="data-error" role="alert" hidden>
             <strong>本地数据暂不可用</strong>
-            <span>请确认 `data.js` 与页面位于同一目录。核心内容不会通过网络请求补齐。</span>
+            <span>请确认 <code>data.js</code> 与页面位于同一目录，恢复文件后刷新页面。</span>
         </div>
 
         <section class="intent-section" aria-labelledby="intentTitle">
             <div class="section-heading">
-                <div>
-                    <p class="section-kicker">RESEARCH INTENT</p>
-                    <h2 id="intentTitle">先选你现在要回答的问题</h2>
-                </div>
-                <p class="section-aside">预设只改变推荐顺序，不会替你宣称来源可信。</p>
+                <h2 id="intentTitle">你想研究什么？</h2>
+                <p class="section-aside">选择问题只调整顺序，再点一次取消。</p>
             </div>
-            <div id="intentGrid" class="intent-grid" role="list"></div>
+            <div id="intentGrid" class="intent-grid" role="group" aria-labelledby="intentTitle"></div>
+            <p id="activeIntent" class="active-intent"></p>
         </section>
 
         <section class="filter-section" aria-labelledby="filterTitle">
             <div class="filter-heading">
-                <div>
-                    <p class="section-kicker">SOURCE FILTERS</p>
-                    <h2 id="filterTitle">在推荐路径上继续收窄</h2>
-                    <p id="activeIntent" class="active-intent">全部来源 · 选择一个研究意图可调整推荐顺序</p>
-                </div>
-                <button id="clearFilters" class="button button-quiet" type="button">清空筛选</button>
+                <h2 id="filterTitle">筛选信源</h2>
+                <button id="clearFilters" class="info-choice" type="button">清空筛选</button>
             </div>
             <form id="filterForm" class="filter-grid">
                 <label class="filter-control" for="languageFilter">
                     <span>语言</span>
-                    <select id="languageFilter" name="language">
+                    <select id="languageFilter" class="info-control" name="language">
                         <option value="">全部语言</option>
                     </select>
                 </label>
                 <label class="filter-control" for="typeFilter">
                     <span>类型</span>
-                    <select id="typeFilter" name="type">
+                    <select id="typeFilter" class="info-control" name="type">
                         <option value="">全部类型</option>
                     </select>
                 </label>
                 <label class="filter-control" for="topicFilter">
                     <span>主题</span>
-                    <select id="topicFilter" name="topic">
+                    <select id="topicFilter" class="info-control" name="topic">
                         <option value="">全部主题</option>
                     </select>
                 </label>
                 <label class="filter-control" for="priorityFilter">
                     <span>优先级</span>
-                    <select id="priorityFilter" name="priority">
+                    <select id="priorityFilter" class="info-control" name="priority">
                         <option value="">全部优先级</option>
                     </select>
                 </label>
@@ -136,42 +107,36 @@
 
         <section class="sources-section" aria-labelledby="sourcesTitle">
             <div class="results-heading">
-                <div>
-                    <p class="section-kicker">CURATED SOURCES</p>
-                    <h2 id="sourcesTitle">信源清单</h2>
-                </div>
-                <p id="resultsSummary" class="results-summary" aria-live="polite">—</p>
+                <h2 id="sourcesTitle">信源清单</h2>
+                <a id="snapshotLink" class="snapshot-link" href="../trends/index.html" target="_blank" rel="noopener noreferrer">看历史信号 · 热点快照 <span aria-hidden="true">↗</span></a>
             </div>
-            <div id="sourceList" class="source-grid" aria-live="polite"></div>
-            <div id="emptyState" class="empty-state" role="status" hidden>
-                <span class="empty-icon" aria-hidden="true">∅</span>
+            <p id="resultsSummary" class="results-summary" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+            <div id="sourceList" class="source-grid"></div>
+            <div id="emptyState" class="empty-state" hidden>
                 <h3>没有符合这些条件的信源</h3>
-                <p>放宽一个筛选条件，或回到完整清单重新选择。</p>
-                <button id="resetFilters" class="button button-primary" type="button">重置筛选</button>
+                <p id="recoveryHint"></p>
+                <div id="filterSuggestions" class="filter-suggestions"></div>
+                <button id="resetFilters" class="info-choice" type="button">清空全部筛选</button>
             </div>
         </section>
 
         <section class="workflow-section" aria-labelledby="workflowTitle">
             <div class="section-heading">
-                <div>
-                    <p class="section-kicker">FROM SIGNAL TO NOTE</p>
-                    <h2 id="workflowTitle">把信息变成下一步动作</h2>
-                </div>
-                <p class="section-aside">四步是建议的处理栈，不是工具绑定。</p>
+                <h2 id="workflowTitle">找到线索后，怎么验证和使用？</h2>
+                <p class="section-aside">以下四步可按需选用。</p>
             </div>
             <ol id="workflowList" class="workflow-grid"></ol>
             <div class="next-step-panel">
                 <div>
-                    <span class="note-index">HANDOFF</span>
-                    <strong>线索需要进入公共热点面板时</strong>
-                    <span>下一步打开热点快照，继续看平台历史信号与作者判断。</span>
+                    <strong>想对照过去的热门话题？</strong>
+                    <span>热点快照收录了平台历史信号和作者判断，不会自动带入当前筛选。</span>
                 </div>
                 <a id="nextStep" class="next-step-link" href="../trends/index.html" target="_blank" rel="noopener noreferrer">进入热点快照 <span aria-hidden="true">↗</span></a>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="info-frame site-footer">
         <p>前沿雷达 · 个人精选，持续维护</p>
         <p>复核字段 ≠ 实时可达状态</p>
     </footer>

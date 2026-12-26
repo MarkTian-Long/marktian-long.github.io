@@ -79,6 +79,14 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
   noResultData.boards.forEach(board => board.items.forEach(item => { item.actions = ['watch']; }));
   const longTitleData = structuredClone(originalData);
   longTitleData.boards[0].items[0].title = '这是一个很长的信号标题，用来确认窄屏卡片会自然换行而不会把页面撑出横向滚动条';
+  const metricData = structuredClone(originalData);
+  const metricBoard = metricData.boards[0];
+  metricBoard.source.as_of = '2026-05-18';
+  metricBoard.items[0].metrics.push({
+    ...metricBoard.items[0].metrics[0],
+    label: '独立口径示例', value: '42', kind: 'proxy', as_of: '2026-05-17',
+    source_url: 'https://example.org/metric/42', definition: '测试口径。', caveat: '仅作回归测试。',
+  });
   const factsVerifiedData = structuredClone(originalData);
   factsVerifiedData.collection_mode = 'manual_fact_reviewed';
   factsVerifiedData.verification_level = 'manual_fact_reviewed';
@@ -96,7 +104,7 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await context.addInitScript(frozenClock);
-    await context.route(/https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
+    await context.route(requestUrl => requestUrl.origin !== url, route => route.abort());
     await context.route('**/tools/trends/data/trends.json', async route => {
       if (fixture === '404') return route.fulfill({ status: 404, contentType: 'text/plain', body: 'missing' });
       if (fixture === 'invalid') return route.fulfill({ status: 200, contentType: 'application/json', body: '{not-json' });
@@ -107,6 +115,7 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
       }
       if (fixture === 'no-result') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(noResultData) });
       if (fixture === 'long-title') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(longTitleData) });
+      if (fixture === 'metric') return route.fulfill({ json: metricData });
       if (fixture === 'facts-verified') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(factsVerifiedData) });
       return route.continue();
     });
@@ -126,7 +135,18 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     }));
     assert.doesNotMatch(await page.locator('.signal-meta').first().textContent(), /manual_reviewed|manual_fact_reviewed|candidate/);
     assert.match(await page.locator('.judgment-toggle').first().textContent(), /展开我的判断/);
+    const cards = page.locator('.signal-card:visible');
+    const signalIds = () => cards.evaluateAll(entries => entries.map(entry => entry.dataset.signalId));
+    assert.deepEqual(await signalIds(), originalData.boards[0].items.map(item => item.id));
+    assert.equal(await page.locator('.signal-card.featured').getAttribute('data-signal-id'), originalData.featured_id);
+    assert.match(await page.locator('.signal-card.featured').innerText(), /核心信号/);
+    assert.ok(await page.locator('#action-filter').evaluate(control => control.getBoundingClientRect().bottom <= innerHeight));
     assert.equal(await page.locator('[role="tab"][data-board-id]').count(), 5);
+    assert.equal(await page.locator('.info-brand[href="../../index.html#tools"]').count(), 1);
+    assert.equal(await page.locator('nav[data-workflow-nav]').count(), 1);
+    assert.equal(await page.locator('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]').count(), 0);
+    assert.ok(await page.evaluate(() => [...document.styleSheets].some(sheet =>
+      sheet.href?.endsWith('/assets/css/information-tools.css') && sheet.cssRules.length > 0)));
     assert.equal(await page.locator('#workflow .workflow-step').count(), 4);
     assert.deepEqual(await page.locator('#workflow .workflow-title').allTextContents(), ['信源', '信号', '分析', '方法']);
     assert.deepEqual(await page.locator('#workflow .workflow-step').evaluateAll(links => links.map(link => link.getAttribute('href'))), [
@@ -140,6 +160,8 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     await page.locator('#app[data-state="ready"]').waitFor();
     assert.equal(await page.locator('#verification-status').textContent(), '事实逐条核验');
     assert.match(await page.locator('#historical-caveat').textContent(), /事实核验截至 2026-08-30/);
+    assert.doesNotMatch(await page.locator('body').innerText(), /本轮仅结构检查|历史事实未重验/);
+    assert.match(await page.locator('.judgment-panel').first().textContent(), /事实核验记录/);
     assert.doesNotMatch(await page.locator('body').textContent(), /manual_reviewed|manual_fact_reviewed|candidate/);
     fixture = 'good';
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -152,8 +174,19 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     assert.equal(await page.evaluate(() => document.activeElement?.dataset.boardId), await boardTabs.nth(1).getAttribute('data-board-id'));
     await page.keyboard.press('Enter');
     assert.equal(await boardTabs.nth(1).getAttribute('aria-selected'), 'true');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.boardId), 'product-hunt');
+    await page.locator('#action-filter').selectOption('adopt');
+    assert.deepEqual(await signalIds(), ['signal-product-hunt-03']);
+    assert.deepEqual(await boardTabs.locator('.board-count').allTextContents(), ['2', '1', '1', '1', '1']);
+    assert.match(await page.locator('#result-count').innerText(), /评估落地.*1.*5/);
+    await boardTabs.nth(1).press('Home');
+    assert.deepEqual(await signalIds(), ['signal-github-ai-03', 'signal-github-ai-06']);
+    await page.keyboard.press('ArrowRight');
+    assert.deepEqual(await signalIds(), ['signal-product-hunt-03']);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.boardId), 'product-hunt');
 
     await page.locator('#action-filter').selectOption('deep_dive');
+    assert.deepEqual(await signalIds(), ['signal-product-hunt-01', 'signal-product-hunt-04']);
     await page.locator('.signal-card').first().waitFor();
     assert.ok(await page.locator('.signal-card').evaluateAll(cards => cards.every(card => card.dataset.actions.split(' ').includes('deep_dive'))));
 
@@ -163,15 +196,37 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     await judgmentToggle.click();
     assert.equal(await judgmentToggle.getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator(`#${judgmentId}`).isVisible(), true);
-    assert.match(await page.locator(`#${judgmentId}`).textContent(), /变化|证据|影响|不确定性|下一步/);
+    const judgmentText = await page.locator(`#${judgmentId}`).innerText();
+    assert.match(judgmentText, /变化[\s\S]*历史观察记录（非独立证据）[\s\S]*影响[\s\S]*不确定性[\s\S]*下一步[\s\S]*下一研究问题/);
+    const judgment = originalData.boards[1].items[0].judgment;
+    assert.ok(judgmentText.includes(judgment.next_step) && judgmentText.includes(judgment.next_question));
     assert.ok(await page.locator('a[target="_blank"]').evaluateAll(links => links.every(link => /^https:\/\//.test(link.href) && /noopener/.test(link.rel) && /noreferrer/.test(link.rel))));
     await capture(page, 'desktop-filter-expanded.png');
 
     await page.locator('#view-tab-sources').click();
     assert.equal(await page.locator('#sources-panel').isVisible(), true);
     assert.equal(await page.locator('#signals-panel').isVisible(), false);
+    assert.deepEqual(await signalIds(), []);
+    assert.equal(await page.locator('.source-card').count(), originalData.boards.length);
+    const source = page.locator('.source-card').first();
+    assert.equal(await source.locator('.source-link').getAttribute('href'), originalData.boards[1].source.url);
+    assert.ok((await source.innerText()).includes(originalData.boards[1].ranking_basis));
     await capture(page, 'desktop-sources.png');
     await page.locator('#view-tab-signals').click();
+    assert.equal(await judgmentToggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('#action-filter').inputValue(), 'deep_dive');
+
+    fixture = 'metric';
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#app[data-state="ready"]').waitFor();
+    const metric = cards.first().locator('.metric').nth(1);
+    assert.match(await metric.innerText(), /独立口径示例/);
+    assert.match(await metric.innerText(), /2026-05-17/);
+    assert.match(await metric.innerText(), /代理指标/);
+    assert.equal(await metric.locator('a').getAttribute('href'), 'https://example.org/metric/42');
+    assert.match(await metric.innerText(), /测试口径。[\s\S]*仅作回归测试。/);
+    await page.locator('#view-tab-signals').press('ArrowRight');
+    assert.match(await source.innerText(), /来源记录 2026-05-18\s*快照观察 2026-05-19/);
 
     fixture = 'no-result';
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -179,11 +234,18 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     await page.locator('#action-filter').selectOption('adopt');
     await page.locator('#filter-empty').waitFor({ state: 'visible' });
     assert.match(await page.locator('#filter-empty').textContent(), /没有符合|无结果/);
+    assert.deepEqual(await signalIds(), []);
+    await page.locator('#filter-empty button').press('Enter');
+    assert.equal(await page.locator('#filter-empty').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'action-filter');
+    assert.equal(await page.locator('#action-filter').inputValue(), 'all');
+    assert.deepEqual(await signalIds(), originalData.boards[0].items.map(item => item.id));
 
     for (const mode of ['404', 'invalid', 'empty']) {
       fixture = mode;
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.locator('#app[data-state="error"]').waitFor();
+      assert.doesNotMatch(await page.locator('body').innerText(), /加载中|等待数据/);
       assert.equal(await page.locator('#retry-button').isVisible(), true);
       assert.match(await page.locator('#error-state').textContent(), mode === 'empty' ? /空板块|没有可用/ : /加载失败|JSON|不存在/);
       assert.equal(await page.locator('.signal-card').count(), 0);
@@ -191,6 +253,8 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
       fixture = 'good';
       await page.locator('#retry-button').click();
       await page.locator('#app[data-state="ready"]').waitFor();
+      assert.equal(await page.locator('#snapshot-dates').isVisible(), true);
+      assert.match(await page.locator('#snapshot-status').innerText(), /历史快照/);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -200,22 +264,42 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     assert.equal(await page.locator('.judgment-toggle').first().evaluate(button => button.getBoundingClientRect().height >= 44), true);
     assert.ok(await page.locator('.signal-title').evaluateAll(titles => titles.every(title => title.getBoundingClientRect().width <= window.innerWidth)));
     await page.evaluate(() => window.scrollTo(0, 0));
+    assert.ok(await page.locator('#action-filter').evaluate(control => control.getBoundingClientRect().bottom <= innerHeight));
+    assert.ok(await page.locator('.board-tab, #action-filter, .view-tab').evaluateAll(controls =>
+      controls.every(control => control.getBoundingClientRect().height >= 44)));
     await capture(page, 'mobile-default.png');
+    await boardTabs.nth(1).click();
+    await page.locator('#action-filter').selectOption('adopt');
+    assert.deepEqual(await signalIds(), ['signal-product-hunt-03']);
+    await capture(page, 'mobile-filter.png');
+    await judgmentToggle.click();
+    assert.equal(await judgmentToggle.getAttribute('aria-expanded'), 'true');
+    await cards.first().evaluate(card => card.scrollIntoView({ behavior: 'instant' }));
+    assert.equal(await cards.first().locator('.metric-source').getAttribute('href'), originalData.boards[1].items[2].metrics[0].source_url);
+    await capture(page, 'mobile-metric.png');
+    await judgmentToggle.evaluate(button => button.scrollIntoView({ behavior: 'instant' }));
+    await capture(page, 'mobile-judgment.png');
     await page.locator('#view-tab-sources').click();
+    assert.ok((await source.innerText()).includes(originalData.boards[1].ranking_basis));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await capture(page, 'mobile-sources.png');
     await page.locator('#view-tab-signals').click();
+    assert.equal(await judgmentToggle.getAttribute('aria-expanded'), 'true');
     fixture = 'no-result';
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#app[data-state="ready"]').waitFor();
     await page.locator('#action-filter').selectOption('adopt');
     await page.locator('#filter-empty').waitFor({ state: 'visible' });
     await capture(page, 'mobile-no-results.png');
+    await page.locator('#filter-empty button').click();
+    assert.equal(await cards.count(), originalData.boards[0].items.length);
     fixture = 'long-title';
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#app[data-state="ready"]').waitFor();
     await page.locator('.signal-title').first().scrollIntoViewIfNeeded();
     await capture(page, 'mobile-long-title.png');
     await page.locator('.judgment-toggle').first().click();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await capture(page, 'mobile-long-title-expanded.png', { fullPage: true });
     assert.equal(pageErrors.length, 0, pageErrors.join('\n'));
     await context.close();
@@ -229,6 +313,7 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
     for (const [clock, label] of expectedFreshness) {
       const freshnessContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await freshnessContext.addInitScript(frozenClock, clock);
+      await freshnessContext.route(requestUrl => requestUrl.origin !== url, route => route.abort());
       await freshnessContext.route('**/tools/trends/data/trends.json', route => route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -239,6 +324,7 @@ test('trends v2 page renders research states, keyboard actions and recoverable l
       await freshnessPage.goto(`${url}/tools/trends/index.html`, { waitUntil: 'domcontentloaded' });
       await freshnessPage.locator('#app[data-state="ready"]').waitFor();
       assert.equal(await freshnessPage.locator('#snapshot-status').textContent(), label);
+      assert.equal(await freshnessPage.locator('#snapshot-status').evaluate(el => el.classList.contains('is-caution')), label !== '本期');
       await freshnessContext.close();
     }
     assert.equal(pageErrors.length, 0, pageErrors.join('\n'));

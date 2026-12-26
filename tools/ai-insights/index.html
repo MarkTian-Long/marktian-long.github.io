@@ -24,39 +24,39 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI 产品研究档案 · Leo Liu","description":"整理 AI 产品的公开资料与个人判断，按研究视角筛选产品档案，并标注档案日期与待人工事实复核边界。非实时数据。","url":"https://marktian-long.github.io/tools/ai-insights/","isPartOf":{"@type":"WebSite","name":"Leo Liu · AI Builder","url":"https://marktian-long.github.io/"},"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
 <!-- search-foundation-tool:end -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23131b2d'/><path d='M8 22 16 7l8 15h-4l-2-4h-5l-2 4H8Zm7-7h2l-1-3-1 3Z' fill='%23f3b35b'/></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/tools/ai-insights/style.css" />
+    <link rel="stylesheet" href="/tools/ai-insights/style.css?v=7" />
+    <link rel="stylesheet" href="../../assets/css/information-tools.css" />
 </head>
 
-<body>
+<body class="info-tool">
     <div class="page-shell">
-        <header class="site-header">
-            <div class="header-kicker"><span class="kicker-index">03</span><span>信号 → 分析</span></div>
-            <div class="header-layout">
-                <div class="header-copy">
-                    <h1>AI 产品<br /><em>研究档案</em></h1>
-                    <p class="header-lede">把产品判断写成可回查、可复核、知道边界的研究档案。</p>
-                    <p class="boundary-note" id="dataBoundary">静态研究档案 · 非实时 · 显示档案整理日期 · 待人工事实复核</p>
-                </div>
-                <div class="header-summary" aria-label="档案库状态">
-                    <span class="summary-label">ARCHIVE STATUS</span>
-                    <strong class="summary-count" id="productCount">载入中</strong>
-                    <span class="summary-caption">产品档案 / 公开资料核对</span>
-                </div>
+        <header class="info-header">
+            <div class="info-frame info-masthead">
+                <a class="info-brand" href="../../index.html#tools" aria-label="Leo Liu · 返回主页工具区">
+                    <span class="info-wordmark">Leo</span><span class="info-brand-label">信息工具</span>
+                </a>
+                <nav class="info-steps" data-workflow-nav aria-label="信息工具导航">
+                    <a href="../radar/index.html">1 信源</a>
+                    <a href="../trends/index.html">2 信号</a>
+                    <a href="index.html" aria-current="step">3 分析</a>
+                    <a href="../agent-hub/index.html">4 方法</a>
+                </nav>
             </div>
         </header>
 
-        <main id="mainContent">
-            <section class="research-controls" aria-labelledby="filterTitle">
-                <div class="controls-heading">
-                    <div>
-                        <span class="section-eyebrow">筛选研究视角</span>
-                        <h2 id="filterTitle">先选你要做的判断</h2>
-                    </div>
-                    <p class="filter-summary" id="filterSummary" aria-live="polite">显示全部档案</p>
-                </div>
+        <section class="info-frame info-intro" aria-labelledby="insightsTitle">
+            <div class="info-heading">
+                <h1 id="insightsTitle">AI 产品拆解</h1>
+                <p class="info-deck">对照产品选择、付出的代价和公开资料。</p>
+            </div>
+            <div class="info-meta" id="dataBoundary">
+                <p><strong id="productCount">载入中</strong> · 静态研究档案 · 非实时</p>
+                <p>标注档案整理日期 <span class="info-badge is-caution">待人工事实复核</span></p>
+            </div>
+        </section>
+
+        <main class="info-frame info-content" id="mainContent">
+            <section class="research-controls" aria-label="筛选产品档案">
                 <div class="filter-group" id="categoryGroup">
                     <span class="filter-label">产品类别</span>
                     <div class="filter-options" id="categoryFilters" role="group" aria-label="按产品类别筛选"></div>
@@ -65,7 +65,10 @@
                     <span class="filter-label">决策主题</span>
                     <div class="filter-options" id="themeFilters" role="group" aria-label="按决策主题筛选"></div>
                 </div>
-                <button class="clear-filters" id="clearFilters" type="button">清除筛选 <span aria-hidden="true">↗</span></button>
+                <div class="filter-results">
+                    <h2 class="filter-summary" id="filterSummary" aria-live="polite" aria-atomic="true">正在读取档案</h2>
+                    <button class="clear-filters" id="clearFilters" type="button" disabled>清除筛选</button>
+                </div>
             </section>
 
             <div class="status-region" id="statusRegion" aria-live="polite">
@@ -89,7 +92,7 @@
             <div class="notice hidden" id="deepLinkNotice" role="status"></div>
 
             <section class="product-grid" id="productGrid" aria-label="AI 产品档案列表">
-                <div class="loading-state" id="loadingState"><span class="loading-dot" aria-hidden="true"></span>正在读取研究档案…</div>
+                <div class="loading-state" id="loadingState">正在读取研究档案…</div>
                 <div class="state-panel state-panel--empty hidden" id="emptyState" role="status">
                     <span class="state-icon" aria-hidden="true">∅</span>
                     <div>
@@ -100,32 +103,20 @@
             </section>
         </main>
 
-        <footer class="site-footer">
-            <nav class="workflow-nav" data-workflow-nav aria-label="信息工具工作流">
-                <span class="workflow-label">WORKFLOW</span>
-                <a href="../radar/index.html" rel="noopener">1 信源</a>
-                <span aria-hidden="true">→</span>
-                <a href="../trends/index.html" rel="noopener">2 信号</a>
-                <span aria-hidden="true">→</span>
-                <a class="workflow-current" href="index.html" aria-current="step" rel="noopener">3 分析</a>
-                <span aria-hidden="true">→</span>
-                <a href="../agent-hub/index.html" rel="noopener">4 方法</a>
-            </nav>
-            <div class="footer-meta">
-                <p>公开资料研究 · 个人判断 · 不构成产品推荐或生产结果承诺</p>
-                <span>Leo Liu / AI Builder</span>
-            </div>
+        <footer class="info-frame footer-meta">
+            <p>公开资料研究 · 个人判断 · 不构成产品推荐或生产结果承诺</p>
+            <span>Leo Liu / AI Builder</span>
         </footer>
     </div>
 
     <div class="modal-overlay hidden" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle" aria-describedby="detailSummary" tabindex="-1">
         <div class="modal-card" id="detailCard">
-            <button class="modal-close" id="detailClose" type="button" aria-label="关闭产品档案">×</button>
-            <div id="detailContent"></div>
+            <button class="modal-close" id="detailClose" type="button" aria-label="关闭产品档案，返回列表" title="返回列表（Esc）">×</button>
+            <div class="detail-content" id="detailContent"></div>
         </div>
     </div>
 
-    <script src="/tools/ai-insights/script.js?v=5"></script>
+    <script src="/tools/ai-insights/script.js?v=7"></script>
     <script src="/assets/js/analytics.js" defer></script>
 </body>
 

@@ -55,11 +55,13 @@ const state = {
     theme: 'all',
     activeProductId: null,
     activeTab: 'summary',
-    lastFocused: null,
+    returningToList: false,
     loading: true,
 };
 
 const elements = {
+    pageShell: document.querySelector('.page-shell'),
+    detailCard: document.getElementById('detailCard'),
     productGrid: document.getElementById('productGrid'),
     loadingState: document.getElementById('loadingState'),
     emptyState: document.getElementById('emptyState'),
@@ -189,7 +191,13 @@ function isValidProduct(product) {
     const evolution = product.tabs.evolution;
     if (!isNonEmptyString(summary.problem) || !isNonEmptyString(summary.whyAi) || !isNonEmptyString(summary.humanRole) || !refsResolve(summary.decisionIds, decisionIds, true) || new Set(summary.decisionIds).size !== summary.decisionIds.length) return false;
     if (!isNonEmptyString(mechanism.summary) || !isStringArray(mechanism.system, 1) || !isNonEmptyString(mechanism.humanRole) || !isStringArray(mechanism.failureModes, 1)) return false;
-    if (!isNonEmptyString(tradeoffs.summary) || !Array.isArray(tradeoffs.rows) || tradeoffs.rows.length < 1 || tradeoffs.rows.some(row => !isObject(row) || !decisionIds.has(row.decision) || !isNonEmptyString(row.gain) || !isNonEmptyString(row.cost) || !isNonEmptyString(row.boundary))) return false;
+    if (!isNonEmptyString(tradeoffs.summary) || !Array.isArray(tradeoffs.rows)) return false;
+    const unmatchedDecisions = new Set(summary.decisionIds);
+    for (const row of tradeoffs.rows) {
+        if (!isObject(row) || !isNonEmptyString(row.gain) || !isNonEmptyString(row.cost) || !isNonEmptyString(row.boundary)) return false;
+        if (!unmatchedDecisions.delete(row.decision)) return false;
+    }
+    if (unmatchedDecisions.size) return false;
     if (!isNonEmptyString(evidence.summary) || !refsResolve(evidence.metricIds, metricIds, true) || new Set(evidence.metricIds).size !== evidence.metricIds.length || !isNonEmptyString(evidence.missing)) return false;
     if (!isNonEmptyString(evolution.summary) || !Array.isArray(evolution.timeline) || evolution.timeline.length < 1 || !isNonEmptyString(evolution.migrationBoundary) || !isNonEmptyString(evolution.counterEvidence)) return false;
     if (evolution.timeline.some(event => !isObject(event) || !isIsoDate(event.date) || !isNonEmptyString(event.event) || !VALID_TIMELINE_TYPES.has(event.type) || !refsResolve(event.evidenceRefs, sourceIds, true))) return false;
@@ -248,7 +256,7 @@ function timelineTypeLabel(type) {
 
 function surfaceStatusLabel(status) {
     return {
-        available: '当前可用',
+        available: '记录时可用',
         ended: '已停止',
         'sunset-scheduled': '计划退役',
     }[status] || status;
@@ -285,7 +293,7 @@ function renderFilterGroup(container, values, active, group, allLabel) {
     const options = ['all', ...values];
     options.forEach(value => {
         const label = value === 'all' ? allLabel : group === 'theme' ? themeLabel(value) : value;
-        const button = createElement('button', 'filter-option', label);
+        const button = createElement('button', 'filter-option info-choice', label);
         button.type = 'button';
         button.dataset.filterGroup = group;
         button.dataset.value = value;
@@ -294,8 +302,7 @@ function renderFilterGroup(container, values, active, group, allLabel) {
         button.addEventListener('click', () => {
             if (group === 'category') state.category = value;
             else state.theme = value;
-            renderFilters();
-            renderGrid();
+            updateList();
             focusFilterOption(group, value);
         });
         container.append(button);
@@ -309,11 +316,14 @@ function renderFilters() {
         .sort((a, b) => themeLabel(a).localeCompare(themeLabel(b), 'zh-CN'));
     renderFilterGroup(elements.categoryFilters, categories, state.category, 'category', '全部类别');
     renderFilterGroup(elements.themeFilters, themes, state.theme, 'theme', '全部主题');
-    const labels = [];
-    if (state.category !== 'all') labels.push(state.category);
-    if (state.theme !== 'all') labels.push(themeLabel(state.theme));
-    elements.filterSummary.textContent = labels.length ? `当前：${labels.join(' · ')}` : '显示全部档案';
     elements.clearFilters.disabled = state.category === 'all' && state.theme === 'all';
+}
+
+function updateList() {
+    setHidden(elements.deepLinkNotice, true);
+    history.replaceState(history.state, '', listPageUrl());
+    renderFilters();
+    renderGrid();
 }
 
 function filteredProducts() {
@@ -337,32 +347,36 @@ function createCard(product) {
     open.type = 'button';
     open.id = `product-card-${product.id}`;
     open.setAttribute('aria-label', `打开 ${product.name} 研究档案`);
-    open.addEventListener('click', () => openDetail(product.id, open));
+    open.addEventListener('click', () => openDetail(product));
 
     const top = createElement('div', 'card-topline');
     append(top,
         createElement('span', 'product-mark', product.logo || product.name.slice(0, 1)),
-        makeBadge(archive.label, `status-${archive.key}`));
+        makeBadge(archive.label, `status-${archive.key} info-badge is-caution`));
     const identity = createElement('div', 'card-identity');
     append(identity, createElement('h3', 'card-name', product.name), createElement('p', 'card-company', product.company));
     const thesis = createElement('p', 'card-thesis', product.thesis.text);
     const tags = createElement('div', 'card-tags');
     append(tags, makeBadge(product.category, 'category-badge'));
-    product.decisionThemes.slice(0, 2).forEach(theme => tags.append(makeBadge(themeLabel(theme), 'theme-badge')));
+    product.decisionThemes.forEach(theme => tags.append(makeBadge(themeLabel(theme), 'theme-badge')));
     const evidence = createElement('span', 'evidence-count', `${sourceCount(product)} 条来源`);
     const footer = createElement('div', 'card-footer');
     append(footer,
         createElement('span', 'archive-date', `整理 ${formatDate(product.archiveDate)}`),
-        createElement('span', 'card-cta', '打开档案 ↗'));
-    append(open, top, identity, thesis, tags, evidence, footer);
-    card.append(open);
+        evidence,
+        createElement('span', 'card-cta', '打开档案'));
+    append(open, top, identity, thesis, tags);
     if (product.lifecycle === 'historical') {
         const warning = product.surfaces?.length
-            ? `按 surface：${surfaceSummary(product)}`
+            ? surfaceSummary(product)
             : '历史状态：不作为当前选型推荐';
         const historical = createElement('p', 'card-warning', warning);
-        card.append(historical);
+        historical.id = `warning-${product.id}`;
+        open.setAttribute('aria-describedby', historical.id);
+        open.append(historical);
     }
+    open.append(footer);
+    card.append(open);
     return card;
 }
 
@@ -372,6 +386,12 @@ function renderGrid() {
     setHidden(elements.emptyState, true);
     if (state.loading) return;
     const visible = filteredProducts();
+    const labels = [];
+    if (state.category !== 'all') labels.push(state.category);
+    if (state.theme !== 'all') labels.push(themeLabel(state.theme));
+    elements.filterSummary.textContent = labels.length
+        ? `${labels.join(' · ')} · ${visible.length} 份档案`
+        : '全部产品';
     if (!visible.length) {
         setHidden(elements.emptyState, false);
         return;
@@ -441,15 +461,13 @@ async function loadProducts() {
         }
         state.products = valid;
         state.loading = false;
-        renderFilters();
-        renderGrid();
         elements.productCount.textContent = `${valid.length} 份档案`;
         if (valid.length !== payload.length) {
             setHidden(elements.partialLoadNotice, false);
             setHidden(elements.retryLoad, false);
             elements.partialLoadMessage.textContent = `已保留 ${valid.length} 份档案，跳过 ${payload.length - valid.length} 条无效记录。`;
         }
-        handleDeepLink();
+        handleDeepLink({ refreshList: true });
         if (retryWasFocused && elements.detailModal.classList.contains('hidden')) focusFirstVisibleControl();
     } catch (error) {
         console.error('[ai-insights] load failed', error);
@@ -501,7 +519,7 @@ function makeEvidenceRefs(product, refs) {
 function renderSurfaceStatuses(product) {
     if (!product.surfaces?.length) return null;
     const section = createElement('section', 'surface-statuses');
-    append(section, makeSectionTitle('SURFACE / 状态', '同一产品，不同入口分别判断'));
+    append(section, makeSectionTitle('入口状态', '按入口核对服务时间'));
     const list = createElement('div', 'surface-status-list');
     product.surfaces.forEach(surface => {
         const item = createElement('article', 'surface-status-item');
@@ -526,8 +544,9 @@ function renderSummaryPanel(product) {
         makeTextBlock('为什么需要 AI', product.tabs.summary.whyAi),
         makeTextBlock('人必须保留的判断', product.tabs.summary.humanRole));
     const decisions = createElement('div', 'decision-preview');
-    decisions.append(createElement('span', 'detail-label', '三项关键决策'));
-    product.decisions.forEach((decision, index) => {
+    decisions.append(createElement('span', 'detail-label', '关键决策'));
+    product.tabs.summary.decisionIds.forEach((id, index) => {
+        const decision = product.decisions.find(entry => entry.id === id);
         const item = createElement('div', 'decision-preview-item');
         append(item, createElement('span', 'decision-number', `0${index + 1}`), createElement('div', '', createElement('strong', '', decision.title), createElement('p', '', decision.choice)));
         decisions.append(item);
@@ -557,12 +576,18 @@ function renderTradeoffsPanel(product) {
     panel.append(createElement('p', 'detail-lead', product.tabs.tradeoffs.summary));
     const list = createElement('div', 'tradeoff-list');
     product.tabs.tradeoffs.rows.forEach(row => {
+        const decision = product.decisions.find(entry => entry.id === row.decision);
         const item = createElement('article', 'tradeoff-row');
+        const references = makeEvidenceRefs(product, decision.evidenceRefs);
+        references.prepend(createElement('span', 'detail-label', '参考资料'));
         append(item,
-            createElement('h3', 'tradeoff-title', row.decision),
+            createElement('h4', 'tradeoff-title', row.decision, createElement('span', '', decision.title)),
             makeTextBlock('得到', row.gain, 'tradeoff-cell'),
             makeTextBlock('付出', row.cost, 'tradeoff-cell'),
-            makeTextBlock('边界', row.boundary, 'tradeoff-cell'));
+            makeTextBlock('边界', row.boundary, 'tradeoff-cell'),
+            makeTextBlock('选择原因', decision.why, 'tradeoff-reason'),
+            makeTextBlock('代价分析', decision.tradeoff, 'tradeoff-reason'),
+            references);
         list.append(item);
     });
     panel.append(list);
@@ -601,7 +626,7 @@ function renderEvidencePanel(product) {
         link.href = source.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        append(row, link, createElement('span', 'source-date', `${source.type} · 档案整理 ${formatDate(source.date)}`));
+        append(row, link, createElement('span', 'source-date', `官方资料 · 档案整理 ${formatDate(source.date)}`));
         sources.append(row);
     });
     panel.append(sources);
@@ -644,11 +669,10 @@ function renderDetail(product) {
     const identity = createElement('div', 'detail-identity');
     append(identity, createElement('span', 'product-mark product-mark--large', product.logo || product.name.slice(0, 1)), createElement('div', '', createElement('span', 'detail-eyebrow', product.category), createElement('h2', '', product.name), createElement('p', '', product.company)));
     const meta = createElement('div', 'detail-status');
-    append(meta, makeBadge(archive.label, `status-${archive.key}`), createElement('span', '', archive.detail));
+    append(meta, makeBadge(archive.label, `status-${archive.key} info-badge is-caution`), createElement('span', '', archive.detail));
     header.append(identity, meta);
-    const summary = createElement('p', 'detail-summary', product.thesis.text);
-    summary.id = 'detailSummary';
     const metaLine = createElement('div', 'detail-meta-line');
+    metaLine.id = 'detailSummary';
     append(metaLine,
         createElement('span', '', `档案整理 ${formatDate(product.archiveDate)}`),
         createElement('span', '', `事实复核：${product.factReviewStatus}`),
@@ -660,11 +684,13 @@ function renderDetail(product) {
         link.rel = 'noopener noreferrer';
         metaLine.append(link);
     }
-    const tabs = createElement('div', 'detail-tabs');
+    const tabs = createElement('div', 'detail-tabs info-tabs');
     tabs.setAttribute('role', 'tablist');
     tabs.setAttribute('aria-label', '产品档案分区');
     TAB_IDS.forEach(tabId => {
-        const button = createElement('button', 'detail-tab', TAB_LABELS[tabId]);
+        const label = TAB_LABELS[tabId];
+        const button = createElement('button', 'detail-tab', label.slice(0, 2), createElement('span', '', label.slice(2)));
+        button.setAttribute('aria-label', label);
         button.type = 'button';
         button.id = `tab-button-${tabId}`;
         button.dataset.tab = tabId;
@@ -687,11 +713,11 @@ function renderDetail(product) {
     const archiveMark = createElement('span', 'archive-mark', product.lifecycle === 'historical' ? 'HISTORICAL SNAPSHOT' : 'RESEARCH SNAPSHOT');
     const detailTitle = identity.querySelector('h2');
     detailTitle.id = 'detailTitle';
-    append(elements.detailContent, header, summary, metaLine, tabs, ...panels, closeHint, archiveMark);
+    append(elements.detailContent, header, metaLine, tabs, ...panels, closeHint, archiveMark);
 }
 
 function detailPageUrl(productId, tabId) {
-    const url = new URL(window.location.href);
+    const url = new URL(listPageUrl(), window.location.href);
     url.searchParams.set('product', productId);
     url.searchParams.set('tab', tabId);
     return `${url.pathname}${url.search}${url.hash}`;
@@ -701,11 +727,17 @@ function listPageUrl() {
     const url = new URL(window.location.href);
     url.searchParams.delete('product');
     url.searchParams.delete('tab');
+    for (const key of ['category', 'theme']) {
+        if (state[key] === 'all') url.searchParams.delete(key);
+        else url.searchParams.set(key, state[key]);
+    }
     return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function pushHistoryUrl(url) {
-    if (window.history && window.history.pushState) window.history.pushState({}, '', url);
+    // Count only entries created by this viewer. A pasted URL has no list behind it.
+    const aiInsightsDepth = (history.state?.aiInsightsDepth || 0) + 1;
+    history.pushState({ aiInsightsDepth }, '', url);
 }
 
 function switchTab(tabId, { focus = false, syncHistory = true } = {}) {
@@ -724,44 +756,52 @@ function switchTab(tabId, { focus = false, syncHistory = true } = {}) {
         panel.classList.toggle('is-active', id === tabId);
     });
     if (syncHistory && state.activeProductId) {
+        setHidden(elements.deepLinkNotice, true);
         const params = new URLSearchParams(window.location.search);
         if (params.get('product') !== state.activeProductId || params.get('tab') !== tabId) pushHistoryUrl(detailPageUrl(state.activeProductId, tabId));
     }
-    if (focus) document.getElementById(`tab-button-${tabId}`)?.focus();
+    elements.detailCard.scrollTop = 0;
+    if (focus) document.getElementById(`tab-button-${tabId}`)?.focus({ preventScroll: true });
 }
 
-function openDetail(id, trigger, tabId = 'summary', { syncHistory = true } = {}) {
-    const product = state.products.find(item => item.id === id);
-    if (!product) return;
-    state.activeProductId = id;
+function openDetail(product, tabId = 'summary', { syncHistory = true } = {}) {
+    setHidden(elements.deepLinkNotice, true);
+    state.activeProductId = product.id;
     state.activeTab = TAB_IDS.includes(tabId) ? tabId : 'summary';
-    const candidate = trigger || document.activeElement;
-    state.lastFocused = isVisibleFocusable(candidate) ? candidate : elements.productGrid.querySelector('.product-open');
-    if (syncHistory) pushHistoryUrl(detailPageUrl(id, state.activeTab));
+    if (syncHistory) pushHistoryUrl(detailPageUrl(product.id, state.activeTab));
     renderDetail(product);
-    elements.detailModal.dataset.productId = id;
+    elements.detailModal.dataset.productId = product.id;
     elements.detailModal.setAttribute('aria-hidden', 'false');
     setHidden(elements.detailModal, false);
     document.body.classList.add('modal-open');
+    elements.pageShell.inert = true;
     switchTab(state.activeTab, { focus: false, syncHistory: false });
-    requestAnimationFrame(() => elements.detailClose.focus());
+    elements.detailClose.focus({ preventScroll: true });
 }
 
 function closeDetail({ syncHistory = true } = {}) {
-    const wasOpen = !elements.detailModal.classList.contains('hidden');
-    const restore = state.lastFocused;
-    if (syncHistory && wasOpen) {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has('product') || params.has('tab')) pushHistoryUrl(listPageUrl());
+    if (!state.activeProductId || state.returningToList) return;
+    const depth = history.state?.aiInsightsDepth;
+    if (syncHistory && depth && depth < history.length) {
+        state.returningToList = true;
+        history.go(-depth);
+        return;
     }
+    if (syncHistory) history.replaceState(null, '', listPageUrl());
+    const restore = document.getElementById(`product-card-${state.activeProductId}`);
+    setHidden(elements.deepLinkNotice, true);
+    elements.productGrid.before(elements.deepLinkNotice);
     setHidden(elements.detailModal, true);
     elements.detailModal.setAttribute('aria-hidden', 'true');
     elements.detailModal.removeAttribute('data-product-id');
     document.body.classList.remove('modal-open');
+    elements.pageShell.inert = false;
     state.activeProductId = null;
-    state.lastFocused = null;
     if (!isVisibleFocusable(restore)) focusFirstVisibleControl();
-    else restore.focus();
+    else {
+        restore.focus({ preventScroll: true });
+        restore.scrollIntoView({ block: 'nearest' });
+    }
 }
 
 function focusableInModal() {
@@ -805,40 +845,50 @@ function handleModalKeyboard(event) {
     }
 }
 
-function handleDeepLink() {
+function handleDeepLink({ refreshList = false } = {}) {
     const params = new URLSearchParams(window.location.search);
     const productId = params.get('product');
     const requestedTab = params.get('tab');
-    setHidden(elements.deepLinkNotice, true);
-    if (!productId && !requestedTab) {
-        if (!elements.detailModal.classList.contains('hidden')) closeDetail({ syncHistory: false });
-        return;
-    }
-    if (!productId) {
-        if (!elements.detailModal.classList.contains('hidden')) closeDetail({ syncHistory: false });
-        elements.deepLinkNotice.textContent = '无法打开详情：URL 缺少 product 参数，已保留档案列表。';
-        setHidden(elements.deepLinkNotice, false);
-        return;
-    }
     const product = state.products.find(item => item.id === productId);
+    const category = params.get('category');
+    const theme = params.get('theme');
+    // A product link takes precedence over obsolete or incompatible filters.
+    const candidates = product ? [product] : state.products;
+    const nextCategory = candidates.some(item => item.category === category) ? category : 'all';
+    const nextTheme = candidates.some(item => item.decisionThemes.includes(theme)) ? theme : 'all';
+    if (refreshList || state.category !== nextCategory || state.theme !== nextTheme) {
+        state.category = nextCategory;
+        state.theme = nextTheme;
+        renderFilters();
+        renderGrid();
+    }
+    setHidden(elements.deepLinkNotice, true);
     if (!product) {
-        if (!elements.detailModal.classList.contains('hidden')) closeDetail({ syncHistory: false });
-        elements.deepLinkNotice.textContent = `无法打开产品档案“${productId}”：未找到对应记录。`;
+        closeDetail({ syncHistory: false });
+        if (!params.has('product') && !params.has('tab')) return;
+        elements.deepLinkNotice.textContent = productId
+            ? `无法打开产品档案“${productId}”：未找到对应记录。`
+            : '无法打开详情，链接缺少产品名称。请从列表中选择档案。';
         setHidden(elements.deepLinkNotice, false);
         return;
+    }
+    if (state.activeProductId === productId) {
+        switchTab(TAB_IDS.includes(requestedTab) ? requestedTab : 'summary', { focus: true, syncHistory: false });
+    } else {
+        openDetail(product, requestedTab || 'summary', { syncHistory: false });
     }
     if (requestedTab && !TAB_IDS.includes(requestedTab)) {
+        elements.detailContent.querySelector('.detail-tabs').before(elements.deepLinkNotice);
         elements.deepLinkNotice.textContent = `未识别详情分区“${requestedTab}”，已打开 ${product.name} 的决策摘要。`;
         setHidden(elements.deepLinkNotice, false);
     }
-    openDetail(productId, null, requestedTab || 'summary', { syncHistory: false });
 }
 
 elements.clearFilters.addEventListener('click', () => {
     state.category = 'all';
     state.theme = 'all';
-    renderFilters();
-    renderGrid();
+    updateList();
+    focusFilterOption('category', 'all');
 });
 elements.retryLoad.addEventListener('click', loadProducts);
 elements.detailClose.addEventListener('click', closeDetail);
@@ -847,6 +897,11 @@ elements.detailModal.addEventListener('click', event => {
 });
 document.addEventListener('keydown', handleModalKeyboard);
 window.addEventListener('popstate', () => {
+    if (state.returningToList) {
+        state.returningToList = false;
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('product') || params.has('tab')) history.replaceState(null, '', listPageUrl());
+    }
     if (!state.loading) handleDeepLink();
 });
 

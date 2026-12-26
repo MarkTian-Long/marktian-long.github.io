@@ -23,6 +23,7 @@ const PUBLIC_FILES = [
   'llms.txt',
   'assets/css/style.css',
   'assets/css/style-light.css',
+  'assets/css/information-tools.css',
   'assets/images/og-cover.png',
   'assets/js/analytics.js',
   'assets/js/interview.js',

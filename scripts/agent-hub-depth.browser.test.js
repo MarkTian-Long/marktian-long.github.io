@@ -14,6 +14,8 @@ const fallbackBrowserPaths = [
 ].filter(Boolean);
 
 async function launchBrowser() {
+  const configured = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+  if (configured) return chromium.launch({ headless: true, executablePath: configured });
   try {
     return await chromium.launch({ headless: true });
   } catch (error) {
@@ -54,13 +56,92 @@ async function gotoAgentHub(page, url) {
   await page.goto(`${url}/tools/agent-hub/index.html`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#agentHubApp');
   await page.waitForSelector('#data-ready');
+  const header = page.getByRole('banner');
+  assert.equal(await header.getByRole('navigation', { name: '信息工具导航' }).getByRole('link').count(), 4);
+  assert.equal(await header.getByRole('link', { name: 'Leo Liu · 返回主页工具区' }).getAttribute('href'), '../../index.html#tools');
+  assert.equal(await page.locator('.info-tabs > [role="tab"]').count(), 4);
+  assert.equal(await page.locator('.info-choice.preset-button').count(), 6);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 }
 
 async function selectPreset(page, id) {
   await page.locator(`#${id}`).click();
   await page.locator('#decision-result').waitFor({ state: 'visible' });
+  await assertResultInView(page);
   return page.locator('#decision-mode').textContent();
 }
+
+async function assertResultInView(page) {
+  const heading = page.locator('#decision-mode');
+  const box = await heading.boundingBox();
+  const tabs = await page.getByRole('tablist').boundingBox();
+  assert.ok(box.y >= tabs.y + tabs.height && box.y + box.height <= page.viewportSize().height,
+    'the recommendation should be on screen and clear of the sticky tabs');
+  assert.equal(await heading.evaluate((element) => element === document.activeElement), true);
+}
+
+test('Agent Hub identifies unanswered and conflicting answers and returns to the right radio on a narrow screen', { timeout: 30000 }, async () => {
+  const { server, url } = await startServer();
+  let browser;
+  try {
+    browser = await launchBrowser();
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+    await gotoAgentHub(page, url);
+    const result = page.locator('#decision-result');
+    await page.locator('label[for="answer-taskClarity-clear"]').tap();
+    assert.match(await result.innerText(), /这项任务会怎样重复发生/);
+    assert.match(await page.locator('#progress-text').innerText(), /1\s*\/\s*6/);
+    const bar = await page.locator('#progress-bar').boundingBox();
+    assert.ok(bar.width > 0 && bar.height > 0);
+    await page.locator('#decision-jump').tap();
+    await assertResultInView(page);
+    await result.getByRole('button', { name: /这项任务会怎样重复发生/ }).tap();
+    assert.equal(await page.evaluate(() => document.activeElement.name), 'repeatability');
+    assert.equal(await page.locator('#answer-taskClarity-clear').isChecked(), true);
+    assert.equal(await page.locator('input[name="repeatability"]:checked').count(), 0);
+
+    await selectPreset(page, 'preset-legal-documents');
+    assert.match(await result.innerText(), /责任人批准后才允许外部写入/);
+    assert.match(await result.innerText(), /法务文档/);
+    await result.getByRole('button', { name: /核对六问/ }).tap();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'answer-taskClarity-clear');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'answer-taskClarity-unclear');
+    assert.match(await page.locator('#progress-text').innerText(), /6\s*\/\s*6/);
+    assert.match(await page.locator('.progress').innerText(), /待核对|需核对/);
+    await page.locator('#decision-jump').tap();
+    await assertResultInView(page);
+    assert.match(await result.innerText(), /已修改/);
+    assert.match(await result.innerText(), /验收标准不清晰，却要处理高风险或不可逆动作/);
+    assert.doesNotMatch(await result.innerText(), /责任人批准后才允许外部写入|input-incomplete|risk-contradiction/);
+    await result.getByRole('button', { name: /人工能否写出/ }).tap();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'answer-taskClarity-unclear');
+    const first = await page.locator('.question-card').first().boundingBox();
+    const progress = await page.locator('.progress').boundingBox();
+    assert.ok(first.y >= progress.y + progress.height, 'the question should clear the progress bar');
+    await page.keyboard.press('ArrowLeft');
+    assert.match(await result.innerText(), /责任人批准后才允许外部写入/);
+    assert.doesNotMatch(await result.innerText(), /已修改|验收标准不清晰/);
+    await page.locator('label[for="answer-evaluation-none"]').tap();
+    assert.match(await result.innerText(), /任务会持续发生，但没有稳定反馈或责任人/);
+    assert.equal(await result.getByRole('button', { name: /持续评估和追责/ }).count(), 1);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+    await page.setViewportSize({ width: 320, height: 680 });
+    await selectPreset(page, 'preset-it-helpdesk');
+    await result.getByRole('button', { name: /核对六问/ }).tap();
+    for (const key of [...Array(5).fill('Tab'), ...Array(5).fill('Shift+Tab')]) {
+      await page.keyboard.press(key);
+      const option = await page.locator('input:focus + label').boundingBox();
+      const sticky = await page.locator('.progress').boundingBox();
+      assert.ok(option.y >= sticky.y + sticky.height && option.y + option.height <= page.viewportSize().height,
+        `${key} should leave the entire focused option visible`);
+    }
+  } finally {
+    if (browser) await browser.close();
+    await stopServer(server);
+  }
+});
 
 test('Agent Hub depth supports six-question keyboard decisions, explainable outcomes and safe failure states', { timeout: 60000 }, async () => {
   const { server, url } = await startServer();
@@ -105,6 +186,11 @@ test('Agent Hub depth supports six-question keyboard decisions, explainable outc
     await maybeScreenshot(page, 'desktop-low-risk');
     assert.match(await page.locator('#decision-mode').textContent(), /传统自动化/);
     assert.match(await page.locator('#decision-mode').textContent(), /不需要 Agent/);
+    assert.match(await page.locator('#decision-result').innerText(), /异常或权限变化时转人工/);
+    assert.doesNotMatch(await page.locator('#decision-rules').innerText(), /deterministic-automation/);
+    const alternatives = await page.locator('#decision-exclusions').innerText();
+    assert.match(alternatives, /RAG[\s\S]*单 Agent[\s\S]*多 Agent/);
+    assert.equal(alternatives.match(/规则可枚举时/g)?.length, 1, 'show the shared exclusion reason once');
 
     const tabs = page.getByRole('tab');
     const tabPanels = page.getByRole('tabpanel', { includeHidden: true });
@@ -118,6 +204,31 @@ test('Agent Hub depth supports six-question keyboard decisions, explainable outc
       assert.equal(await tabPanels.nth(index).isVisible(), true);
     }
     await tabs.nth(0).click();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-views');
+    await page.keyboard.press('Home');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-decision');
+    assert.equal(await page.locator('#decision-panel').isVisible(), true);
+
+    assert.match(await selectPreset(page, 'preset-hr-recruiting'), /单 Agent/);
+    assert.equal(await page.locator('.info-choice[aria-current="true"]').innerText(), '招聘初筛');
+    const handoff = page.locator('#decision-handoff');
+    const controls = page.locator('#control-chips');
+    const highRisk = await handoff.innerText();
+    assert.match(await controls.innerText(), /审批：开启/);
+    assert.match(highRisk, /外部写入前展示参数与影响范围/);
+    assert.match(highRisk, /仅在责任人批准后执行.*尚未批准或被拒绝时暂停该写入/);
+    assert.doesNotMatch(highRisk, /批准或拒绝后继续|审批按需/);
+
+    await page.locator('#answer-risk-low').check();
+    assert.equal(await page.locator('.info-choice[aria-current="true"]').count(), 0);
+    assert.match(await page.locator('#decision-mode').innerText(), /单 Agent/);
+    assert.match(await controls.innerText(), /审批：按需/);
+    const lowRisk = await handoff.innerText();
+    assert.match(lowRisk, /审批按需.*若需审批.*仅在责任人批准后执行.*尚未批准或被拒绝时暂停该写入/);
+    assert.doesNotMatch(lowRisk, /批准或拒绝后继续|审批已开启/);
+    await page.locator('#answer-risk-irreversible').check();
+    assert.equal(await handoff.innerText(), highRisk);
 
     const parallelMode = await selectPreset(page, 'preset-bi-reporting');
     const retrievalMode = await selectPreset(page, 'preset-legal-documents');
@@ -137,6 +248,8 @@ test('Agent Hub depth supports six-question keyboard decisions, explainable outc
     assert.match(await page.locator('#decision-controls').textContent(), /HITL/);
     assert.match(await page.locator('#decision-controls').textContent(), /审计/);
     assert.match(await page.locator('#decision-controls').textContent(), /停止/);
+    assert.match(await page.locator('#decision-result').innerText(), /下一步[\s\S]*检索受控资料/);
+    assert.match(await page.locator('#decision-result').innerText(), /不可逆/);
     await maybeScreenshot(page, 'desktop-high-risk');
 
     await page.locator('input[name="knowledge"][value="judgment"]').check();
@@ -149,6 +262,8 @@ test('Agent Hub depth supports six-question keyboard decisions, explainable outc
     assert.match(await page.locator('#decision-controls').textContent(), /审批：开启/);
     assert.match(await page.locator('#control-chips').textContent(), /人工抽检/);
     assert.match(await page.locator('#control-chips').textContent(), /审批/);
+    assert.match(await page.locator('#decision-result').innerText(), /按预设比例人工抽检工具结果/);
+    assert.doesNotMatch(await page.locator('#decision-result').innerText(), /责任人批准后才允许外部写入/);
     await maybeScreenshot(page, 'desktop-medium-partial-controls');
 
     await page.locator('input[name="taskClarity"][value="unclear"]').check();

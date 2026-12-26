@@ -51,18 +51,10 @@
     function showDataError() {
         document.body.dataset.radarState = 'error';
         const errorBox = getElement('dataError');
-        const status = getElement('dataStatus');
         if (errorBox) errorBox.hidden = false;
-        if (status) {
-            status.textContent = '本地数据暂不可用';
-            status.className = 'status-label status-label-error';
-        }
-        ['intentGrid', 'filterForm', 'sourceList', 'workflowList'].forEach((id) => {
-            const element = getElement(id);
-            if (element) element.hidden = true;
+        document.querySelectorAll('.info-meta, .intent-section, .filter-section, .sources-section, .workflow-section .section-heading, #workflowList').forEach((element) => {
+            element.hidden = true;
         });
-        const activeIntent = getElement('activeIntent');
-        if (activeIntent) activeIntent.textContent = '请先恢复同目录的 data.js 文件';
     }
 
     function renderMeta() {
@@ -73,47 +65,52 @@
         }, {});
         const reviewedCount = data.sources.filter((source) => source.manualStatus === 'reviewed').length;
         const reviewSummary = reviewedCount > 0 ? `已逐条复核 ${reviewedCount} 条` : '待逐条复核';
-        getElement('dataStatus').textContent = `人工整理清单 · ${data.sources.length} 个来源 · ${reviewSummary}`;
-        getElement('coverageSummary').textContent = `${data.sources.length} 个来源 · 英文 ${languageCounts.en || 0} · 中文 ${languageCounts.zh || 0} · ${reviewSummary} · 覆盖 ${data.meta.coverageDimensions.join('、')}`;
+        getElement('dataStatus').textContent = `人工整理 · ${reviewSummary}`;
+        getElement('coverageSummary').textContent = `${data.sources.length} 个信源 · 英文 ${languageCounts.en || 0} · 中文 ${languageCounts.zh || 0}`;
         getElement('lastUpdated').textContent = data.meta.updatedAt;
         getElement('reviewCadence').textContent = LABELS.cadence[data.meta.reviewCadence] || data.meta.reviewCadence;
         const nextStep = getElement('nextStep');
         nextStep.href = data.meta.nextStep.href;
+        getElement('snapshotLink').href = data.meta.nextStep.href;
         nextStep.firstChild.textContent = `进入${data.meta.nextStep.label} `;
     }
 
     function renderIntents() {
         const intentGrid = getElement('intentGrid');
         intentGrid.replaceChildren();
-        state.data.intents.forEach((intent, index) => {
+        state.data.intents.forEach((intent) => {
             const button = createElement('button', 'intent-card');
             button.type = 'button';
             button.dataset.intent = intent.id;
             button.setAttribute('aria-pressed', 'false');
             button.append(
-                createElement('span', 'intent-number', `0${index + 1}`),
-                createElement('h3', '', intent.label),
-                createElement('p', '', intent.question),
-                createElement('span', 'intent-foot', `${intent.sourceIds.length} 个推荐来源 · ${intent.shortLabel}`)
+                createElement('strong', 'intent-label', intent.label),
+                createElement('span', 'intent-question', intent.question),
+                createElement('span', 'intent-foot')
             );
             button.addEventListener('click', () => {
                 state.selectedIntentId = state.selectedIntentId === intent.id ? '' : intent.id;
-                updateIntentState();
                 renderSources();
             });
             intentGrid.append(button);
         });
     }
 
-    function updateIntentState() {
-        document.querySelectorAll('[data-intent]').forEach((button) => {
-            button.setAttribute('aria-pressed', String(button.dataset.intent === state.selectedIntentId));
+    function updateIntentState(intent, sources) {
+        const visible = new Set(sources.map((source) => source.id));
+        const filtering = Object.values(state.filters).some(Boolean);
+        getElement('intentGrid').querySelectorAll('[data-intent]').forEach((button) => {
+            const question = state.data.intents.find((item) => item.id === button.dataset.intent);
+            const count = question.sourceIds.filter((id) => visible.has(id)).length;
+            button.setAttribute('aria-pressed', String(question === intent));
+            button.querySelector('.intent-foot').textContent = filtering
+                ? `推荐 ${question.sourceIds.length} · 符合筛选 ${count}`
+                : `推荐 ${question.sourceIds.length} 个信源`;
         });
         const activeIntent = getElement('activeIntent');
-        const intent = state.data.intents.find((candidate) => candidate.id === state.selectedIntentId);
         activeIntent.textContent = intent
             ? `${intent.label} · ${intent.description}`
-            : `全部来源 · 选择一个研究意图可调整推荐顺序`;
+            : '优先级表示建议阅读顺序，不代表可信度。';
     }
 
     function addOptions(selectId, values, labels) {
@@ -138,29 +135,28 @@
             });
         });
         getElement('filterForm').addEventListener('submit', (event) => event.preventDefault());
-        getElement('clearFilters').addEventListener('click', clearFilters);
-        getElement('resetFilters').addEventListener('click', clearFilters);
+        getElement('clearFilters').addEventListener('click', () => clearFilters());
+        getElement('resetFilters').addEventListener('click', () => clearFilters());
     }
 
-    function clearFilters() {
-        Object.keys(state.filters).forEach((key) => {
+    function clearFilters(keys = Object.keys(state.filters)) {
+        const recovering = !getElement('emptyState').hidden;
+        keys.forEach((key) => {
             state.filters[key] = '';
             getElement(`${key}Filter`).value = '';
         });
         renderSources();
+        if (recovering) getElement('resultsSummary').focus();
     }
 
-    function matchesFilters(source) {
-        const { filters } = state;
+    function matchesFilters(source, filters = state.filters) {
         return (!filters.language || source.language === filters.language)
             && (!filters.type || source.type === filters.type)
             && (!filters.topic || source.topics.includes(filters.topic))
             && (!filters.priority || source.priority === filters.priority);
     }
 
-    function orderedSources() {
-        const intent = state.data.intents.find((candidate) => candidate.id === state.selectedIntentId);
-        const recommendationOrder = new Map((intent ? intent.sourceIds : []).map((id, index) => [id, index]));
+    function orderedSources(recommendationOrder) {
         return state.data.sources
             .map((source, index) => ({ source, index }))
             .filter(({ source }) => matchesFilters(source))
@@ -184,7 +180,7 @@
         return detail;
     }
 
-    function createSourceCard(source) {
+    function createSourceCard(source, recommendation) {
         const card = createElement('a', 'source-card');
         card.dataset.sourceId = source.id;
         card.href = safeHttpsUrl(source.url);
@@ -192,17 +188,17 @@
         card.rel = 'noopener noreferrer';
 
         const cardTop = createElement('div', 'source-card-top');
-        cardTop.append(
-            createElement('span', 'source-type', `${LABELS.type[source.type]} · ${LABELS.role[source.role]}`),
-            createElement('span', 'manual-status', `● 人工复核：${LABELS.manualStatus[source.manualStatus]}`)
-        );
+        cardTop.append(createElement('span', 'source-type', `${LABELS.type[source.type]} · ${LABELS.role[source.role]}`));
+        if (recommendation) {
+            cardTop.append(createElement('span', 'intent-match', `${recommendation.label}推荐`));
+        }
         card.append(cardTop, createElement('h3', '', source.name), createElement('p', 'source-description', source.description));
 
         const meta = createElement('div', 'source-meta');
         meta.append(
             createChip(LABELS.language[source.language]),
             createChip(LABELS.updateCadence[source.updateCadence]),
-            createChip(LABELS.priority[source.priority], `priority-${source.priority}`),
+            createChip(`优先级 · ${LABELS.priority[source.priority]}`, `priority-${source.priority}`),
             createChip(LABELS.access[source.access])
         );
         card.append(meta);
@@ -216,22 +212,58 @@
         card.append(retention);
 
         const footer = createElement('div', 'source-card-footer');
-        footer.append(createElement('span', 'checked-date', source.lastReviewedAt ? `最近逐条复核 ${source.lastReviewedAt}` : '逐条复核日期：待补'));
+        const review = createElement('div', 'manual-status', LABELS.manualStatus[source.manualStatus]);
+        review.append(createElement('span', 'checked-date', source.lastReviewedAt ? `最近逐条复核 ${source.lastReviewedAt}` : '逐条复核日期：待补'));
+        footer.append(review);
         footer.append(createElement('span', 'source-action', '打开来源 ↗'));
         card.append(footer);
         return card;
     }
 
+    function renderRecovery() {
+        const suggestions = getElement('filterSuggestions');
+        suggestions.replaceChildren();
+        for (const [key, value] of Object.entries(state.filters)) {
+            if (!value) continue;
+            const relaxed = { ...state.filters, [key]: '' };
+            const count = state.data.sources.filter((source) => matchesFilters(source, relaxed)).length;
+            if (!count) continue;
+            const label = getElement(`${key}Filter`).selectedOptions[0].textContent;
+            const button = createElement('button', 'button button-primary', `取消“${label}” · 查看 ${count} 个`);
+            button.type = 'button';
+            button.addEventListener('click', () => clearFilters([key]));
+            suggestions.append(button);
+        }
+        suggestions.hidden = !suggestions.childElementCount;
+        getElement('recoveryHint').textContent = suggestions.hidden
+            ? '需要放宽至少两个条件，也可以清空全部筛选。'
+            : '取消一项筛选，保留其他条件。';
+    }
+
     function renderSources() {
-        const sources = orderedSources();
+        const intent = state.data.intents.find((candidate) => candidate.id === state.selectedIntentId);
+        const recommendations = new Map((intent ? intent.sourceIds : []).map((id, index) => [id, index]));
+        const sources = orderedSources(recommendations);
+        updateIntentState(intent, sources);
         const sourceList = getElement('sourceList');
         const emptyState = getElement('emptyState');
-        sourceList.replaceChildren(...sources.map(createSourceCard));
+        sourceList.replaceChildren(...sources.map((source) => createSourceCard(source, recommendations.has(source.id) ? intent : null)));
         sourceList.hidden = sources.length === 0;
         emptyState.hidden = sources.length !== 0;
-        getElement('resultsSummary').textContent = sources.length
-            ? `展示 ${sources.length} / ${state.data.sources.length} 个来源`
-            : `展示 0 / ${state.data.sources.length} 个来源 · 无匹配`;
+        let summary = `${sources.length} / ${state.data.sources.length} 个信源`;
+        if (!sources.length) {
+            renderRecovery();
+            summary += intent ? ` · 无匹配，保留“${intent.label}”` : ' · 没有匹配项';
+        } else if (intent) {
+            const count = sources.filter((source) => recommendations.has(source.id)).length;
+            summary += ` · “${intent.label}”推荐`;
+            if (!count) summary += '的信源均被筛除，清空筛选即可查看。';
+            else if (count === sources.length) summary += `中有 ${count} 个符合筛选`;
+            else summary += `的 ${count} 个在前，其余按优先级排列。`;
+        } else {
+            summary += ' · 按核心、补充、观察排序';
+        }
+        getElement('resultsSummary').textContent = summary;
     }
 
     function renderWorkflow() {
@@ -260,7 +292,6 @@
             renderIntents();
             renderFilters();
             renderWorkflow();
-            updateIntentState();
             renderSources();
             document.body.dataset.radarState = 'ready';
         } catch (error) {
