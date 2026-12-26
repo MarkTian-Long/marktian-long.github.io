@@ -4,8 +4,9 @@
 
 ## 功能
 
-- **六问决策器**：任务清晰度、重复性、知识形态、拆解方式、风险和评估闭环。
-- **可解释规则**：结果展示命中规则、被排除的替代方案、正常链路、失败回退和停止条件。
+- **六问决策器**涵盖任务清晰度、重复性、知识形态、拆解方式、风险和评估闭环。改答会就地重算，进度旁可直接查看缺口或结果。六题都已选但存在不确定或矛盾的答案时，页面列出原因，可定位到相关题目继续核对。
+- **场景试算**会替换六个答案并定位到结果。点击“核对六问”回到第一题，修改后结果会标明预设已修改。“企业场景”中的预填按钮仍返回问卷供逐题核对。
+- **结果说明**显示判断依据、正常链路的第一步、人工接管动作、失败回退和停止条件。排除理由相同的替代方案合并展示，保留各方案名称和对应理由。
 - **风险控制**：高风险或不可逆动作强制预览、HITL、审计和停止条件；中风险或部分可测结果增加人工抽检与审批/接管；输入缺失或矛盾时撤回自动建议。
 - **架构与故障**：单 Agent + 工具、主从并行、互审 / 辩论、显式工作流，分别说明故障传播、重试边界和人工接管。
 - **六个场景预设**：招聘初筛、代码审查、客服工单、BI 周报、法务文档、IT 帮助台；每个场景都有输入假设、人的责任、测量方式和停止条件。
@@ -21,7 +22,7 @@
 
 ## 技术与运行
 
-- 纯 HTML + CSS + Vanilla JS，零运行时依赖。
+- 纯 HTML + CSS + Vanilla JS。四步导航、页头、分区标签与预设按钮使用站内共用样式 [information-tools.css](../../assets/css/information-tools.css)。保留该相对路径即可离线使用，无需加载主页脚本或远程字体。
 - 页面脚本按 data/decision-model.js → decision-engine.js → app.js 顺序加载。
 - 可直接打开 index.html；需要跑浏览器测试时使用本地静态服务器。
 - 测试采用 Node.js node:test 与 Playwright，不调用外部服务。
@@ -31,10 +32,11 @@
 ~~~powershell
 node --test scripts/agent-hub-depth.test.js
 ~~~
-浏览器测试（当前 worktree 未安装依赖时，可指向本机已存在的 Playwright 依赖）：
+浏览器测试使用 `scripts` 下的 Playwright，自动启动和关闭本地静态服务器。默认使用 Playwright 的 Chromium，也可通过环境变量指定本机浏览器。
 
 ~~~powershell
-$env:NODE_PATH='D:\CS\Coding\qiuzhi\scripts\node_modules'
+# 可选示例
+# $env:PLAYWRIGHT_EXECUTABLE_PATH='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 node --test scripts/agent-hub-depth.browser.test.js
 ~~~
 
@@ -44,7 +46,7 @@ node --test scripts/agent-hub-depth.browser.test.js
 
 ~~~text
 tools/agent-hub/
-├── index.html                 # 页面骨架、样式、四 Tab 与跨页认知链
+├── index.html                 # 统一导航与导语、四个分区、问卷与结果的私有样式
 ├── app.js                     # 数据渲染、六问交互、Tab 键盘操作与错误状态
 ├── decision-engine.js         # 纯规则决策、风险控制与框架新鲜度
 ├── data/

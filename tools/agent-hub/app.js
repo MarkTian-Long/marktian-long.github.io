@@ -6,6 +6,7 @@
   const doc = root && root.document;
   const state = {
     answers: {},
+    preset: null,
     activeTab: 'decision-panel',
   };
 
@@ -58,7 +59,10 @@
       append(legend, make('span', 'question-number', question.number));
       append(legend, make('span', '', question.prompt));
       append(fieldset, legend);
-      append(fieldset, make('p', 'question-help', question.helper));
+      const helper = make('p', 'question-help', question.helper);
+      helper.id = 'help-' + question.id;
+      fieldset.setAttribute('aria-describedby', helper.id);
+      append(fieldset, helper);
       const options = make('div', 'option-list');
       for (const option of question.options) {
         const wrap = make('div', 'option-wrap');
@@ -68,6 +72,10 @@
         input.value = option.id;
         input.id = 'answer-' + question.id + '-' + option.id.replace(/[^a-zA-Z0-9-]/g, '-');
         input.checked = state.answers[question.id] === option.id;
+        input.addEventListener('focus', function onFocus() {
+          // Keep the full label clear of both sticky bars when tabbing backwards.
+          if (input.matches(':focus-visible')) wrap.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        });
         input.addEventListener('change', function onChange() {
           state.answers[question.id] = option.id;
           renderDecision();
@@ -86,19 +94,14 @@
   function renderPresets() {
     const target = byId('scene-presets');
     clear(target);
-    const heading = make('strong', '', '场景预设');
-    append(target, heading);
     const list = make('div', 'preset-list');
     for (const scene of model.scenes) {
-      const button = make('button', 'preset-button');
+      const button = make('button', 'preset-button info-choice', scene.shortLabel);
       button.type = 'button';
       button.id = 'preset-' + scene.id;
-      append(button, make('span', '', scene.shortLabel));
-      append(button, make('span', '', '↗'));
+      button.setAttribute('aria-controls', 'decision-form decision-result');
       button.addEventListener('click', function onPreset() {
-        state.answers = engine.normalizeAnswers(scene.presetAnswers);
-        renderQuestions();
-        renderDecision();
+        applyScene(scene, true);
       });
       append(list, button);
     }
@@ -130,79 +133,137 @@
     }
   }
 
-  function renderExplanation(target, items, label, emptyText) {
-    clear(target);
-    if (!items || !items.length) {
-      append(target, make('p', '', emptyText || '暂无记录。'));
-      return;
+  function showResult() {
+    byId('decision-mode').focus({ preventScroll: true });
+    byId('decision-result').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function focusQuestion(question) {
+    const radios = byId('decision-form').elements.namedItem(question.id);
+    const input = Array.from(radios).find((radio) => radio.checked) || radios[0];
+    input.focus({ preventScroll: true });
+    input.closest('fieldset').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function renderIssues(result) {
+    const conflicts = byId('decision-conflicts');
+    const links = byId('review-questions');
+    clear(conflicts);
+    clear(links);
+    byId('decision-issues').hidden = result.status !== 'needs-input';
+    if (result.status !== 'needs-input') return;
+
+    const missing = new Set(result.missingQuestions.map((item) => item.id));
+    const disputed = new Set(result.contradictions.flatMap((item) => item.questions));
+    for (const conflict of result.contradictions) addText(conflicts, 'p', '', conflict.label);
+    for (const question of model.questions) {
+      if (!missing.has(question.id) && !disputed.has(question.id)) continue;
+      const action = !result.answers[question.id] ? '补答' : missing.has(question.id) ? '补充' : '核对';
+      const button = make('button', 'review-question');
+      button.type = 'button';
+      addText(button, 'strong', '', action + ' ' + question.number);
+      addText(button, 'span', '', question.prompt);
+      button.addEventListener('click', () => focusQuestion(question));
+      append(links, button);
     }
+  }
+
+  function renderAlternatives(items) {
+    const target = byId('excluded-reasons');
+    clear(target);
+    const groups = new Map();
     for (const item of items) {
-      const row = make('div', 'explanation-item');
-      append(row, make('span', 'rule-tag', label));
-      const content = make('span', '');
-      const title = item.label || item.id || '';
-      append(content, make('strong', '', title));
-      if (item.explanation || item.reason) append(content, make('span', '', '：' + (item.explanation || item.reason)));
-      append(row, content);
+      if (!groups.has(item.reason)) groups.set(item.reason, []);
+      groups.get(item.reason).push(item.label);
+    }
+    for (const [reason, labels] of groups) {
+      const row = make('p');
+      addText(row, 'strong', '', labels.join('、'));
+      addText(row, 'span', '', reason);
       append(target, row);
     }
   }
 
+  function renderPoints(id, items) {
+    const target = byId(id);
+    clear(target);
+    addList(target, items);
+  }
+
+  function selectedLabel(questionId, answers) {
+    const question = model.questions.find((item) => item.id === questionId);
+    return question.options.find((item) => item.id === answers[questionId])?.label || '未答';
+  }
+
   function renderDecision() {
     const answered = countAnswers();
-    const progressText = byId('progress-text');
-    const progressBar = byId('progress-bar');
-    if (progressText) progressText.textContent = answered + ' / ' + model.questions.length + ' 已回答';
-    if (progressBar) progressBar.style.width = ((answered / model.questions.length) * 100) + '%';
+    const total = model.questions.length;
+    const jump = byId('decision-jump');
+    byId('progress-text').textContent = answered + ' / ' + total + ' 已回答';
+    byId('progress-bar').style.width = ((answered / total) * 100) + '%';
+    const modified = state.preset && model.questions.some((q) => state.answers[q.id] !== state.preset.presetAnswers[q.id]);
+    for (const scene of model.scenes) {
+      const button = byId('preset-' + scene.id);
+      if (scene === state.preset && !modified) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
 
-    const empty = byId('decision-empty');
     const resultElement = byId('decision-result');
+    byId('decision-empty').hidden = !!answered;
+    resultElement.hidden = jump.hidden = !answered;
     if (!answered) {
-      if (empty) empty.hidden = false;
-      if (resultElement) resultElement.hidden = true;
+      byId('progress-summary').textContent = '';
       return;
     }
 
     const result = engine.evaluateDecision(state.answers, { now: getNow() });
-    if (empty) empty.hidden = true;
-    resultElement.hidden = false;
-    resultElement.classList.toggle('needs-input', result.status === 'needs-input');
-
-    const mode = model.outcomes.find((outcome) => outcome.id === result.modeId) || result.recommendation;
-    const title = result.status === 'needs-input'
-      ? '先停一下：人工方案评审'
-      : result.modeId === 'human-review'
-        ? '建议：人工方案评审'
-        : result.modeId === 'automation'
-          ? '建议：传统自动化（不需要 Agent）'
-          : '建议：' + (mode ? mode.label : result.modeId);
-    byId('decision-mode').textContent = title;
-    byId('decision-status').textContent = result.status === 'needs-input' ? '需要补充' : '可形成建议';
-    byId('decision-summary').textContent = (result.recommendation ? result.recommendation.description : '') + ' 评估日期：' + result.evaluatedAt + '。';
-    renderExplanation(byId('decision-rules'), result.hitRules, '命中规则', '尚未命中具体规则。');
-    renderExplanation(byId('decision-exclusions'), result.excludedAlternatives, '替代方案', '没有需要排除的替代方案。');
-    byId('decision-normal-path').textContent = '正常链路：' + (result.normalPath || []).join(' → ');
-    byId('decision-controls').textContent = '预览：' + (result.controls.preview ? '开启' : '按风险开启') +
-      ' · 人工抽检：' + (result.controls.sampling ? '开启' : '按需') +
-      ' · 审批：' + (result.controls.approval ? '开启' : '按需') +
-      ' · HITL：' + (result.controls.hitl ? '开启' : '按风险开启') +
-      ' · 审计：' + (result.controls.audit ? '开启' : '按风险开启') +
-      ' · 停止：' + (result.controls.stopConditions ? '已定义' : '待定义');
-    byId('decision-fallback').textContent = '失败回退：' + (result.failureFallback || []).join('；');
-    byId('decision-stop').textContent = '停止条件：' + (result.stopConditions || []).join('；');
+    const needsInput = result.status === 'needs-input';
+    const mode = result.modeId === 'rag-assistant' ? result.recommendation.shortLabel + '（RAG）' : result.recommendation.label;
+    const source = state.preset ? state.preset.shortLabel + '预设' + (modified ? '（已修改）' : '') : '自填六问';
+    resultElement.classList.toggle('needs-input', needsInput);
+    byId('progress-summary').textContent = needsInput
+      ? (answered < total ? '还剩 ' + (total - answered) + ' 题' : '需核对')
+      : mode;
+    jump.textContent = needsInput ? '查看缺口' : '查看结果';
+    byId('decision-mode').textContent = needsInput
+      ? '请先进行人工方案评审'
+      : '建议采用' + mode + (result.modeId === 'automation' ? '（不需要 Agent）' : '');
+    byId('decision-status').textContent = source + ' · 评估日期 ' + result.evaluatedAt;
+    byId('decision-summary').textContent = needsInput
+      ? '自动建议已撤回。请先和业务责任人核对以下问题，确认后再修改答案。'
+      : result.recommendation.description;
+    renderIssues(result);
+    const steps = byId('decision-steps');
+    clear(steps);
+    addText(steps, 'strong', '', result.normalPath[0]);
+    steps.append(' → ' + result.normalPath.slice(1).join(' → '));
+    byId('decision-risk').textContent = selectedLabel('risk', result.answers);
+    byId('decision-evaluation').textContent = selectedLabel('evaluation', result.answers);
+    const handoff = result.hitl.map((step) => {
+      if (result.modeId !== 'single-agent-tools' || step !== '责任人批准或拒绝后继续') return step;
+      const condition = result.controls.approval ? '' : '审批按需。若需审批，';
+      return condition + '外部写入仅在责任人批准后执行，尚未批准或被拒绝时暂停该写入。';
+    });
+    renderPoints('decision-handoff', handoff);
+    const reasons = result.hitRules.map((rule) => rule.explanation);
+    renderPoints('rule-reasons', reasons.length ? reasons : ['当前答案未匹配到自动方案，先由业务责任人评审。']);
+    renderAlternatives(result.excludedAlternatives);
+    renderPoints('fallback-items', result.failureFallback);
+    renderPoints('stop-items', result.stopConditions);
 
     const chips = byId('control-chips');
     clear(chips);
-    for (const item of [
-      ['preview', '预览'],
-      ['sampling', '人工抽检'],
-      ['approval', '审批'],
-      ['hitl', 'HITL'],
-      ['audit', '审计'],
-      ['stopConditions', '停止条件'],
+    for (const [key, label, off] of [
+      ['preview', '预览', '按风险开启'],
+      ['sampling', '人工抽检', '按需'],
+      ['approval', '审批', '按需'],
+      ['hitl', 'HITL', '按风险开启'],
+      ['audit', '审计', '按风险开启'],
+      ['stopConditions', '停止条件', '待定义'],
     ]) {
-      const chip = make('span', 'control-chip' + (result.controls[item[0]] ? ' is-on' : ''), item[1] + (result.controls[item[0]] ? ' · 开启' : ' · 按需'));
-      append(chips, chip);
+      const on = result.controls[key];
+      const value = on ? (key === 'stopConditions' ? '已定义' : '开启') : off;
+      addText(chips, 'span', 'control-chip' + (on ? ' is-on' : ''), label + '：' + value);
     }
     renderMetricList(byId('decision-metrics'), result.metrics);
   }
@@ -219,7 +280,8 @@
       append(titleGroup, make('h3', '', fact.name));
       append(titleGroup, make('p', '', '资料状态：未核验'));
       append(top, titleGroup);
-      append(top, make('span', 'source-status', freshness.label));
+      const statusClass = freshness.state === 'unavailable' ? 'is-error' : 'is-caution';
+      append(top, make('span', 'source-status info-badge ' + statusClass, freshness.label));
       append(card, top);
       append(card, make('p', '', fact.claim));
       const facts = make('div', 'card-facts');
@@ -312,15 +374,15 @@
     }
   }
 
-  function applyScene(scene) {
+  function applyScene(scene, viewResult = false) {
+    state.preset = scene;
     state.answers = engine.normalizeAnswers(scene.presetAnswers);
     renderQuestions();
     renderDecision();
     switchTab('decision-panel');
-    const decisionTab = byId('tab-decision');
-    if (decisionTab && typeof decisionTab.focus === 'function') decisionTab.focus();
-    const panel = byId('decision-panel');
-    if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: 'start' });
+    if (viewResult) return showResult();
+    byId('tab-decision').focus({ preventScroll: true });
+    byId('decision-panel').scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   function renderScenes() {
@@ -449,6 +511,9 @@
     model = root.AgentHubModel;
     engine = root.AgentHubEngine;
     state.answers = engine.normalizeAnswers({});
+    state.preset = null;
+    byId('decision-jump').addEventListener('click', showResult);
+    byId('review-answers').addEventListener('click', () => focusQuestion(model.questions[0]));
     renderQuestions();
     renderPresets();
     renderDecision();

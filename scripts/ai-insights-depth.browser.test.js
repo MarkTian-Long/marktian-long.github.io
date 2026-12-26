@@ -110,12 +110,142 @@ async function waitForProducts(page) {
   await page.locator('.product-card').first().waitFor({ state: 'visible' });
 }
 
+async function localPage(browser, options) {
+  const page = await browser.newPage(options);
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/, route => route.abort());
+  return page;
+}
+
+test('AI Insights keeps the research context across filters, tabs and deep links', { timeout: 40000 }, async t => {
+  const { server, url } = await startServer();
+  let browser;
+  try {
+    browser = await launchBrowser();
+    const entry = `${url}/tools/ai-insights/index.html`;
+    const page = await localPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error));
+    const cards = () => page.locator('.product-card').evaluateAll(items => items.map(item => item.dataset.productId));
+    const close = async () => {
+      await page.locator('#detailClose').tap();
+      await page.locator('#detailModal').waitFor({ state: 'hidden' });
+    };
+
+    await t.test('a refreshed detail returns to the filtered product, including after Back and Forward', async () => {
+      await page.goto(entry + '?previous=1');
+      await page.goto(entry + '?from=radar#archive');
+      await page.locator('[data-value="AI 创作"]').tap();
+      await page.locator('[data-value="distribution"]').tap();
+      const listUrl = page.url();
+      await page.locator('#product-card-sora').tap();
+      await page.locator('[data-tab="tradeoffs"]').tap();
+      await page.reload();
+      await page.locator('#tab-tradeoffs').waitFor();
+      await page.goBack();
+      await page.locator('#tab-summary').waitFor();
+      await page.goForward();
+      await page.locator('#tab-tradeoffs').waitFor();
+      await close();
+      assert.deepEqual(await cards(), ['midjourney', 'sora']);
+      assert.equal(page.url(), listUrl);
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'product-card-sora');
+      assert.match(await page.locator('#filterSummary').innerText(), /2 份/);
+      assert.match(await page.locator('#product-card-sora .card-tags').innerText(), /分发/);
+      assert.equal(await page.locator('.card-warning').evaluate(el =>
+        el.getBoundingClientRect().bottom <= el.closest('.product-card').getBoundingClientRect().bottom), true);
+      await page.locator('#clearFilters').tap();
+      assert.equal(page.url(), entry + '?from=radar#archive');
+      assert.equal((await cards()).length, 9);
+      await page.goBack();
+      assert.equal(page.url(), entry + '?previous=1', 'closing must not push another copy of the list');
+    });
+
+    await t.test('tradeoffs cite the matching decision, even if rows are reordered', async () => {
+      const sora = products.find(product => product.id === 'sora');
+      const reordered = structuredClone(sora);
+      reordered.tabs.tradeoffs.rows.reverse();
+      await page.route(dataUrl, route => route.fulfill({ json: [reordered] }), { times: 1 });
+      await page.goto(entry + '?product=sora&tab=tradeoffs');
+      const first = page.locator('.tradeoff-row').first();
+      await first.waitFor();
+      const lifecycle = sora.decisions.find(decision => decision.id === '生命周期');
+      assert.ok((await first.innerText()).includes(lifecycle.why));
+      assert.ok((await first.innerText()).includes(lifecycle.tradeoff));
+      assert.deepEqual(await first.locator('a').evaluateAll(links => links.map(a => a.href)),
+        ['https://help.openai.com/en/articles/20001152']);
+      assert.equal(await first.locator('a').getAttribute('target'), '_blank');
+      assert.match(await first.locator('a').getAttribute('rel'), /noopener/);
+      await page.locator('[data-tab="summary"]').tap();
+      assert.doesNotMatch(await page.locator('.surface-statuses').innerText(), /当前可用/);
+      assert.match(await page.locator('.surface-statuses').innerText(), /2026-08-31.*2026-09-24/);
+    });
+
+    await t.test('duplicate, missing and mismatched tradeoffs are isolated without hiding valid products', async () => {
+      const [valid, duplicate, missing, mismatch] = structuredClone(products);
+      duplicate.tabs.tradeoffs.rows[1].decision = duplicate.tabs.tradeoffs.rows[0].decision;
+      missing.tabs.tradeoffs.rows.pop();
+      // Same length and all IDs exist in decisions, but the two sections cover different decisions.
+      mismatch.tabs.summary.decisionIds.pop();
+      mismatch.tabs.tradeoffs.rows.shift();
+      await page.route(dataUrl, route => route.fulfill({ json: [duplicate, valid, missing, mismatch] }), { times: 1 });
+      await page.goto(entry);
+      await waitForProducts(page);
+      assert.deepEqual(await cards(), [valid.id]);
+      assert.equal(await page.locator('#partialLoadNotice').isVisible(), true);
+      await page.locator('.product-open').tap();
+      await page.locator('[data-tab="tradeoffs"]').tap();
+      assert.equal(await page.locator('#detailTitle').innerText(), valid.name);
+      assert.equal(await page.locator('.tradeoff-row').count(), valid.tabs.summary.decisionIds.length);
+      await close();
+    });
+
+    await t.test('all five tabs stay reachable at the ledger and a new product starts at the top', async () => {
+      await page.goto(entry + '?product=claude-code&tab=evolution');
+      await page.locator('#tab-evolution').waitFor();
+      const tabsInView = () => page.getByRole('tab').evaluateAll(tabs => tabs.length === 5 && tabs.every(tab => {
+        const rect = tab.getBoundingClientRect();
+        return rect.width >= 44 && rect.height >= 44 && rect.left >= 0 && rect.right <= innerWidth &&
+          tab.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      }));
+      assert.equal(await tabsInView(), true, 'deep link must show the active fifth tab');
+      await page.locator('[data-tab="evidence"]').tap();
+      await page.locator('.source-row').last().scrollIntoViewIfNeeded();
+      assert.equal(await tabsInView(), true, 'reading the ledger must not hide navigation');
+      await page.locator('[data-tab="tradeoffs"]').tap();
+      assert.ok((await page.locator('#tab-tradeoffs h3').first().boundingBox()).y > 0);
+      await page.locator('.tradeoff-row').last().scrollIntoViewIfNeeded();
+      assert.ok(await page.locator('#detailCard').evaluate(el => el.scrollTop > 0));
+      await close();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'product-card-claude-code');
+      await page.locator('#product-card-chatgpt').tap();
+      await page.locator('#tab-summary').waitFor();
+      assert.equal(await page.locator('#detailCard').evaluate(el => el.scrollTop), 0);
+      assert.equal(await page.locator('#detailTitle').innerText(), 'ChatGPT');
+    });
+
+    await t.test('the sticky close button does not cover the official source when scrolling', async () => {
+      await page.goto(entry + '?product=sora&tab=summary');
+      await page.locator('.official-link').waitFor();
+      assert.equal(await page.locator('.official-link').evaluate(link => {
+        const card = document.getElementById('detailCard');
+        card.scrollTop = link.getBoundingClientRect().top - card.getBoundingClientRect().top - 8;
+        const rect = link.getBoundingClientRect();
+        return document.elementFromPoint(rect.right - 12, rect.y + rect.height / 2) === link;
+      }), true);
+    });
+    assert.deepEqual(errors, []);
+  } finally {
+    if (browser) await browser.close();
+    await stopServer(server);
+  }
+});
+
 test('AI Insights supports decision filters, deep links, keyboard modal behavior, and empty states', { timeout: 40000 }, async () => {
   const { server, url } = await startServer();
   let browser;
   try {
     browser = await launchBrowser();
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const page = await localPage(browser, { viewport: { width: 1440, height: 900 } });
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error));
     await page.goto(`${url}/tools/ai-insights/index.html`, { waitUntil: 'domcontentloaded' });
@@ -130,6 +260,10 @@ test('AI Insights supports decision filters, deep links, keyboard modal behavior
     assert.match(await page.locator('#dataBoundary').textContent(), /待人工事实复核/);
     const workflowNav = page.locator('nav[data-workflow-nav]');
     assert.equal(await workflowNav.count(), 1);
+    assert.equal(await page.getByRole('heading', { level: 1, name: 'AI 产品拆解' }).count(), 1);
+    const home = page.getByRole('link', { name: 'Leo Liu · 返回主页工具区' });
+    assert.equal(await home.getAttribute('href'), '../../index.html#tools');
+    assert.equal(await workflowNav.evaluate(nav => Boolean(nav.closest('header'))), true);
     const workflowLinks = workflowNav.locator('a');
     assert.deepEqual(await workflowLinks.evaluateAll(links => links.map(link => link.textContent.trim())), [
       '1 信源',
@@ -178,6 +312,11 @@ test('AI Insights supports decision filters, deep links, keyboard modal behavior
     assert.equal(new URL(page.url()).searchParams.get('product'), 'chatgpt');
     assert.equal(new URL(page.url()).searchParams.get('tab'), 'summary');
     assert.equal(await page.locator('#detailModal').getAttribute('aria-modal'), 'true');
+    assert.equal(await page.locator('header .info-brand').evaluate(link => {
+      link.focus({ preventScroll: true });
+      return document.activeElement.id;
+    }), 'detailClose', 'the header cannot take keyboard focus from the open dialog');
+    assert.equal(await workflowNav.evaluate(nav => Boolean(nav.closest('[inert]'))), true);
     assert.equal(await page.locator('[role="tab"][aria-selected="true"]').count(), 1);
     assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').count(), 1);
     assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').getAttribute('id'), 'tab-summary');
@@ -214,6 +353,9 @@ test('AI Insights supports decision filters, deep links, keyboard modal behavior
     await page.keyboard.press('Escape');
     await page.locator('#detailModal.hidden').waitFor({ state: 'attached' });
     assert.equal(await page.evaluate(() => document.activeElement?.id), await firstCard.getAttribute('id'));
+    assert.equal(await home.isVisible(), true, 'the header must be accessible again on return');
+    await home.focus();
+    assert.equal(await home.evaluate(link => document.activeElement === link), true);
     assert.equal(new URL(page.url()).searchParams.has('product'), false);
 
     await page.goto(`${url}/tools/ai-insights/index.html`, { waitUntil: 'domcontentloaded' });
@@ -261,6 +403,7 @@ test('AI Insights supports decision filters, deep links, keyboard modal behavior
     await page.goto(`${url}/tools/ai-insights/index.html?product=chatgpt&tab=not-a-tab`, { waitUntil: 'domcontentloaded' });
     await page.locator('#deepLinkNotice').waitFor({ state: 'visible' });
     assert.match(await page.locator('#deepLinkNotice').textContent(), /未识别详情分区/);
+    assert.equal(await page.locator('#detailModal #deepLinkNotice').isVisible(), true, 'the dialog cannot obscure its fallback notice');
     assert.equal(await page.locator('#detailModal:not(.hidden)').isVisible(), true);
     assert.equal(await page.locator('[role="tab"][data-tab="summary"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').getAttribute('id'), 'tab-summary');
@@ -350,7 +493,7 @@ test('AI Insights keeps valid records, explains load failures, and recovers on r
     ];
 
     for (const scenario of cases) {
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+      const page = await localPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true });
       const pageErrors = [];
       page.on('pageerror', error => pageErrors.push(error));
       let requests = 0;
@@ -392,7 +535,7 @@ test('AI Insights renders hostile text safely and keeps long mobile details with
   let browser;
   try {
     browser = await launchBrowser();
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    const page = await localPage(browser, { viewport: { width: 390, height: 844 }, isMobile: true });
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error));
     await page.route(dataUrl, route => route.fulfill({

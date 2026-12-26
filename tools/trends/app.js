@@ -5,7 +5,10 @@
     const state = { data: null, activeBoardId: null, action: 'all', view: 'signals' };
     const actionLabels = { watch: '持续关注', compare: '横向对比', adopt: '评估落地', deep_dive: '继续深挖' };
     const reviewScopeLabels = { structure_only: '本轮仅结构检查', facts_verified: '事实逐条核验', candidate: '候选发现' };
-    const reviewScopeShortLabels = { structure_only: '仅结构检查', facts_verified: '事实已核验', candidate: '候选待核验' };
+    const metricKinds = {
+        target: '目标值', proxy: '代理指标', 'offline-measured': '离线实测',
+        'production-result': '生产结果', 'external-research': '外部研究',
+    };
     const elements = {};
 
     function get(id) {
@@ -32,8 +35,14 @@
         return reviewScopeLabels[state.data.review_scope] || '复核范围未知';
     }
 
-    function reviewScopeShortLabel() {
-        return reviewScopeShortLabels[state.data.review_scope] || '复核范围未知';
+    function externalLink(className, label, url) {
+        const link = make('a', className, label);
+        if (contract.isSafeUrl(url)) {
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+        }
+        return link;
     }
 
     function reviewScopeDetail() {
@@ -41,7 +50,7 @@
             return `事实核验截至 ${formatDate(state.data.facts_verified_at)}`;
         }
         if (state.data.review_scope === 'candidate') return '候选来源记录，待结构检查与事实核验';
-        return '本轮仅结构检查；历史事实未重验';
+        return '历史事实未重验';
     }
 
     function sourceName(sourceId) {
@@ -54,35 +63,56 @@
         elements.loading.hidden = name !== 'loading';
         elements.error.hidden = name !== 'error';
         elements.content.hidden = name !== 'ready';
+        elements.snapshotMeta.classList.toggle('is-pending', name !== 'ready');
+        if (name !== 'ready') {
+            elements.status.className = name === 'error' ? 'info-badge is-error' : 'info-badge';
+            elements.status.textContent = name === 'error' ? '快照不可用' : '加载中…';
+        }
     }
 
     function renderMeta(validation) {
         const freshness = validation.freshness;
-        elements.status.className = `status-chip ${freshness ? freshness.status : ''}`;
+        elements.status.className = freshness?.status === 'current' ? 'info-badge' : 'info-badge is-caution';
         elements.status.textContent = freshness ? freshness.label : '状态未知';
         elements.verification.textContent = reviewScopeLabel();
-        elements.dates.textContent = `快照观察 ${formatDate(state.data.observed_at)} · 契约/结构复核 ${formatDate(state.data.reviewed_at)}`;
-        elements.historicalCaveat.textContent = reviewScopeDetail();
-        elements.snapshotId.textContent = `snapshot ${state.data.snapshot_id}`;
+        elements.observed.textContent = formatDate(state.data.observed_at);
+        elements.reviewed.textContent = formatDate(state.data.reviewed_at);
+        elements.reviewDetail.textContent = reviewScopeDetail();
+        elements.snapshotId.textContent = `快照编号 ${state.data.snapshot_id}`;
     }
 
     function renderBoardTabs() {
         elements.boardTabs.replaceChildren();
-        state.data.boards.forEach(board => {
-            const button = make('button', 'board-tab');
+        state.data.boards.forEach((board, index) => {
+            const button = make('button', 'board-tab info-choice');
             button.type = 'button';
+            button.id = `board-tab-${index}`;
             button.setAttribute('role', 'tab');
+            button.setAttribute('aria-controls', elements.boardPanel.id);
             button.dataset.boardId = board.id;
-            button.setAttribute('aria-selected', String(board.id === state.activeBoardId));
-            button.tabIndex = 0;
-            append(button, make('span', 'board-icon', board.icon), document.createTextNode(` ${board.title}`));
+            append(button, make('span', '', board.title), make('span', 'board-count'));
             button.addEventListener('click', () => {
+                if (state.activeBoardId === board.id) return;
                 state.activeBoardId = board.id;
-                renderBoardTabs();
                 renderBoard();
             });
             elements.boardTabs.append(button);
         });
+    }
+
+    function navigateTabs(event) {
+        const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]'));
+        const index = tabs.indexOf(event.target);
+        if (index < 0) return;
+        const positions = {
+            ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length,
+            Home: 0, End: tabs.length - 1,
+        };
+        const target = tabs[positions[event.key]];
+        if (!target) return;
+        event.preventDefault();
+        target.focus();
+        target.click();
     }
 
     function addField(parent, label, value, full) {
@@ -91,15 +121,13 @@
         parent.append(field);
     }
 
-    function buildJudgment(item, prefix) {
-        const button = make('button', 'judgment-toggle', '展开我的判断');
-        const panelId = `${prefix}-${item.id}-judgment`.replace(/[^a-zA-Z0-9_-]/g, '-');
+    function buildJudgment(item, index) {
+        const button = make('button', 'judgment-toggle');
+        const panelId = `signal-${index}-judgment`;
         const panel = make('div', 'judgment-panel');
         button.type = 'button';
-        button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-controls', panelId);
         panel.id = panelId;
-        panel.hidden = true;
         const grid = make('div', 'judgment-grid');
         addField(grid, '变化', item.judgment.change, true);
         const evidenceField = make('div', 'judgment-field full');
@@ -116,93 +144,89 @@
         addField(grid, '下一步', item.judgment.next_step, false);
         if (item.judgment.next_question) addField(grid, '下一研究问题', item.judgment.next_question, false);
         panel.append(grid);
-        button.addEventListener('click', () => {
-            const expanded = button.getAttribute('aria-expanded') === 'true';
-            button.setAttribute('aria-expanded', String(!expanded));
-            button.textContent = expanded ? '展开我的判断' : '收起我的判断';
-            panel.hidden = expanded;
-        });
+        function setExpanded(expanded) {
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? '收起我的判断' : '展开我的判断与下一步';
+            button.setAttribute('aria-label', `${button.textContent} · ${item.title}`);
+            panel.hidden = !expanded;
+        }
+        setExpanded(false);
+        button.addEventListener('click', () => setExpanded(panel.hidden));
         return [button, panel];
     }
 
-    function buildSignalCard(item, prefix, featured) {
+    function buildSignalCard(item, index) {
+        const featured = item.id === state.data.featured_id;
         const card = make('article', `signal-card${featured ? ' featured' : ''}`);
         card.dataset.signalId = item.id;
         card.dataset.actions = item.actions.join(' ');
         const top = make('div', 'signal-top');
         const rank = make('span', 'signal-rank', `#${item.rank}`);
         const title = make('h3', 'signal-title');
-        const link = make('a', 'signal-link', item.title);
-        if (contract.isSafeUrl(item.url)) {
-            link.href = item.url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-        }
-        title.append(link);
+        title.append(externalLink('signal-link', item.title, item.url));
+        if (featured) title.append(make('span', 'featured-label', '核心信号'));
         const source = make('span', 'source-chip', sourceName(item.source_id));
         append(top, rank, title, source);
         const summary = make('p', 'signal-summary', item.summary);
         const meta = make('div', 'signal-meta');
         append(meta,
             make('span', '', `快照观察 ${formatDate(item.observed_at)}`),
-            make('span', '', reviewScopeDetail()),
-            make('span', '', reviewScopeShortLabel()),
-            ...item.actions.map(action => make('span', 'action-chip', actionLabels[action] || action)));
+            make('span', '', `${reviewScopeLabel()}，${reviewScopeDetail()}`),
+            append(make('span', 'signal-actions'),
+                ...item.actions.map(action => make('span', 'action-chip', actionLabels[action] || action))));
         const metrics = make('div', 'metric-list');
         item.metrics.forEach(metric => {
             const metricNode = make('div', 'metric');
+            const metricSource = externalLink('metric-source', '指标来源', metric.source_url);
+            metricSource.setAttribute('aria-label', `指标来源 · ${item.title} · ${metric.label}`);
             append(metricNode,
-                make('span', 'metric-label', `${metric.label} · ${metric.kind}`),
+                make('span', 'metric-label', metric.label),
                 make('strong', 'metric-value', metric.value),
+                make('span', 'metric-date', `${metricKinds[metric.kind]} · ${formatDate(metric.as_of)}`),
+                metricSource,
                 make('span', 'metric-note', `${metric.definition} ${metric.caveat}`));
             metrics.append(metricNode);
         });
         append(card, top, summary, meta, metrics);
-        append(card, ...buildJudgment(item, prefix));
+        append(card, ...buildJudgment(item, index));
         return card;
     }
 
-    function renderFeatured() {
-        elements.featured.replaceChildren();
-        let featured;
-        state.data.boards.some(board => board.items.some(item => {
-            if (item.id === state.data.featured_id) {
-                featured = item;
-                return true;
-            }
-            return false;
-        }));
-        if (!featured) return;
-        elements.featured.append(buildSignalCard(featured, 'featured', true));
-        elements.featuredCaption.textContent = `由 ${state.data.featured_id} 指定，状态随快照时效变化`;
-    }
-
     function renderBoard() {
-        const board = state.data.boards.find(entry => entry.id === state.activeBoardId) || state.data.boards[0];
-        state.activeBoardId = board.id;
-        elements.boardIntro.textContent = `${board.intro} 排名依据：${board.ranking_basis}`;
-        const items = state.action === 'all' ? board.items : board.items.filter(item => item.actions.includes(state.action));
-        elements.signals.replaceChildren();
-        items.forEach(item => elements.signals.append(buildSignalCard(item, 'signal', false)));
-        elements.filterEmpty.hidden = items.length > 0;
-        renderBoardTabs();
+        const actionLabel = actionLabels[state.action] || '全部行动';
+        state.data.boards.forEach((board, index) => {
+            const tab = elements.boardTabs.children[index];
+            const active = board.id === state.activeBoardId;
+            const items = state.action === 'all' ? board.items : board.items.filter(item => item.actions.includes(state.action));
+            tab.setAttribute('aria-selected', String(active));
+            tab.setAttribute('aria-label', `${board.title}，${actionLabel} ${items.length} 条`);
+            tab.querySelector('.board-count').textContent = items.length;
+            if (!active) return;
+            elements.boardPanel.setAttribute('aria-labelledby', tab.id);
+            elements.resultCount.textContent = state.action === 'all'
+                ? `${board.title} · 共 ${items.length} 条`
+                : `${board.title} · ${actionLabel} ${items.length} / ${board.items.length} 条`;
+            elements.boardIntro.textContent = board.ranking_basis;
+            elements.signals.replaceChildren(...items.map(buildSignalCard));
+            elements.filterEmpty.hidden = items.length > 0;
+        });
     }
 
     function renderSources() {
         elements.sources.replaceChildren();
-        state.data.boards.forEach(board => {
+        const boards = state.data.boards;
+        const current = boards.find(board => board.id === state.activeBoardId);
+        [current, ...boards.filter(board => board !== current)].forEach(board => {
             const source = board.source;
             const card = make('article', 'source-card');
-            const title = make('h3', '', `${board.icon} ${source.name}`);
-            const description = make('p', '', `对应板块：${board.title}。${board.ranking_basis}`);
-            const meta = make('p', 'meta-line', `来源记录 ${formatDate(source.as_of)} · 快照观察 ${formatDate(state.data.observed_at)}`);
-            const link = make('a', 'source-link', source.url);
-            if (contract.isSafeUrl(source.url)) {
-                link.href = source.url;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-            }
-            append(card, title, description, meta, link);
+            const title = make('h3', '', board.title);
+            if (board === current) title.append(make('span', 'featured-label', '当前板块'));
+            const meta = make('p', 'meta-line');
+            append(meta, make('span', '', `来源记录 ${formatDate(source.as_of)}`),
+                make('span', '', `快照观察 ${formatDate(state.data.observed_at)}`));
+            const link = externalLink('source-link', source.url, source.url);
+            append(card, title, make('p', '', board.intro), make('p', 'ranking-basis', board.ranking_basis),
+                meta, make('strong', 'source-name', source.name), link);
             elements.sources.append(card);
         });
     }
@@ -210,6 +234,7 @@
     function setView(view) {
         state.view = view;
         const signals = view === 'signals';
+        if (!signals) renderSources();
         elements.viewSignals.setAttribute('aria-selected', String(signals));
         elements.viewSources.setAttribute('aria-selected', String(!signals));
         elements.signalsPanel.hidden = !signals;
@@ -217,9 +242,14 @@
     }
 
     function showError(error) {
-        let message = error && error.message ? error.message : String(error);
-        if (/items must not be empty/.test(message)) message = '快照包含空板块，没有可用条目。';
-        elements.errorDetail.textContent = `加载失败：${message} 请检查本地 HTTP 服务与趋势 JSON。`;
+        const reason = error.message || '';
+        let message = '暂时无法读取快照，请稍后重试。';
+        if (location.protocol === 'file:') message = '浏览器可能阻止了本地文件读取，请通过 HTTP 静态服务打开本页。';
+        else if (reason === 'HTTP 404') message = '快照文件不存在（HTTP 404），请稍后重试。';
+        else if (error instanceof SyntaxError) message = '快照文件的 JSON 格式有误，暂时无法显示。';
+        else if (/items must not be empty/.test(reason)) message = '快照包含空板块，没有可用条目。';
+        else if (error.name === 'ContractError') message = '快照未通过结构检查，暂时无法显示。';
+        elements.errorDetail.textContent = message;
         setState('error');
     }
 
@@ -229,15 +259,13 @@
             const response = await fetch('./data/trends.json', { cache: 'no-store' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
-            const validation = contract.validateSnapshot(data, { now: new Date() });
-            if (!validation.ok) throw new Error(validation.errors.slice(0, 4).join('；'));
+            const validation = contract.assertValidSnapshot(data, { now: new Date() });
             state.data = data;
             state.activeBoardId = data.boards[0].id;
             state.action = 'all';
             elements.action.value = 'all';
             renderMeta(validation);
-            renderFeatured();
-            renderSources();
+            renderBoardTabs();
             renderBoard();
             setView('signals');
             setState('ready');
@@ -250,13 +278,23 @@
         Object.assign(elements, {
             app: get('app'), loading: get('loading-state'), error: get('error-state'), content: get('workspace-content'),
             errorDetail: get('error-detail'), retry: get('retry-button'), status: get('snapshot-status'),
-            verification: get('verification-status'), dates: get('snapshot-dates'), historicalCaveat: get('historical-caveat'), snapshotId: get('snapshot-id'),
-            featured: get('featured-card'), featuredCaption: get('featured-caption'), boardTabs: get('board-tabs'),
+            snapshotMeta: get('snapshot-meta'), verification: get('verification-status'),
+            observed: get('observed-at'), reviewed: get('reviewed-at'),
+            reviewDetail: get('review-detail'), snapshotId: get('snapshot-id'), boardTabs: get('board-tabs'),
+            boardPanel: get('board-panel'), resultCount: get('result-count'),
             boardIntro: get('board-intro'), signals: get('signals-list'), filterEmpty: get('filter-empty'),
             sources: get('sources-list'), action: get('action-filter'), viewSignals: get('view-tab-signals'),
             viewSources: get('view-tab-sources'), signalsPanel: get('signals-panel'), sourcesPanel: get('sources-panel'),
         });
         elements.retry.addEventListener('click', loadData);
+        elements.boardTabs.addEventListener('keydown', navigateTabs);
+        elements.viewSignals.parentElement.addEventListener('keydown', navigateTabs);
+        get('clear-filter').addEventListener('click', () => {
+            state.action = 'all';
+            elements.action.value = 'all';
+            renderBoard();
+            elements.action.focus();
+        });
         elements.action.addEventListener('change', event => {
             state.action = event.target.value;
             renderBoard();

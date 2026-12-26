@@ -91,8 +91,18 @@ test('every intent references known sources and the workflow tools form a four-s
   assert.ok(data, 'radar data must load before relationship validation');
   const sourceIds = new Set(data.sources.map((source) => source.id));
   data.intents.forEach((intent) => {
+    assert.equal(new Set(intent.sourceIds).size, intent.sourceIds.length, `${intent.id} must not count a recommendation twice`);
     intent.sourceIds.forEach((sourceId) => assert.ok(sourceIds.has(sourceId), `${intent.id} references an unknown source`));
   });
+  assert.equal(data.meta.nextStep.href, '../trends/index.html');
+  const topics = new Set(data.meta.topicOptions.map((topic) => topic.id));
+  assert.equal(topics.size, data.meta.topicOptions.length);
+  for (const source of data.sources) {
+    for (const topic of source.topics) assert.ok(topics.has(topic), `${topic} must be selectable`);
+  }
+  for (const topic of topics) {
+    assert.ok(data.sources.some((source) => source.topics.includes(topic)), `${topic} must match a source on its own`);
+  }
 
   assertUniqueIds(data.workflowTools, 'workflowTools');
   assert.deepEqual(data.workflowTools.map((tool) => tool.stage), ['search', 'verify', 'synthesize', 'distill']);

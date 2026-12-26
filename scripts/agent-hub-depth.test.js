@@ -166,6 +166,20 @@ test('scene presets contain six valid answers and required ownership and stop de
   }
 });
 
+test('changing a complete preset distinguishes an unresolved answer from a conflict between two known answers', () => {
+  assertImplementationLoaded();
+  const preset = model.scenes.find((scene) => scene.id === 'legal-documents').presetAnswers;
+  const unresolved = evaluateDecision({ ...preset, taskClarity: 'unclear' });
+  assert.deepEqual(unresolved.missingQuestions.map((item) => item.id), ['taskClarity']);
+  assert.deepEqual(unresolved.contradictions.map((item) => item.questions), [['taskClarity', 'risk']]);
+  const conflict = evaluateDecision({ ...preset, evaluation: 'none' });
+  assert.equal(conflict.status, 'needs-input');
+  assert.deepEqual(conflict.missingQuestions, []);
+  assert.deepEqual(conflict.contradictions.map((item) => item.questions), [['repeatability', 'evaluation']]);
+  assert.equal(conflict.requiresHumanApproval, true);
+  assert.match(conflict.hitl.join(' '), /没有明确批准前不执行外部动作/);
+});
+
 test('topologies and judgments explain fit, failure, human control, and counter-evidence', () => {
   assertImplementationLoaded();
   for (const topology of model.architectures) {

@@ -202,6 +202,8 @@ test('every public metric declares its meaning, kind, date, caveat, and evidence
     assert.ok(Array.isArray(mechanism.failureModes) && mechanism.failureModes.every(item => typeof item === 'string' && item.trim()));
     assertText(tradeoffs.summary, `${product.id}.tabs.tradeoffs.summary`);
     assert.ok(Array.isArray(tradeoffs.rows) && tradeoffs.rows.every(row => decisionIds.has(row.decision) && [row.decision, row.gain, row.cost, row.boundary].every(value => typeof value === 'string' && value.trim())));
+    assert.deepEqual(tradeoffs.rows.map(row => row.decision).sort(), [...summary.decisionIds].sort(),
+      `${product.id} must link each summary decision to exactly one tradeoff and its evidence`);
     assertText(evidence.summary, `${product.id}.tabs.evidence.summary`);
     assertText(evidence.missing, `${product.id}.tabs.evidence.missing`);
     assertText(evolution.summary, `${product.id}.tabs.evolution.summary`);
