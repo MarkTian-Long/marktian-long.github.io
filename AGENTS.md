@@ -140,11 +140,11 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 
 | Skill | 用途 | 最近更新 |
 |-------|------|----------|
-| `add-tool` | 新建工具页面完整流程 | 2026-04 |
+| `add-tool` | 新建工具页面完整流程 | 2026-12-21 |
 | `analyze-product` | 联网采集 AI 产品数据→写入 products.json | 2026-04 |
 | `blog-daily-briefing` | 双源独立核验、精简合报与统一研究候选索引 | 2026-12-24 |
 | `blog-human-writing` | 博客写作阶段与人工表达规范 | 见规范源 |
-| `blog-image-prompting` | 博客图片简报、Prompt 与质检交接 | 2026-12-08 |
+| `blog-image-prompting` | 博客图片简报、Prompt 与质检交接 | 2026-12-21 |
 | `brand-design-md` | 获取品牌 DESIGN.md 规范并生成 UI | 2026-04 |
 | `code-health-check` | 全站技术健康、覆盖证据与回归检查 | 2026-12-21 |
 | `sync-docs` | 代码变更后按责任文件同步文档（含博客预览/发布分流） | 2026-11-22 |

@@ -48,7 +48,7 @@ tools/<tool-name>/
 主页工具区采用 `works-list` 直链卡片模式，分两组：PM 作品（上）、信息工具（下）。在对应分组的 `<div class="works-list">` 中追加卡片：
 
 ```html
-<a class="works-item" href="tools/<name>/index.html" target="_blank">
+<a class="works-item" href="tools/<name>/index.html" target="_blank" rel="noopener">
   <span class="works-icon">[合适的 emoji]</span>
   <div class="works-body">
     <span class="works-title">工具名称</span>
@@ -62,14 +62,14 @@ tools/<tool-name>/
 完成后逐项确认：
 - [ ] `tools/<name>/README.md` 存在且内容完整
 - [ ] 工具页面可独立打开（不依赖主页面）
-- [ ] index.html 的 `works-list` 对应分组已添加直链卡片（`<a class="works-item" ... target="_blank">`）
+- [ ] index.html 的 `works-list` 对应分组已添加直链卡片（`<a class="works-item" ... target="_blank" rel="noopener">`）
 - [ ] 没有硬编码颜色值（使用 CSS 变量）
 - [ ] localStorage Key 符合命名规范（`qiuzhi_<toolname>_v1`）
-- [ ] 工具目录已 `git add`（否则 GitHub Pages 部署后 404）
+- [ ] 仅在已确认公开范围内登记 `scripts/public-dist-manifest.js` 所需的精确文件路径；运行 `cd scripts; npm run build:public; npm run check:public-dist`，并确认仓库文件策略通过。仅跟踪文件不等于已经部署。
 - [ ] `<head>` 有 favicon 引用（`<link rel="icon" href="...">`）
 - [ ] 新标签页打开（`tools/<name>/index.html`）验证功能正常
 - [ ] 所有资源路径使用绝对路径或正确相对路径（避免 iframe 嵌套层级导致路径错误）
-- [ ] 如果工具有 API Key，提醒用户在 GitHub Secrets 添加对应 Key 并更新 deploy.yml
+- [ ] 静态客户端不得加载 `config.local.js` 或向公开产物注入服务端秘密。若需要真实模型或受保护凭据，先设计服务端代理及最小权限边界并提交用户确认；不得自动修改 CI/CD、Secrets 或扩大公开范围。
 
 ### 第六步：告知用户
 说明创建了哪些文件，如何在浏览器中查看效果。
