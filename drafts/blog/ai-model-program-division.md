@@ -5,7 +5,7 @@ topics: ["AI系统设计","Agent"]
 concepts: ["模型与程序分工","类型化输出","工单路由","动态选路","证据选择","规则沉淀"]
 share_quote: "模型能自己查到哪一步，和查到的结果能直接改变什么，是软件里两处可以分开设计的选择。"
 relations: [{"slug":"human-ai-boundary-shift","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"同一张工单的两项诉求、账单拆行、轮换日查重和事后选取七天，分别说明怎样保留证据、重测分工、设置必查项和约束执行。","caption":"分单评分取自 TypeSafe 示例，十分钟是 Meta 记录的一次排查用时。账单对照、对账必查与报告分栏为设计推演。AI 生成插画，文字与对照另行排版。"}
+review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"同一张工单可以派对却漏算退款诉求。模型读整页足够准时可以撤掉拆行，查重可靠且漏查代价高时可把检查交给程序。派单和实验排查对照模型能查什么、查完能改什么。","caption":"工单只回一个队列名就能触发派单。实验助手追查十分钟，找到的仍可只是一条线索。十分钟来自 Meta 的一次排查，账单拆行、自动查重与更正流程是设计示例。"}
 ---
 
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
