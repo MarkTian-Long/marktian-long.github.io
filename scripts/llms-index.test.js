@@ -38,6 +38,18 @@ test('buildLlmsIndex includes canonical site, featured writing, tools, and curat
   assert.doesNotMatch(output, /harness-personal|content-publishing-workbench/);
 });
 
+test('topic counts take priority and ties retain a deterministic order across build locales', () => {
+  const sample = [
+    { ...posts[0], topics: ['技术生命周期', 'Zeta', 'Agent', '科研自动化'] },
+    { ...posts[1], topics: ['alpha', 'RAG', 'AI系统设计', 'Agent'] }
+  ];
+  const expected = '- Topics: Agent、AI系统设计、RAG、Zeta、alpha、技术生命周期、科研自动化';
+  for (const input of [sample, sample.slice().reverse()]) {
+    const line = buildLlmsIndex(config, input, []).split('\n').find(row => row.startsWith('- Topics:'));
+    assert.equal(line, expected);
+  }
+});
+
 test('Markdown text escaping neutralizes links, raw HTML, and line breaks', () => {
   assert.equal(escapeMarkdownText('A [label](url) <script> & line\nbreak'), 'A \\[label\\](url) &lt;script&gt; & line break');
 });
