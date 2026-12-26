@@ -84,12 +84,10 @@ initial migration.
 
 ### Tool development
 
-- New tools need a pre-launch checklist: favicon, self-contained CSS variables,
-  iframe height, standalone browser validation, correct paths, staged/tracked
-  files, and README coverage.
-- Tool CSS should define its own `:root` variables with tool-specific prefixes
-  when needed. Standalone tools should not depend on global `style.css` token
-  names unless explicitly designed to.
+- Before launch, check the favicon, direct links, asset paths, standalone browser
+  behavior, tracked files and the tool README. Use HTTP for pages that fetch JSON.
+- Keep tool-specific layout and behavior in each tool directory. The four
+  information tools share a dedicated stylesheet, independent of the homepage CSS.
 - New tools that depend on API keys need deployment-secret follow-up captured in
   docs and user-facing handoff, without editing `config.local.js` automatically.
 
@@ -297,12 +295,19 @@ initial migration.
   additional-property rules from `docs/portfolio-evidence.schema.json`; keep
   the schema as the single contract and cover CLI argument behavior in tests.
 
-### Works and tools depth facts (2026-08-31, Codex)
+### Works and tools depth facts
 
-- The eight public Works & Tools entries remain independent static runtimes.
-  Homepage cards expose stable `data-portfolio-id` values, and the four
-  information tools expose exactly one `nav[data-workflow-nav]` with the order
-  `1 信源 / 2 信号 / 3 分析 / 4 方法`; no shared runtime is required.
+- 2026-08-31 · The eight public tools have independent static pages and stable homepage
+  `data-portfolio-id` values. The blog has its own section.
+- 2026-12-27 · [PR #40](https://github.com/MarkTian-Long/marktian-long.github.io/pull/40)
+  aligned the four information tools. Previously a visitor had to scroll to the
+  bottom of AI product analysis to find the same links shown at the top of Radar.
+  Keep the four steps in the masthead and use
+  [the shared stylesheet](../../assets/css/information-tools.css) for their visual
+  treatment. Each page still owns its controls, data and state. For a shared
+  change, compare the same viewports across all four pages and try the actual
+  navigation. A single page can pass its own tests while its links remain hard
+  to find. Follow the [interface conventions](../../CONVENTIONS.md#信息工具的共用界面).
 - Public research pages must distinguish archive organization from current
   fact verification. AI Insights records are static archives pending fact
   review; Radar's 11 sources are individually `not-reviewed`; the Trends data
