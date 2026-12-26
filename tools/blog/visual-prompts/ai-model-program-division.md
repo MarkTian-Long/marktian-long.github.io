@@ -1,7 +1,7 @@
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
 
-MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 2026-12-21
-- 唯一工作稿 `drafts/blog/ai-model-program-division.md`，图文修订固定 commit 4140da6b29d7a32392ca24b8d0884d111549f3e0，blob 53bfc3e014737f48a7ab18685cf43e0e6496e76b。记录 `tools/blog/visual-prompts/ai-model-program-division.md`。预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
+MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 2026-12-26
+- 唯一工作稿 `drafts/blog/ai-model-program-division.md`，正文三图修订固定 commit 4140da6b29d7a32392ca24b8d0884d111549f3e0，blob 53bfc3e014737f48a7ab18685cf43e0e6496e76b。记录 `tools/blog/visual-prompts/ai-model-program-division.md`。预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
 - 正文三图沿用 12/18 验收版。无历史独立会话，正文图只传本块指令，不传旧候选。暖白纸、深青线、橙色强调、丝网印刷。每图一次初始，按需一次定向修订。概念示意，不作实测或截图。
 - 上轮 two-intents.webp、ticket.svg、selected-window.webp 依次替换。旧图脱离文字后无法独立说明权力差异、改规则的后果和挑日期的风险。旧记录及资产可从 cf30337af8b51b09ae219439fad501c869809f0e 回溯。
 
@@ -46,147 +46,104 @@ MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 20
 
 ## Image 04 — model-program-recall
 
-- 2026-12-21 · review · 右上角独立认知回顾。沿用 `assets/images/blog/ai-model-program-division/model-program-recall.webp`，通过复验才替换。[12/18 旧版记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/f293980b7e74b491634786d2052cc1273a4296e4/tools/blog/visual-prompts/ai-model-program-division.md)。按最新规范加强放大阅读时的依据与条件。
-- 输入源为 [同篇验收稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/f293980b7e74b491634786d2052cc1273a4296e4/drafts/blog/ai-model-program-division.md)，commit `f293980b7e74b491634786d2052cc1273a4296e4`，blob `53bfc3e014737f48a7ab18685cf43e0e6496e76b`。下列操作指令接两个换行和该版 H1 至参考资料末尾的原文，包含图片行、表格、链接和末尾换行，排除 frontmatter。正文 SHA-256 `02ec58129c98581710f832db82ee08ec9ef7a850a94533d7978a24d1c7c5e002`。
-- 唯一参考图 [Astra](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp)，SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`，仅供视觉和密度参照。
-- Final Prompt
+### 2026-12-26 · 页头独立认知回顾
 
-> 请通读下方完整文章，为它制作一张独立的简体中文认知回顾图，横向 4:3，超清晰，四周留足安全边距。正文是唯一内容来源，请按本文的真实推理自主组织图解。附图仅供参考视觉风格、纸面质感、配色、局部图解与文字的关系和信息密度，不沿用其内容、人物、标志、版式或论证。手机适屏可读出问题、推理方向和判断，放大可核对关键依据、条件和例外。让图解展示动作或差异，文字简洁清楚，避免密集细字、无依据的数字及装饰性图标。只交付这张图。以下是完整原文。
+- 同稿换图。工作稿 [ai-model-program-division.md](https://github.com/MarkTian-Long/marktian-long.github.io/blob/2eccffdcff7d622009364792d56eff7a0a7d6359/drafts/blog/ai-model-program-division.md)，正文版本 `2eccffdcff7d622009364792d56eff7a0a7d6359`，源稿 blob `579cf862a7c4aa2a50d83362c07a07393e74669c`。只改 `review_map`，从标题至文末的字节和三张正文图不变。[上一版制作与验收记录](https://github.com/MarkTian-Long/marktian-long.github.io/blob/2eccffdcff7d622009364792d56eff7a0a7d6359/tools/blog/visual-prompts/ai-model-program-division.md#image-04--model-program-recall)保留在 Git 历史中。旧图能查四处细节，缩小后看不出为什么有些步骤可以撤、有些检查反而要加。
+- 原位替换 `assets/images/blog/ai-model-program-division/model-program-recall.webp`。由独立上下文生成插画，以可编辑图文层排字和标示关系。所有图形均为示意。独立回顾入口沿用原页面和原图地址。
+- 首轮唯一附件为 [Astra 验收图](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp)，1280 × 960，SHA-256 `f65ef8d6a9acdaad8a8773ecd4084bcb0f942d52f34df806b72e7de6fa29d4a5`。仅用于画面质感与信息密度。隔离调用未携带旧图或判读意见。
+- 首轮实际指令如下。末行换行后直接接上述 Markdown 第 11–177 行原文，保留标题、摘要、正文、表格、图片说明、链接和参考资料。正文输入 SHA-256 `02ec58129c98581710f832db82ee08ec9ef7a850a94533d7978a24d1c7c5e002`。合计 21,166 字节，实际提交文本 SHA-256 `cc15d1972c27dfe1d756abdf9f964bf884cf4094236f042c854ac5c6603a3115`。
 
-- 只传本篇。隔离绘制，image_gen，首次全文文本 + 1 张参考，指令和原文共 20,841 字节。初始 1448×1086，SHA-256 `d8f287b0c711f8a4d2fd0e8ee08bb80ac8a31d3e9ab5d167934fa60f0f841571`。初次适屏盲读只辨得四个问题，放大看到日期错序和模型升级条件不清。拒收初稿。只附首张原图定向修订一次，操作指令如下。
+> 创作一张独立的中文认知回顾图，横向 4:3，全幅，最高可用分辨率。下方完整发布原文是唯一内容来源。读完再自主决定怎样构图，选取哪些细节与局部图解、场景和对照，使人凭图能复述问题、推理、条件与可以迁移的判断。不要画章节目录或纯文字卡片。
+> 唯一附件只参考质感与信息密度，采用同样精美的科技杂志跨页质感，写实场景与就地标注的局部图解相互配合，米白纸面、深海军蓝文字和克制的铜橙强调色，自然光照，材料精致有质感。不要沿用附件的具体内容、人物、文案、标识、结论和版式。简明简体中文，主判断醒目，手机适屏可辨，放大能顺着图中动作或前后对照查证依据与必要限定，细节丰富，适度减密，不堆重复小字。避免伪造截图、现场、数字或引文，勿作水印。只输出单图。
+> 以下为完整原文。
 
-> 仅修订所附的这一张中文回顾图，沿用横向 4:3、暖白纸、棕铜与藏青色、自然桌面光线和上二下二的四块对照。原图过密，所有文字、数字、日期和精确图解将另行排版。请为这张图绘制无字插画底稿，四块等宽等高，画面正中心等分，四区分别独立成景。左上画客服桌上的一张手写工单和两枚不同图标的诉求标签，右上画借贷两栏的完整账单与拆开的窄纸条作对照，左下画放大镜下两行重复的橙色记录和一个带勾的核对夹板，右下画一份装订好的实验计划和一张可移动的透明琥珀色观察窗口。保持具体物件、写实纸张细节和场景光影，适合局部图解裁取。图中不要人物、文字、数字、日历、图表、符号乱码或任何标题，不要额外的总导航和页脚。仅输出这幅底稿。
+- 首轮 1448 × 1086，SHA-256 `8c2ebe62f5d0bc7124992b108a584c0b828db5173a6977bc52757ab17c4f6ab4`。退回。适屏试读把挑日期看成重复运行的波动，放大后能看到工单分叉和实验窗口。顶部连续箭头把各自独立的用途误连成先后关系。两条上升曲线没有正文依据。
+- 一次定向修订。只附首轮图，实际指令如下。
 
-- 修订底稿 1448×1086，SHA-256 `b41ae1b45a0ba20c041e0ca9b41b2beccd00abf2aad5e5ab9a86ac68256ed16f`。保留四处图解，原位置重新排字，删去无依据的日历。每个示例分别说明原条件、对照和改变选择的证据。第一轮排字盲读漏看了不等号，将符号加大、改色，明确版本轮换和重读原文的授权。独立复验先读 334px，再读原尺寸。适屏辨认出规则与统计、重测、工具漏查、探索和原计划，队列和线索等小字须放大。原图可辨两个数字表示不同诉求的置信度，规则决定去向。新旧模型交叉测整页与拆行，能可靠识别且代价高才必查。七天另列，核准后才更正。盲读迁移到差旅报销时能分开标记疑点、核对票据和拒付权限。核查过 TypeSafe 分数、十分钟的单次范围、轮换日和实验窗口来自不同情境。插画用于解释，不重构真实实验界面。评分 3/3/3/3/3/2。
-- 文字与对照为精确 SVG 合成。prepare-blog-image.js，4:3，1280×960 WebP，质量 82，179160 B，SHA-256 `f9384a9c8c85485e0eb9f4041a399f7f4b0380fd18c4f1907db5d75621e3416d`。
-- alt　同一张工单的两项诉求、账单拆行、轮换日查重和事后选取七天，分别说明怎样保留证据、重测分工、设置必查项和约束执行。
-- 图注　分单评分取自 TypeSafe 示例，十分钟是 Meta 记录的一次排查用时。账单对照、对账必查与报告分栏为设计推演。AI 生成插画，文字与对照另行排版。
+> 请重新绘制这幅图的编辑插画底稿，移除全部标题、文字、表格、卡片、箭头、色块、界面、图例和虚构数据。原图的四栏无法读出双向交换，现将整张画布用于下列 5 个需要就地嵌进精确图解的写实场景素材。横向 4:3，超高清，一张连续的暖象牙白哑光纸面，自然窗光，保留原图蓝黑与铜橙配色、柔和真实的阴影、杂志静物摄影的细节。上、中、下三行各占总高三分之一，画面之间绝对不画分隔线、边框或色块。第一行是贯穿全宽的横幅，左侧三分之一是干净的浅色空白，右侧三分之二是阳光斜照的客服工作台，深蓝耳麦、摊开的工单、铜色笔和收件盘，从近处平视，可有模糊工作室背景，左端与下缘羽化到白纸。第二行左半幅为斜俯视打开的完整账本，跨页能看到两栏并排的蓝与橙色短横线或方块，没有字。右半幅为拆成分散细纸条的同一本账本，几张横向细纸条错乱铺开，蓝橙标记失去对齐，近景突出纸纤维。第三行左半幅为铜柄放大镜下的两条相同橙色记录，同图案重复两次，其他记录为浅蓝灰色。右半幅为深蓝夹板与一张整洁的核查表，三行方框前两格打了铜橙色勾，第三格未打勾，旁边放一支铜色钢笔。中下两行的四组物件各自水平居中，各物件都完整独立，四周有温暖白纸留白，光影融入纸面，互不接触，方便在最终排版中分别取用。所有物件不能出现任何文字、数字、字母、伪字或标志，以小色条代替。仅输出无字插画底稿。
+
+- 修订底图 1448 × 1086，SHA-256 `dd785dc949b4a852675f7a3ad01e5a2fc9e14a58b7511068dfbcb3faeec716b3`。共两次模型调用。用 SVG 补回工单的两种用途、方向相反的两项交接及两种执行后果。第一版排字在 334 px 盲读时把「只回一个词」误读为「只问一句」，放大后才能复述两种交接。缩短两条箭头里的文字，增大主判断与结论，再次盲读。
+- 独立模型盲读，不代表真人读者测试。364 px 下读出了整页读准可省拆行、查重可靠可交程序，以及一个词就派单、十分钟仍需核实的反差。1280 px 下能进一步区分按规则先调查与退款漏算、同批新旧模型的整页和拆行交叉对照、跨页难例、跳过工具的风险，以及两次合法操作的误删风险。迁移到收货单时，可让模型读整页、程序按单号查重，分批收货先核对，改库存另验权限。
+- 同宽 784 px 与 Astra 并排检查。画面保留纸面、深蓝主字、铜橙强调和自然光下的纸张、金属与阴影。减少等宽分栏，用整页与纸条、放大镜与清单各承载一次相反方向的交接。放大可核对撤掉预处理的测试条件、增加必查的前提、核实退款权限和核准重算的条件。图中文字与箭头逐项回看正文。十分钟只对应一次追查，事后挑日期另属独立情境。自动查重和核准重算是设计建议。六项评分 3、3、3、3、3、2，手机适屏看主线，小字放大核对。
+- `prepare-blog-image.js --role inline --aspect 4:3` 编码，1280 × 960 WebP，169,358 字节，质量 82，SHA-256 `af1445b4b616ca46e224efee372fa6530ee4d32d1b96d14a647bb835a6de017f`。
+- 替代文本为「同一张工单可以派对却漏算退款诉求。模型读整页足够准时可以撤掉拆行，查重可靠且漏查代价高时可把检查交给程序。派单和实验排查对照模型能查什么、查完能改什么。」
+- 图注为「工单只回一个队列名就能触发派单。实验助手追查十分钟，找到的仍可只是一条线索。十分钟来自 Meta 的一次排查，账单拆行、自动查重与更正流程是设计示例。」
 
 ## 页面复核
 
-[本次候选验收](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/50701163540)。本次只改 frontmatter 中的 topics、review_map 和派生页对应位置。H1 到参考资料的正文及三张正文图未改。预览 HTML SHA-256 `ad63260375b117117be6a371010ae1f2f12a4723611d7ba4e05a4a837c066fb9`，桌面、手机、明暗主题与回顾图按需打开、缩放、错误回退及关闭已检查。部署后复核另见同次标签维护记录。
+[候选构建与浏览器验收](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/51894048466)通过。同步至基线 `c395360b871a220a816e368129f8222e51b70f24` 时，本篇正文、旧图和模板未变。候选源稿 SHA-256 `9f5a485eeb6f02c757a572912cff363f5becfc2c15e367034272c9357c401fdd`，预览 HTML SHA-256 `1fe0623a5f733ff4c6f1cf1f72a7016c999505cfc1d3aeefa17b16e4eb942dfd`。仓库原生构建与单篇生成的 HTML 字节一致，公开产物仅沿用本篇预览和四张图片。桌面 1280 × 900 和手机 390 × 844 均检查浅色和深色、首图、目录、参考资料与回顾入口。查看实际截图，适屏分别为 864 × 648 和 364 × 273。放大后 1280 × 960，可平移并恢复。首屏不请求回顾图，首次加载失败仍给出原图链接，关闭再打开即重试，Esc 关闭后焦点回到入口。保持未发布和 noindex。
 
 <details>
-<summary>可编辑图文层（四处插画从同目录的生效 WebP 按原坐标引用，Noto Sans/Serif CJK SC）</summary>
+<summary>可编辑图文层，使用生效图片中的五处插画与 Noto Sans／Serif CJK SC 字体</summary>
+
+将下方 SVG 放在工作目录，旁边放入同名生效 WebP。若编辑器不支持 WebP，在该目录将图无损解码为同名 PNG，替换五处引用的扩展名即可。已用后者复核。临时 PNG 不入库。局部插画从压缩成品提取，可改文字与连线，不能还原模型的原始分层。
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2560" height="1920" viewBox="0 0 1280 960">
-<defs>
-<clipPath id="cut0">
-<rect x="33" y="223" width="206" height="146" rx="10"/>
-</clipPath>
-<clipPath id="cut1">
-<rect x="665" y="223" width="206" height="146" rx="10"/>
-</clipPath>
-<clipPath id="cut2">
-<rect x="33" y="572" width="206" height="146" rx="10"/>
-</clipPath>
-<clipPath id="cut3">
-<rect x="665" y="572" width="206" height="146" rx="10"/>
-</clipPath>
-</defs>
-<defs>
-<linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
-<stop stop-color="#bd692c"/>
-<stop offset="1" stop-color="#8c370d"/>
-</linearGradient>
-<linearGradient id="n">
-<stop stop-color="#132b39"/>
-<stop offset="1" stop-color="#244b60"/>
-</linearGradient>
-</defs>
-<rect x="0" y="0" width="1280" height="960" rx="0" fill="#f2eada" stroke="none"/>
-<rect x="0" y="0" width="1280" height="132" rx="0" fill="#fffcf6" stroke="none"/>
-<rect x="22" y="22" width="7" height="89" rx="3" fill="#974214" stroke="none"/>
-<text x="46" y="66" text-anchor="start" font-family="Noto Serif CJK SC" font-weight="700" font-size="53" fill="#153346">模型与程序怎样分工？</text>
-<text x="48" y="108" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="24" fill="#974214">先看模型的答案交给谁、接下来会触发什么。</text>
-<rect x="624" y="14" width="625" height="49" rx="10" fill="#f6e5cf" stroke="none"/>
-<text x="643" y="48" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="24" fill="#974214">客服分单</text>
-<text x="770" y="48" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" fill="#19282f">只回队列名</text>
-<path d="M926 38h49m-9 -8 9 8 -9 8" stroke="#974214" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1007" y="48" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="27" fill="#974214">程序直接派单</text>
-<rect x="624" y="69" width="625" height="49" rx="10" fill="#e2edf0" stroke="none"/>
-<text x="643" y="103" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="24" fill="#153346">实验排查</text>
-<text x="770" y="103" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="21" fill="#19282f">一次追查十分钟</text>
-<path d="M926 93h49m-9 -8 9 8 -9 8" stroke="#153346" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1007" y="103" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="27" fill="#153346">线索仍待核实</text>
-<rect x="16" y="145" width="616" height="336" rx="14" fill="#fffefa" stroke="#d7c6aa"/>
-<rect x="33" y="161" width="47" height="46" rx="12" fill="url(#c)" stroke="none"/>
-<text x="56" y="195" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="white">01</text>
-<text x="94" y="196" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="38" fill="#153346">分单看规则，统计要留诉求</text>
-<image x="0" y="0" width="1280" height="960" clip-path="url(#cut0)" xlink:href="model-program-recall.webp"/>
-<rect x="253" y="223" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="265" y="253" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">要求退款的置信度</text>
-<text x="603" y="254" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="#974214">0.99</text>
-<rect x="253" y="274" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="265" y="304" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">报告未授权扣款的置信度</text>
-<text x="603" y="305" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="#974214">0.94</text>
-<rect x="253" y="325" width="362" height="44" rx="6" fill="#faead6" stroke="none"/>
-<text x="434" y="355" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="21" fill="#974214">按规则先送调查，置信度不决定顺序</text>
-<rect x="33" y="385" width="582" height="2" rx="1" fill="#e7ddcb" stroke="none"/>
-<text x="34" y="422" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="20" fill="#19282f">只存队列会漏算退款诉求。保留两项判断，定义没变就能补算。</text>
-<text x="34" y="458" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="500" font-size="19" fill="#324b55">解释旧分单要查当时的判断和规则。改定义重算，须获准重读原文。</text>
-<rect x="648" y="145" width="616" height="336" rx="14" fill="#fffefa" stroke="#d7c6aa"/>
-<rect x="665" y="161" width="47" height="46" rx="12" fill="url(#c)" stroke="none"/>
-<text x="688" y="195" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="white">02</text>
-<text x="726" y="196" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="38" fill="#153346">模型变强，重测后再减步骤</text>
-<image x="0" y="0" width="1280" height="960" clip-path="url(#cut1)" xlink:href="model-program-recall.webp"/>
-<rect x="885" y="223" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="895" y="253" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">旧模型读不懂整页</text>
-<path d="M1104 245h25m-9 -8 9 8 -9 8" stroke="#153346" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1235" y="253" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">先拆行</text>
-<rect x="885" y="274" width="362" height="44" rx="6" fill="#faead6" stroke="none"/>
-<text x="895" y="304" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">新模型能看版面</text>
-<path d="M1104 296h25m-9 -8 9 8 -9 8" stroke="#974214" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1235" y="304" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">试读原页</text>
-<rect x="885" y="325" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="1066" y="355" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="20" fill="#153346">拆行可能丢掉借贷两栏的位置关系</text>
-<rect x="665" y="385" width="582" height="2" rx="1" fill="#e7ddcb" stroke="none"/>
-<text x="666" y="422" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#19282f">同批账单交给新旧模型，各测整页和拆行，难例单看。</text>
-<text x="666" y="458" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="500" font-size="20" fill="#324b55">模型升级不提供最新交易状态，订单查重仍要查业务系统。</text>
-<rect x="16" y="494" width="616" height="336" rx="14" fill="#fffefa" stroke="#d7c6aa"/>
-<rect x="33" y="510" width="47" height="46" rx="12" fill="url(#c)" stroke="none"/>
-<text x="56" y="544" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="white">03</text>
-<text x="94" y="545" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="38" fill="#153346">工具可选，就可能漏查</text>
-<image x="0" y="0" width="1280" height="960" clip-path="url(#cut2)" xlink:href="model-program-recall.webp"/>
-<rect x="253" y="572" width="362" height="44" rx="6" fill="#faead6" stroke="none"/>
-<text x="263" y="602" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">版本轮换日</text>
-<path d="M394 594h25m-9 -8 9 8 -9 8" stroke="#974214" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="603" y="602" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">发现重复计数</text>
-<rect x="253" y="623" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="263" y="653" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">写指引</text>
-<path d="M394 645h25m-9 -8 9 8 -9 8" stroke="#153346" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="603" y="653" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">提醒查什么</text>
-<rect x="253" y="674" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="263" y="704" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">做成工具</text>
-<path d="M394 696h25m-9 -8 9 8 -9 8" stroke="#153346" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="603" y="704" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">让对账可复用</text>
-<rect x="33" y="734" width="582" height="2" rx="1" fill="#e7ddcb" stroke="none"/>
-<text x="34" y="771" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#19282f">能可靠识别重复、漏查代价又高，才值得设为报告必查项。</text>
-<text x="34" y="807" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="500" font-size="20" fill="#324b55">识别不准时先列出疑点供人核对，避免删掉两次合法操作。</text>
-<rect x="648" y="494" width="616" height="336" rx="14" fill="#fffefa" stroke="#d7c6aa"/>
-<rect x="665" y="510" width="47" height="46" rx="12" fill="url(#c)" stroke="none"/>
-<text x="688" y="544" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="26" fill="white">04</text>
-<text x="726" y="545" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="36" fill="#153346">探索窗口不能替代原计划</text>
-<image x="0" y="0" width="1280" height="960" clip-path="url(#cut3)" xlink:href="model-program-recall.webp"/>
-<rect x="885" y="572" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="895" y="602" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">原定周期</text>
-<path d="M1026 594h25m-9 -8 9 8 -9 8" stroke="#153346" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1235" y="602" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#153346">按登记计划计算</text>
-<rect x="885" y="623" width="362" height="44" rx="6" fill="#faead6" stroke="none"/>
-<text x="895" y="653" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">事后挑七天</text>
-<path d="M1026 645h25m-9 -8 9 8 -9 8" stroke="#974214" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
-<text x="1235" y="653" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#974214">另列探索结果</text>
-<rect x="885" y="674" width="362" height="44" rx="6" fill="#e9f1f2" stroke="none"/>
-<text x="1066" y="704" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="21" fill="#153346">试的窗口越多，越容易碰巧显著</text>
-<rect x="665" y="734" width="582" height="2" rx="1" fill="#e7ddcb" stroke="none"/>
-<text x="666" y="771" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="22" fill="#19282f">排查可追着异常走。写报告要同时保留原计划和探索过程。</text>
-<text x="666" y="807" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="500" font-size="20" fill="#324b55">证实重复后，由负责人核准更正并重算，留下原结果与理由。</text>
-<rect x="0" y="844" width="1280" height="116" rx="0" fill="url(#n)" stroke="none"/>
-<text x="580" y="898" text-anchor="end" font-family="Noto Sans CJK SC" font-weight="700" font-size="44" fill="#fff5df">模型能查到哪一步</text>
-<text x="640" y="904" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" font-size="67" fill="#ffbe66">≠</text>
-<text x="700" y="898" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" font-size="44" fill="#fff5df">结果能直接改变什么</text>
-<text x="640" y="939" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="500" font-size="25" fill="white">下一步查询能排除哪种可能？　执行前，程序要核对哪些事实和权限？</text>
+<defs><linearGradient id="b" x2="100%" y2="0%"><stop stop-color="#10324d"/><stop offset="100%" stop-color="#24597a"/></linearGradient><linearGradient id="o" x2="100%" y2="0%"><stop stop-color="#a74413"/><stop offset="100%" stop-color="#b75d1c"/></linearGradient><linearGradient id="end" x2="100%" y2="0%"><stop stop-color="#102e43"/><stop offset="100%" stop-color="#17435a"/></linearGradient><linearGradient id="paper" x2="0%" y2="100%"><stop stop-color="#fcf6ed"/><stop offset="100%" stop-color="#fffdf9"/></linearGradient><linearGradient id="fade"><stop offset="0%" stop-color="#fcf6ee"/><stop offset="71%" stop-color="#fcf6ee"/><stop offset="100%" stop-color="#fcf6ee" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="1280" height="960" rx="0" fill="url(#paper)"/>
+<clipPath id="asset0"><rect x="773" y="0" width="507" height="198"/></clipPath>
+<image width="1280" height="960" xlink:href="model-program-recall.webp" clip-path="url(#asset0)" />
+<rect x="0" y="0" width="780" height="198" rx="0" fill="url(#fade)"/>
+<rect x="23" y="21" width="7" height="55" rx="3" fill="#b45921"/>
+<text x="45" y="67" font-family="Noto Serif CJK SC" font-weight="700" font-size="55" letter-spacing="0" fill="#112f46" text-anchor="start">模型和程序，怎样分工？</text>
+<text x="35" y="123" font-family="Noto Sans CJK SC" font-weight="700" font-size="27" letter-spacing="0" fill="#182c3b" text-anchor="start">“这笔扣款我没同意，</text>
+<text x="50" y="163" font-family="Noto Sans CJK SC" font-weight="700" font-size="27" letter-spacing="0" fill="#182c3b" text-anchor="start">请把钱退给我。”</text>
+<path d="M296 133H313V107H340 M313 133V160H340" fill="none" stroke="#b65a1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M345 107l-10 -6v12Z M345 160l-10 -6v12Z" fill="#b65a1d"/>
+<rect x="353" y="86" width="70" height="41" rx="5" fill="#112f46"/>
+<text x="388" y="116" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#fffaf2" text-anchor="middle">派单</text>
+<text x="437" y="116" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#112f46" text-anchor="start">按规则先送调查</text>
+<rect x="353" y="139" width="70" height="41" rx="5" fill="#a14313"/>
+<text x="388" y="169" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#fffaf2" text-anchor="middle">统计</text>
+<text x="437" y="169" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#a14313" text-anchor="start">只存队列名，退款诉求会漏算</text>
+<rect x="0" y="198" width="1280" height="3" rx="0" fill="#d7b68b"/>
+<rect x="0" y="201" width="1280" height="57" rx="0" fill="#f4ebdc"/>
+<text x="157" y="242" font-family="Noto Sans CJK SC" font-weight="700" font-size="38" letter-spacing="0" fill="#112f46" text-anchor="middle">模 型</text>
+<text x="1123" y="242" font-family="Noto Sans CJK SC" font-weight="700" font-size="38" letter-spacing="0" fill="#a14313" text-anchor="middle">程 序</text>
+<path d="M248 229H321 M959 229H1032" fill="none" stroke="#c7ac89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="243" font-family="Noto Serif CJK SC" font-weight="700" font-size="42" letter-spacing="0" fill="#182c3b" text-anchor="middle">哪些步骤能撤，哪些该加？</text>
+<rect x="0" y="258" width="1280" height="376" rx="0" fill="#faf3ea"/>
+<clipPath id="asset1"><rect x="13" y="263" width="265" height="139"/></clipPath>
+<image width="1280" height="960" xlink:href="model-program-recall.webp" clip-path="url(#asset1)" />
+<clipPath id="asset2"><rect x="981" y="265" width="285" height="134"/></clipPath>
+<image width="1280" height="960" xlink:href="model-program-recall.webp" clip-path="url(#asset2)" />
+<clipPath id="asset3"><rect x="30" y="450" width="252" height="140"/></clipPath>
+<image width="1280" height="960" xlink:href="model-program-recall.webp" clip-path="url(#asset3)" />
+<clipPath id="asset4"><rect x="1002" y="450" width="250" height="143"/></clipPath>
+<image width="1280" height="960" xlink:href="model-program-recall.webp" clip-path="url(#asset4)" />
+<text x="156" y="434" font-family="Noto Sans CJK SC" font-weight="700" font-size="23" letter-spacing="0" fill="#112f46" text-anchor="middle">读整页，保留两栏位置</text>
+<text x="1123" y="434" font-family="Noto Sans CJK SC" font-weight="700" font-size="23" letter-spacing="0" fill="#112f46" text-anchor="middle">逐行拆，可能丢掉列关系</text>
+<text x="156" y="620" font-family="Noto Sans CJK SC" font-weight="700" font-size="23" letter-spacing="0" fill="#a14313" text-anchor="middle">追查轮换日的重复计数</text>
+<text x="1123" y="620" font-family="Noto Sans CJK SC" font-weight="700" font-size="23" letter-spacing="0" fill="#a14313" text-anchor="middle">每次出报告前自动查重</text>
+<path d="M278 311 L330 265 V280 H969 V342 H330 V357 Z" fill="url(#b)"/>
+<text x="646" y="327" font-family="Noto Sans CJK SC" font-weight="700" font-size="44" letter-spacing="0" fill="#fffdf5" text-anchor="middle">整页读得准，就能省去拆行</text>
+<text x="640" y="381" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#182c3b" text-anchor="middle">同一批账单，新旧模型都读整页和拆行文本。</text>
+<text x="640" y="418" font-family="Noto Sans CJK SC" font-weight="400" font-size="24" letter-spacing="0" fill="#394e59" text-anchor="middle">跨列、跨页的难例也能读准，再撤掉拆行这一步。</text>
+<path d="M26 446H1254" fill="none" stroke="#d5bfa1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1002 498 L950 452 V467 H311 V529 H950 V544 Z" fill="url(#o)"/>
+<text x="631" y="514" font-family="Noto Sans CJK SC" font-weight="700" font-size="44" letter-spacing="0" fill="#fffdf5" text-anchor="middle">查重可靠，程序就能接手</text>
+<text x="640" y="568" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#182c3b" text-anchor="middle">模型可能跳过对账。漏查代价高，才设为必查。</text>
+<text x="640" y="605" font-family="Noto Sans CJK SC" font-weight="400" font-size="23" letter-spacing="0" fill="#182c3b" text-anchor="middle">还分不清重复记录和两次合法操作，就先交给人核对。</text>
+<rect x="0" y="635" width="1280" height="3" rx="0" fill="#d7b68b"/>
+<rect x="0" y="638" width="1280" height="253" rx="0" fill="#fffdfa"/>
+<text x="640" y="685" font-family="Noto Serif CJK SC" font-weight="700" font-size="43" letter-spacing="0" fill="#112f46" text-anchor="middle">查得越多，就能决定得越多吗？</text>
+<path d="M29 671H264 M1016 671H1251" fill="none" stroke="#d1b69a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640 706V871" fill="none" stroke="#d5bfa1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="754" font-family="Noto Sans CJK SC" font-weight="700" font-size="43" letter-spacing="0" fill="#112f46" text-anchor="middle">只回一个词</text>
+<path d="M270 739H321" fill="none" stroke="#174963" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M324 739l-12 -7v14Z" fill="#174963"/>
+<text x="462" y="754" font-family="Noto Sans CJK SC" font-weight="700" font-size="43" letter-spacing="0" fill="#174963" text-anchor="middle">直接派单</text>
+<text x="781" y="754" font-family="Noto Sans CJK SC" font-weight="700" font-size="43" letter-spacing="0" fill="#112f46" text-anchor="middle">追查十分钟</text>
+<path d="M912 739H963" fill="none" stroke="#a14313" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M966 739l-12 -7v14Z" fill="#a14313"/>
+<text x="1104" y="754" font-family="Noto Sans CJK SC" font-weight="700" font-size="43" letter-spacing="0" fill="#a14313" text-anchor="middle">仍要核实</text>
+<text x="320" y="805" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#182c3b" text-anchor="middle">读懂了退款诉求，就能直接退钱吗？</text>
+<text x="320" y="849" font-family="Noto Sans CJK SC" font-weight="400" font-size="24" letter-spacing="0" fill="#394e59" text-anchor="middle">还要核对这笔钱是否已退、操作人有没有退款权限。</text>
+<text x="960" y="805" font-family="Noto Sans CJK SC" font-weight="700" font-size="25" letter-spacing="0" fill="#182c3b" text-anchor="middle">证实重复且能恢复数据，由负责人核准重算。</text>
+<text x="960" y="849" font-family="Noto Sans CJK SC" font-weight="400" font-size="24" letter-spacing="0" fill="#394e59" text-anchor="middle">事后挑出的七天，不能替代原定周期的结果。</text>
+<rect x="0" y="889" width="1280" height="71" rx="0" fill="url(#end)"/>
+<text x="640" y="941" font-family="Noto Sans CJK SC" font-weight="700" font-size="45" letter-spacing="0" fill="#fff8e9" text-anchor="middle">能查到哪一步，能直接改什么，<tspan fill="#ffc37d">要分开定。</tspan></text>
 </svg>
 ```
 
