@@ -62,7 +62,7 @@ tools/<tool-name>/
 完成后逐项确认：
 - [ ] `tools/<name>/README.md` 存在且内容完整
 - [ ] 工具页面可独立打开（不依赖主页面）
-- [ ] index.html 的 `works-list` 对应分组已添加直链卡片（`<a class="works-item" ... target="_blank">`）
+- [ ] index.html 的 `works-list` 对应分组已添加直链卡片（`<a class="works-item" ... target="_blank" rel="noopener">`）
 - [ ] 没有硬编码颜色值（使用 CSS 变量）
 - [ ] localStorage Key 符合命名规范（`qiuzhi_<toolname>_v1`）
 - [ ] 仅在已确认公开范围内登记 `scripts/public-dist-manifest.js` 所需的精确文件路径；运行 `cd scripts; npm run build:public; npm run check:public-dist`，并确认仓库文件策略通过。仅跟踪文件不等于已经部署。

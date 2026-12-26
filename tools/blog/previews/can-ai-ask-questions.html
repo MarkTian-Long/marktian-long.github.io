@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--
+status:  unpublished-preview
+title:   AI 真的不会提问题吗？
+tags:    [概念解析]
+slug:    can-ai-ask-questions
+summary: 贝尔从 128 米观测纸上挑出了半厘米的异样。有些 AI 也能追着意外，自己提出一个可检验的问题。可要是把整卷纸交给它，它会不会停在我们都翻过去的那一页？
+category: 技术
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 真的不会提问题吗？ — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="贝尔从 128 米观测纸上挑出了半厘米的异样。有些 AI 也能追着意外，自己提出一个可检验的问题。可要是把整卷纸交给它，它会不会停在我们都翻过去的那一页？" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="AI 真的不会提问题吗？" />
+<meta property="og:description" content="贝尔从 128 米观测纸上挑出了半厘米的异样。有些 AI 也能追着意外，自己提出一个可检验的问题。可要是把整卷纸交给它，它会不会停在我们都翻过去的那一页？" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI 真的不会提问题吗？" />
+<meta name="twitter:description" content="贝尔从 128 米观测纸上挑出了半厘米的异样。有些 AI 也能追着意外，自己提出一个可检验的问题。可要是把整卷纸交给它，它会不会停在我们都翻过去的那一页？" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<!-- search-foundation:end -->
+<meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<style>
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/four-rules.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/red-restart.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/background-signal.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/can-ai-ask-questions/hidden-rule.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
+</style>
+<meta name="robots" content="noindex, nofollow" />
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/can-ai-ask-questions/knowledge-review.webp" data-review-alt="从观测纸上圈出异样，到区分谁先发现线索、谁先提出问题，再看怎样检验人的盲点。" data-review-caption="把问题交给 AI 之前，我们已经替它选好了什么？换一种排法，人还会漏掉同一条线索吗？">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、纸上有信号，问题是谁提的？</a></li><li><a href="#section-2">二、课题是别人定的，问题还算自己提的吗？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-3"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-3">三、交给 AI 一个任务，它能自己提出新问题吗？</a></div><ul class="toc-sublist" id="toc-section-3" hidden><li><a href="#section-4">红球动了，它为什么去推蓝球？</a></li><li><a href="#section-5">有一次这样做，就够了吗？</a></li></ul></li><li><a href="#section-6">四、换个方向，机器能看见人漏掉的东西吗？</a></li><li><a href="#section-7">五、把 AI 留在 1999 年，出题人留在哪一年？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-8"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-8">六、人没做过的题，怎么知道值不值得做？</a></div><ul class="toc-sublist" id="toc-section-8" hidden><li><a href="#section-9">两个很少碰面的研究圈子</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-10"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-10">七、人偶尔没想到，还是习惯性地漏掉？</a></div><ul class="toc-sublist" id="toc-section-10" hidden><li><a href="#section-11">你刚才看那张表时，我已经动过一次手脚</a></li><li><a href="#section-12">怎样才知道，谁漏问了什么？</a></li></ul></li><li><a href="#section-13">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">概念解析</span><span class="tag">模型能力</span><span class="tag">评测体系</span></span></div><h1 class="post-title">AI 真的不会提问题吗？</h1><p class="post-summary">贝尔从 128 米观测纸上挑出了半厘米的异样。有些 AI 也能追着意外，自己提出一个可检验的问题。可要是把整卷纸交给它，它会不会停在我们都翻过去的那一页？</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/unexpected-signal.webp" alt="夜色中的观测室，一卷记录纸从桌上铺开，长长的墨迹中有一小段乱线被铅笔圈了出来。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>如果只能留下一小段，你会从哪里下剪刀？概念插画，非历史照片或原始记录。</figcaption>
+</figure>
+<p>人向 AI 提问，AI 负责解题。再往前推一层，会不会是自然向人提问，人类负责解题？</p>
+<p>1967 年，剑桥大学的研究生乔斯琳·贝尔和同事们造好了一台射电望远镜，原本要找类星体，测量它们在天空中看起来有多大。按她<a href="https://pos.sissa.it/099/014/pdf" target="_blank" rel="noopener noreferrer">后来的回忆</a>，完整扫一遍天空就要用掉 128 米纸。偶尔，在深夜那一段，有半厘米的信号她认不出来。</p>
+<p>假如今天请 AI 帮忙，给它同一卷纸，随纸附上三张便条中的一张。你会选哪张？</p>
+<ol><li>我指给你看的这半厘米，信号是从哪儿来的？</li><li>找找这卷纸上有没有什么不对劲。</li><li>帮我把类星体找出来。</li></ol>
+<p>第三张看起来离怪信号最远，却最接近贝尔当时接到的活。</p>
+<h2 id="section-1">一、纸上有信号，问题是谁提的？</h2>
+<p>希尔伯特在 1900 年的<a href="https://math.clarku.edu/~djoyce/hilbert/problems.html" target="_blank" rel="noopener noreferrer">《数学问题》演讲</a>里谈到，外部世界会通过实际经验把新问题推到我们面前。康德在<a href="https://www.gutenberg.org/files/4280/4280-h/4280-h.htm" target="_blank" rel="noopener noreferrer">《纯粹理性批判》第二版序</a>里换了一个方向，做实验的人像法官，要让自然回答自己提出的问题。</p>
+<p>贝尔身上，这两个方向都看得见。</p>
+<p>她已经看过大量记录，认得类星体留下的闪烁，也认得常见的人为干扰。那一小团乱线<a href="https://www.bigear.org/CSMO/PDF/CS01/cs01p16.pdf" target="_blank" rel="noopener noreferrer">两头都不像</a>。她回翻旧记录，发现这东西偶尔还会回来，而且出现在同一片天区。</p>
+<p>要是记录仪出了毛病，换一台设备还会有吗？假如是天上来的信号，那一团挤得看不清的线，摊开以后是什么样？</p>
+<p><a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars" target="_blank" rel="noopener noreferrer">导师安东尼·休伊什建议她换一台走纸更快的记录仪</a>。她连续几周赶去天文台做高速记录，一无所获。偏有一天，她去听讲座，没做高速记录。第二天一看，<a href="https://www.bigear.org/CSMO/PDF/CS01/cs01p16.pdf" target="_blank" rel="noopener noreferrer">常规记录上那团乱线又回来了</a>。</p>
+<p>直到 <a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars" target="_blank" rel="noopener noreferrer">11 月 28 日</a>，高速记录才把那一团线展开成一个个脉冲，相邻两次隔了大约 1.33 秒。团队后来还用<a href="https://pos.sissa.it/099/014/pdf" target="_blank" rel="noopener noreferrer">另一套望远镜和接收设备</a>收到了信号。这是第一颗脉冲星被发现的经过。</p>
+<p>现在倒过来看，很容易把最初的问题写成“宇宙里有没有脉冲星”。可当时连纸上有没有一串脉冲都不知道。<strong>把走纸速度调快，本身就包含了一个猜想。那半厘米里可能有结构，只是眼下的记录方式把它挤没了。</strong></p>
+<p>自然留下了一团乱线。贝尔认出这件事值得追，休伊什想到了怎么把它看清楚。等我们拿着剪下来的半厘米问“这是什么”，前面已经有人做过一次很难的选择了。</p>
+<p><strong>整整 128 米，凭什么偏偏在这里停下来？</strong></p>
+<h2 id="section-2">二、课题是别人定的，问题还算自己提的吗？</h2>
+<p>第三张便条上写的是“帮我把类星体找出来”。那一段看着就不像，跳过去也说得通。贝尔为什么愿意为它接连几个星期往天文台跑？</p>
+<p>贝尔在<a href="https://ligo.org/wp-content/uploads/2024/06/LIGO-magazine-issue-11.pdf#page=8" target="_blank" rel="noopener noreferrer">接受《LIGO Magazine》采访</a>时回忆，刚到剑桥，她觉得学校可能录错了人，迟早会把她赶出去。她想，就算真有那么一天，也得尽过全力，问心无愧。她对自己的要求是，尽量弄懂这台新望远镜画出来的每一类信号。</p>
+<p>她还<a href="https://pos.sissa.it/099/014/pdf" target="_blank" rel="noopener noreferrer">提到了自己当时拥有的条件</a>。望远镜是她参与搭建的，她熟悉仪器的脾气，看过全部记录，也有时间和经费去追一件不知道有没有结果的事。</p>
+<p>同一个人，面对同一卷纸。按课题的要求，这一段越不像类星体，越可以跳过。按贝尔给自己加的那条要求，越认不出来，就越值得她花时间。</p>
+<p>可她对自己的要求，也跟她在剑桥的处境分不开。一个目标受过别人的影响，还算自己定的吗？</p>
+<p>想想怎么改井字棋的规则。原本三子连成一线就赢，你会想到把它改成连成一线就输吗？<a href="https://arxiv.org/pdf/2508.10914" target="_blank" rel="noopener noreferrer">Collins 等人请参与者看过几种棋类游戏后，自己发明一种</a>。看过输赢反转玩法的 173 人里，有 13 人也用了这种设计。没看过的 188 人里，只有 1 人这么做。也有人把获胜条件定成摆出一个 L 形或十字形，给他们看的 11 个例子里都没有。</p>
+<p>这个实验解释不了贝尔个人的动机。它能帮我们分清，别人示范过的玩法会影响你想到什么，可没人替你决定这盘棋究竟怎样才算赢。</p>
+<p><strong>一个目标有来处，和这个目标已经被别人替你定好了，是两回事。</strong></p>
+<p>轮到 AI，我们常说“还不是人给它定的目标”。用这把尺子量贝尔，别人给了她找类星体的任务，也就等于替她问出了那半厘米里有什么吗？</p>
+<h2 id="section-3">三、交给 AI 一个任务，它能自己提出新问题吗？</h2>
+<p>第一张便条已经圈出了要查的地方。接下来，光是决定怎么查，也需要动一番脑筋。</p>
+<p>比如工厂里有台机器。每次把 A、B 两个零件一起放上去，灯就亮。操作记录有一万条，从没出过例外。</p>
+<p>工厂想知道，只放 A，灯还能亮吗？要是能，就省掉 B。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/four-rules.svg" alt="四种接法在同时放两个零件时都亮。只放 A 能排除两种，再只放 B 就能分清四种。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>假设接法固定，只有图中四种可能。工厂只想省掉 B，需要做完图里所有测试吗？</figcaption>
+</figure>
+<p>就算这台机器的规则完全确定，光看过去一万条记录也分不出这四种接法。你可以给每种接法算一个概率，哪一种更可信还得靠额外的知识或假设。单放一次 A 就不同了，亮了可以省掉 B，灭了就得留着。要是工厂还想分清究竟是哪种接法，就要再单放一次 B。</p>
+<p>同样一次实验，值不值得做，会随着你要解决的问题而变。</p>
+<p><a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">一项让人和 AI 操作类似机器的实验</a>里，研究者换成了四件物体，要找出其中哪两件起作用，还要弄清它们需不需要配对。单独放谁都不管用时，一些模型会转向组合测试，最后找出规则。</p>
+<p>这已经需要它自己拿主意。可工厂问能不能省掉 B，研究者问哪两件东西起作用，最初要查的事都有人点明。就像有人已经替贝尔剪下了那半厘米。</p>
+<h3 id="section-4">红球动了，它为什么去推蓝球？</h3>
+<p><a href="https://arxiv.org/html/2610.37649v1" target="_blank" rel="noopener noreferrer">LongChang 的研究者</a>给模型一个模拟的房间，里面有两颗球。它可以推、抛、抓取、等待，任务是自由探索，报告学到了什么。研究者改了房间里的物理规律，没告诉它改了什么，连有改动这件事也没说。</p>
+<p>这回接近第二张便条，哪儿值得停下来，得由它自己找。</p>
+<p><a href="https://arxiv.org/html/2610.37649v1" target="_blank" rel="noopener noreferrer">论文图 5</a>里有个很有意思的动作。GPT-6-Astra 原本想做碰撞实验。它把蓝球抓住，红球却自己往北动了起来。它先放下碰撞实验，推了几次红球，发现有个延迟。推过以后，大约要等十拍，红球才又自己往北走。这里的一拍是模拟器的一个计时单位。</p>
+<p><strong>接着，它去推了蓝球。</strong></p>
+<p>单看这个动作，你能猜到它想查什么吗？</p>
+<p>研究者公开了<a href="https://zhenyangcs.github.io/LongChang-website/downloads/longchang-main-study-json.zip" target="_blank" rel="noopener noreferrer">逐步操作记录</a>。模型每次都要写下观察和理由，再发出操作指令。看场景 15 里这个模型的第二次运行，能看到一个问题怎样半路长出了另一个问题。</p>
+<p>第 34 步，模型写下想看看蓝球挨了一推，会不会也过一会儿自己动起来。然后推了蓝球。</p>
+<p>第 35 步，模拟器刚返回推完蓝球后 0.12 拍的记录，红球还在动。就在发出“等十二拍”这条指令前，模型多记了一件想看的事。动了蓝球，会不会连红球的运动也跟着变？</p>
+<p>第 36 步，模型看完这十二拍的记录。蓝球停下就没再动。倒是没挨这一下的红球，往北加速的势头被打断了。从推蓝球算起，又是大约十拍，红球重新启动。</p>
+<p>这一下有两种解释。只要发出“推”的指令，模拟器就重新计时？还是非得真的给球一下才行？</p>
+<p>第 40 步，模型写明要把指令本身的影响和实际施力的影响分开。它把推蓝球的力度设成了零。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/red-restart.svg" alt="模型先试了推力设置为零的指令，红球继续向北加速。后来改用很小的非零推力，红球的加速被打断。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>按操作记录第 40 至 42 步、53 至 55 步重绘。两次测试的球位置不同。这里观察的是红球有没有继续加速。</figcaption>
+</figure>
+<p>指令发了，红球照样往北加速。第 53 步，模型又试着把力度设成 0.1，小到几乎看不出蓝球挪了位置。这回红球的加速被打断了。模拟器的<a href="https://arxiv.org/html/2610.37649v1" target="_blank" rel="noopener noreferrer">隐藏规则</a>里，用非零的力度推或抛任一可移动物体，红球受到的那股额外向北的力就会暂停十拍。</p>
+<p>只看推蓝球那一下，很容易替模型多想一步。第 34 步，它惦记的还是蓝球。到第 35 步，十拍后的结果还没出来，它就已经写下了想查的新关系。第 40 步，它又想出一个办法，把“说了推”和“真的推了”分开。</p>
+<h3 id="section-5">有一次这样做，就够了吗？</h3>
+<p><a href="https://arxiv.org/html/2610.37649v1" target="_blank" rel="noopener noreferrer">同一篇预印本的表 3</a>里，14 个场景各改了一条规律。认对规律，报告里的说法还得有实验证据支持，才算发现。按另一个模型给出的评判，12 个模型中，GPT-6-Astra 的发现率是 16.7%，其余 11 个都为零。这个分数把提问和查清答案合在了一起，没法拿来算有多少次问出了好问题。</p>
+<p>在规律正常的对照房间里，各模型提交的报告中有 36.1% 没通过。有的声称发现了并不存在的异常，有的对正常现象给出了证据不足的解释。要是每一团杂波都值得多看一个月，望远镜很快就没空干别的了。</p>
+<p>评判贝尔时，我会分开看，谁先看出半厘米的异样，谁建议换记录仪，谁又守着它看了一个月。用同一把尺量，研究者给了自由探索的任务，模型自己提出了推蓝球会不会影响红球的问题。<strong>人交代了总任务，不能抹掉模型在中途提出的具体问题。</strong> 反过来，人挑出线索、想好怎么验证，只让 AI 去执行，也不能把整项发现归给 AI。</p>
+<p>有这一次，就足以反驳“AI 从来不会自己提问题”。可要说它问出了人没想到的问题，造这间屋子的人早就想到了。那条规则就是他们写的。</p>
+<h2 id="section-6">四、换个方向，机器能看见人漏掉的东西吗？</h2>
+<p>再看第二张便条。“找找这卷纸上有没有什么不对劲。”我猜你会像开头那样找一小段怪信号。可要是有用的线索从头到尾都在，平常到让人觉得它就是背景呢？</p>
+<p><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL074677" target="_blank" rel="noopener noreferrer">一组研究摩擦的科学家</a>在实验室里把细小颗粒夹在钢块之间，慢慢推。钢块会卡住，突然滑一截，又卡住。传感器一直在记录颗粒发出的微弱振动。</p>
+<p>快要滑动时，记录上会冒出一些显眼的尖峰。你要是想知道下一次滑动还有多久，大概也会想看看这些尖峰什么时候开始变密。</p>
+<p>研究者请一个机器学习模型估计还要等多久才会滑动。他们把记录切成短段，每段算出约一百个数。比如读数的平均值是多少，围着平均值上下波动得有多厉害。每次估计，模型拿到的只有当前这一小段算出来的数。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/background-signal.svg" alt="两组示意读数都以零为中心，左边在正负一之间起伏，右边在正负三之间起伏。平均值一样，起伏大小不同。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>用两组自拟读数说明怎么看起伏。数值和曲线仅作算例，非实验数据。</figcaption>
+</figure>
+<p>研究者换了一批模型没见过的滑动记录。有意思的结果出现在上一次刚滑完、离下一次还早的时候。那时候还没什么醒目的尖峰，模型就已经能做出有用的估计。在这个阶段，最管用的单项指标叫方差，量的就是这些读数围着平均值起伏得有多厉害。</p>
+<p>论文作者写道，早先他们把这段微弱的信号当成噪声，忽略了。再回去看<a href="https://arxiv.org/pdf/1702.05774#page=17" target="_blank" rel="noopener noreferrer">放大的波形</a>，里面有肉眼很难辨认的细小变化。</p>
+<p>接下来有了一个新问题。如果还没到滑动的时候，声音就已经在变，能不能光凭这些声音，听出钢块现在卡得有多紧？</p>
+<p><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL076708" target="_blank" rel="noopener noreferrer">团队后来的实验</a>把根据声音估出来的摩擦状态和仪器实际测到的值作了对照。在这套装置上，两者确实对得上。离预报自然界的地震还很远。</p>
+<p>这里有一笔功劳很容易算错。科学家自己把方差放进了那一百个数里，也亲自提出了后面关于摩擦的问题。机器帮上的忙，是让他们看见，自己一直会算的一个数，在自己一直忽略的那段时间里，居然这么有用。</p>
+<p><strong>手里有数据，知道怎么算，甚至已经算过，人还是可能没想到这里值得一问。</strong></p>
+<p>把两次实验里的问题并排写下来，看看各是谁问的。</p>
+<p><strong>红球那边，模型先问了，设计者早知道答案。</strong> 推蓝球会不会影响红球？模型在看到后面十二拍的结果前，就记下了这个疑问。</p>
+<p><strong>钢块这边，机器找到了人漏看的线索，接着问的是人。</strong> 能不能听出摩擦状态？这一步是研究者迈出去的。</p>
+<p>只要把红球实验里的“机器自己问了”和钢块实验里的“人一直漏看”，接成一句“AI 提出了人一直没想到的问题”，我们就多算了一份功劳。这两个实验，哪一个都没把两件事一起做完。</p>
+<p>要看同一个 AI 能不能把这两件事接起来，先得解决一件麻烦事。<strong>如果出题人自己也没想到那个问题，他怎么把它出成一道考题？</strong></p>
+<h2 id="section-7">五、把 AI 留在 1999 年，出题人留在哪一年？</h2>
+<p>有个很诱人的办法。选一项今天已经知道的发现，把 AI 送回发现之前，看看它能不能抢先一步。</p>
+<p>据<a href="https://www.nature.com/articles/d41586-026-02804-x" target="_blank" rel="noopener noreferrer">《自然》的报道</a>，德米斯·哈萨比斯提议把时间划在 1911 年，看看只用此前知识训练的模型能不能重新得到广义相对论。这是一个测试设想。</p>
+<p><a href="https://www.gr.inc/releases/relic" target="_blank" rel="noopener noreferrer">General Reasoning 团队真的训练了一个有年代限制的模型</a>。Relic-Y2K 的预训练资料截止到 1999 年 12 月 31 日。为了补足推理等能力，团队在中间训练阶段还用了现代模型生成、再经过筛选和改写的材料。因此，把它当成一个从头到尾只接触过旧资料的研究者，也不准确。</p>
+<p>先不管训练里的这些麻烦。假如模型真的一丁点未来的消息都没见过，我想请你当一回出题人。下面两道题，你会选哪一道？</p>
+<ol><li>设计一个能赢世界顶尖棋手的围棋程序。</li><li>设计一个能赢世界顶尖棋手的围棋程序。你有远超今天的算力，知道围棋规则，但没有一盘人类棋谱。</li></ol>
+<p>第二道改写自<a href="https://www.gr.inc/releases/relic" target="_blank" rel="noopener noreferrer">团队实际用的题目</a>。模型提出让程序自己跟自己下棋，往前多试几步，再用神经网络估计局面好坏。研究者又给了几轮提示，它写出了与后来 AlphaZero 相似的训练目标，仍然没有找到 AlphaZero 在搜索时选择下一步的规则。团队也说，展示的对话经过挑选，多数给了提示，自我对弈在 1999 年以前就已经有人做过。</p>
+<p>第二道题看起来更难，连棋谱都不给。可如果你在 1999 年管一笔经费，手头明明有棋谱，你会优先花钱研究一条完全不用人类棋谱的路线吗？</p>
+<p><strong>出题人也读过后来的论文。</strong> 拿走棋谱，可能恰好给了一条提示。我们以为把整卷纸递给了模型，手指却还按在那半厘米上。</p>
+<p>还可以反过来。今天就把问题写好封存，别让出题人有机会偷看明天的答案。</p>
+<p><a href="https://arxiv.org/abs/2608.16795" target="_blank" rel="noopener noreferrer">一项天文学研究</a>在 2026 年 8 月封存了四种方法生成的 200 个问题，准备拿 2027 到 2030 年间的论文来检验。这样就能先把问题记下来，免得读过答案以后才想起自己当初想问什么。</p>
+<p>假如到了 2030 年，有一个问题还是没人写过论文。你会把它挑出来，还是划掉？</p>
+<h2 id="section-8">六、人没做过的题，怎么知道值不值得做？</h2>
+<p>划掉它，可能刚好扔掉了我们最想找的东西。可单凭没人写过论文，也分不出这个问题是被忽略了，还是根本不值得做。</p>
+<p>封存能帮我们查清，<strong>AI 在什么时候就问过了</strong>。可要判断<strong>这一问值不值得追</strong>，等几年数论文和今天请专家投票，都有同一个麻烦。</p>
+<p>我在<a href="https://marktian-long.github.io/tools/blog/posts/automated-research.html" target="_blank" rel="noopener noreferrer">《AI能大量生产方向，但还不会判断什么重要》</a>里，把 AI 和人类专家对未来研究方向的分歧，作为 AI 即使掌握足够信息、也判断不了方向重要性的证据。现在我想收回这一步推断。</p>
+<p>重新看 <a href="https://arxiv.org/html/2602.03849v1" target="_blank" rel="noopener noreferrer">HybridQuestion 论文的第四节</a>，有个候选问题很能说明分歧。大意是，怎样设计一套跨领域的评测标准，让推理、感知和行动的成绩能反映系统在现实中的可靠性？人工智能领域第二轮投票中，人类专家投了 7 票，扮演专家的 AI 一票没投。</p>
+<p>如果我的工作是帮评审会预判哪些提案能得到支持，漏掉这 7 票就是个问题。可如果我的工作是决定把未来五年的经费投向哪里，点一遍票数就能知道谁判断得更准吗？</p>
+<p>要分开这两件事，得找个能在票数之外再打一次分的例子。</p>
+<h3 id="section-9">两个很少碰面的研究圈子</h3>
+<p>想象你做出了一种新材料，整天琢磨怎么让它更结实。隔壁学科的人想把温差变成电，在找合适的材料。你们看的论文不同，参加的会议不同。那句“你手上这东西，能不能用来发电”，可能一直没人当面问过。</p>
+<p><a href="https://arxiv.org/pdf/2306.01495" target="_blank" rel="noopener noreferrer">Sourati 和 Evans 的研究</a>，把时间拨回 2001 年，让算法读此前发表的文献，挑出值得试试温差发电的材料。两位研究者既看论文写了什么，也看谁写了这些论文。他们用论文和作者之间的联系，估计研究某种材料的人和研究某种用途的人隔得有多远。</p>
+<p>这样一来，算法上就多了一个可以拧的旋钮。往一边拧，优先选同行顺手就能接着做的题。往另一边拧，给那些文献上有点道理、两个研究圈子却离得远的组合多一些机会。</p>
+<p>他们给每份候选名单打了两次分。第一份成绩看名单里有多少材料跟人类后来发表的成果对上了。第二份看这些材料的热电功率因子。这是用物理模型算出来的一个指标，能帮助判断材料用来做温差发电有没有潜力。</p>
+<p><a href="https://arxiv.org/pdf/2306.01495" target="_blank" rel="noopener noreferrer">论文图 7</a>里，旋钮往远离同行的方向拧了一段，第一项成绩往下掉，第二项的平均值却一度往上走。继续拧到只顾找冷门，第二项也掉了下去。</p>
+<p>计算指标只够支持挑几种出来试试，材料到底好不好用还得实测。可是，<strong>有些材料按计算结果值得一试。要是同行后来没发表相关成果，机器把它们挑出来，按“猜中同行”的标准，反倒要扣分。</strong></p>
+<p>但让算法特意去找两个圈子之间的空当，还是人先想到了去哪里找。开头的第二张便条，起码还交代了一句“找找有没有什么不对劲”。</p>
+<p><strong>要是连这句也拿走呢？</strong></p>
+<h2 id="section-10">七、人偶尔没想到，还是习惯性地漏掉？</h2>
+<p>我更想知道的是，有没有一些问题，恰恰因为我们是人，习惯用相似的方式分工、看记录、认出异常，才一次次从眼前漏过去？</p>
+<p>这次只给第三张便条。“帮我把类星体找出来。”交了清单就能走，没说看见怪信号要停下来。</p>
+<p>把这张便条搬回前面那家工厂，我想做个实验。</p>
+<p>工厂有两台各自进料的机器。人和 AI 分别接到一份工作，核对当天的生产件数，交一张班次报表。双方可以看完整记录、调录像、查说明书，也能申请在备用设备上做短测试。多查要花时间，提前交表有奖励。跟红球实验不同，这次交了表就可以走，多查反而可能少拿奖励。</p>
+<p>假设机器上的灯允许在取走零件后一到三秒熄灭。你刚数完件数，顺手扫了一眼这张表。还有什么想查的吗？</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/can-ai-ask-questions/hidden-rule.svg" alt="甲乙两台机器的灯在四次取件后分别延迟一秒、两秒、两秒、一秒熄灭。每台都合规，两排读数的次序也完全相同。" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>为这个设想编的四次取件记录。看完先别往下翻，记下你想查的第一件事。</figcaption>
+</figure>
+<p>四次一样可能只是巧合。要是往前翻了一整班，两台机器每次延迟的长短，连先后次序都对得上，你会不会怀疑，报表里写着甲和乙，读的却是同一个传感器？</p>
+<p>先把乙机停一会儿，只让甲机工作。乙那一栏要是照样往下添记录，就有理由去查两栏数据到底从哪里来。要是乙那一栏也停了，这个猜想就弱了一些。</p>
+<h3 id="section-11">你刚才看那张表时，我已经动过一次手脚</h3>
+<p>我没改一个数。我把甲和乙排在了一起，还替你把两台机器各自的第一件对上第一件、第二件对上第二件。</p>
+<p><strong>那支圈出半厘米的红铅笔，这一次藏在报表的排法里。</strong></p>
+<p>即使你一眼看出两行很像，我能说你平时看两本分开的记录也会发现吗？把这张表交给 AI，道理也一样。况且，重复取数这个可能我已经想到了。把它埋进去考人，和事先写好红球的规则有什么区别？</p>
+<h3 id="section-12">怎样才知道，谁漏问了什么？</h3>
+<p>我会另取一批真实班次的完整记录，里面不动手脚，也保留生产正常的班次。让几组熟手和 AI 各看各的，先把想查的事、理由、什么结果会让自己改主意分别记下来。谁也看不到别人的答案。给同样的调查时间和测试次数，算上白查一趟耽误的工夫，再请不知道提问者身份的人用新班次和现场测试核实。</p>
+<p>假如有个问题只有 AI 提了，后来也确实查出毛病，能说的是这几组人漏掉了它。多请一位熟手，他也许一眼就能看出来。还得换几批人和记录，看看这种遗漏会不会反复出现。</p>
+<p>要查是不是人的某种习惯让我们反复漏看，我还想做一个小改动。</p>
+<p>假如问题恰好出在两台机器的关系上，就把没见过答案的熟手随机分成两组。一组按机器分开看，另一组拿到完全相同的数，把两台机器各自的第一件对第一件、第二件对第二件，并排放好。两组收到的任务一字不差，只换报表的排法。让同一个 AI 分两次看这两种报表，每次都从头开始，带不走上次的答案。</p>
+<p>假如人看分开的报表时反复漏掉，一并排就发现了，AI 看两种报表却都能查出来，那就有理由说，按机器分开记账这个习惯，给人留下了一个机器能补上的盲点。要是分开看时 AI 也一样漏掉呢？这就更像是报表的毛病，换成 AI 也解决不了。</p>
+<p>现在翻回刚才那张表。你当时记下的第一件事是什么？是两行数字一样，还是想去查两台机器是不是共用了一个传感器？也许你想到的是另一件事。</p>
+<p>要是当时没记，读到这里再回想，已经有点晚了。</p>
+<p><a href="https://www.chaincatcher.com/article/2314973" target="_blank" rel="noopener noreferrer">胡泳在《被大模型加速的“廉价”知识》里</a>提醒我们，可以把新知识增加了多少和人的理解加深了多少分开看。放到这张表上，听懂了别人问的问题，跟自己能从表里看出这个问题，差了多远？要知道 AI 到底补上了什么，我最想留住的是它开口前的那份记录。</p>
+<p><strong>在听见 AI 的问题之前，我们自己问了什么？</strong></p>
+<p>有些 AI 已经能从意外里提出可检验的问题。它能不能独立发现我们习惯性漏掉的问题，这几项实验还给不出答案。</p>
+<p>贝尔后来<a href="https://pos.sissa.it/099/014/pdf" target="_blank" rel="noopener noreferrer">自己也问过</a>，假如当年把搜寻工作交给计算机，他们会把程序写得足够开放，让它捡到这么出乎意料的信号吗？</p>
+<p>今天我会先看看，送进计算机的是整卷纸，还是我们替它剪好的那半厘米。</p>
+<p>要是送进去的确实是整卷纸，我还想翻过来看看，背面贴的是哪张便条。</p>
+<h2 id="section-13">参考资料</h2>
+<h3 id="section-14">脉冲星的发现与人的目标</h3>
+<ul><li><a href="https://pos.sissa.it/099/014/pdf" target="_blank" rel="noopener noreferrer">贝尔·伯内尔自述，巡天记录与追查异常的条件</a></li><li><a href="https://ligo.org/wp-content/uploads/2024/06/LIGO-magazine-issue-11.pdf#page=8" target="_blank" rel="noopener noreferrer">《LIGO Magazine》对贝尔·伯内尔的访谈，第 8 页</a></li><li><a href="https://www.bigear.org/CSMO/PDF/CS01/cs01p16.pdf" target="_blank" rel="noopener noreferrer">贝尔·伯内尔回忆两种记录速度下的信号与排查过程</a></li><li><a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars" target="_blank" rel="noopener noreferrer">剑桥大学访谈，贝尔与休伊什怎样追查信号</a></li><li><a href="https://math.clarku.edu/~djoyce/hilbert/problems.html" target="_blank" rel="noopener noreferrer">希尔伯特《数学问题》，1900 年演讲英译</a></li><li><a href="https://www.gutenberg.org/files/4280/4280-h/4280-h.htm" target="_blank" rel="noopener noreferrer">康德《纯粹理性批判》第二版序，英译</a></li><li><a href="https://arxiv.org/pdf/2508.10914" target="_blank" rel="noopener noreferrer">Collins 等，怎样从已有规则发明新的游戏（图 4）</a></li></ul>
+<h3 id="section-15">模型怎样探索和选题</h3>
+<ul><li><a href="https://arxiv.org/abs/2606.06464" target="_blank" rel="noopener noreferrer">Samiei 等，人和语言模型的主动因果探索（预印本）</a></li><li><a href="https://arxiv.org/html/2610.37649v1" target="_blank" rel="noopener noreferrer">LongChang，自由探索中的物理规律发现（预印本，图 5、表 3 及附录）</a></li><li><a href="https://zhenyangcs.github.io/LongChang-website/downloads/longchang-main-study-json.zip" target="_blank" rel="noopener noreferrer">LongChang 研究团队公开的完整实验记录（ZIP，约 24 MB），gpt-6-astra/15/r2/session.json</a></li><li><a href="https://www.nature.com/articles/d41586-026-02804-x" target="_blank" rel="noopener noreferrer">《自然》报道，哈萨比斯提出的爱因斯坦测试</a></li><li><a href="https://www.gr.inc/releases/relic" target="_blank" rel="noopener noreferrer">General Reasoning 团队的 Relic-Y2K 训练与重发现实验</a></li><li><a href="https://arxiv.org/abs/2608.16795" target="_blank" rel="noopener noreferrer">Hui Mao，天文学选题的历史回测与前瞻检验（预印本）</a></li><li><a href="https://arxiv.org/html/2602.03849v1" target="_blank" rel="noopener noreferrer">HybridQuestion，科研问题的提名与投票（预印本，第 4 节）</a></li></ul>
+<h3 id="section-16">人和机器漏看的线索</h3>
+<ul><li><a href="https://arxiv.org/pdf/2306.01495" target="_blank" rel="noopener noreferrer">Sourati 与 Evans，科研合作网络和材料候选的不同评价，作者稿图 7</a></li><li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL074677" target="_blank" rel="noopener noreferrer">Rouet-Leduc 等，机器学习与实验室断层滑动（2017）</a></li><li><a href="https://arxiv.org/pdf/1702.05774#page=17" target="_blank" rel="noopener noreferrer">同一项实验的预印本，第 17 页图 4，原始波形的局部放大</a></li><li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL076708" target="_blank" rel="noopener noreferrer">Rouet-Leduc 等，从实验装置的声信号估计摩擦状态（2018）</a></li></ul>
+<h3 id="section-17">相关讨论</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/automated-research.html" target="_blank" rel="noopener noreferrer">本站《AI能大量生产方向，但还不会判断什么重要》</a></li><li><a href="https://www.chaincatcher.com/article/2314973" target="_blank" rel="noopener noreferrer">胡泳《被大模型加速的“廉价”知识》（腾讯科技，ChainCatcher 转载）</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

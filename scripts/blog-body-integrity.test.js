@@ -74,3 +74,29 @@ test('body integrity allows a newly published article that did not exist at the 
     fs.rmSync(fixture.rootDir, { recursive: true, force: true });
   }
 });
+
+test('body integrity catches a tracked historical file deleted from the index', () => {
+  const fixture = createGitFixture();
+  try {
+    fixture.git(['rm', 'tools/blog/posts/example.html']);
+    const result = comparePostBodies({ rootDir: fixture.rootDir, baseRef: fixture.baseRef });
+    assert.deepEqual(result.changed, ['tools/blog/posts/example.html']);
+  } finally {
+    fs.rmSync(fixture.rootDir, { recursive: true, force: true });
+  }
+});
+
+test('body integrity detects cumulative historical edits left by a failed earlier push', () => {
+  const fixture = createGitFixture();
+  try {
+    fixture.write('tools/blog/posts/example.html', baseline.replace('正文后。', '正文被改写。'));
+    fixture.git(['add', '.']);
+    fixture.git(['commit', '-qm', 'Unpublished edit']);
+    fixture.write('tools/blog/posts/new-article.html', baseline);
+    fixture.git(['add', '.']);
+    assert.deepEqual(comparePostBodies({ rootDir: fixture.rootDir, baseRef: fixture.baseRef }).changed,
+      ['tools/blog/posts/example.html']);
+  } finally {
+    fs.rmSync(fixture.rootDir, { recursive: true, force: true });
+  }
+});

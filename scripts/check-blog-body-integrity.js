@@ -40,24 +40,24 @@ function comparePostBodies({ rootDir = ROOT_DIR, baseRef = 'HEAD' } = {}) {
     throw new Error('baseRef must be a valid Git commit or ref');
   }
   runGit(['cat-file', '-e', baseRef + '^{commit}'], rootDir, { stdio: 'ignore' });
-  const tracked = runGit(['ls-files', 'tools/blog/posts'], rootDir).split(/\r?\n/).filter(Boolean);
+  const tracked = runGit(['ls-files', '-z', 'tools/blog/posts'], rootDir).split('\0').filter(Boolean);
+  const trackedSet = new Set(tracked);
+  const historical = runGit(['ls-tree', '-r', '--name-only', '-z', baseRef, '--', 'tools/blog/posts'], rootDir).split('\0').filter(Boolean);
   const metadata = JSON.parse(fs.readFileSync(path.join(rootDir, 'tools/blog/data/posts-meta.json'), 'utf8'));
   const postsBySlug = new Map(metadata.posts.map(post => [post.slug, post]));
   const changed = [];
   let checkedCount = 0;
-  for (const relPath of tracked) {
-    try { runGit(['cat-file', '-e', baseRef + ':' + relPath], rootDir, { stdio: 'ignore' }); }
-    catch { continue; }
+  for (const relPath of historical) {
     checkedCount += 1;
     const baseline = runGit(['show', baseRef + ':' + relPath], rootDir);
     const currentPath = path.join(rootDir, relPath);
-    if (!fs.existsSync(currentPath)) { changed.push(relPath); continue; }
+    if (!trackedSet.has(relPath) || !fs.existsSync(currentPath) || !fs.lstatSync(currentPath).isFile()) { changed.push(relPath); continue; }
     const current = fs.readFileSync(currentPath, 'utf8');
     const slug = path.basename(relPath, '.html');
     const inlineImages = postsBySlug.get(slug)?.visuals?.inline || [];
     if (editorialBody(baseline, inlineImages) !== editorialBody(current, inlineImages)) changed.push(relPath);
   }
-  return { trackedCount: tracked.length, checkedCount, changed };
+  return { trackedCount: new Set([...tracked, ...historical]).size, checkedCount, changed };
 }
 function parseArgs(argv) {
   if (!argv.length) return { baseRef: 'HEAD' };
