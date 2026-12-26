@@ -1,7 +1,7 @@
 # 首页维护手册
 
 > 本文档记录 `index.html`（主页面）的结构和改动规范，方便后续自行维护内容、调整区块、增减工具模块。
-> 样式文件：`assets/css/style.css`（深色版本已废弃，当前用浅色版）
+> 首页使用 [style.css](../assets/css/style.css)，默认浅色，可切换深色。四个信息工具使用独立的[共用样式](../assets/css/information-tools.css)。
 
 ---
 
@@ -39,172 +39,46 @@
 
 ## 区块地图
 
-```
-index.html 区块顺序（从上到下）
-│
-├── <nav class="navbar">            — 顶部固定导航
-├── <section id="hero">             — 首屏：身份 + CTA 按钮
-├── <section id="about">            — 我的判断（观点 + 行业落地 + 能力短板）
-├── <section id="writing">          — 思考碎片（文章列表，JS 动态渲染）
-├── <section id="cases">            — 产品案例（3个脱敏案例）
-├── <section id="tools">            — 作品 & 工具（链接卡片列表）
-└── <section id="contact">          — 联系我
-```
+首页结构见 [index.html](../index.html)。导航中的「工具」指向 GitHub 项目，「作品」指向站内原型和信息工具。
 
----
+| 页面顺序 | 导航与锚点 | 维护位置 |
+| --- | --- | --- |
+| 首屏与简介 | 站点标识 → `#hero` | `.hero-title`、`.hero-sub`、`.hero-manifesto` 和 `.hero-actions` |
+| 思考碎片 | 文章 → `#writing` | `#writingRecommendation`、`#writingRecent` 和归档入口 |
+| 工具与工作流 | 工具 → `#resources` | `.resources-list` 下的 `.resource-item` |
+| 原型与研究 | 作品 → `#tools` | 两组 `.works-list`，依次为产品原型、信息工具 |
+| 过往产品案例 | 案例 → `#cases` | [main.js](../assets/js/main.js) 的 `casesData` 与 `renderCases()` |
+| 联系 | 联系 → `#contact` | `#contact-email`、`#contact-phone`、`#contact-site` |
 
-## 各区块改动指南
+旧链接 `#about` 由首屏中的兼容锚点承接。原「我的判断」内容保留在[历史快照](plans/archive/2026-10-09-homepage-judgment-snapshot.md)。
 
-### 导航栏（.navbar）
+## 维护首页
 
-**改导航链接文字/锚点：**
-```html
-<a href="#about" class="nav-link">我的判断</a>
-```
-- 文字直接改 `>文字<`
-- 锚点 `href="#xxx"` 对应 section 的 `id`
+### 导航与主题
 
-**加/删导航项：**
-- 复制一个 `<a>` 标签，改 href 和文字
-- 注意移动端折叠菜单也在同一 `.nav-links` 容器里，无需单独处理
+桌面和移动菜单共用 `#navLinks`。修改 `.nav-link` 的文字和目标时，核对对应区块的 ID、移动端展开与收起、点击后的滚动位置和旧链接。新增区块时同步更新地图、导航与样式，复用 CSS 变量。
 
-**主题切换按钮**（右侧 ☀️/🌙）：`#themeToggle` — 不要动
+首页在加载时读取 `qiuzhi_theme`，由 `#themeToggle` 在 `light` 和 `dark` 间切换。深色变量由 `[data-theme="dark"]` 提供。修改首页配色时复核两种主题。信息工具的页头、控件和状态由工具样式维护。
 
----
+### 思考碎片与工具推荐
 
-### Hero 区块（#hero）
+- **文章**　首页脚本读取 [文章索引](../tools/blog/data/posts-meta.json) 和 [精选列表](../tools/blog/data/featured-posts.json)，展示一篇有效推荐和去重后的最近三篇。文章内容与发布按[博客治理入口](../tools/blog/governance/README.md)维护。博客归档链接位于 `#writingArchiveLink`。
+- **GitHub 项目**　按[项目精选规范](github-resources-guidelines.md)维护 `#resources`。核对每项用途、使用条件及唯一「了解与使用」入口。此区与站内四个信息工具分开维护。
 
-**改主标题：** 找 `<h1 class="hero-title">` → 直接改文字
-**改副标题：** 找 `<p class="hero-sub">` → 直接改
-**改 CTA 按钮：** 找 `<div class="hero-cta">` 下的两个 `<a>` 标签
+### 原型与研究（#tools）
 
----
+两组均为单列直链，点击后在新标签页打开。产品原型包括 ESOP 字段提取、A 股 AI 助手、智能客服沙盘和 ASCI。信息工具按首页顺序列出 AI 产品拆解、前沿雷达、热点快照和 Agent 认知全景。
 
-### 我的判断（#about）
+1. **改入口**　在对应 `.works-list` 中查找 `a.works-item`。核对 `href`、`data-portfolio-id`、`target="_blank"` 和 `rel="noopener"`。在 `.works-body` 内维护 `.works-title` 和 `.works-desc`，两侧保留 `.works-icon` 与 `.works-arrow`。按[直链示例](../CONVENTIONS.md#3-在首页注册工具直链)维护，保留[作品证据记录](portfolio-evidence.examples.json)的对应关系。
+2. **修改四个信息工具**　按[信息工具的共用界面](../CONVENTIONS.md#信息工具的共用界面)处理导航和视觉。四页顶部按「信源 → 信号 → 分析 → 方法」跳转，左上角返回 `#tools`。各页的筛选、档案和决策逻辑归各工具目录。产品原型按各自场景维护。
+3. **增减工具**　新增时使用 [add-tool](../.agents/skills/add-tool/SKILL.md)。调整入口或下线前核对站内引用、四步导航、证据记录、[搜索配置](../scripts/site-config.js)和[公开构建清单](../scripts/public-dist-manifest.js)。移除首页链接后，独立地址可能仍可访问。调整公开范围按已获授权执行。
 
-内有三个子区块，各自独立：
+### 案例与联系方式
 
-#### 1. 观点列表（`.view-list`）
+`renderCases()` 将 `casesData` 渲染到 `#casesGrid`。修改案例时保留历史阶段、指标口径和原型直链。联系方式同时核对可见文字、链接目标和 `copyPhone()` 的复制行为。
 
-每条观点是一个 `.view-item`，点击展开详情（手风琴，同时只展开一条）：
-```html
-<div class="view-item" onclick="toggleView(this)">
-  <div class="view-head">
-    <span class="view-num">01</span>
-    <span class="view-lead">观点核心句</span>
-    <span class="view-tag">标签</span>
-    <span class="view-date">2026.03</span>
-    <span class="view-toggle">展开</span>
-  </div>
-  <div class="view-body">
-    <p>展开后的详细说明...</p>
-    <!-- 可选：链接 -->
-    <div class="view-links">
-      <a class="view-link-btn" href="..." target="_blank" onclick="event.stopPropagation()">📝 思考碎片：标题</a>
-    </div>
-  </div>
-</div>
-```
-增/删：直接复制/删除 `.view-item` 块，序号 `view-num` 手动更新
+## 排查工具访问问题
 
-#### 2. 行业落地现状（`.view-extra` 折叠）
-
-两级结构，通过 `onclick="toggleExtra(this)"` 按钮展开：
-- **第一层 `.landing-scenes`**：通用场景横排标签（客服/代码/内容/知识库）
-- **第二层 `.landing-industries`**：行业进度列表（`.li-row`：名称 + 阶段标签 + 一句说明）
-
-改行业条目：找 `.li-row`，修改 `.li-name`、`.li-stage`（`li-stage--pilot` 或 `li-stage--early`）、`.li-note`
-
-#### 3. 当前能力短板（`.view-extra` 折叠）
-
-`.gap2-list` 下每条是 `.gap2-item`：标题 + 说明 + `.gap2-tags` 场景标签
-增/删：直接复制/删除 `.gap2-item` 块
-
----
-
-### 思考碎片（#writing）
-
-**文章列表由 `assets/js/main.js` 动态渲染**，改文章不要在 HTML 里改。
-
-在 `main.js` 找 `writingData` 数组（或类似命名），格式：
-```js
-{ title: '标题', date: '2026-03-01', tags: ['Tag1'], url: 'content/xxx.md', desc: '摘要' }
-```
-
-新增文章：在数组头部 push 一条新记录。
-
----
-
-### 产品案例（#cases）
-
-每个案例是 `.case-card`，数据在 `assets/js/main.js` 的 `casesData` 数组。不要直接改 HTML，改 `casesData`。
-
----
-
-### 作品 & 工具（#tools）
-
-工具从 iframe 嵌入改为卡片链接，点击打开新标签页。
-
-**每个工具的 HTML 结构：**
-```html
-<a href="tools/xxx/index.html" target="_blank" class="works-item">
-  <div class="works-icon">🔧</div>
-  <div class="works-info">
-    <div class="works-name">工具名称</div>
-    <div class="works-desc">一句话描述</div>
-  </div>
-  <div class="works-arrow">→</div>
-</a>
-```
-
-**新增工具：**
-1. 在 `tools/<name>/` 创建工具（参考 CONVENTIONS.md 的 `/add-tool` 说明）
-2. 在 `#tools` section 的 `.works-list` 里复制一个 `<a>` 标签，修改 href、图标、名称、描述
-
-**删除工具：** 直接删对应的 `<a class="works-item">` 整块
-
----
-
-### 联系（#contact）
-
-改邮箱/微信/链接：找对应 `<a>` 标签直接改
-
----
-
-## 主题切换系统
-
-| 文件 | 作用 |
-|-----|------|
-| `assets/css/style.css` | 同时包含浅色（:root）和深色（[data-theme="dark"]）变量 |
-| `index.html` 顶部 `<script>` | 防闪烁：读 localStorage，初始化主题 |
-| `index.html` `#themeToggle` 按钮 | 点击切换，写 localStorage |
-
-**改默认主题（当前是浅色）：**
-把顶部 `<script>` 里的逻辑反转，或在 `<html>` 上加 `data-theme="dark"`。
-
-**持久化 key：** `localStorage.getItem('qiuzhi_theme')` → `'dark'` 或 `''`
-
----
-
-## 增加新区块
-
-1. 在 `index.html` 合适位置插入 `<section id="new-section" class="section">` 结构
-2. 在 `style.css` 的对应位置加样式（按区块顺序组织，见文件注释）
-3. 在导航栏 `.nav-links` 里加锚点链接
-4. **颜色必须用 CSS 变量**，不能硬编码色值
-
----
-
-## 常见问题
-
-**Q：改了 index.html 但页面没更新？**
-强刷（Ctrl+Shift+R）清除缓存。
-
-**Q：工具页点开是 404？**
-检查 `href` 路径是否存在，注意相对路径（相对于 index.html 位置）。
-
-**Q：深色模式下某元素颜色奇怪？**
-找 `style.css` 末尾的 `[data-theme="dark"]` 块，添加对应覆写。
-
-**Q：新增工具后 GitHub Pages 404？**
-新目录必须 `git add tools/xxx/` 后 push，Pages 才能部署。
+- **本地打不开或数据为空**　从站点根目录用 HTTP 预览，检查 `href`、资源相对路径和文件名大小写。直接打开本地文件时，浏览器可能阻止读取 JSON。
+- **页面打开但样式丢失**　核对共用 CSS 路径、加载顺序与页面私有样式，检查浏览器中实际返回的资源。
+- **本地正常，线上 404 或仍显示旧版**　确认提交中的文件已纳入公开清单，检查新构建的 `dist/` 和资源链接，再核对 Pages 实际部署的提交及线上地址。验证命令见[仓库说明](../README.md)。确认版本和路径正确后再排查缓存。

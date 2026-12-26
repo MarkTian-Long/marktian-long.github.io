@@ -14,7 +14,7 @@ qiuzhi/
 │   ├── js/                 # 脚本文件
 │   └── images/             # 图片资源
 │       └── blog/<slug>/   # 博客单篇封面与正文图
-├── tools/                  # 嵌入式工具（每个工具独立文件夹）
+├── tools/                  # 独立工具页与博客（各自单独目录）
 │   └── <tool-name>/
 │       └── index.html
 ├── content/                # Markdown 内容资料
@@ -139,6 +139,15 @@ background: rgba(255, 255, 255, 0.04);
 - 交付说明必须记录已审查的页面（URL 或本地路径）、视口和状态，以及结论；截图本身无需作为仓库资产提交，除非它是产品内容或测试基线。
 - 纯文案、数据或不可见逻辑改动不强制截图；若页面已无法运行，应明确说明视觉复核未完成及原因。
 
+### 信息工具的共用界面
+
+[前沿雷达](tools/radar/README.md)、[热点快照](tools/trends/README.md)、[AI 产品拆解](tools/ai-insights/README.md)和 [Agent 认知全景](tools/agent-hub/README.md) 可独立访问。四页使用同一套导航和视觉样式，各自维护数据和交互。
+
+- **入口与顺序**　左上角的站点标识链接到 `../../index.html#tools`。每页顶部只放一个 `nav[data-workflow-nav]`，依次为「1 信源 → 2 信号 → 3 分析 → 4 方法」，用相对链接指向上述四页。仅当前页的链接带 `aria-current="step"`。首页列表的展示顺序与这条研究路径分别维护。跨页导航不自动传递筛选条件或问卷答案。
+- **共用样式**　四页在私有样式之后加载 [`../../assets/css/information-tools.css`](assets/css/information-tools.css)。以 `body.info-tool` 和 `.info-frame` 统一版心，使用 `.info-masthead`、`.info-steps`、`.info-intro` 和 `.info-meta` 承载导航、标题、用途及状态。暖白底、深色正文、陶土色强调、本地字体和控件尺寸由 `--it-*` 变量维护。选项、表单、分区和状态按需复用 `.info-choice`、`.info-control`、`.info-tabs` 和 `.info-badge`。
+- **各页职责**　雷达保留研究问题和信源筛选，快照保留榜单与来源账本，产品拆解保留档案与详情分区，认知全景保留六问与结果。各页用文字说明数据时间、复核范围或规则限制。共用样式不改变业务判断，也不默认应用于产品原型和博客。
+- **改动验证**　改共用样式时，用相同桌面和窄屏视口对照四页的导航、标题起点、内容宽度、选中状态与键盘焦点。长提示允许自然换行。按[页面视觉复核](#页面视觉复核)检查代表性交互，核对四步跳转和返回首页工具区。改动仅涉及某个工具时，重点检查该工具及受影响的入口。[发布清单](scripts/public-dist-manifest.js)保留共用 CSS，随公开构建一起核对。
+
 ### GitHub 工具与工作流（`#resources`）
 
 首页正文顺序为个人介绍 → 思考碎片 → 工具与工作流 → 原型与研究 → 过往产品案例 → 联系。导航顺序为文章 / 工具 / 作品 / 案例 / 联系；旧 `#about` 锚点保留在个人介绍，避免历史链接失效。
@@ -197,26 +206,26 @@ tools/
 如何添加新内容、修改配置等。
 ```
 
-### 2. 在 index.html 中注册直链卡片
+### 3. 在首页注册工具直链
 
-主页工具区采用 `works-list` 直链卡片模式，分两组：PM 作品（上）、信息工具（下）。在对应分组的 `<div class="works-list">` 中追加：
+首页「原型与研究」区按「产品原型」「信息工具」分组。将链接追加到对应的 `.works-list`，用 `data-portfolio-id` 对应 [作品证据记录](docs/portfolio-evidence.examples.json) 中该工具的 ID。以下取自现有前沿雷达入口。新增工具时替换 ID、路径、图标、名称和用途。
 
 ```html
-<a class="works-item" href="tools/<name>/index.html" target="_blank">
-  <span class="works-icon">🎯</span>
+<a class="works-item" data-portfolio-id="radar" href="tools/radar/index.html" target="_blank" rel="noopener">
+  <span class="works-icon">🛰</span>
   <div class="works-body">
-    <span class="works-title">工具名称</span>
-    <span class="works-desc">一句话描述，突出核心能力</span>
+    <span class="works-title">前沿雷达</span>
+    <span class="works-desc">按研究问题寻找信源，了解信息覆盖与盲区，安排下一步阅读</span>
   </div>
   <span class="works-arrow">↗</span>
 </a>
 ```
 
-### 3. 设计原则
+### 4. 设计原则
 
-- 工具必须可独立运行（直接打开 `tools/<name>/index.html`）
-- 数据使用 `localStorage`，Key 格式：`qiuzhi_<tool>_v<version>`
-- 工具页面内部样式自包含，不依赖主页面 CSS
+- 工具可通过 `tools/<name>/index.html` 独立访问。读取静态 JSON 的页面请从网站根目录通过本地 HTTP 服务预览。
+- 需要持久化的本地数据沿用 `localStorage`，键名格式为 `qiuzhi_<tool>_v<version>`。
+- 工具不依赖首页的 `assets/css/style.css`。四个信息工具按[信息工具的共用界面](#信息工具的共用界面)复用站内样式，专用布局和交互保留在各自目录。
 
 ---
 

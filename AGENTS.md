@@ -27,14 +27,16 @@ Leo Liu（刘洋）的个人品牌站，定位为 AI Builder 的长期思想输�
 ## 目录结构（快速定位）
 ```
 index.html                      # 主页面，所有区块都在这里
-assets/css/style.css            # 全局样式 + Design Tokens（CSS 变量）
+assets/css/style.css            # 首页样式与 CSS 变量
+assets/css/information-tools.css # 四个信息工具的共用样式
 assets/js/main.js               # 导航、动画、案例数据
 assets/js/interview.js          # 面试练习器逻辑
 tools/dashboard/                # 求职追踪 Dashboard
-tools/ai-insights/              # AI 产品研究档案（含 data/products.json）
+tools/ai-insights/              # AI 产品拆解（研究档案见 data/products.json）
 tools/product-collector/        # AI 产品信息采集器（手动录入）
 tools/radar/                    # 前沿雷达（研究意图 + 信源覆盖 + 工作流去向）
 tools/trends/                   # 热点快照（历史信号 + 新鲜度 + 来源账本）
+tools/agent-hub/                # Agent 认知全景（六问判断与场景预设）
 tools/service-agent/            # 智能客服决策沙盘（场景验收+故障注入+HITL）
 scripts/                        # Node.js 构建、验证、浏览器回归与数据候选采集
 content/                        # 可共享的 Markdown 内容资料
@@ -46,19 +48,21 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 ```
 
 ## 已有工具模块
-工具箱分两组展示：`PM 作品`（2列预览卡片）在上，`信息工具`（3列预览卡片）在下。点击卡片在新标签页打开对应独立页面。
+首页「原型与研究」区（`#tools`）先列出四个产品原型，再列出四个信息工具。每组用一列直链，在新标签页打开。博客从「思考碎片」区（`#writing`）进入。
+
+首页入口见[首页维护手册](docs/HOMEPAGE.md)。四个信息工具的页头、导航和控件按[信息工具的共用界面](CONVENTIONS.md#信息工具的共用界面)维护。各页的操作、数据边界与验证方法见对应目录的 `README.md`。
 
 | 工具 | 路径 | 功能 | 分组 |
 |------|------|------|------|
-| AI 产品拆解 | `tools/ai-insights/index.html` | 静态产品研究档案：筛选/深链/五区分析/来源与事实复核状态 | 信息工具（默认） |
-| 前沿雷达 | `tools/radar/index.html` | 按研究意图筛选信源，展示覆盖、盲区、人工复核状态与工作流去向 | 信息工具 |
-| 热点快照 | `tools/trends/index.html` | 五类来源的历史信号快照：新鲜度、行动筛选、来源账本与判断展开 | 信息工具 |
-| ESOP 字段提取 Demo | `tools/esop-extractor/index.html` | 字段证据核验、人工复核、离线评估与会话级自定义接口 | PM 作品 |
-| A股 AI 助手 | `tools/stock/index.html` | 6-Tab 金融研究原型：显式数据模式、逐 Claim 引用、反馈回归、工具轨迹与合规边界 | PM 作品 |
-| 智能客服产品设计沙盘 | `tools/service-agent/index.html` | 三场景产品决策：验收卡、四类故障注入、节点状态、HITL、运行复盘与安全 JSON 导出；由 `gen_index.js` 生成 | PM 作品 |
-| ASCI 科研任务执行系统 | `tools/asci/index.html` | 14 节点研究协议、审计轨迹、人工检查点、失败回退和安全导出 | PM 作品（直链） |
-| Agent 认知全景 | `tools/agent-hub/index.html` | 六问确定性决策器 + 架构/场景/判断资料，输出控制、回退、替代方案与事实复核状态 | 信息工具（直链） |
-| 思考碎片博客 | `tools/blog/index.html` | 个人博客归档列表页（文章数由元数据驱动，按年份分组，双主题） | 信息工具（直链） |
+| ESOP 字段提取 Demo | `tools/esop-extractor/index.html` | 字段证据核验、人工复核、离线评估与会话级自定义接口 | 产品原型 |
+| A股 AI 助手 | `tools/stock/index.html` | 6-Tab 金融研究原型：显式数据模式、逐 Claim 引用、反馈回归、工具轨迹与合规边界 | 产品原型 |
+| 智能客服产品设计沙盘 | `tools/service-agent/index.html` | 三场景产品决策：验收卡、四类故障注入、节点状态、HITL、运行复盘与安全 JSON 导出；由 `gen_index.js` 生成 | 产品原型 |
+| ASCI 科研任务执行系统 | `tools/asci/index.html` | 14 节点研究协议、审计轨迹、人工检查点、失败回退和安全导出 | 产品原型 |
+| AI 产品拆解 | `tools/ai-insights/index.html` | 筛选档案，按决策核对取舍与来源，支持分区深链接和返回筛选列表 | 信息工具 |
+| 前沿雷达 | `tools/radar/index.html` | 按问题推荐信源，区分推荐总数与筛选匹配数，查看用途、盲区和复核状态 | 信息工具 |
+| 热点快照 | `tools/trends/index.html` | 按平台和行动筛选历史信号，回查指标来源、观察日期和判断依据 | 信息工具 |
+| Agent 认知全景 | `tools/agent-hub/index.html` | 用六问或场景预设判断方案，核对缺失与冲突、替代方案、人工接管和停止条件 | 信息工具 |
+| 思考碎片博客 | `tools/blog/index.html` | 按年份归档文章，文章数由元数据驱动，支持双主题 | 思考碎片（独立栏目） |
 | 求职 Dashboard | `tools/dashboard/index.html` | 投递表格 + 漏斗图 + 待办 | 隐藏（dev only） |
 | 产品信息采集器 | `tools/product-collector/index.html` | 结构化表单 → JSON，localStorage 草稿 | 隐藏（dev only） |
 | 面试练习器 | `assets/js/interview.js` | 20 题练习，内嵌在主页 | 隐藏（dev only） |
@@ -67,11 +71,11 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 - CSS 颜色/间距**必须用 CSS 变量**，禁止硬编码色值
 - 新工具放 `tools/<name>/`，必须能独立运行
 - 每个工具必须有 `README.md`
-- 工具注册到 `index.html` 的 `works-list` 直链卡片区（PM 作品 / 信息工具两组）
+- 公开原型与信息工具在 `index.html` 的 `#tools` 对应分组下注册到 `.works-list`，保留 `data-portfolio-id` 与证据记录的对应关系
 - Commit 格式：`feat/fix/style/refactor/docs/chore: 描述`
 
 ## 常见修改位置
-- 个人联系方式：`index.html` 搜索 `your@email.com`
+- 个人联系方式见 `index.html` 的 `#contact`，复制逻辑见 `assets/js/main.js` 的 `copyPhone()`
 - 产品案例：`assets/js/main.js` → `casesData` 数组
 - AI 产品数据：`tools/ai-insights/data/products.json`
 - GitHub 工具与工作流：先读 `docs/github-resources-guidelines.md`，再在 `index.html` 的 `id="resources"` 中维护精选项目的价值介绍、使用条件和唯一入口；不自动展示所有仓库。博客快捷入口在 `.blog-site-nav`，旧判断快照见 `docs/plans/archive/2026-10-09-homepage-judgment-snapshot.md`。
@@ -140,7 +144,7 @@ docs/agent-context/             # Claude/Codex 共享上下文、memory、维护
 
 | Skill | 用途 | 最近更新 |
 |-------|------|----------|
-| `add-tool` | 新建工具页面完整流程 | 2026-12-21 |
+| `add-tool` | 新建独立工具、区分首页分组并核对共用界面 | 2026-12-27 |
 | `analyze-product` | 联网采集 AI 产品数据→写入 products.json | 2026-04 |
 | `blog-daily-briefing` | 双源独立核验、精简合报与统一研究候选索引 | 2026-12-24 |
 | `blog-human-writing` | 博客写作阶段与人工表达规范 | 见规范源 |
