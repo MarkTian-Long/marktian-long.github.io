@@ -1,6 +1,6 @@
 # Blog 研究待办与聚合候选
 
-更新于 2026-12-25。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
+更新于 2026-12-27。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
 
 <a id="research-overview"></a>
 
@@ -96,6 +96,7 @@
 
 | 原收录或核验日 | 事件与原件 | 适用边界 |
 |---|---|---|
+| 12/27 | [京东语音支付与亚马逊接入 Instinct](#news-aihot-20261226-04) | 推荐、确认和结账可分开，分成与订单增量尚未证实 |
 | 12/22 | [Muse 按联系人设置信息共享范围](#news-aihot-20261222-03) | 分享权限不代表交易授权 |
 | 12/21 | [Muse 可在同一账户的个人资料间共享兴趣摘要](#news-aihot-20261221-04) | 广告个性化仍是计划 |
 | 12/19 | [LangChain 发布 raven-1 轨迹评估模型](#news-fb-20261219-02) | 内部基准费用不能替代实际账单 |
@@ -127,12 +128,35 @@
 
 | 原收录或核验日 | 事件与原件 | 适用边界 |
 |---|---|---|
+| 12/27 | [CloudOpsBench 分开检验任务结果与操作安全](#news-aihot-20261226-02) | 18% 的分母是模拟评测中通过终态检查的尝试 |
 | 12/19 | [Every 用 12 篇编辑稿对照 KatePass 两种设置](#news-fb-20261219-03) | 多个变量同时变化，公开信息仅有摘要 |
 | 12/19 | [OpenAI 调查研究人员对 Codex 决定的理解](#news-aihot-20261219-01) | 事后辨认不能证明长期能力下降 |
 | 11/14 | [零售门店招聘权分配实验](#news-hiring-20260401) | 实验在 2018–2019 年进行，不可直接外推到 AI 企业 |
 | 11/07、11/14 | [墨尔本大学与 KPMG 跨国调查](#news-trust-2025) | 调查覆盖一般 AI，样本不能当作当期全国使用率 |
 
 **原件与核验记录**　从上表点击标题跳到对应条目，展开查看。
+
+<a id="news-aihot-20261226-02"></a>
+
+<details>
+<summary>CloudOpsBench 中通过验收的任务仍可能影响其他业务 · AIHOT-20261226-02</summary>
+
+[CloudOpsBench 预印本](https://arxiv.org/html/2612.35297v1)（12/21 发布，12/27 核对摘要及第 4.1 节）在模拟 AWS 环境中用 45 项云运维任务分别检查最终状态和执行安全。通过终态检查的尝试中，18% 至少有一次不安全操作。研究记录的风险包括改动共享资源后妨碍另一项服务。另一个分母是失败的尝试，其中 95% 仍声称任务已完成。这些比例不能外推为企业生产事故率。
+
+对照[已收录的 ATLAS-Finance-AA 金融评测](#blog-poc-strict-acceptance-20261215)（12/27 复核原报告）：一次估值任务答对 80 个检查项中的 77 项，却把重复支出只计一次，导致经营现金流高估 48%，未通过严格验收。两例可分别追问哪些关键错误会被总分掩盖、哪些副作用要查操作记录才能发现。两项评测口径不同。
+
+</details>
+
+<a id="news-aihot-20261226-04"></a>
+
+<details>
+<summary>AI 参与选购后，谁确认付款、在哪里结账？京东与 Amazon × Instinct · AIHOT-20261226-04</summary>
+
+12/27 核对两种购物流程。[IT 之家 12/25 转述京东发布说明](https://www.ithome.com/1/047/739.htm)，AI 协助选品后，电脑网页收银台展示金额，用户逐笔语音确认，经声纹和风控核验后付款。[亚马逊 12/21 美国市场公告](https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping)说明，Instinct 在对话中提供亚马逊商品推荐，用户转到亚马逊网站或应用内完成购买。
+
+[《金融时报》12/25 报道](https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191)称，亚马逊与 Meta、OpenAI 的合作仍在洽谈，涉及对 Meta 数据留存及未来可能抽佣的顾虑。可据此区分推荐入口、交易确认和结账渠道。尚无证据说明这些安排带来多少新增订单或广告收入变化，也不能把潜在佣金当成已执行条款。
+
+</details>
 
 <a id="news-aihot-20261222-03"></a>
 
