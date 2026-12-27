@@ -36,6 +36,8 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 
 传统的多标签分类器也能做类似的事。[通用模型的结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。
 
+假设还是开头那张工单，这次程序没拿到模型的判断。按 [Anthropic 12 月 21 日的说明](https://claude.com/changelog/structured-outputs-v2)，Claude Opus 5.6 和 Sonnet 5.6 在 Anthropic API 上无法满足指定的结构要求时，会给出专门的停止原因 `schema_enforcement_failed`。如果程序把缺失的“要求退款”默认填成“否”，报表又会少算一笔。这张工单可以先送人工处理，统计时单列为“待确认”。
+
 还有一种选择。系统可以只保存原消息，等运营真的来问，再让模型重新读一遍。这样省下了每张单都做额外判断的成本。代价是几周后你拿到的数字，回答的可能已经是另一个问题。
 
 ## 二、模型和程序都能做，为什么选择其中一个？
@@ -161,6 +163,7 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 - [Unsupervised Learning 第 97 期，Diogo Almeida 访谈](https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX)
 - [TypeSafe，Don’t Call It a Decision Model](https://typesafe.ai/blog/dont-call-it-a-decision-model)
 - [TypeSafe，How to Build with System One](https://docs.typesafe.ai/concepts/how-to-build-with-system-one)
+- [Anthropic，Claude Opus 5.6 与 Sonnet 5.6 的结构化输出变更（2026-12-21）](https://claude.com/changelog/structured-outputs-v2)
 - [Google，Gemini 结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)
 - [Anthropic，Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 - [Google，Gemini 函数调用](https://ai.google.dev/gemini-api/docs/function-calling)
