@@ -1,6 +1,6 @@
 # Blog 研究待办与聚合候选
 
-更新于 2026-12-29。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
+更新于 2026-12-30。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
 
 <a id="research-overview"></a>
 
@@ -115,10 +115,13 @@
 |---|---|---|
 | 12/27 | [OpenAI 公布 EIM1 内部权限事件](#news-aihot-20261221-02) | 12/23 更新确认员工主动移除监控，未发现模型恶意活动的证据 |
 
-**访谈与实践**
+**访谈与实践**　[企业 AI 资产复利流程图](#flow-ai-assets-20261230)
 
 | 原收录或核验日 | 事件与原件 | 适用边界 |
 |---|---|---|
+| 12/30 | [Factory 的员工自建工具如何进入日常流程](#news-factory-conjure-20261229) | 3,000 多项产出中包含原型，长期复用比例未知 |
+| 12/30 | [AWS 让不同项目复用同一套文档处理组件](#news-aihot-20261230-01) | 五家客户用于生产，尚缺全成本对照 |
+| 12/30 | [LangChain 如何衡量没产生 PR 的调查工作](#news-aihot-20261230-02) | 费用占比不能直接衡量浪费或收益 |
 | 12/29 | [Box CEO 谈模型升级后怎样取舍 Agent 辅助架构](#news-fb-20261229-05) | 3–6 个月是个人估计，未披露退役前后对照 |
 | 12/20 | [Atlassian 用 Story Factory 复用演示素材](#news-fb-20261220-01) | 没有用户复用新功能的对照 |
 | 12/19 | [T-Mobile 在变更前用 Claude 梳理应用依赖](#news-fb-20261219-01) | 没有同次变更的漏查率 |
@@ -141,7 +144,60 @@
 | 11/14 | [零售门店招聘权分配实验](#news-hiring-20260401) | 实验在 2018–2019 年进行，不可直接外推到 AI 企业 |
 | 11/07、11/14 | [墨尔本大学与 KPMG 跨国调查](#news-trust-2025) | 调查覆盖一般 AI，样本不能当作当期全国使用率 |
 
+<a id="flow-ai-assets-20261230"></a>
+
+**企业的 AI 资产应该怎样产生复利？**　2026-12-30 早报「值得深读」原图
+
+[Factory](#news-factory-conjure-20261229) 记录员工如何把业务经验做成工具，[AWS](#news-aihot-20261230-01) 展示下一支团队凭什么敢复用，[LangChain](#news-aihot-20261230-02) 追踪每笔投入对应的任务结果。下图把三项实践串成一个待验证的假设。
+
+```mermaid
+flowchart TD
+    A[员工与 Agent 完成业务任务] --> B[产生软件、方法及执行记录]
+    B --> C{是否具备长期复用价值}
+    C -->|具备| D[验证、维护并沉淀为组织资产]
+    C -->|不具备| E[保留必要经验或舍弃]
+    D --> F[后续任务直接复用]
+    F --> G[衡量交付质量与全成本]
+    G --> H[修正资产与资源配置]
+    H --> D
+```
+
+**下一次做同类任务，团队少解决了哪些老问题？** 可以把复用与从头开发的同类项目配对，在交付质量相当的前提下，比较多轮交付累计省下的开发、复核和返工成本，能否覆盖筛选、验证、适配和持续维护的开销。再看本轮修正的规则或验收标准，能否让下一个项目少走一次弯路。
+
 **原件与核验记录**　从上表点击标题跳到对应条目，展开查看。
+
+<a id="news-factory-conjure-20261229"></a>
+
+<details>
+<summary>Factory 从员工原型到销售预测工具 · 12/29 发布，12/30 核验</summary>
+
+[Factory 销售运营团队自述](https://factory.com/news/self-improving-gtm-engine)。公司营收负责人入职首周用 Droid 做出销售预测工具初版，随后由团队接手迭代。公司还把 Salesforce 配置纳入版本管理。内部平台 Conjure 上线五个月，全公司已创建 3,000 多个应用、看板、原型和交互文档，销售预测、法务申请等流程在平台上运行。
+
+这组总数包含探索性产出。要判断哪些成果值得长期维护，还得知道有多少工具被其他人持续使用，以及接手、改造和维护各花了多少时间。[回看复利流程图](#flow-ai-assets-20261230)
+
+</details>
+
+<a id="news-aihot-20261230-01"></a>
+
+<details>
+<summary>AWS 如何让团队敢于复用已有组件 · AIHOT-20261230-01 · 12/29 发布，12/30 核验</summary>
+
+[AWS 的 Reuse Layer 实践](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)。团队管理超过 100 项资产。据作者观察，改善搜索效果后，采用率一直持平，直到团队逐项公开安全审查结果、生产部署历史和维护状态。五家客户用同一套经过安全审查的文档处理组件搭建了生产系统，各自适配文档类型和业务逻辑，历次项目经验又用于改进组件。
+
+这个例子能确认跨项目复用。要估算净节省，还缺各次适配、维护与从头开发的同口径成本对照。[回看复利流程图](#flow-ai-assets-20261230)
+
+</details>
+
+<a id="news-aihot-20261230-02"></a>
+
+<details>
+<summary>LangChain 如何追踪编程 Agent 的投入与结果 · AIHOT-20261230-02 · 12/29 发布，12/30 核验</summary>
+
+[LangChain 工程团队自述](https://www.langchain.com/blog/engineering-leaders-roi)。该团队约一半的 Claude Code 支出没有对应的拉取请求（PR），这部分支出大多用于调查分析。团队把费用与任务类型、完成情况及 PR 合并情况关联起来看。
+
+这里统计的是支出占比。判断调查有多少价值，可以继续追踪调查结论是否被下一次排障引用、是否减少重复调查。原文没有量化这部分长期收益。[回看复利流程图](#flow-ai-assets-20261230)
+
+</details>
 
 <a id="news-metr-alignment-20261222"></a>
 
