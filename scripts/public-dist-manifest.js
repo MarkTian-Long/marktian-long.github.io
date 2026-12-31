@@ -3,6 +3,12 @@ const path = require('node:path');
 const { collectPostImagePaths, validateImageContract } = require('./blog-image-contract');
 
 const PUBLIC_FILES = [
+  'tools/blog/previews/intelligence-milestones.html',
+  'assets/images/blog/intelligence-milestones/paper-flight.webp',
+  'assets/images/blog/intelligence-milestones/steps.svg',
+  'assets/images/blog/intelligence-milestones/matches.svg',
+  'assets/images/blog/intelligence-milestones/independent-player.webp',
+  'assets/images/blog/intelligence-milestones/knowledge-review.webp',
   'assets/images/blog/can-ai-ask-questions/background-signal.svg',
   'assets/images/blog/can-ai-ask-questions/red-restart.svg',
   'assets/images/blog/can-ai-ask-questions/unexpected-signal.webp',

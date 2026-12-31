@@ -46,5 +46,11 @@
       72,
       100
     ]
+  },
+  "assets/images/blog/intelligence-milestones/steps.svg": {
+    "fit": true
+  },
+  "assets/images/blog/intelligence-milestones/matches.svg": {
+    "fit": true
   }
 }
