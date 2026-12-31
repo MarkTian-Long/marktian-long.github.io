@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">车载电脑的两种能力如何影响货主自营与外包</title>
+  <desc id="desc">普通记录仪要等车回场后才能读取。司机兼做卸货、理货时，货主更易核对司机怎样分配时间，有利于自营。更先进的系统还能在途中定位和通信，外部承运人更容易从其他货主那里找到回程货，有利于外包。据 Baker 和 Hubbard（2003）绘制的定性机制示意，未比较效应大小。</desc>
+  <defs>
+    <linearGradient id="van" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset=".57" stop-color="#eeeae0"/>
+      <stop offset="1" stop-color="#c0c4bf"/>
+    </linearGradient>
+    <linearGradient id="rollup" x1="0" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#26354b"/>
+      <stop offset="1" stop-color="#748493"/>
+    </linearGradient>
+    <linearGradient id="bonnet" x1="0" y1="0" x2=".15" y2="1">
+      <stop offset="0" stop-color="#f59b6b"/>
+      <stop offset=".55" stop-color="#ce6139"/>
+      <stop offset="1" stop-color="#903c22"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f2e9"/>
+      <stop offset=".32" stop-color="#c5cecf"/>
+      <stop offset=".64" stop-color="#8798a2"/>
+      <stop offset="1" stop-color="#435263"/>
+    </linearGradient>
+    <pattern id="ribs" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 0v10" stroke="#91a0a4" stroke-width="1.4" opacity=".65"/>
+      <path d="M3 0v10" stroke="#faf9f5" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="slats" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 0h9" stroke="#fff" opacity=".34" stroke-width="2"/>
+    </pattern>
+    <pattern id="edge" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="9" height="18" fill="#25394d"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v5" stroke="#243a4c" stroke-width="1.6" opacity=".28"/>
+    </pattern>
+    <style>
+      text {font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;text-anchor:middle;fill:#111e32}
+      .heading {font-size:56px;font-weight:700}
+      .explain {font-size:45px;font-weight:500}
+      .outcome {font-size:58px;fill:#a94325;font-weight:700}
+      .note {font-size:36px;fill:#465668}
+      .lines {stroke:#1b3046;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+      .fine {stroke:#40576a;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#faf9f5"/>
+  <path d="M640 42V603 M48 638H1232" fill="none" stroke="#b4bdbe" stroke-width="2"/>
+  <text class="heading" x="326" y="82">回场后才能查记录</text>
+  <text class="heading" x="954" y="82">途中还能定位、通信</text>
+
+  <!-- Returned truck. A disk carries the recorded trip to the dispatcher. -->
+  <g id="at-base">
+    <g id="yard">
+      <path fill="#e6e7df" d="M48 303h550v65H48z"/>
+      <path d="M52 364H592L567 381H92z" fill="url(#hatch)"/>
+      <path fill="#d3dbda" d="M207 298v-92h45v-29h8v29h42v-12l27-15v15l27-15v118z"/>
+      <g fill="#faf9f5">
+        <path d="M224 217h21v8h-21zM252 217h21v8h-21zM280 217h21v8h-21zM308 217h21v8h-21z"/>
+      </g>
+      <path d="M48 370h548" stroke="#27394d" stroke-width="4"/>
+    </g>
+    <g id="loading-bay" class="lines">
+      <path d="M57 326V139h155v187" fill="#e2e3db"/>
+      <path d="M57 326V139h155v187" fill="url(#ribs)" stroke="none"/>
+      <path d="M48 130h176v14H48z" fill="#52677a"/>
+      <path d="M54 145h162v7H54z" fill="#182c3f" stroke="none" opacity=".3"/>
+      <path d="M77 326V184h110v142" fill="#f8f6ec"/>
+      <path d="M85 326V191h94v135" fill="url(#rollup)"/>
+      <path d="M85 191h94v53H85z" fill="url(#slats)"/>
+      <path d="M85 239h94v8H85z" fill="#6b7c88"/>
+      <path d="M109 160h46l4 11h-54z" fill="#879498"/>
+      <path d="M114 171h35" stroke="#fcde9d" stroke-width="4"/>
+      <path d="M48 325h168v42H48" fill="#aab4b5"/>
+      <path d="M48 325h168v14H48z" fill="#f5bb81" stroke-width="2"/>
+      <path d="M48 325h168v14H48z" fill="url(#edge)" stroke="none"/>
+      <path d="M48 349h165v19H48" fill="url(#hatch)" stroke="none"/>
+      <path d="M198 320h13v39h-13z" fill="#34485a"/>
+    </g>
+    <g id="cargo" class="lines" stroke-width="2">
+      <path d="M89 315h94v10H89z" fill="#bb8857"/>
+      <path d="M95 279h42v35H95zM137 279h40v35h-40zM112 245h42v34h-42z" fill="#e9b078"/>
+      <path d="M115 281h8v14h-8zM154 281h8v14h-8zM129 247h9v14h-9z" fill="#91603a" stroke="none"/>
+      <path d="M95 309h82v4H95zM112 274h42v4h-42z" stroke="none" fill="#c38450"/>
+      <path d="M102 301h9v5h-9zM143 302h9v5h-9zM118 265h9v5h-9z" fill="#fff4da" stroke="none"/>
+    </g>
+    <g id="read-out">
+      <path d="M486 271v-36l-52-33" fill="none" stroke="#ac502e" stroke-width="4"/>
+      <g id="disk" transform="translate(379 119) rotate(-6 50 50)" class="lines">
+        <path d="M3 8Q3 3 9 3h78l15 14v80q0 6-6 6H9q-6 0-6-6z" stroke="none" fill="#acb0a9" opacity=".52" transform="translate(3 5)"/>
+        <path d="M3 8Q3 3 9 3h78l15 14v80q0 6-6 6H9q-6 0-6-6z" fill="#31475e"/>
+        <path d="M23 4h57v34H23z" fill="url(#steel)" stroke-width="2"/>
+        <path d="M59 8h13v24H59z" fill="#14253c" stroke="none"/>
+        <path d="M18 99V50h69v49" fill="#f7f1da" stroke-width="2"/>
+        <path d="M19 53H86v10H19z" fill="#c96442" stroke="none"/>
+        <path d="M28 73h50M28 84h36" stroke="#607685" stroke-width="2"/>
+        <path d="M8 90h5v7H8zM92 90h5v7h-5z" fill="#e6e6dc" stroke="none"/>
+      </g>
+      <g id="time" transform="translate(548 173)" class="lines">
+        <circle r="44" fill="#dadcd7" transform="translate(3 4)" stroke="none"/>
+        <circle r="44" fill="url(#steel)"/>
+        <circle r="37" fill="#fffdf6"/>
+        <path d="M0-32v5M32 0h-5M0 32v-5M-32 0h5" fill="none" stroke-width="4"/>
+        <path d="M-16-27l2 3M16-27l-2 3M27-16l-3 2M27 16l-3-2M16 27l-2-3M-16 27l2-3M-27 16l3-2M-27-16l3 2" stroke-width="2"/>
+        <path d="M-15-9 0 0l14-20" fill="none" stroke-width="5"/>
+        <circle r="4" fill="#c96442" stroke="none"/>
+      </g>
+    </g>
+    <g id="vehicle-left" transform="translate(197 235)" class="lines">
+      <path d="M-3 134l11-7h361l18 7z" fill="#0b2034" opacity=".35" stroke="none"/>
+      <path d="M4 86h355v17H4zM4 104h6v19H4zM19 103h86v12H19zM185 103h88v12H185z" fill="#293d52"/>
+      <path d="M0 1h245v88H0z" fill="url(#van)"/>
+      <path d="M8 8h229v67H8z" fill="url(#ribs)" stroke="none"/>
+      <path d="M6 7h233M6 74h233M8 3v82M237 3v82" class="fine"/>
+      <path d="M0 79h245v10H0z" fill="#f2f0df" stroke-width="2"/>
+      <path d="M3 84h241" stroke="#c45934" stroke-width="5" stroke-linecap="butt" stroke-dasharray="15 17"/>
+      <path d="M3 18v8M3 55v8M241 6v8" stroke="#687d88" stroke-width="3"/>
+      <path d="M0 91h12v13H0z" fill="#ab4629" stroke-width="2"/>
+      <path d="M15 81V20M230 81V20" fill="none" stroke="#576a7b" opacity=".5" stroke-width="1" stroke-dasharray="2 6"/>
+      <path d="M251 82V40q0-18 11-29 9-9 27-9l13 18v58z" fill="#bd5b38"/>
+      <path d="M267 85V27q0-5 7-5h35q10 0 14 13l8 21 36 5q7 1 7 9v31h-97z" fill="url(#bonnet)"/>
+      <path d="M265 24l5-5h44l6 5z" fill="#e28151" stroke-width="2"/>
+      <path d="M274 31h30l7 21h-37zM309 31h9l8 21h-10z" fill="#274058" stroke-width="2"/>
+      <path d="M277 48l14-15h9l-14 15zM290 48l13-13 1 3-9 10z" fill="#9aafb7" stroke="none"/>
+      <path d="M271 60h54l46 5v4l-47-4h-53z" fill="#f4cc9d" stroke="none"/>
+      <path d="M272 57v28h39V57" class="fine" fill="none"/>
+      <path d="M277 69h7M319 45h9v17M321 47v9" fill="none"/>
+      <rect x="250" y="17" width="9" height="67" rx="2" fill="url(#steel)" stroke-width="2"/>
+      <path d="M252 16V5l5-4v16M249 58h11M249 76h11" fill="#8a9ea6" stroke-width="2"/>
+      <path d="M270 89h37v16h-37z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M278 90v15m21-15v15" stroke-width="2"/>
+      <path d="M178 106q0-18 18-18h56q13 0 16 18z" fill="#435769"/>
+      <path d="M313 108q5-28 26-28t26 28z" fill="#24384c"/>
+      <path d="M310 105q6-29 29-29t29 29" fill="none" stroke="#24384c" stroke-width="9"/>
+      <path d="M310 105q6-29 29-29t29 29" fill="none" stroke="#dc7649" stroke-width="5"/>
+      <path d="M373 66h6v32h-6z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M365 92h16v13h-16zM361 80h10v8h-8z" fill="#f7f2da" stroke-width="2"/>
+      <path d="M112 101h52v12h-52zM116 115h40v6h-40z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M119 102v10m36-10v10" stroke-width="2"/>
+      <g transform="translate(33 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(79 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(199 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(245 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(339 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Additional location and communication allow dispatch en route. -->
+  <g id="on-road">
+    <g id="road">
+      <path d="M684 325v-35l60-21 32 12 47-23 30 5 40-20 105 39 40-21 41 17 51-39 36 12 68-23v97z" fill="#e1e5df"/>
+      <path d="M684 327v-25l78-17 44 15 67-16 51 16 56-23 78 32 92-40 28 13 56-13v58z" fill="#cbd4d2"/>
+      <g fill="#849697">
+        <path d="M708 318v-34h-7l12-22 12 22h-8v34zM733 318v-17h-9l13-24 13 24h-9v17zM1188 320v-34h-11l16-29 17 29h-13v34zM1162 320v-22h-8l13-23 12 23h-8v22z"/>
+      </g>
+      <path d="M684 315h550v54H684z" fill="#e8e8e1"/>
+      <path d="M684 316h550M697 319v22m32-22v22m439-22v22m32-22v22m30-22v22" fill="none" stroke="#697e8c" stroke-width="4"/>
+      <path d="M686 323h546" stroke="#97a5ac" stroke-width="6"/>
+      <path d="M684 370h550" stroke="#27394d" stroke-width="4"/>
+      <path d="M707 382h53m21 0h91m20 0h91m20 0h91m21 0h95" fill="none" stroke="#9ca9ad" stroke-width="4"/>
+    </g>
+    <g id="backhaul">
+      <g class="lines" transform="translate(693 132)">
+        <path d="M8 80V27l53-25 52 25v53z" fill="#f0ede2"/>
+        <path d="M1 31 61 1l59 30v8L61 11 1 39z" fill="#687d8d"/>
+        <path d="M27 80V36h66v44" fill="url(#rollup)"/>
+        <path d="M27 80V36h66v44" fill="url(#slats)"/>
+        <path d="M0 80h123" stroke-width="5"/>
+      </g>
+      <g class="lines" transform="translate(1103 132)">
+        <path d="M8 80V27l53-25 52 25v53z" fill="#f8f0de"/>
+        <path d="M1 31 61 1l59 30v8L61 11 1 39z" fill="#c96442"/>
+        <path d="M27 80V36h66v44" fill="url(#rollup)"/>
+        <path d="M27 80V36h66v44" fill="url(#slats)"/>
+        <path d="M0 80h123" stroke-width="5"/>
+        <path d="M43 54h33v28H43zM76 54h33v28H76zM61 26h33v28H61z" fill="#e9ab6c" stroke-width="2.5"/>
+        <path d="M56 55h7v12h-7zM89 55h7v12h-7zM74 27h7v12h-7z" stroke="none" fill="#935b33"/>
+      </g>
+      <path d="M827 168C876 113 1013 105 1081 161" stroke="#bd5933" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="14 16"/>
+      <path d="M1062 138l29 31-43-1 16-12z" fill="#b84e28"/>
+      <path d="M927 133q0-27 29-27t29 27q0 20-29 48-29-28-29-48z" fill="#bb532d" stroke="#faf9f5" stroke-width="5"/>
+      <circle cx="956" cy="133" r="10" fill="#faf9f5"/>
+      <path d="M1030 201q30-30 60 0M1040 213q20-20 40 0M1050 225q10-10 20 0" stroke="#b94e29" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="vehicle-right" transform="translate(768 235)" class="lines">
+      <path d="M-3 134l11-7h361l18 7z" fill="#0b2034" opacity=".35" stroke="none"/>
+      <path d="M4 86h355v17H4zM4 104h6v19H4zM19 103h86v12H19zM185 103h88v12H185z" fill="#293d52"/>
+      <path d="M0 1h245v88H0z" fill="url(#van)"/>
+      <path d="M8 8h229v67H8z" fill="url(#ribs)" stroke="none"/>
+      <path d="M6 7h233M6 74h233M8 3v82M237 3v82" class="fine"/>
+      <path d="M0 79h245v10H0z" fill="#f2f0df" stroke-width="2"/>
+      <path d="M3 84h241" stroke="#c45934" stroke-width="5" stroke-linecap="butt" stroke-dasharray="15 17"/>
+      <path d="M3 18v8M3 55v8M241 6v8" stroke="#687d88" stroke-width="3"/>
+      <path d="M0 91h12v13H0z" fill="#ab4629" stroke-width="2"/>
+      <path d="M15 81V20M230 81V20" fill="none" stroke="#576a7b" opacity=".5" stroke-width="1" stroke-dasharray="2 6"/>
+      <path d="M251 82V40q0-18 11-29 9-9 27-9l13 18v58z" fill="#bd5b38"/>
+      <path d="M267 85V27q0-5 7-5h35q10 0 14 13l8 21 36 5q7 1 7 9v31h-97z" fill="url(#bonnet)"/>
+      <path d="M265 24l5-5h44l6 5z" fill="#e28151" stroke-width="2"/>
+      <path d="M274 31h30l7 21h-37zM309 31h9l8 21h-10z" fill="#274058" stroke-width="2"/>
+      <path d="M277 48l14-15h9l-14 15zM290 48l13-13 1 3-9 10z" fill="#9aafb7" stroke="none"/>
+      <path d="M271 60h54l46 5v4l-47-4h-53z" fill="#f4cc9d" stroke="none"/>
+      <path d="M272 57v28h39V57" class="fine" fill="none"/>
+      <path d="M277 69h7M319 45h9v17M321 47v9" fill="none"/>
+      <rect x="250" y="17" width="9" height="67" rx="2" fill="url(#steel)" stroke-width="2"/>
+      <path d="M252 16V5l5-4v16M249 58h11M249 76h11" fill="#8a9ea6" stroke-width="2"/>
+      <path d="M270 89h37v16h-37z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M278 90v15m21-15v15" stroke-width="2"/>
+      <path d="M178 106q0-18 18-18h56q13 0 16 18z" fill="#435769"/>
+      <path d="M313 108q5-28 26-28t26 28z" fill="#24384c"/>
+      <path d="M310 105q6-29 29-29t29 29" fill="none" stroke="#24384c" stroke-width="9"/>
+      <path d="M310 105q6-29 29-29t29 29" fill="none" stroke="#dc7649" stroke-width="5"/>
+      <path d="M373 66h6v32h-6z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M365 92h16v13h-16zM361 80h10v8h-8z" fill="#f7f2da" stroke-width="2"/>
+      <path d="M112 101h52v12h-52zM116 115h40v6h-40z" fill="url(#steel)" stroke-width="2"/>
+      <path d="M119 102v10m36-10v10" stroke-width="2"/>
+      <g transform="translate(33 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(79 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(199 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(245 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+      <g transform="translate(339 113)">
+        <circle r="21" fill="#1d2b3b"/>
+        <circle r="16.5" fill="#1c2c3e" stroke="#435365" stroke-width="1.6"/>
+        <circle r="12" fill="url(#steel)" stroke="#a1afb7" stroke-width="1.6"/>
+        <circle r="8.5" fill="none" stroke-dasharray="1 5.68" stroke-width="1.7"/>
+        <circle r="5" fill="#6b8191" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+  <g id="monitoring">
+    <text class="explain" x="326" y="444">司机兼做卸货、理货时</text>
+    <text class="explain" x="326" y="511">货主更易核对时间分配</text>
+    <text class="outcome" x="326" y="597">更利于货主自营</text>
+  </g>
+  <g id="coordination">
+    <text class="explain" x="954" y="444">外部承运人更易找到</text>
+    <text class="explain" x="954" y="511">其他货主的回程货源</text>
+    <text class="outcome" x="954" y="597">更利于运输外包</text>
+  </g>
+  <text class="note" x="640" y="690">车载电脑的两种作用 · 定性机制示意 · Baker &amp; Hubbard（2003）</text>
+</svg>
