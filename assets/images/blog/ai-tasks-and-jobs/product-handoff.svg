@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">产品经理什么时候能看到改动效果？</title>
+  <desc id="desc">按 8th Light 技术产品经理 Josh Korr 的经历绘制。过去开发者写完代码，经评审、合并并部署到测试环境后，产品经理才试用。在他用 AI 做的小改动中，产品经理边试边反馈，让 AI 继续改，满意后再提交给开发者评审代码。</desc>
+  <defs>
+    <style>
+      text {font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;text-anchor:middle;fill:#111e32;font-weight:700}
+      .heading {font-size:61px}
+      .row {font-size:53px}
+      .step {font-size:52px;font-weight:500}
+      .focus {font-size:54px;fill:#a44123}
+      .edge {font-size:43px;font-weight:600}
+      .drawing {stroke:#1b3046;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <linearGradient id="shell" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#576c7c"/><stop offset="1" stop-color="#25354b"/>
+    </linearGradient>
+    <linearGradient id="editor" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#12203a"/><stop offset="1" stop-color="#304659"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fffefa"/><stop offset="1" stop-color="#ede8db"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#eefaf9"/><stop offset=".55" stop-color="#d8e7e8"/><stop offset="1" stop-color="#8fa9bd"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="1" x2="1" y2="0">
+      <stop offset=".31" stop-color="#111d33"/><stop offset=".52" stop-color="#617386"/><stop offset=".68" stop-color="#1b3046"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#869ba4"/><stop offset=".35" stop-color="#e0e7e4"/><stop offset=".68" stop-color="#b2c0c5"/><stop offset="1" stop-color="#516477"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#ef9263"/><stop offset=".55" stop-color="#d46137"/><stop offset="1" stop-color="#b34020"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#faf9f5"/>
+  <path d="M40 398H1240 M205 128V372M205 424V685" fill="none" stroke="#b5bfc0" stroke-width="3"/>
+  <text x="650" y="80" class="heading">产品经理什么时候能看到改动效果？</text>
+  <g id="previous">
+    <text x="110" y="262" class="row">过去</text>
+    <g id="developer" class="drawing" transform="translate(356 175) scale(.95)">
+      <ellipse cy="71" rx="121" ry="7" fill="#26394c" opacity=".13"/>
+      <path d="M-93 44V-53Q-93-65-81-65H81Q93-65 93-53V44Z" fill="url(#shell)"/>
+      <rect x="-84" y="-56" width="168" height="93" rx="3" fill="url(#editor)" stroke-width="2"/>
+      <path d="M-67-36H-15 M-54-21H-12 M1-21H22 M-54-5H-24 M-10-5H2 M-67 11H-41" fill="none" stroke="#a1c7d1" stroke-width="6"/>
+      <path d="M-2-36H25M-54-5H-33M-24 11H-12" fill="none" stroke="#f3c690" stroke-width="6"/>
+      <path d="M41-24 28-12 41 0M60-24 73-12 60 0M54-27 46 3" stroke="#f9f5ea" stroke-width="5" fill="none"/>
+      <path d="M-94 43H94L114 61V65Q111 71 101 71H-101Q-111 71-114 65V61Z" fill="url(#steel)"/>
+      <path d="M-114 61H114M-25 61H25" stroke-width="2"/>
+      <path d="M-81 47H81L92 55H-92Z" fill="#384960" stroke-width="1"/>
+      <path d="M-83 51H83 M-64 47L-68 55M-45 47L-48 55M-25 47L-26 55M25 47L26 55M45 47L48 55M64 47L68 55" fill="none" stroke="#b2c3c6" stroke-width="1.3"/>
+    </g>
+    <g transform="translate(495 177)" fill="#20354c"><path d="M0-5H77V-20L111 0L77 20V5H0Z"/></g>
+    <g id="review-then-stage" class="drawing" transform="translate(737 175) scale(.95)">
+      <ellipse cx="5" cy="66" rx="106" ry="8" fill="#26394c" opacity=".13"/>
+      <g transform="rotate(-5 -20 10)">
+        <rect x="-91" y="-54" width="136" height="115" rx="4" fill="#98a9b1"/>
+        <rect x="-84" y="-61" width="134" height="117" rx="4" fill="url(#paper)"/>
+        <path d="M-66-41H-12 M-66-21H-49 M-35-21H1 M-66-2H-46 M-66 17H-29 M-66 36H-6" fill="none" stroke="#4e6273" stroke-width="7"/>
+      </g>
+      <path d="M54 14L73 33" stroke="#263a50" stroke-width="18"/>
+      <path d="M53 13L72 32" stroke="#9babb2" stroke-width="7"/>
+      <path d="M59 37L76 20L109 53Q114 60 106 68Q98 76 92 70Z" fill="url(#handle)"/>
+      <path d="M65 42L81 26" stroke="#d0d6d4" stroke-width="4"/>
+      <circle cx="24" cy="-14" r="51" fill="url(#steel)"/>
+      <circle cx="24" cy="-14" r="42" fill="url(#glass)" stroke-width="4"/>
+      <path d="M10-25L-2-14 10-3 M38-25L50-14 38-3 M28-30L20 2" fill="none" stroke-width="6"/>
+      <path d="M-9-23Q-3-45 22-48" fill="none" stroke="#fff" stroke-width="5"/>
+    </g>
+    <g transform="translate(870 177)" fill="#20354c"><path d="M0-5H78V-20L112 0L78 20V5H0Z"/></g>
+    <g id="staged-preview" class="drawing" transform="translate(1110 175) scale(.95)">
+      <ellipse cy="70" rx="113" ry="7" fill="#8c4528" opacity=".17"/>
+      <path d="M-24 38L-29 61L-55 65V70H55V65L29 61L24 38Z" fill="url(#steel)"/>
+      <rect x="-101" y="-64" width="202" height="111" rx="10" fill="url(#shell)"/>
+      <rect x="-93" y="-56" width="186" height="95" rx="4" fill="url(#paper)" stroke-width="2"/>
+      <path d="M-93-37H93" stroke-width="2"/>
+      <g fill="#758991" stroke="none">
+        <circle cx="-81" cy="-46" r="4"/><circle cx="-68" cy="-46" r="4"/><circle cx="-55" cy="-46" r="4"/>
+        <rect x="-40" y="-49" width="118" height="6" rx="3" opacity=".4"/>
+      </g>
+      <rect x="-60" y="-20" width="120" height="41" rx="9" fill="#963b21" stroke="#84361b" stroke-width="2"/>
+      <rect x="-60" y="-23" width="120" height="39" rx="9" fill="url(#button)" stroke="#983a1e" stroke-width="2"/>
+      <path d="M-35-4H14" fill="none" stroke="#fff6dc" stroke-width="7"/>
+      <path d="M38-16V-29 M24-12L15-22 M52-12L63-23 M57 1L74-1" fill="none" stroke="#ad4422" stroke-width="4"/>
+      <path d="M39-2L49 60L65 43L82 70L97 60L79 34L101 29Z" fill="#162b41" stroke="#fffdf6" stroke-width="4"/>
+      <path d="M45 6L55 42L62 34" fill="#5f7484" stroke="none"/>
+    </g>
+    <text x="356" y="307" class="step">开发者<tspan x="356" dy="59">写代码</tspan></text>
+    <text x="737" y="307" class="step">评审、合并后<tspan x="737" dy="59">部署到测试环境</tspan></text>
+    <text x="1110" y="307" class="focus">产品经理<tspan x="1110" dy="59">上手试用</tspan></text>
+  </g>
+  <g id="small-changes">
+    <text x="110" y="538" class="row">这次<tspan x="110" dy="59">小改动</tspan></text>
+    <g id="ai-edit" class="drawing" transform="translate(356 485) scale(.95)">
+      <ellipse cy="71" rx="121" ry="7" fill="#26394c" opacity=".13"/>
+      <path d="M-93 44V-53Q-93-65-81-65H81Q93-65 93-53V44Z" fill="url(#shell)"/>
+      <rect x="-84" y="-56" width="168" height="93" rx="3" fill="url(#editor)" stroke-width="2"/>
+      <path d="M-67-36H-15 M-54-21H-12 M1-21H22 M-54-5H-24 M-10-5H2 M-67 11H-41" fill="none" stroke="#a1c7d1" stroke-width="6"/>
+      <path d="M-2-36H25M-54-5H-33M-24 11H-12" fill="none" stroke="#f3c690" stroke-width="6"/>
+      <path d="M41-24 28-12 41 0M60-24 73-12 60 0M54-27 46 3" stroke="#f9f5ea" stroke-width="5" fill="none"/>
+      <path d="M-94 43H94L114 61V65Q111 71 101 71H-101Q-111 71-114 65V61Z" fill="url(#steel)"/>
+      <path d="M-114 61H114M-25 61H25" stroke-width="2"/>
+      <path d="M-81 47H81L92 55H-92Z" fill="#384960" stroke-width="1"/>
+      <path d="M-83 51H83 M-64 47L-68 55M-45 47L-48 55M-25 47L-26 55M25 47L26 55M45 47L48 55M64 47L68 55" fill="none" stroke="#b2c3c6" stroke-width="1.3"/>
+    </g>
+    <g id="feedback" fill="#a44123">
+      <path d="M494 456Q552 415 594 449L601 436L615 478L570 474L584 460Q551 433 500 466Z"/>
+      <path d="M615 515Q552 556 515 522L508 535L494 493L539 497L525 511Q558 538 609 505Z"/>
+    </g>
+    <g id="implementation-preview" class="drawing" transform="translate(737 485) scale(.95)">
+      <ellipse cy="70" rx="113" ry="7" fill="#8c4528" opacity=".17"/>
+      <path d="M-24 38L-29 61L-55 65V70H55V65L29 61L24 38Z" fill="url(#steel)"/>
+      <rect x="-101" y="-64" width="202" height="111" rx="10" fill="url(#shell)"/>
+      <rect x="-93" y="-56" width="186" height="95" rx="4" fill="url(#paper)" stroke-width="2"/>
+      <path d="M-93-37H93" stroke-width="2"/>
+      <g fill="#758991" stroke="none">
+        <circle cx="-81" cy="-46" r="4"/><circle cx="-68" cy="-46" r="4"/><circle cx="-55" cy="-46" r="4"/>
+        <rect x="-40" y="-49" width="118" height="6" rx="3" opacity=".4"/>
+      </g>
+      <rect x="-60" y="-20" width="120" height="41" rx="9" fill="#963b21" stroke="#84361b" stroke-width="2"/>
+      <rect x="-60" y="-23" width="120" height="39" rx="9" fill="url(#button)" stroke="#983a1e" stroke-width="2"/>
+      <path d="M-35-4H14" fill="none" stroke="#fff6dc" stroke-width="7"/>
+      <path d="M38-16V-29 M24-12L15-22 M52-12L63-23 M57 1L74-1" fill="none" stroke="#ad4422" stroke-width="4"/>
+      <path d="M39-2L49 60L65 43L82 70L97 60L79 34L101 29Z" fill="#162b41" stroke="#fffdf6" stroke-width="4"/>
+      <path d="M45 6L55 42L62 34" fill="#5f7484" stroke="none"/>
+    </g>
+    <text x="927" y="457" class="edge">满意后</text>
+    <g transform="translate(866 490)" fill="#20354c"><path d="M0-5H88V-20L122 0L88 20V5H0Z"/></g>
+    <text x="927" y="558" class="edge">提交</text>
+    <g id="developer-review" class="drawing" transform="translate(1110 485) scale(.95)">
+      <ellipse cx="5" cy="66" rx="106" ry="8" fill="#26394c" opacity=".13"/>
+      <g transform="rotate(-5 -20 10)">
+        <rect x="-91" y="-54" width="136" height="115" rx="4" fill="#98a9b1"/>
+        <rect x="-84" y="-61" width="134" height="117" rx="4" fill="url(#paper)"/>
+        <path d="M-66-41H-12 M-66-21H-49 M-35-21H1 M-66-2H-46 M-66 17H-29 M-66 36H-6" fill="none" stroke="#4e6273" stroke-width="7"/>
+      </g>
+      <path d="M54 14L73 33" stroke="#263a50" stroke-width="18"/>
+      <path d="M53 13L72 32" stroke="#9babb2" stroke-width="7"/>
+      <path d="M59 37L76 20L109 53Q114 60 106 68Q98 76 92 70Z" fill="url(#handle)"/>
+      <path d="M65 42L81 26" stroke="#d0d6d4" stroke-width="4"/>
+      <circle cx="24" cy="-14" r="51" fill="url(#steel)"/>
+      <circle cx="24" cy="-14" r="42" fill="url(#glass)" stroke-width="4"/>
+      <path d="M10-25L-2-14 10-3 M38-25L50-14 38-3 M28-30L20 2" fill="none" stroke-width="6"/>
+      <path d="M-9-23Q-3-45 22-48" fill="none" stroke="#fff" stroke-width="5"/>
+    </g>
+    <text x="356" y="618" class="step">让 AI<tspan x="356" dy="59">改代码</tspan></text>
+    <text x="737" y="618" class="focus">产品经理<tspan x="737" dy="59">上手试用</tspan></text>
+    <text x="1110" y="618" class="step">开发者<tspan x="1110" dy="59">评审代码</tspan></text>
+  </g>
+</svg>
