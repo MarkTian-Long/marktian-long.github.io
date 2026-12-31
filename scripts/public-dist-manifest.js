@@ -9,6 +9,8 @@ const PUBLIC_FILES = [
   'assets/images/blog/intelligence-milestones/r1-demo.webp',
   'assets/images/blog/intelligence-milestones/weng-pachi.webp',
   'assets/images/blog/intelligence-milestones/real-games.svg',
+  'assets/images/blog/intelligence-milestones/paddle-strategy.svg',
+  'assets/images/blog/intelligence-milestones/persian-cat-check.webp',
   'assets/images/blog/intelligence-milestones/knowledge-review.webp',
   'assets/images/blog/can-ai-ask-questions/background-signal.svg',
   'assets/images/blog/can-ai-ask-questions/red-restart.svg',

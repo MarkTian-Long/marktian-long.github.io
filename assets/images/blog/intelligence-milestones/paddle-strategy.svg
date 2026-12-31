@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:lang="zh-CN" role="img" aria-labelledby="title desc" fill="#122a3f" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-weight="700" text-anchor="middle">
+  <title id="title">同一条球路，挡板该往哪边移？</title>
+  <desc id="desc">实心球正向左下飞，空心圆标出撞墙和到达挡板高度时的位置。两块挡板从中部同一起点出发。左图加速往左追球，离反弹后的落点更远。右图预判反弹，提前向右移动相同距离，接住了球。</desc>
+  <defs>
+    <linearGradient id="field" x2="0" y2="1"><stop stop-color="#f5f1e4"/><stop offset=".5" stop-color="#fffef7"/><stop offset="1" stop-color="#f3efdf"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.5" fill="#7d7f6c" opacity=".24"/></pattern>
+    <radialGradient id="orb" cx=".35" cy=".22" r=".84"><stop stop-color="#ffbd64"/><stop offset=".5" stop-color="#f77e2d"/><stop offset="1" stop-color="#bd4617"/></radialGradient>
+    <linearGradient id="spice" x2="0" y2="1"><stop stop-color="#f3a45e"/><stop offset=".6" stop-color="#ed743e"/><stop offset=".63" stop-color="#cc5428"/><stop offset="1" stop-color="#ac4223"/></linearGradient>
+    <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#77d3bd"/><stop offset=".6" stop-color="#35ac98"/><stop offset=".63" stop-color="#178877"/><stop offset="1" stop-color="#076461"/></linearGradient>
+  </defs>
+  <path fill="#faf8ef" d="M0 0H1280V720H0Z"/>
+  <!-- Board coordinates: radius 20, wall x=62, paddle top y=532.
+       The reflected centre line has slope +1/2. Both paddles move 180. -->
+  <g transform="translate(0 0)">
+    <text x="330" y="73" font-size="52">调速度，<tspan fill="#b34620">继续往左追</tspan></text>
+    <path fill="url(#field)" d="M62 122h536v495H62Z"/>
+    <path fill="url(#dots)" d="M62 122h536v495H62Z"/>
+    <path fill="#b6ac91" opacity=".32" d="M47 627V112h570v7h7v508h-24V136H68v491Z"/>
+    <path fill="#122a3f" d="M42 620V111h8v-8h560v8h8v509h-20V123H62v497Z"/>
+    <path fill="#446072" d="M47 606V115h8v-7h550v7h8v491h-5V118H52v488Z"/>
+    <path stroke="#a1b0ae" stroke-width="4" opacity=".8" d="M49 154h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7M604 154h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7"/>
+    <g>
+      <g transform="translate(71 132)">
+        <rect width="62" height="24" rx="3" fill="#e2a076" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(136 132)">
+        <rect width="62" height="24" rx="3" fill="#d07f54" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(201 132)">
+        <rect width="62" height="24" rx="3" fill="#e2a076" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(266 132)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(331 132)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(396 132)">
+        <rect width="62" height="24" rx="3" fill="#85b5ac" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(461 132)">
+        <rect width="62" height="24" rx="3" fill="#65a39f" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(526 132)">
+        <rect width="62" height="24" rx="3" fill="#85b5ac" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(71 160)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(136 160)">
+        <rect width="62" height="24" rx="3" fill="#d4baa2" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(396 160)">
+        <rect width="62" height="24" rx="3" fill="#d4baa2" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(461 160)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(526 160)">
+        <rect width="62" height="24" rx="3" fill="#d07f54" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#122a3f">
+      <path d="M258 212L170 256M132 275L82 300" stroke-width="9"/>
+      <path d="M82 300L326 422M361 439.5L506 512" stroke-width="8" stroke-dasharray="18 13"/>
+    </g>
+    <path transform="translate(146 268) rotate(153.434949)" fill="#122a3f" d="M0 0L-38-18V18Z"/>
+    <path transform="translate(348 433) rotate(26.565051)" fill="#122a3f" d="M0 0L-38-18V18Z"/>
+    <circle cx="258" cy="212" r="20" fill="#122a3f"/>
+    <circle cx="258" cy="212" r="16" fill="url(#orb)"/>
+    <path d="M248 208q2-5 8-6" fill="none" stroke="#fff6cd" stroke-linecap="round" stroke-width="5"/>
+    <circle cx="82" cy="300" r="17.5" fill="#fff1d8" stroke="#b95726" stroke-width="5"/>
+    <path fill="none" stroke="#c86330" stroke-width="6" d="M62 272v-17m17 17 8-15M62 328v17m17-17 8 15"/>
+    <circle cx="506" cy="512" r="17" fill="#ffecd4" stroke="#b64c1e" stroke-width="6"/>
+    <text x="345" y="227" font-size="40">现在</text>
+    <text x="506" y="441" font-size="40">落点</text>
+    <path fill="none" stroke="#9a6749" stroke-width="4" d="M506 453v23"/>
+    <rect x="268" y="534" width="116" height="44" rx="8" stroke="#435a69" stroke-width="4" stroke-dasharray="10 7" fill="#f9f7ee"/>
+    <text x="326" y="568" font-size="34" fill="#435a69">起点</text>
+    <g transform="translate(86 532)">
+      <path fill="#122a3f" d="M0 8h8V0h104v8h8v30h-8v8H8v-8H0Z"/>
+      <path fill="url(#spice)" d="M5 13h7V5h96v8h7v20h-7v7H12v-7H5Z"/>
+      <path fill="#fff9d4" opacity=".7" d="M14 7h92v5H14z"/>
+      <path stroke="#122a3f" stroke-width="4" opacity=".68" d="M20 6v34M100 6v34"/>
+      <path stroke="#fffaf0" stroke-width="5" opacity=".75" d="M49 18v10M60 18v10M71 18v10"/>
+    </g>
+    <g fill="#b34620">
+      <circle cx="326" cy="602" r="9"/>
+      <path transform="translate(326 602) scale(-1 1)" d="M0-5h140v-14l40 19-40 19V5H0Z"/>
+      <path transform="translate(79 642)" d="M4 4h10v7h7v7h5v-7h7V4h10v11h-7v7h-7v4h7v7h7v11H33v-7h-7v-7h-5v7h-7v7H4V33h7v-7h7v-4h-7v-7H4Z"/>
+    </g>
+    <text x="360" y="679" font-size="43">追得越快，离落点越远</text>
+  </g>
+  <g transform="translate(620 0)">
+    <text x="330" y="73" font-size="52">改策略，<tspan fill="#056a68">提前往右接</tspan></text>
+    <path fill="url(#field)" d="M62 122h536v495H62Z"/>
+    <path fill="url(#dots)" d="M62 122h536v495H62Z"/>
+    <path fill="#b6ac91" opacity=".32" d="M47 627V112h570v7h7v508h-24V136H68v491Z"/>
+    <path fill="#122a3f" d="M42 620V111h8v-8h560v8h8v509h-20V123H62v497Z"/>
+    <path fill="#446072" d="M47 606V115h8v-7h550v7h8v491h-5V118H52v488Z"/>
+    <path stroke="#a1b0ae" stroke-width="4" opacity=".8" d="M49 154h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7M604 154h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7m-7 70h7"/>
+    <g>
+      <g transform="translate(71 132)">
+        <rect width="62" height="24" rx="3" fill="#e2a076" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(136 132)">
+        <rect width="62" height="24" rx="3" fill="#d07f54" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(201 132)">
+        <rect width="62" height="24" rx="3" fill="#e2a076" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(266 132)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(331 132)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(396 132)">
+        <rect width="62" height="24" rx="3" fill="#85b5ac" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(461 132)">
+        <rect width="62" height="24" rx="3" fill="#65a39f" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(526 132)">
+        <rect width="62" height="24" rx="3" fill="#85b5ac" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(71 160)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(136 160)">
+        <rect width="62" height="24" rx="3" fill="#d4baa2" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(396 160)">
+        <rect width="62" height="24" rx="3" fill="#d4baa2" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(461 160)">
+        <rect width="62" height="24" rx="3" fill="#ebb971" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+      <g transform="translate(526 160)">
+        <rect width="62" height="24" rx="3" fill="#d07f54" stroke="#475560" stroke-width="2"/>
+        <path fill="#fffefa" opacity=".45" d="M2 2H60l-5 4H6V18l-4 4Z"/>
+        <path fill="#152638" opacity=".23" d="M60 2v20H2l4-4H55V6Z"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#122a3f">
+      <path d="M258 212L170 256M132 275L82 300" stroke-width="9"/>
+      <path d="M82 300L326 422M361 439.5L506 512" stroke-width="8" stroke-dasharray="18 13"/>
+    </g>
+    <path transform="translate(146 268) rotate(153.434949)" fill="#122a3f" d="M0 0L-38-18V18Z"/>
+    <path transform="translate(348 433) rotate(26.565051)" fill="#122a3f" d="M0 0L-38-18V18Z"/>
+    <circle cx="258" cy="212" r="20" fill="#122a3f"/>
+    <circle cx="258" cy="212" r="16" fill="url(#orb)"/>
+    <path d="M248 208q2-5 8-6" fill="none" stroke="#fff6cd" stroke-linecap="round" stroke-width="5"/>
+    <circle cx="82" cy="300" r="17.5" fill="#fff1d8" stroke="#b95726" stroke-width="5"/>
+    <path fill="none" stroke="#c86330" stroke-width="6" d="M62 272v-17m17 17 8-15M62 328v17m17-17 8 15"/>
+    <circle cx="506" cy="512" r="17" fill="#ffecd4" stroke="#b64c1e" stroke-width="6"/>
+    <text x="345" y="227" font-size="40">现在</text>
+    <text x="506" y="441" font-size="40">落点</text>
+    <path fill="none" stroke="#9a6749" stroke-width="4" d="M506 453v23"/>
+    <rect x="268" y="534" width="116" height="44" rx="8" stroke="#435a69" stroke-width="4" stroke-dasharray="10 7" fill="#f9f7ee"/>
+    <text x="326" y="568" font-size="34" fill="#435a69">起点</text>
+    <g transform="translate(446 532)">
+      <path fill="#122a3f" d="M0 8h8V0h104v8h8v30h-8v8H8v-8H0Z"/>
+      <path fill="url(#mint)" d="M5 13h7V5h96v8h7v20h-7v7H12v-7H5Z"/>
+      <path fill="#fff9d4" opacity=".7" d="M14 7h92v5H14z"/>
+      <path stroke="#122a3f" stroke-width="4" opacity=".68" d="M20 6v34M100 6v34"/>
+      <path stroke="#fffaf0" stroke-width="5" opacity=".75" d="M49 18v10M60 18v10M71 18v10"/>
+    </g>
+    <g fill="#056a68">
+      <circle cx="326" cy="602" r="9"/>
+      <path transform="translate(326 602) scale(1 1)" d="M0-5h140v-14l40 19-40 19V5H0Z"/>
+      <path transform="translate(97 642)" d="M42 0h7v7h-7ZM49 0h7v7h-7ZM35 7h7v7h-7ZM42 7h7v7h-7ZM49 7h7v7h-7ZM28 14h7v7h-7ZM35 14h7v7h-7ZM42 14h7v7h-7ZM0 21h7v7h-7ZM7 21h7v7h-7ZM21 21h7v7h-7ZM28 21h7v7h-7ZM35 21h7v7h-7ZM0 28h7v7h-7ZM7 28h7v7h-7ZM14 28h7v7h-7ZM21 28h7v7h-7ZM28 28h7v7h-7ZM7 35h7v7h-7ZM14 35h7v7h-7ZM21 35h7v7h-7ZM14 42h7v7h-7Z"/>
+    </g>
+    <text x="360" y="679" font-size="43">提前到位，正好接住</text>
+  </g>
+</svg>

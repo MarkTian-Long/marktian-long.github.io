@@ -55,6 +55,7 @@ category: 技术
 .post-body figure.post-figure:has(> img[src$="/assets/images/blog/intelligence-milestones/r1-demo.webp"]) > img { border:0; border-radius:0; max-width:none; width:117.647059%; margin:-5.882353% -8.823529%; clip-path:inset(8.888889% 7.500000%); }
 .post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/steps.svg"] { min-width:0; max-width:100%; }
 .post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/real-games.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/paddle-strategy.svg"] { min-width:0; max-width:100%; }
 .post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
 </style>
 <meta name="robots" content="noindex, nofollow" />
@@ -62,7 +63,7 @@ category: 技术
 <body data-theme="light">
 <script src="../article-runtime.js"></script>
   <div class="page-outer">
-    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/intelligence-milestones/knowledge-review.webp" data-review-alt="从 R1 的草稿到围棋程序，比较学会、独立执行和换任务后持续改进所需的证据" data-review-caption="换一个场景，再问一遍：拿掉原来的帮助，哪些事还能做，哪些事还没人接手？">认知回顾</a></div>
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/intelligence-milestones/knowledge-review.webp" data-review-alt="从解题草稿到独立下棋，再看调参数、改策略和改进搜索策略如何一步步接近自我改进" data-review-caption="这次改出来的本事，下一轮能不能用来改进自己？">认知回顾</a></div>
     <div class="two-col">
       <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、那几行草稿，到底帮了谁？</a></li><li><a href="#section-2">二、先教它写出每一步，再试着擦掉</a></li><li><a href="#section-3">三、眼睛看到的，和脑子里算的</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">四、关掉大模型，再下 512 盘</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">先让 AI 自己下，再让它写程序下</a></li><li><a href="#section-6">这 300 轮里，谁在学下棋？</a></li><li><a href="#section-7">认波斯猫，为什么要看兔子？</a></li></ul></li><li><a href="#section-8">五、第 513 盘，换个新对手</a></li><li><a href="#section-9">六、谁来改进试错的方法？</a></li><li><a href="#section-10">尾声｜那个不能等的人</a></li><li><a href="#section-11">参考资料</a></li></ul></nav></aside>
       <main>
@@ -144,6 +145,10 @@ category: 技术
 <p>我大学打数模的时候，用过模拟退火给神经网络调超参数。训练前有些数得先定下来，比如<a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">学习率</a>，它影响模型每次调整的步子有多大。几个数搭在一起，能试的组合就多了。跑完一组，看过成绩，下一组试什么？这件事我交给了模拟退火。</p>
 <p>可要是我一开始就让它调错了东西呢？</p>
 <p>借用翁家翌<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">打砖块的例子</a>。假设我给挡板写了条规则，球往哪边飞，挡板就跟着往哪边走。它老是接不住球，我就让算法帮我试，挡板移动的速度设成多少最合适。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/paddle-strategy.svg" alt="同一颗球即将撞左墙。挡板从中间向左追会扑空，预判反弹后向右移才能接住" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>两边的球路和挡板起点都一样。实心球是现在的位置，虚线是接下来的球路。按翁家翌的例子绘制。</figcaption>
+</figure>
 <p>可你看，球还在往左飞，马上就要撞墙弹到右边了。挡板往左追得越快，离落点反而越远。<strong>我只让它调快慢，它怎么试得出「现在该往右走」呢？</strong></p>
 <p>把「跟着球走」改成「算出落点，提前过去等」，挡板就能在球撞墙之前往右走了。根据反馈，直接改写决定下一步怎么走的那段代码，翁家翌把这个过程叫作「启发式学习」。</p>
 <p>回到<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">棋盘</a>，下棋的程序也会调数字。比如碰到某种棋形，它总给一个位置打低分，可每次往后多算几手，又发现下在那里有利。程序就从自己下过的棋里把这条经验记下来，给这一步多加点分。</p>
@@ -153,8 +158,14 @@ category: 技术
 <p>围棋有明文写下来的规则。换成给程序看一张照片，让它认出里面是只波斯猫呢？</p>
 <p>2026 年 5 月，翁家翌在<a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">一篇谈学习方法的文章</a>里写过，他想不出怎么让 AI 光靠写代码、不靠神经网络，就做好 ImageNet 这套看图识物的测试。每张照片要从一千个类别里选出一个答案。</p>
 <p>七个月后，他<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">公布了大模型写出来的办法</a>。程序先给每个类别打分。假如波斯猫排进了前 25 名，程序还会再核对一次。翁家翌出了个小考题。把「波斯猫」自己的分数遮起来，光看其他类别的得分，还能认出这只猫吗？</p>
-<p>他把训练集里所有波斯猫的照片挑出来，看程序平均还给哪些类别打了高分。排在最前面的四个，依次是安哥拉兔、博美犬、京巴犬、仓鼠。到第五名，才终于又是猫。</p>
-<p>光凭兔子的分数高，还不知道该给波斯猫加分还是减分。程序会把许多类别的分数放在一起，跟过去认对、认错时的情形比一比。大模型写下了复查的办法。至于认波斯猫时值得看看兔子的分数，这条线索是程序从照片里学来的。</p>
+<p>他把训练集里所有波斯猫的照片挑出来，看程序平均还给哪些类别打了高分。你猜，前四名里还有几种猫？</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/persian-cat-check.webp" alt="给波斯猫照片打分时，其他类别按平均得分从高到低排，前四名是安哥拉兔、博美犬、京巴犬和仓鼠" width="1280" height="960" loading="lazy" decoding="async" />
+  <figcaption>排名来自翁家翌公布的训练集统计。动物为 AI 生成的示意图，名次不代表单张照片的识别结果。</figcaption>
+</figure>
+<p>第一名是安哥拉兔，后面跟着博美犬、京巴犬和仓鼠。到第五名，才终于又是猫。</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌举了个假设</a>。假如照片里真是波斯猫，兔子和博美犬往往一起得高分。要是程序把别的动物错认成了波斯猫呢？往往只有兔子得分高。照这个规律，下次两项都高，就给波斯猫加分。只有兔子高，反倒要扣分。</p>
+<p>实际复查时，程序会把另外 512 个类别的分数放在一起看，看看这组分数更像过去认对的时候，还是更像误报的时候。大模型写下了复查的办法。至于认波斯猫时值得看看兔子的分数，这条线索是程序从照片里学来的。</p>
 <p>所以「纯代码」也得从数据里学。这个不用神经网络的程序，带着约 62 MiB 的学习结果，在验证集上答对了 66%。按<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌列出的对照</a>，超过了早期神经网络 AlexNet 的 56.5%，还没赶上后来 ResNet-18 的 69.8%。换到另外四项视觉任务，这套方法也都落后于对照的神经网络。</p>
 <p><strong>过去觉得走不通的路，有多少是因为当时能试的办法太少？</strong></p>
 <p>多花算力、碰上适合这套办法的题，都可能让成绩变好。这几次试验还分不清各自的作用。</p>
