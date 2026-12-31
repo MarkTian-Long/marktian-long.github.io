@@ -89,11 +89,12 @@ category: 技术
 <p>对家长来说，草稿帮忙定位错误。对早期的大语言模型来说，写下来的那几行还有个更直接的用处。模型写到「还剩十支」时，前面算出的十二支就摆在眼前，接下来可以用这个结果继续算。要求它直接报一个数，就少了这些中间落脚点。</p>
 <p><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">2022 年的思维链研究</a>做了一件朴素的事。给模型看例题时，连同中间步骤一起示范，再让它做新题。研究人员发现，对足够大的模型，这样做能明显改善一批数学和逻辑题的成绩。到了 <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">o1</a>，研究人员进一步用强化学习训练模型，让它练习怎样换思路、检查错误。在一定范围内，给它更多时间推理，成绩还能继续提高。</p>
 <p>要是把聊天窗口里的「思考过程」折叠起来，我们就看不到草稿了。模型呢？它仍然可以写完这几行再答题。<strong>看不见草稿，和模型没用草稿，是两回事。</strong> 当然，就算让我们读完了，也不能保证影响答案的每个因素都写在上面。</p>
-<p><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">DeepSeek 还做过一个实验</a>。研究人员拿来一个已经预训练过的模型，没先拿一批标准解法专门教它，就让它反复做题，根据反馈调整。这个叫 R1-Zero 的模型，自己练出了写草稿、回头检查的习惯。有时它也会反复念叨，几种语言混在一起。正式的 R1 又加入了示范数据，改善了这些问题。</p>
-<p>没专门教它写，它倒自己写起来了。那反过来呢？<strong>如果一开始把草稿教给它，能不能让它最后连草稿都省了？</strong></p>
+<p><a href="https://arxiv.org/html/2501.12948v1#S2.SS2.SSS3" target="_blank" rel="noopener noreferrer">DeepSeek 还做过一个实验</a>。研究人员让一个已经预训练过的模型反复做题，要求它先写过程，再报答案。他们没用标准解法给它做示范，也没规定它什么时候该回头检查。</p>
+<p>练着练着，这个叫 R1-Zero 的模型自己学会了回头检查，有时还会换条路再试。不过，它也会反复念叨，几种语言混在一起。正式的 R1 加入了示范数据，改善了这些问题。</p>
+<p>示范能帮它把草稿写清楚。可要是我连草稿都不想要呢？<strong>先教它写草稿，能不能让它最后学会心算？</strong></p>
 <h2 id="section-2">二、先教它写出每一步，再试着擦掉</h2>
 <p><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek 用 R1 的输出训练了六个更小的模型</a>。这件事叫蒸馏。刚才还是一道题的解题过程，转头就成了另一个模型的教材。可学生学会照着老师的办法写，离学会心算还有多远？</p>
-<p>在 R1 发布前一个月，Meta 等机构的研究人员就公开了一个叫 <a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 的实验</a>。借用刚才那道分笔题，可以把它的训练办法想成慢慢擦掉黑板上的算式。</p>
+<p>在 R1 发布前一个月，Meta 等机构的研究人员就公开了一个叫 <a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 的实验</a>。他们用的是更早的 GPT-2。借用刚才那道分笔题，可以把它的训练办法想成慢慢擦掉黑板上的算式。</p>
 <p>最初，模型要写出完整解法。接下来，第一行「三乘四等于十二」不用写了。模型在内部算几步，把算出来的状态传下去，接着写剩下的解法。等它适应了，再撤掉下一行。最后，题目和答案之间的文字可以全撤掉，中间仍然留着计算的机会。</p>
 <figure class="post-figure">
   <img src="../../../assets/images/blog/intelligence-milestones/steps.svg" alt="分笔题的三行算式逐步由内部计算接替，最后依然答出每人五支" width="1280" height="720" loading="lazy" decoding="async" />
@@ -102,11 +103,12 @@ category: 技术
 <p>把还没写成字的中间结果传给下一步，研究者把这类做法叫作「潜空间推理」。说它像心算，只是为了说明纸面步骤可以省掉。模型内部有没有先算出一个能被我们读作「十二」的东西，光看答案判断不了。</p>
 <p>既然考试时可以省掉草稿，教的时候能不能也省掉？</p>
 <p><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">研究人员真试了</a>。他们给模型同样多的内部计算机会，直接拿题目和答案训练。在一套小学数学应用题上，这样教出来的模型答对了约 14%。先教它写，再一行一行擦掉，答对了约 34%。</p>
-<p>可要是考试时还发给它一张草稿纸呢？</p>
-<p>论文里还有一组对照，训练时写全步骤，考试时也写。这组答对了约 43%。在这套题上，教过它写有用，考的时候让它接着写也有用。</p>
+<p><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">论文里还有一组</a>，从练习到考试，一直写全步骤。这组成绩最高，答对了约 43%。</p>
+<p>能说考试时发一张草稿纸，就能把 34% 提到 43% 吗？这两组连平时练的办法都不同。要单独算出那张草稿纸值多少分，得让同一个训练好的模型考两回，一回能写，一回不能写。</p>
 <p>换到一套需要提前想好几步的逻辑题上，Coconut 的成绩却超过了写全步骤的版本。还有几种同样逐步撤掉文字的办法也得了高分。单看这套题，很难说功劳有多少该归给潜空间计算。</p>
 <p>这几组数字让我想改一改以前写过的一句话。在<a href="https://marktian-long.github.io/tools/blog/posts/tech-obsolescence.html" target="_blank" rel="noopener noreferrer">《技术消亡度框架》</a>里，我用过一个小标题，叫「为什么 CoT 会消亡，但合规规则不会」。CoT 是思维链的英文缩写。当时举的例子是，模型已经会分步推理，用户也就不用每次在提示词末尾加一句「请一步一步思考」了。</p>
-<p>现在看，这个例子只够说明，用户可以少打几个字。模型做题时能不能也少写几行？得看题。至于教它做题时，草稿的用处甚至可能倒过来。你越想让它将来省掉草稿，今天就越有理由把好草稿留下来。</p>
+<p>现在看，这个例子只够说明，用户可以少打几个字。模型做题时能不能也少写几行？得看题。单凭这几组实验，还看不出主流大模型是不是正在转向「心算」。</p>
+<p>至于教它做题时，草稿的用处甚至可能倒过来。你越想让它将来省掉草稿，今天就越有理由把好草稿留下来。</p>
 <p><strong>一项技术在使用时退了场，仍然可能在教会下一代系统的过程中发挥作用。</strong></p>
 <p>对开发 AI 产品的人，这还有个麻烦。<a href="https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/" target="_blank" rel="noopener noreferrer">OpenAI 对推理模型的研究</a>发现，在同样不让模型生成思维链、也不让它调用工具的条件下，一些新模型比早期模型答对了更多题。回到那个算错题的小朋友，要是纸上只剩一个错答案，你就没法一眼看出，他究竟把两支笔送了几遍。省掉步骤，也可能省掉了人发现问题的机会。</p>
 <h2 id="section-3">三、眼睛看到的，和脑子里算的</h2>
@@ -115,10 +117,11 @@ category: 技术
 <p>这个问题放在游戏里很有说服力。你操纵角色推开一扇门，当然想直接看到门后的房间。让模型先写一段房间说明，再让你自己想象，游戏就变了。</p>
 <p>再试一次。这回先把房间里的一把椅子往门口挪半米。门还能完全推开吗？光看刚才门打开后的那幅画面，很难说。要提前知道答案，得弄清门往哪边转，椅子挡不挡路。至于椅子是什么花色，算这件事时倒可以省了。</p>
 <p><strong>人想看见什么，和模型需要算出什么，是两个问题。</strong></p>
-<p><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta 的 V-JEPA 2 研究</a>里，机械臂要伸手拿东西，可以先在模型内部比较几种动作的后果。模型从画面里提取有用的特征，预测它们会怎么变。我们在<a href="https://marktian-long.github.io/tools/blog/posts/video-world-model.html" target="_blank" rel="noopener noreferrer">讨论视频和世界模型的区别</a>时，讲过这种预测为什么能帮机器选动作。</p>
+<p><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta 的研究人员</a>把机械臂的动作和对应的录像一起交给 V-JEPA 2 继续学，得到一个叫 V-JEPA 2-AC 的版本。机械臂伸手拿东西之前，可以先用它比较几种动作的后果。模型只预测画面里一些特征会怎么变，用不着把整幅画面重新画出来。我们在<a href="https://marktian-long.github.io/tools/blog/posts/video-world-model.html" target="_blank" rel="noopener noreferrer">讨论视频和世界模型的区别</a>时，讲过这种预测为什么能帮机器选动作。</p>
 <p>把机械臂和前面那道分笔题放在一起看。</p>
 <div class="blog-table"><table><thead><tr><th>例子</th><th>可以省掉什么</th><th>还得做什么</th></tr></thead><tbody><tr><td>分笔题</td><td>逐行写出算式</td><td>传递中间结果</td></tr><tr><td>机械臂</td><td>画出完整的下一帧</td><td>比较动作的后果</td></tr></tbody></table></div>
-<p>算式可以不写，下一帧也可以不画。可每算一步、每选一次动作，背后都还有个神经网络在干活。</p>
+<p>潜空间推理关心的是，算到一半，能不能不写成字就接着算？这里的 JEPA 要学的是预测。比如，机械臂再往前挪一点，眼前的积木会怎么动？</p>
+<p>算式可以不写，下一帧也可以不画。可这两个例子里，背后都还有个神经网络在干活。</p>
 <p>假如让 AI 写个下棋的程序，写完就把 AI 关了呢？写程序时用到了神经网络，往后每次落子还得再用它吗？</p>
 <h2 id="section-4">四、关掉大模型，再下 512 盘</h2>
 <p>翁家翌在 <a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">OpenAI 做强化学习系统</a>。他做了个<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">围棋实验</a>，拿同一个大模型、同一个对手，试了两种下法。</p>
@@ -126,14 +129,15 @@ category: 技术
 <p>第一种，每走一步，翁家翌就把棋盘发给大模型 6.3 Astra，让它报个坐标。对手是围棋程序 Pachi 500。下了 32 盘，大模型赢了 6 盘。</p>
 <p>第二种，先别急着报坐标，给它时间写一个能替自己下棋的程序。这回成绩更惨。第一版程序对上同一个 Pachi，测了 512 盘，只赢了 1 盘。</p>
 <p>可写程序有个好处。棋盘每局都要清空，昨天写下的程序还在，今天能接着改。</p>
-<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">大模型来回改了 300 轮，程序自己跟自己下了 3.6 万盘</a>。翁家翌选定版本，关掉大模型，又让程序跟 Pachi 下了 512 盘。看下面这张图，最后这 512 盘的成绩，落在蓝线的末尾了吗？</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">开发过程持续了 300 轮，程序自己跟自己下了 3.6 万盘</a>。翁家翌选定版本，关掉大模型，又让程序跟 Pachi 下了 512 盘。看下面这张图，最后这 512 盘的成绩，落在蓝线的末尾了吗？</p>
 <figure class="post-figure">
   <img src="../../../assets/images/blog/intelligence-milestones/weng-pachi.webp" alt="翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%" width="1280" height="720" loading="lazy" decoding="async" />
   <figcaption>翁家翌，2026 年 12 月 24 日《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。</figcaption>
 </figure>
 <p>顺着蓝线走到头，再往右挪一点，才是那颗单独的蓝色菱形。<strong>关掉大模型以后，程序赢了 384 盘，胜率 75%。</strong></p>
 <p>左边那条忽高忽低的蓝线，记的是开发时的成绩。每轮只跟 Pachi 下 32 盘，多赢一盘，细线就能抬高约 3 个百分点。粗线取的是最近十轮的平均。要是挑细线最高的地方报成绩，胜率能超过九成。</p>
-<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">实验附录</a>里还有个容易漏看的数字。换成另一个固定对手 KataGo 的指定配置，选定版本只赢了 12.5%。直接报坐标和花上这么多轮去开发程序，试错的机会也完全不同。拿两组胜率去算「写程序比自己下棋聪明几倍」，没有意义。</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">实验附录</a>里还有个容易漏看的数字。开发期间，程序也一直在跟指定配置的 KataGo 下棋。定稿后再测，对它只赢了 12.5%。</p>
+<p>再看最初那 32 盘。直接报坐标和花上这么多轮去开发程序，试错的机会也完全不同。拿两组胜率去算「写程序比自己下棋聪明几倍」，没有意义。</p>
 <p>翻开<a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌公开的逐盘记录</a>，还有个挺有意思的对照。下面是首版和选定版各自对阵 Pachi 的第一盘。程序都执黑，先看两张棋盘的上沿。</p>
 <figure class="post-figure">
   <img src="../../../assets/images/blog/intelligence-milestones/real-games.svg" alt="根据公开落子记录复原两盘终局，首版执黑负 88.5 目，选定版执黑胜 3.5 目" width="1280" height="1024" loading="lazy" decoding="async" />
@@ -151,6 +155,7 @@ category: 技术
 </figure>
 <p>可你看，球还在往左飞，马上就要撞墙弹到右边了。挡板往左追得越快，离落点反而越远。<strong>我只让它调快慢，它怎么试得出「现在该往右走」呢？</strong></p>
 <p>把「跟着球走」改成「算出落点，提前过去等」，挡板就能在球撞墙之前往右走了。根据反馈，直接改写决定下一步怎么走的那段代码，翁家翌把这个过程叫作「启发式学习」。</p>
+<p>当年我用模拟退火，挑的是下一组要试的数字。换到这里，连「挡板该追什么」都能改。</p>
 <p>回到<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">棋盘</a>，下棋的程序也会调数字。比如碰到某种棋形，它总给一个位置打低分，可每次往后多算几手，又发现下在那里有利。程序就从自己下过的棋里把这条经验记下来，给这一步多加点分。</p>
 <p>改下法这件事，交给了写程序的大模型。每一轮，大模型能看到程序跟三个固定对手各赢了多少。对手到底在哪一手赢了它，大模型看不到。它得拿着这三个胜率，再回去翻程序自己跟自己下的棋谱，想想代码还能怎么改。</p>
 <p>等翁家翌关掉大模型，留下来的有两样东西。约两千行代码，外加一份从自我对弈里攒下来的棋形、落子分数和判断规则。靠着这些，程序不用神经网络也能下棋了。</p>
@@ -164,8 +169,10 @@ category: 技术
   <figcaption>排名来自翁家翌公布的训练集统计。动物为 AI 生成的示意图，名次不代表单张照片的识别结果。</figcaption>
 </figure>
 <p>第一名是安哥拉兔，后面跟着博美犬、京巴犬和仓鼠。到第五名，才终于又是猫。</p>
-<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌举了个假设</a>。假如照片里真是波斯猫，兔子和博美犬往往一起得高分。要是程序把别的动物错认成了波斯猫呢？往往只有兔子得分高。照这个规律，下次两项都高，就给波斯猫加分。只有兔子高，反倒要扣分。</p>
-<p>实际复查时，程序会把另外 512 个类别的分数放在一起看，看看这组分数更像过去认对的时候，还是更像误报的时候。大模型写下了复查的办法。至于认波斯猫时值得看看兔子的分数，这条线索是程序从照片里学来的。</p>
+<p>这可不等于程序最常把波斯猫认成兔子。打个比方，假如每张照片都是波斯猫排第一，兔子排第二，兔子在其他类别里稳居榜首，程序却一次也没认错。</p>
+<p>那兔子得分高，到底该给波斯猫加分，还是扣分？<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌举了个假设</a>。假如真是波斯猫时，兔子和博美犬往往一起得高分，误报时却往往只有兔子得分高。那下次两项都高，就给波斯猫加分。只有兔子高，反倒要扣分。</p>
+<p>实际复查时，程序会看刚才那份排名里的前 512 类。这张照片在这 512 项上的得分，合起来更像过去认对的时候，还是更像误报的时候？</p>
+<p>大模型写下了复查的办法。至于认波斯猫时值得看看兔子的分数，这条线索是程序从照片里学来的。</p>
 <p>所以「纯代码」也得从数据里学。这个不用神经网络的程序，带着约 62 MiB 的学习结果，在验证集上答对了 66%。按<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌列出的对照</a>，超过了早期神经网络 AlexNet 的 56.5%，还没赶上后来 ResNet-18 的 69.8%。换到另外四项视觉任务，这套方法也都落后于对照的神经网络。</p>
 <p><strong>过去觉得走不通的路，有多少是因为当时能试的办法太少？</strong></p>
 <p>多花算力、碰上适合这套办法的题，都可能让成绩变好。这几次试验还分不清各自的作用。</p>
@@ -173,8 +180,10 @@ category: 技术
 <p>他在<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">文章末尾</a>写道，<strong>「用神经网络造 AGI 是今天的最优解，是因为我们手上还没有 AGI。」</strong></p>
 <p>我觉得这个猜想最难的地方，藏在第 513 盘棋里。</p>
 <h2 id="section-8">五、第 513 盘，换个新对手</h2>
-<p>回到棋盘。关掉大模型后，<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">那 512 盘棋</a>换了对局，没换对手。坐在对面的始终是 Pachi。</p>
-<p>假设第 513 盘来了个新对手。它发现这个程序在某类局面下总会犯错，往后就逮着这个弱点打。已经关掉的大模型，要不要重新打开？</p>
+<p>回到棋盘。关掉大模型后，<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">赢了 384 盘的那场测试</a>，对手一直是 Pachi。换个没陪它练过的对手呢？</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-elo" target="_blank" rel="noopener noreferrer">翁家翌还真试过</a>。程序定稿后，又跟两档不同棋力的 Leela Zero 各下了 64 盘。对上弱一些的那档，赢了 21 盘。对上强的，赢了 10 盘。</p>
+<p>这 128 盘棋测出了程序面对新对手的棋力。我还想知道，<strong>输给新对手以后，程序能自己改掉输棋的毛病吗？</strong></p>
+<p>不妨回到跟 Pachi 下完 512 盘的那一刻。假设第 513 盘来了个新对手。它发现这个程序在某类局面下总会犯错，往后就逮着这个弱点打。已经关掉的大模型，要不要重新打开？</p>
 <p>如果只是让程序坐下来再下一盘，当然不用。要是希望它自己发现「我最近输的十盘棋，其实输在同一个地方」，想出一套新办法，改完以后还要检查原来能赢的棋有没有变差，这些活儿谁来做？</p>
 <p>围棋史上有过一次很容易和这里混在一起的突破。早期 AlphaGo 从人类棋谱起步。到了 <a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/" target="_blank" rel="noopener noreferrer">AlphaGo Zero</a>，研究团队省掉了这一步，让它从自己和自己下棋中学习。三天后，它以 100 比 0 战胜了曾击败李世石的那个版本。</p>
 <p>两次实验拿掉的东西恰好不同。AlphaGo Zero 在学棋时不用人类棋谱，仍然用神经网络。翁家翌的程序可以不用神经网络下棋，开发它的过程里却有个很强的神经网络在反复修改代码。两边都用了自我对弈，两边也都有人事先定好什么叫赢。</p>
@@ -194,12 +203,12 @@ category: 技术
 <p><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind 做过一件乍看很像的事</a>。他们用 Gemini 帮忙改进了训练 Gemini 所用的代码。</p>
 <p>训练时，机器要反复做大量相似的计算。工程师把其中一类计算叫作「算子」。写算子的人，得想办法让它在特定芯片上跑得快。由 Gemini 驱动的 AlphaEvolve 找到了更好的拆分办法，让一个关键算子快了 23%。</p>
 <p>整次训练省了多少时间？约 1%。就像工厂里一道工序快了，其他工序还得照常做。再问一句，下次让 Gemini 去研究怎么提速，它会因此更擅长做这项研究吗？这个数字回答不了。</p>
-<p>我想做个实验。让新旧两个版本的 AI 做同一批陌生题，给它们同样的时间和算力。先看各自一上来能做对多少。然后让它们各自找出错因，改一轮，再看多解决了哪些问题。</p>
-<p>新版一上来就赢，可能只是原本会做的题更多。<strong>我想看的是，两边各自碰过一次壁之后，谁能多想出几个管用的办法。</strong></p>
-<p>光是挑考试用的题，就有个麻烦。<a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">微软研究院等研究者</a>让编程智能体照着得分，反复修改自己用的工作指南，五项测试的成绩都涨了。可要是像第 513 盘棋那样，换个对手呢？</p>
-<p><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">另一组研究者</a>让模型在五个游戏上练习，给它两次机会改动整套辅助程序。另外藏起二十个游戏，每个版本都去考一次，考试结果不许拿回来指导修改。</p>
-<p>在 27 组实验里，两轮修改后，没见过的游戏平均涨了 2.8 分。考虑到结果的波动，研究者还不能排除没有改善、甚至略有退步的可能。</p>
-<p>两项研究的条件不同，成绩不能直接比。尤其要留意那二十个游戏。它们考的是，之前练出来的本事能不能带到新游戏里。想知道到了新游戏谁更会改自己，还得让新旧版本在这里各试着改一轮。</p>
+<p>我想做个实验。让新旧两个版本的 AI 做同一批陌生题，给它们同样的时间和算力。新版一上来就赢，可能只是原本会做的题更多。<strong>我想看的是，两边各自碰过一次壁之后，谁能多想出几个管用的办法。</strong></p>
+<p>假如旧版错了十道，新版只错两道，光比谁能多改对几道，旧版占了便宜。不妨挑出两边都栽了跟头的地方，各自找原因、改一轮。再换一批容易栽同样跟头的新题，看谁的办法还管用。</p>
+<p>那新题和练习题差多少才合适？<a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">微软亚洲研究院等团队</a>让一个编程智能体看着练习题的得分，帮另一个智能体改工作指南、工具，甚至代码。改完以后，换上同类的新题，五项测试的成绩都涨了。</p>
+<p>要是连游戏规则也换了呢？<a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">另一组研究者</a>让模型在五个游戏上练习，给它两次机会改动整套辅助程序。另外藏起二十个游戏，每个版本都去考一次，考试结果不许拿回来指导修改。</p>
+<p>研究者做了 27 组实验。两轮修改后，二十个新游戏上的成绩平均涨了 2.8 分。考虑到各组结果的波动，研究者还不能排除没有改善、甚至略有退步的可能。</p>
+<p>两项研究的条件不同，成绩不能直接比。第一项里，动手改程序的和上考场的是两个智能体。第二项里，模型能动手改自己的程序，可一到那二十个新游戏，修改就停了。想知道到了新游戏谁更会改自己，还得让新旧版本在这里各试着改一轮。</p>
 <p>我在<a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">《AI 研发已经开始自我加速，但这还不是 RSI》</a>里讨论过，研究问题由谁选择、结果由谁解释、原来的评价标准还算不算数，这些判断会影响整个过程能走多远。</p>
 <p>拿那个查报销单的脚本来说，只奖励少漏报，把所有发票都拦下来就能得满分。财务可就忙坏了。所以我还会把原来能过的单据再跑一次，看它为了解决新问题，弄坏了哪些旧本事。</p>
 <p>至于翁家翌那个更大胆的猜想，我想沿用他在棋盘上做的那个动作，关掉帮忙写程序的大模型。连着换几批新问题，如果留下的程序还能一次次找到更管用的改法，又保住了原来的本事，我就愿意多信几分。</p>
@@ -217,9 +226,9 @@ category: 技术
 <h3 id="section-12">模型发布与实验室报告</h3>
 <ul><li><a href="https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布演示原图，锁与钥匙</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布公告</a></li><li><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">DeepSeek-R1 与 R1-Zero 的训练与评测</a></li><li><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">OpenAI 对 o1 推理训练与展示策略的说明</a></li><li><a href="https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/" target="_blank" rel="noopener noreferrer">OpenAI 对无思维链能力与可监控性的研究</a></li><li><a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaGo Zero 从零开始</a></li><li><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaEvolve 优化训练计算</a></li></ul>
 <h3 id="section-13">研究论文与预印本</h3>
-<ul><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei 等，思维链提示实验</a></li><li><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 论文，第 3 节及表 1</a></li><li><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta，V-JEPA 2 与动作预测</a></li><li><a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">El Amoury 等，用模拟退火搜索神经网络超参数</a></li><li><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">AGL-SKILL，编程智能体改进技能的实验</a></li><li><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">Lehmann 与 Vahdati，ARC-AGI-3 留出测试</a></li></ul>
+<ul><li><a href="https://arxiv.org/html/2501.12948v1#S2.SS2.SSS3" target="_blank" rel="noopener noreferrer">DeepSeek-R1 技术报告，R1-Zero 的训练要求与示例</a></li><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei 等，思维链提示实验</a></li><li><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 论文，第 3 节及表 1</a></li><li><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta，V-JEPA 2 与动作预测</a></li><li><a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">El Amoury 等，用模拟退火搜索神经网络超参数</a></li><li><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">AGL-SKILL，编程智能体改进技能的实验</a></li><li><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">Lehmann 与 Vahdati，ARC-AGI-3 留出测试</a></li></ul>
 <h3 id="section-14">个人实验与履历</h3>
-<ul><li><a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">翁家翌，Learning Beyond Gradients</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌，Beating Neural Nets with Code，含实验附录</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">翁家翌，300 轮围棋胜率曲线</a></li><li><a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌，围棋测试逐盘记录，首版与选定版</a></li><li><a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">翁家翌个人履历</a></li></ul>
+<ul><li><a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">翁家翌，Learning Beyond Gradients</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌，Beating Neural Nets with Code，含实验附录</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">翁家翌，300 轮围棋胜率曲线</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-elo" target="_blank" rel="noopener noreferrer">翁家翌，定稿后对两档 Leela Zero 的补测</a></li><li><a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌，围棋测试逐盘记录，首版与选定版</a></li><li><a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">翁家翌个人履历</a></li></ul>
 <h3 id="section-15">演讲整理与年终总结转载</h3>
 <ul><li><a href="https://fomalhaut647.com/posts/lecture-zhang-tao/" target="_blank" rel="noopener noreferrer">张涛北大分享整理，游戏与软件交互部分</a></li><li><a href="https://tech.ifeng.com/c/8zDpYUeadDC" target="_blank" rel="noopener noreferrer">刘胜与年终总结节选，凤凰网转载</a></li></ul>
 <h3 id="section-16">站内延伸阅读</h3>
