@@ -1,0 +1,38 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" lang="zh-CN">
+<title>从推蓝球的那一刻算起</title>
+<desc>第 34 步推蓝球。过了 0.12 拍，红球还在移动，第 35 步的记录已经提到要观察红球的反应。图中的 1.552 拍和 10.006 拍分别是首次记录红球静止和再次运动的时间，都从推蓝球算起。</desc>
+<defs>
+<radialGradient id="paper"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#f7f5ec"/></radialGradient>
+<linearGradient id="face" x2="0" y2="1"><stop offset="0" stop-color="#324653"/><stop offset="0.5" stop-color="#223242"/><stop offset="1" stop-color="#1b2b39"/></linearGradient>
+<radialGradient id="redball" cx=".30" cy=".22" r=".85"><stop offset="0" stop-color="#ffdec2"/><stop offset="0.25" stop-color="#fa775c"/><stop offset="0.5" stop-color="#cd3521"/><stop offset="0.75" stop-color="#8d261b"/><stop offset="1" stop-color="#581615"/></radialGradient>
+<radialGradient id="blueball" cx=".30" cy=".22" r=".85"><stop offset="0" stop-color="#d2efff"/><stop offset="0.25" stop-color="#73b9da"/><stop offset="0.5" stop-color="#2870ad"/><stop offset="0.75" stop-color="#204978"/><stop offset="1" stop-color="#123153"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#paper)"/>
+<g fill="#162b3e" text-anchor="middle">
+<circle cx="306" cy="65" r="35" fill="url(#blueball)"/>
+<text x="684" y="87" font-weight="750" font-size="59" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif">从推蓝球的那一刻算起</text>
+<rect x="42" y="136" width="1196" height="122" rx="12" fill="url(#face)"/>
+<text x="197" y="216" font-weight="700" font-size="58" fill="#ffd6ab">0.12 拍</text>
+<path d="M351 162V232" stroke="#9fadae" stroke-width="3"/>
+<text x="800" y="216" font-weight="700" font-size="51" fill="#faf8ee">AI 想知道，推蓝球会影响红球吗？</text>
+<path d="M100 345H1180 M100 345V363 M370 333V363 M640 333V363 M910 333V363 M1180 321V363" stroke="#324653" stroke-width="5" fill="none"/>
+<path d="M190 345V358 M280 345V358 M460 345V358 M550 345V358 M730 345V358 M820 345V358 M1000 345V358 M1090 345V358" stroke="#536372" stroke-width="3" fill="none"/>
+<g font-size="43" font-weight="600" fill="#445465">
+<text x="100" y="409">0</text><text x="370" y="409">3</text><text x="640" y="409">6</text><text x="910" y="409">9</text><text x="1176" y="409">12 拍</text>
+</g>
+<path d="M110.8 344V312L166 257" stroke="#b25122" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<circle cx="110.8" cy="345" r="7" fill="#b25122"/>
+<path d="M239.68 345V435L283 474 M1000.54 345V474" stroke="#8d261b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<circle cx="239.68" cy="345" r="12" fill="#8d261b"/>
+<circle cx="1000.54" cy="345" r="12" fill="#8d261b"/>
+<g font-size="55" font-weight="700" fill="#8d261b">
+<text x="283" y="543">1.552 拍</text>
+<text x="1000.54" y="543">10.006 拍</text>
+</g>
+<circle cx="122" cy="618" r="32" fill="url(#redball)"/>
+<circle cx="822" cy="618" r="32" fill="url(#redball)"/>
+<g font-size="55" font-weight="700">
+<text x="307" y="638">红球停下</text>
+<text x="1050" y="638">红球又动了</text>
+</g>
+</g></svg>
