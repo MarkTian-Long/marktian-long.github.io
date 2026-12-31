@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">不写解题过程，仍然要算</title>
+<desc id="desc">用一道分笔的题示意 Coconut 如何逐步以内部计算替代写出的解题步骤。三步仅代表本例。</desc>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#faf8ef"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect x="50" y="42" width="9" height="54" rx="4" fill="#ce6238"/>
+<text x="85" y="89" font-size="53" font-weight="700" fill="#12263e" text-anchor="start">不写解题过程，仍然要算</text>
+<text x="50" y="163" font-size="38" font-weight="500" fill="#425267" text-anchor="start">有 3 盒笔，每盒 4 支。送出 2 支后平分给两人，每人几支？</text>
+<path d="M50 208 L1230 208" stroke="#d7d0bd" stroke-width="2" fill="none"/>
+<text x="52" y="285" font-size="40" font-weight="700" fill="#12263e" text-anchor="start">写出每步</text>
+<text x="364" y="287" font-size="45" font-weight="500" fill="#12263e" text-anchor="middle">3 × 4 = 12</text>
+<path d="M501 260 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="654" y="287" font-size="45" font-weight="500" fill="#12263e" text-anchor="middle">12 − 2 = 10</text>
+<path d="M791 260 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="944" y="287" font-size="45" font-weight="500" fill="#12263e" text-anchor="middle">10 ÷ 2 = 5</text>
+<path d="M1081 260 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="1221" y="288" font-size="46" font-weight="700" fill="#12263e" text-anchor="end">5 支</text>
+<path d="M50 346 L1230 346" stroke="#d7d0bd" stroke-width="2" fill="none"/>
+<text x="52" y="423" font-size="40" font-weight="700" fill="#12263e" text-anchor="start">少写一步</text>
+<rect x="238" y="369" width="252" height="84" rx="42" fill="#f7e2d4"/>
+<text x="364" y="424" font-size="39" font-weight="700" fill="#ac4623" text-anchor="middle">内部计算</text>
+<path d="M501 398 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="654" y="425" font-size="45" font-weight="500" fill="#12263e" text-anchor="middle">12 − 2 = 10</text>
+<path d="M791 398 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="944" y="425" font-size="45" font-weight="500" fill="#12263e" text-anchor="middle">10 ÷ 2 = 5</text>
+<path d="M1081 398 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="1221" y="426" font-size="46" font-weight="700" fill="#12263e" text-anchor="end">5 支</text>
+<path d="M50 484 L1230 484" stroke="#d7d0bd" stroke-width="2" fill="none"/>
+<text x="52" y="561" font-size="40" font-weight="700" fill="#12263e" text-anchor="start">只写答案</text>
+<rect x="238" y="507" width="832" height="84" rx="42" fill="#f7e2d4"/>
+<path d="M334 564 C384 459 474 619 544 544" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M764 554 C834 479 924 639 974 534" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M346 564 C396 463 474 619 544 544" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M764 554 C834 479 912 635 962 534" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M358 564 C408 467 474 619 544 544" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M764 554 C834 479 900 631 950 534" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M370 564 C420 471 474 619 544 544" stroke="#ce6238" stroke-width="2" fill="none"/>
+<path d="M764 554 C834 479 888 627 938 534" stroke="#ce6238" stroke-width="2" fill="none"/>
+<text x="654" y="562" font-size="39" font-weight="700" fill="#ac4623" text-anchor="middle">内部计算</text>
+<path d="M1081 536 l13 13 -13 13" stroke="#8d938e" stroke-width="4" fill="none"/>
+<text x="1221" y="564" font-size="46" font-weight="700" fill="#12263e" text-anchor="end">5 支</text>
+<path d="M50 618 L1230 618" stroke="#d7d0bd" stroke-width="2" fill="none"/>
+<text x="50" y="680" font-size="34" font-weight="500" fill="#425267" text-anchor="start">Coconut 训练示意 · 仅用三步举例，内部计算不一定逐步对应算式。</text>
+</g>
+</svg>
