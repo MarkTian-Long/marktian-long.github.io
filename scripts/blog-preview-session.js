@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('@playwright/test');
+const cheerio = require('cheerio');
 const sharp = require('sharp');
 const { buildPreview } = require('../tools/blog/build-preview');
 const { safeRepositoryPath, sha256 } = require('./check-blog-opening-image');
@@ -85,6 +86,24 @@ function emit(key, bytes) {
   chunks.forEach((chunk,i)=>console.log('BLOG_PREVIEW_PAYLOAD|'+key+'|'+i+'|'+chunks.length+'|'+chunk));
 }
 
+// A reading aid only. The editor decides whether a transition needs emphasis or a visual.
+function scanChapters(bodyHtml) {
+  const $=cheerio.load(bodyHtml,null,false);
+  $('nav,.toc-list,.continue-reading,.refs').remove();
+  const chapters=[];
+  for(const heading of $.root().children('h2').toArray()){
+    const title=$(heading).text().trim();
+    if(title==='参考资料'||$(heading).hasClass('reference-section'))break;
+    const blocks=$(heading).nextUntil('h2');
+    const tables=blocks.filter('table').length+blocks.find('table').length;
+    const figures=blocks.filter('figure.post-figure').length+blocks.find('figure.post-figure').length;
+    const emphasis=blocks.find('p strong,li strong').filter((_,el)=>!$(el).closest('table,figure,h3').length)
+      .map((_,el)=>$(el).text().trim()).get().filter(Boolean);
+    chapters.push({title,emphasis,tables,figures,reviewSuggested:!emphasis.length&&!tables&&!figures});
+  }
+  return chapters;
+}
+
 async function verifyView(browser, {origin, report, dir, viewport, theme}) {
   const context=await browser.newContext({
     viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.width===390,deviceScaleFactor:1,
@@ -131,6 +150,7 @@ async function verifyView(browser, {origin, report, dir, viewport, theme}) {
         headings:[...document.querySelectorAll('.post-body h2')].map(h=>h.textContent.trim()),
         missingTocTargets:[...document.querySelectorAll('.toc-list a[href^="#"]')].map(a=>a.hash.slice(1)).filter(id=>!document.getElementById(decodeURIComponent(id)))};
     });
+    metrics.chapterScan=scanChapters(await page.locator('.post-body').innerHTML());
     assert.ok(metrics.documentWidth<=metrics.viewport+1&&metrics.bodyWidth<=metrics.viewport+1,'Whole-page overflow: '+JSON.stringify(metrics));
     assert.deepEqual(metrics.missingTocTargets,[],'Broken TOC targets');
     if(report.openingImage.present){
@@ -241,4 +261,4 @@ async function main(argv=process.argv.slice(2)){
   return result;
 }
 if(require.main===module)main().catch(e=>{console.error(e.stack||e.message);process.exitCode=1;});
-module.exports={parseArgs,runPreviewSession,main};
+module.exports={parseArgs,runPreviewSession,scanChapters,main};
