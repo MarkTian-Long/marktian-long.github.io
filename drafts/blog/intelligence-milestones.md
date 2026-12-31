@@ -5,7 +5,7 @@ topics: ["技术生命周期","模型能力"]
 concepts: ["思维链","潜空间推理","启发式学习","自我对弈","递归式自我改进"]
 share_quote: "一项技术在使用时退了场，仍然可能在教会下一代系统的过程中发挥作用。"
 relations: [{"slug":"tech-obsolescence","type":"revises"},{"slug":"ai-rd-self-acceleration-rsi","type":"companion"}]
-review_map: {"src":"assets/images/blog/intelligence-milestones/knowledge-review.webp","alt":"从思维链到围棋程序，区分创造、使用和继续改进能力时的依赖","caption":"换一个场景，再问一遍：拿掉原来的帮助，哪些事还能做，哪些事还没人接手？"}
+review_map: {"src":"assets/images/blog/intelligence-milestones/knowledge-review.webp","alt":"从 R1 的草稿到围棋程序，比较学会、独立执行和换任务后持续改进所需的证据","caption":"换一个场景，再问一遍：拿掉原来的帮助，哪些事还能做，哪些事还没人接手？"}
 ---
 
 # 那些通往智能的里程碑，也许都是过渡产物
@@ -18,9 +18,11 @@ review_map: {"src":"assets/images/blog/intelligence-milestones/knowledge-review.
 
 还记得第一次点开 DeepSeek 的「深度思考」吗？
 
-答案还没出来，屏幕上已经有了很长一段话。它沿着一个思路算了半天，算到一半觉得不对，退回来，换了个办法。有时读到一半，人已经开始着急了，恨不得替它指出刚才漏掉了哪个条件。
+[DeepSeek 当时的演示](https://api-docs.deepseek.com/zh-cn/news/news250120/)里有道配钥匙的题。桌上十把锁，手上十一把钥匙，最坏的情况下要试多少次，才能给每把锁配好钥匙？答案还没出来，屏幕上已经写了好几行。模型先琢磨「最多」是什么意思，接着提醒自己，有一把钥匙注定用不上。
 
 2025 年 1 月 20 日，[DeepSeek 发布 R1](https://api-docs.deepseek.com/zh-cn/news/news250120/)，开放模型权重，也让开发者能直接拿到模型输出的思维链。那时 OpenAI 的 o1 已经很强了，但 [OpenAI 选择不展示原始思维链](https://openai.com/index/learning-to-reason-with-llms/)。按 DeepSeek [当时公布的评测](https://github.com/deepseek-ai/DeepSeek-R1)，R1 在 2024 年美国数学邀请赛试题上的成绩略高于当时的 o1，在 Codeforces 编程竞赛的排名上略低。一个能跟当时最强的推理模型掰手腕的开源模型，连解题草稿也一起交了出来。
+
+![DeepSeek 官方演示中，十把锁与十一把钥匙的问题下方正在展开思考过程](../../assets/images/blog/intelligence-milestones/r1-demo.webp "DeepSeek，2025 年 1 月 20 日 R1 发布演示截帧。界面还显示着「思考中」，模型已经写出了多余一把钥匙这个条件。")
 
 我觉得这是大模型发展史上的一个里程碑。可同样是这几页草稿，让我有了一个疑问。
 
@@ -114,9 +116,15 @@ Manus 联合创始人张涛在北大分享时，[回忆过一次和马斯克的�
 
 [经过 300 轮迭代、3.6 万盘自我对弈](https://trinkle23897.github.io/beating-neural-nets/)，翁家翌选定版本，关掉了写程序的模型。再跟 Pachi 下 512 盘，这次赢了 384 盘。
 
-![对阵 Pachi 的两组测试各有 512 个点，首版只有一个橙点，选定版本有 384 个橙点](../../assets/images/blog/intelligence-milestones/matches.svg "根据翁家翌公布的结果绘制。点按胜负排列，不代表对局顺序。开发时程序已经和这个对手交过手。")
+![翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%](../../assets/images/blog/intelligence-milestones/weng-pachi.webp "翁家翌《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。")
+
+看[原文这张图](https://trinkle23897.github.io/beating-neural-nets/#zh-go)，最容易看错的是蓝线的末尾。它中途几次往下掉，最后也没停在最高点。粗线算的是最近十轮的平均成绩。右边那颗单独的蓝色菱形才是 75%，是选好版本后重新下出来的。每轮只下 32 盘，运气好几盘，细线就能蹿高一截。只报最高的那一轮，很容易高估最后选出的棋手。
 
 [实验附录](https://trinkle23897.github.io/beating-neural-nets/)里还有两件事值得带上。换成另一个固定对手 KataGo 的指定配置，选定版本只赢了 12.5%。而让模型直接报坐标，跟允许它先做这么多轮开发，可供试错的机会不一样。拿两组胜率去算「写程序比自己下棋聪明几倍」，没有意义。
+
+还可以走近一点，看看[他公开的逐盘记录](https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3)。两组测试各取对阵 Pachi 的第一盘，程序都执黑。首版输了 88.5 目，选定版赢了 3.5 目。对照两盘的上半边，就能看到右边那盘黑棋连成了片。单看这两盘，你猜不出第二组一共赢了四分之三。反过来，只看 75% 这个数字，也想不到第一盘赢得这么险。
+
+![根据公开落子记录复原两盘终局，首版执黑负 88.5 目，选定版执黑胜 3.5 目](../../assets/images/blog/intelligence-milestones/real-games.svg "按翁家翌公开棋谱逐手复原。左右各取一盘电脑对局，两盘的白棋都是 Pachi 500。")
 
 这 512 盘换了对局，没换对手。比起最后赢了多少盘，我更在意关掉模型的那个动作。此后每走一步，程序手里有两样东西，约两千行代码，外加一份从自我对弈里攒下来的棋形、落子分数和判断规则。开发时花出去的功夫，留在了能带走的东西里。
 
@@ -124,13 +132,11 @@ Manus 联合创始人张涛在北大分享时，[回忆过一次和马斯克的�
 
 我觉得这个猜想最难的地方，藏在第 513 盘棋里。
 
-## 五、第 513 盘，换一个从没见过的对手
+## 五、第 513 盘，换个新对手
 
 假设来了一个新对手。它发现这个程序在某类局面下总会犯错，就逮着这个弱点打。已经关掉的大模型，要不要重新打开？
 
 如果只是让程序坐下来再下一盘，当然不用。要是希望它自己发现「我最近输的十盘棋，其实输在同一个地方」，想出一套新办法，改完以后还要检查原来能赢的棋有没有变差，这些活儿谁来做？
-
-![开发工作站写出围棋程序，独立小电脑继续下棋，复盘纸上的问号指向下一次修改](../../assets/images/blog/intelligence-milestones/independent-player.webp "示意图。关掉开发用的大模型，可以检验程序能否独立下棋。要检验它会不会自己补上弱点，还得另做实验。")
 
 围棋史上有过一次很容易和这里混在一起的突破。早期 AlphaGo 从人类棋谱起步。到了 [AlphaGo Zero](https://deepmind.google/blog/alphago-zero-starting-from-scratch/)，研究团队省掉了这一步，让它从自己和自己下棋中学习。三天后，它以 100 比 0 战胜了曾击败李世石的那个版本。
 
@@ -217,6 +223,8 @@ Manus 联合创始人张涛在北大分享时，[回忆过一次和马斯克的�
 
 - [翁家翌，Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)
 - [翁家翌，Beating Neural Nets with Code，含实验附录](https://trinkle23897.github.io/beating-neural-nets/)
+- [翁家翌，300 轮围棋胜率曲线](https://trinkle23897.github.io/beating-neural-nets/#zh-go)
+- [翁家翌，围棋测试逐盘记录，首版与选定版](https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3)
 - [翁家翌个人履历](https://trinkle23897.github.io/cv/)
 
 ### 演讲整理与年终总结转载
