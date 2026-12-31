@@ -64,7 +64,7 @@ category: 技术
   <div class="page-outer">
     <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/intelligence-milestones/knowledge-review.webp" data-review-alt="从 R1 的草稿到围棋程序，比较学会、独立执行和换任务后持续改进所需的证据" data-review-caption="换一个场景，再问一遍：拿掉原来的帮助，哪些事还能做，哪些事还没人接手？">认知回顾</a></div>
     <div class="two-col">
-      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、那几行草稿，到底帮了谁？</a></li><li><a href="#section-2">二、先教它写出每一步，再试着擦掉</a></li><li><a href="#section-3">三、眼睛看到的，和脑子里算的</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">四、关掉大模型，再下 512 盘</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">让模型自己下</a></li><li><a href="#section-6">看看初版程序的成绩</a></li><li><a href="#section-7">选好版本，关掉大模型</a></li></ul></li><li><a href="#section-8">五、第 513 盘，换个新对手</a></li><li><a href="#section-9">六、谁来改进那个负责改进的办法？</a></li><li><a href="#section-10">尾声｜那个不能等的人</a></li><li><a href="#section-11">参考资料</a></li></ul></nav></aside>
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、那几行草稿，到底帮了谁？</a></li><li><a href="#section-2">二、先教它写出每一步，再试着擦掉</a></li><li><a href="#section-3">三、眼睛看到的，和脑子里算的</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">四、关掉大模型，再下 512 盘</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">让模型自己下</a></li><li><a href="#section-6">看看初版程序的成绩</a></li><li><a href="#section-7">选好版本，关掉大模型</a></li></ul></li><li><a href="#section-8">五、第 513 盘，换个新对手</a></li><li><a href="#section-9">六、谁来改进试错的方法？</a></li><li><a href="#section-10">尾声｜那个不能等的人</a></li><li><a href="#section-11">参考资料</a></li></ul></nav></aside>
       <main>
         <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">技术生命周期</span><span class="tag">模型能力</span></span></div><h1 class="post-title">那些通往智能的里程碑，也许都是过渡产物</h1><p class="post-summary">DeepSeek-R1 让人看到了模型写下的解题过程。有研究者拿类似的解题步骤当教材，教模型少写步骤。翁家翌把问题推得更远，让大模型写了个围棋程序，然后关掉模型，再下 512 盘。两件事放在一起，能看清学会一件事、独立做这件事、继续把它做好，各自还需要谁帮忙。</p></header>
         <hr class="divider" />
@@ -128,9 +128,11 @@ category: 技术
 <p>第一版程序对上同一个对手，后来单独测了 512 盘。只赢了 1 盘。</p>
 <p>要是实验停在这里，恐怕很难对这条路线抱什么希望。可写程序有个好处，一局结束，昨天写下的东西还在。输过的棋也在。下一次，可以专门去改那个老犯的错。</p>
 <p>比如，程序碰到一种棋形，第一眼总觉得某个位置不好。可每次耐心往后多算几手，又总发现下在那里有利。那就把这种棋形记下来，给这一步多加点分。下次再碰到类似的局面，它一上来就会认真考虑这个位置。</p>
-<p>不过，给一手棋多加几分，和改写一套下棋的办法，差在哪儿？</p>
-<p>翁家翌在<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">文章里</a>举了个打砖块的例子。假设挡板一直追着球跑，偏偏每次都慢半拍。你也许会想，把挡板的速度调快一点呢？可有时候球还在往左飞，挡板就该往右走了。球会撞墙反弹，落在右边。挡板追得越快，反而离落点越远。</p>
-<p>把速度从慢调到快，改的是一个数。把「跟着球走」改成「算出落点，提前过去等」，连挡板往哪边走的规则也变了。试了几局，根据输球的教训直接改写这条规则，这就是他所说的「启发式学习」。</p>
+<p>我大学打数模的时候，用过模拟退火给神经网络调超参数。有些设置得在训练前先定下来，<a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">学习率就是其中一个</a>。几个设置搭在一起，能试的组合就多了。跑完一组，看过成绩，下一组试什么？这件事我交给了模拟退火。</p>
+<p>可要是我一开始就让它调错了东西呢？</p>
+<p>借用翁家翌<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">打砖块的例子</a>。假设我给挡板写了条规则，球往哪边飞，挡板就跟着往哪边走。它老是接不住球，我就让算法帮我试，挡板移动的速度设成多少最合适。</p>
+<p>可你看，球还在往左飞，马上就要撞墙弹到右边了。挡板往左追得越快，离落点反而越远。<strong>我只让它调快慢，它怎么试得出「现在该往右走」呢？</strong></p>
+<p>试了几局，把「跟着球走」改成「算出落点，提前过去等」，挡板就能在球撞墙之前往右走了。根据反馈，直接改写决定下一步怎么走的那段代码，翁家翌把这个过程叫作「启发式学习」。</p>
 <p>回到<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">围棋实验</a>，这两种改动都发生了。下棋的程序从自我对弈里攒经验，调整落子的分数。写程序的大模型拿到三组胜率，知道程序对上三个固定对手各赢了多少，再回头翻自我对弈的棋谱，修改代码。外部对手到底在哪一手赢了它，大模型看不到。</p>
 <h3 id="section-7">选好版本，关掉大模型</h3>
 <p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">经过 300 轮迭代、3.6 万盘自我对弈</a>，翁家翌选定版本，关掉了写程序的模型。再跟 Pachi 下 512 盘，这次赢了 384 盘。</p>
@@ -159,15 +161,20 @@ category: 技术
 <p>这三问用在日常做产品上也很管用。比如你让 AI 看过一批报销单，帮你写了个检查重复报销的脚本。脚本每天跑得很好，已经不用再付模型调用费。这时财务突然发现，同一张发票拍成照片、再扫描成文件，各报了一次，脚本没认出来。</p>
 <p>如果下次希望 AI 帮你修好脚本，今天该交接什么？除了脚本，还有当初判重的理由、漏掉的两张单据，以及看起来很像却应该分别报销的反例。下次无论交给原来的工程师，还是换个新模型改脚本，都可以拿这批单据考一遍。只交接那段代码，就丢掉了判断它有没有越改越差的依据。</p>
 <p>脚本能独立运行，你可以停掉每天的模型调用。<strong>要连改脚本的人也撤掉，得先看看下次出错时，谁能接手。</strong></p>
-<h2 id="section-9">六、谁来改进那个负责改进的办法？</h2>
-<p>有些改进已经开始反过来帮助模型本身。</p>
-<p>训练一个大模型，机器要一遍遍做大量类似的计算。工程师把其中一类计算叫作「算子」。写算子的人要把这道计算写成程序，让它在特定芯片上尽量跑得快。你可以把它理解成工厂里每天要重复几十万次的一道工序。</p>
-<p><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind 公布过一个案例</a>。用 Gemini 驱动的 AlphaEvolve 找到一种更好的拆分办法，让 Gemini 训练中的一个关键算子快了 23%。落到完整的训练过程，时间缩短了约 1%。</p>
-<p>这 1% 很有意思。一方面，模型改出来的代码确实能帮忙训练模型。另一方面，工厂里一道工序变快了，其他工序还得照常做。我们很容易顺着那个圈想象它会越转越快，却忘了每转一圈，究竟有多少时间花在被改进的那一小段上。</p>
-<p>再把难度往上提一点。让 AI 改自己的工作方法，比如遇到难题该查什么、什么时候重试、怎样检查结果。成绩会不会一轮比一轮好？</p>
-<p><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">微软研究院等研究者的实验</a>里，编程智能体根据得分反复修改自己使用的技能，在五项测试上都取得了进步。另一组研究者<a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">做了一场更像「第 513 盘」的测试</a>。让模型在五个游戏上练习，给它两次机会改动整套辅助程序。另外藏起二十个游戏，每个版本都去考一次，考试结果不许拿回来指导修改。</p>
-<p>在 27 组实验里，两轮修改后，没见过的游戏平均涨了 2.8 分。考虑到结果的波动，研究者还不能排除没有改善、甚至略有退步的可能。这两项研究的任务和条件不同。把它们放在一起，恰好提醒我们，<strong>练习题告诉它哪里可以改。换一批没见过的题，才看得出改动有多大用处。</strong></p>
-<p>再回到翁家翌设想的递归式自我改进，也就是 RSI。如果一个系统发明了更好的试验方法，下一轮又能用这个方法发现更多有效改进，它就有机会把进步积累到「怎样做研究」这件事上。我在<a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">《AI 研发已经开始自我加速，但这还不是 RSI》</a>里讨论过，研究问题由谁选择、结果由谁解释、原来的评价标准还算不算数，这些判断会影响整个过程能走多远。</p>
+<h2 id="section-9">六、谁来改进试错的方法？</h2>
+<p>当年打数模，我把「下一组参数试什么」交给了模拟退火。现在倒过来想，挑参数的那段程序，谁来改？</p>
+<p>假设一共只够跑十次。前三次试下来，有一组成绩特别好。剩下七次，全部用来围着这组数字微调，还是留几次，去试试差得远的组合？怎么分配这十次机会，本身就是一种搜索策略。</p>
+<p>假如 AI 改了这段搜索程序，同样试十次，找出来的参数比以前好。接下来，我可以拿它去给另一个神经网络调参。</p>
+<p>还有个更有意思的用法。这段搜索程序本身也有几十种改法，这回也只够试十种。<strong>能不能让它用刚改好的搜索策略，给自己挑出最值得试的十种改法？</strong></p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌谈到的递归式自我改进</a>，简称 RSI，指的是 AI 自己找出更好的结构和算法来改进自己。刚才的例子里，光挑出十种改法还不够。得有改法真管用，而且下一轮还能用上这次改出来的本事。</p>
+<p>现实中的例子已经走到了哪一步？<a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind 公布过一项实验</a>，他们用 Gemini 帮忙改进了训练 Gemini 所用的代码。</p>
+<p>训练时，机器要反复做大量相似的计算。工程师把其中一类计算叫作「算子」。写算子的人，得想办法让它在特定芯片上跑得快。由 Gemini 驱动的 AlphaEvolve 找到了更好的拆分办法，让一个关键算子快了 23%。</p>
+<p>整次训练省了多少时间？约 1%。就像工厂里一道工序快了，其他工序还得照常做。再问一句，下次让 Gemini 去研究怎么提速，它会因此更擅长做这项研究吗？这个数字回答不了。</p>
+<p><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">微软研究院等研究者</a>让编程智能体根据得分反复修改自己使用的技能，在五项测试上都取得了进步。</p>
+<p>可要是像第 513 盘棋那样，换个对手呢？</p>
+<p><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">另一组研究者</a>让模型在五个游戏上练习，给它两次机会改动整套辅助程序。另外藏起二十个游戏，每个版本都去考一次，考试结果不许拿回来指导修改。</p>
+<p>在 27 组实验里，两轮修改后，没见过的游戏平均涨了 2.8 分。考虑到结果的波动，研究者还不能排除没有改善、甚至略有退步的可能。这两项研究的任务和条件不同，不能直接比成绩。把它们放在一起，恰好提醒我们，<strong>练习题告诉它哪里可以改。换一批没见过的题，才看得出改动有多大用处。</strong></p>
+<p>我在<a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">《AI 研发已经开始自我加速，但这还不是 RSI》</a>里讨论过，研究问题由谁选择、结果由谁解释、原来的评价标准还算不算数，这些判断会影响整个过程能走多远。</p>
 <p>这也是我对「纯代码」保持好奇又有所保留的地方。代码确实方便改。可如果那个查报销单的脚本把所有发票都拦下来，它一张重复的也不会漏。只奖励它少漏报，反复改进反而可能让财务更忙。换成神经网络，同样逃不过这个问题。</p>
 <p>怎样才算更会改进自己了？我想把新旧两个版本分别放到下一批难题前，关掉原先帮它们改代码的大模型，给两边同样的时间和算力。先看各自一上来能做对多少，再看各自试过一轮之后，多解决了哪些问题，又弄坏了哪些旧本事。</p>
 <p>要是新版只在起跑时领先，说明它带来了更多本领。如果连着换几批新问题，新版每次都能比旧版找到更多有效的改法，我才愿意对那个更大胆的猜想多信几分。</p>
@@ -185,7 +192,7 @@ category: 技术
 <h3 id="section-12">模型发布与实验室报告</h3>
 <ul><li><a href="https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布演示原图，锁与钥匙</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布公告</a></li><li><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">DeepSeek-R1 与 R1-Zero 的训练与评测</a></li><li><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">OpenAI 对 o1 推理训练与展示策略的说明</a></li><li><a href="https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/" target="_blank" rel="noopener noreferrer">OpenAI 对无思维链能力与可监控性的研究</a></li><li><a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaGo Zero 从零开始</a></li><li><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaEvolve 优化训练计算</a></li></ul>
 <h3 id="section-13">研究论文与预印本</h3>
-<ul><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei 等，思维链提示实验</a></li><li><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 论文，第 3 节及表 1</a></li><li><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta，V-JEPA 2 与动作预测</a></li><li><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">AGL-SKILL，编程智能体改进技能的实验</a></li><li><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">Lehmann 与 Vahdati，ARC-AGI-3 留出测试</a></li></ul>
+<ul><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei 等，思维链提示实验</a></li><li><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 论文，第 3 节及表 1</a></li><li><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta，V-JEPA 2 与动作预测</a></li><li><a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">El Amoury 等，用模拟退火搜索神经网络超参数</a></li><li><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">AGL-SKILL，编程智能体改进技能的实验</a></li><li><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">Lehmann 与 Vahdati，ARC-AGI-3 留出测试</a></li></ul>
 <h3 id="section-14">个人实验与履历</h3>
 <ul><li><a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">翁家翌，Learning Beyond Gradients</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌，Beating Neural Nets with Code，含实验附录</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">翁家翌，300 轮围棋胜率曲线</a></li><li><a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌，围棋测试逐盘记录，首版与选定版</a></li><li><a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">翁家翌个人履历</a></li></ul>
 <h3 id="section-15">演讲整理与年终总结转载</h3>
