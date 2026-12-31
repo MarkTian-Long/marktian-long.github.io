@@ -34,6 +34,7 @@ function isFullCheckPath(filePath) {
 }
 function isBlogReleaseCorePath(filePath) {
   return filePath.startsWith('drafts/blog/') || filePath.startsWith('docs/blog/')
+    || /^tools\/blog\/visual-prompts\/[a-z0-9-]+\.md$/.test(filePath)
     || filePath.startsWith('assets/images/blog/') || filePath.startsWith('tools/blog/posts/')
     || filePath.startsWith('tools/blog/previews/') || filePath === 'tools/blog/data/blog-taxonomy.json'
     || filePath === 'tools/blog/data/posts-meta.json' || filePath === 'tools/blog/data/featured-posts.json';

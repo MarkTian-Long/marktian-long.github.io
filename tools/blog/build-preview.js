@@ -2,6 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { assertReviewSync } = require('../../scripts/blog-review-sync');
 const { buildPage } = require('./generate-post');
 const { validateSemanticMetadata } = require('./blog-taxonomy');
 const { publicFiles, validateManifest } = require('../../scripts/public-dist-manifest');
@@ -41,6 +42,7 @@ async function buildPreview({
   };
   const template = fs.readFileSync(safeRepositoryPath(rootDir, 'tools/blog/article-template.html'), 'utf8');
   const html = buildPage(template, parsedSource.bodyMarkdown, metadata, sourcePath, { preview: true });
+  const reviewSync = assertReviewSync({ rootDir, slug: inspected.slug, parsedSource, html, review: visuals.review });
   const previewPath = `tools/blog/previews/${inspected.slug}.html`;
 
   // The complete candidate mirrors the exact public whitelist. It does not
@@ -79,7 +81,7 @@ async function buildPreview({
     }
   }
   return {
-    ...sourceReport, mode, metadata, previewPath, previewSha256: sha256(html),
+    ...sourceReport, mode, metadata, reviewSync, previewPath, previewSha256: sha256(html),
     outputDir: outputDir || null, files: [...content.keys()].sort(),
   };
 }

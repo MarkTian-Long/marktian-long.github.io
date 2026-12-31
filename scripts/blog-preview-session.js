@@ -236,7 +236,7 @@ async function runPreviewSession(options) {
     for(const viewport of [{name:'desktop',width:1280,height:900},{name:'mobile',width:390,height:844}])
       for(const theme of ['light','dark'])views.push(await verifyView(browser,{origin,report,dir,viewport,theme}));
     const result={mode:options.mode,sourcePath:report.sourcePath,sourceSha256:report.sourceSha256,previewPath:report.previewPath,
-      previewSha256:report.previewSha256,htmlBytes:bytes.length,images:report.images,openingImage:report.openingImage,shared,
+      previewSha256:report.previewSha256,htmlBytes:bytes.length,reviewSync:report.reviewSync,images:report.images,openingImage:report.openingImage,shared,
       files:report.files.length,views,verifiedUrl:options.mode==='online'?SITE+'/'+report.previewPath:null,
       automationPassed:true,manualVisualReviewRequired:true};
     fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});

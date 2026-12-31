@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const sharp = require('sharp');
 const { PUBLIC_FILES, resolvePublicPath } = require('./public-dist-manifest');
+const { assertReviewSync } = require('./blog-review-sync');
 const { readReviewMap } = require('../tools/blog/markdown-source');
 const { renderReviewLink } = require('../tools/blog/generate-post');
 
@@ -240,6 +241,9 @@ function collectDraftPreviewImagePaths(rootDir, previewPaths = PUBLIC_FILES.filt
     const markdown = fs.readFileSync(draftPath, 'utf8').replace(/\r\n?/g, '\n');
     const review = readReviewMap(markdown, 'drafts/blog/' + slug + '.md');
     validateRenderedReview(html, slug, review);
+    // A private draft may have advanced beyond its last deployed preview.
+    // Here verify the actual public reading copy. The builder also binds the source.
+    assertReviewSync({ rootDir, slug, html, review });
     const imagePattern = /^!\[([^\]\r\n]+)\]\(\.\.\/\.\.\/(assets\/images\/blog\/([a-z0-9-]+)\/[a-z0-9-]+\.(?:svg|webp)) "([^"\r\n]+)"\)$/gm;
     const matches = [...markdown.matchAll(imagePattern)];
     if (occurrenceCount(html, '<figure class="post-figure">') !== matches.length) {

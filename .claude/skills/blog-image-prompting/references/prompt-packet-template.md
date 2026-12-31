@@ -1,6 +1,6 @@
 # Visual Prompt Packet
 
-版本：1.7｜更新：2026-12-21
+版本：1.8｜更新：2026-12-31
 
 > One file per article: `tools/blog/visual-prompts/<slug>.md`  
 > Production record only; not article body content and not a public website asset. The repository is public: do not put confidential information here.  
@@ -64,6 +64,10 @@
 - Review record: hard gate / visual score / semantic gate / asset gate / page gate (review: record what was recalled at fit size, what evidence was recovered on zoom, verify every visible label and factual claim on the final export after blind reading, log corrections and rechecks, and test the actual header entry)
 
 ---
+
+## Article-level review sync (one per article, never send to generation or blind readers)
+
+After independent reading, maintain a single current `review-sync` block in this Packet. Follow [the record contract](../../../../tools/blog/governance/blog-preview-release-spec.md#回顾图复核记录) and [the two-way review](../../../../tools/blog/IMAGE_REVIEW_CHECKLIST.md#回顾图与当前正文复核). When reusing a map, check new, changed and withdrawn reasoning against the actual image. Keep each surviving link between the text, visible evidence and the independent reader's account. A matching conclusion alone cannot justify reuse.
 
 ## Image 02 — <asset-name>
 

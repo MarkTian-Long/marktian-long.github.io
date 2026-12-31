@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { assertReviewSync } = require('../../scripts/blog-review-sync.js');
 const { parseSourceMarkdown } = require('./markdown-source.js');
 const siteConfig = require('../../scripts/site-config.js');
 const { PUBLIC_FILES } = require('../../scripts/public-dist-manifest.js');
@@ -141,6 +142,7 @@ function assertApprovedDraft({ rootDir, slug, approvedRef }) {
   const parsed = parseSourceMarkdown(currentSource, draftRelative);
   if (!parsed.frontmatter) throw new Error('Formal publication requires strict frontmatter: ' + draftRelative);
 
+  assertReviewSync({ rootDir, slug, parsedSource: parsed, review: parsed.frontmatter.review_map });
   const metadataPath = path.join(rootDir, 'tools/blog/data/posts-meta.json');
   const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
   if (metadata.posts.some(post => post.slug === slug)) {

@@ -148,3 +148,37 @@ MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 20
 ```
 
 </details>
+
+## 回顾图与当前正文复核
+
+```review-sync
+{
+  "versions": {
+    "image": "af1445b4b616ca46e224efee372fa6530ee4d32d1b96d14a647bb835a6de017f",
+    "source": "c263aa3f4a2e9ab51cceff4d1aae10ad91f82b5c1fdbaa15fc58fac5aac35edf",
+    "page": "40d54946a2f7211c391115257759c3d4039522f68ae3f607835e59100de10a14"
+  },
+  "action": "reuse",
+  "change": "对现有预览补记基线，未改稿或换图。独立读图能说明同一判断的不同用途、何时撤步骤或加检查，以及查证与授权的区别。七天的来由仍需查正文。",
+  "links": [
+    {
+      "anchor": "队列名对分单程序已经够用",
+      "inference": "派对队列未必能统计两项诉求。",
+      "where": "左上工单同时指向派单与统计",
+      "readback": "只记调查队列会漏算退款。"
+    },
+    {
+      "anchor": "这与前面撤掉强制分段的方向正好相反",
+      "inference": "模型补足能力可以试撤辅助步骤，检查可靠且漏查代价高可以设为必查。",
+      "where": "中间整页读取和自动查重的反向箭头",
+      "readback": "拿同批跨列跨页账单测试，再决定撤不撤。分不清合法重复就交人。"
+    },
+    {
+      "anchor": "模型能自己查到哪一步",
+      "inference": "能否直接改结果需另查权限和后果。",
+      "where": "下方一个词与十分钟的对照、底栏判断",
+      "readback": "一个队列名能派单，十分钟排查仍可能只得到线索，退款还要核对状态和权限。"
+    }
+  ]
+}
+```

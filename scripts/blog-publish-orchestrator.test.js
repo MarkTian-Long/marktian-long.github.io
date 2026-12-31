@@ -100,6 +100,41 @@ function createGitFixture(slug, previewPath) {
   return { rootDir, slug, approvedRef: git(['rev-parse', 'HEAD']) };
 }
 
+test('publication cannot reuse a map after its approved source outgrows the review record', t => {
+  const fixture = createGitFixture('reviewed-post');
+  const { rootDir, slug } = fixture;
+  t.after(() => fs.rmSync(rootDir, { recursive: true, force: true }));
+  const git = args => execFileSync('git', args, { cwd: rootDir, encoding: 'utf8' }).trim();
+  const src = `assets/images/blog/${slug}/map.svg`;
+  const review = { src, alt: '图中对照', caption: '复核后的限制' };
+  const draft = path.join(rootDir, 'drafts/blog/' + slug + '.md');
+  const packet = path.join(rootDir, 'tools/blog/visual-prompts/' + slug + '.md');
+  fs.mkdirSync(path.dirname(packet), { recursive: true });
+  fs.mkdirSync(path.dirname(path.join(rootDir, src)), { recursive: true });
+  fs.writeFileSync(path.join(rootDir, src), '<svg/>');
+  fs.writeFileSync(draft, FIXTURE_SOURCE.replace('relations: []', 'relations: []\nreview_map: ' + JSON.stringify(review)));
+  function approve() {
+    git(['add', '.']);
+    git(['commit', '-qm', 'Approved draft']);
+    fixture.approvedRef = git(['rev-parse', 'HEAD']);
+  }
+  approve();
+  assert.throws(() => assertApprovedDraft(fixture), error => {
+    assert.match(error.message, /Missing review-sync/);
+    const record = {
+      versions: { ...error.versions, page: 'a'.repeat(64) }, action: 'create', change: '首次核对。',
+      links: [{ anchor: '这是一句用于测试的引用。', inference: '比较两种结果。', where: '中间', readback: '能还原对照。' }],
+    };
+    fs.writeFileSync(packet, '```review-sync\n' + JSON.stringify(record) + '\n```\n');
+    return true;
+  });
+  assert.equal(assertApprovedDraft(fixture).draftPath, draft);
+  fs.appendFileSync(draft, '\n新增足以改变条件的反例。\n');
+  approve();
+  assert.throws(() => assertApprovedDraft(fixture), /Stale review-sync source/);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs/blog/' + slug + '.md')), false);
+});
+
 test('release preflight accepts an allowlisted existing preview', () => {
   const fixture = createGitFixture(
     'ai-innovation-value-capture',

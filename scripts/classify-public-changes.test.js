@@ -11,6 +11,12 @@ test('draft Markdown and draft-only images run source checks without Pages deplo
   }), { publicChanged: false, fullCheck: false, blogReleaseChanged: true });
 });
 
+test('editing only a visual packet still checks active preview evidence without deploying', () => {
+  assert.deepEqual(classifyChanges({
+    changedFiles: ['tools/blog/visual-prompts/example.md'], currentPublicFiles: [], basePublicFiles: [],
+  }), { publicChanged: false, fullCheck: false, blogReleaseChanged: true });
+});
+
 test('published article HTML, metadata, image and generated search assets use focused release checks', () => {
   assert.deepEqual(classifyChanges({
     changedFiles: ['docs/blog/new-article.md', 'tools/blog/posts/new-article.html', 'tools/blog/data/posts-meta.json',

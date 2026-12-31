@@ -57,6 +57,16 @@ function cli(root, args, script = 'tools/blog/build-preview.js') {
   });
 }
 
+function recordReview(root, error) {
+  const versions = JSON.parse(error.match(/review-sync versions: (\{[^\n]+\})/)[1]);
+  const record = {
+    versions, action: 'revise', change: '补出例题怎样支持最终判断。',
+    links: [{ anchor: quote, inference: '例题限制了结论的范围。', where: '右下角例题', readback: '读者能指出例题的限制。' }],
+  };
+  put(root, `tools/blog/visual-prompts/${slug}.md`, '```review-sync\n' + JSON.stringify(record) + '\n```\n');
+  return record;
+}
+
 function snapshot(root) {
   const result = {};
   function visit(directory, prefix = '') {
@@ -130,11 +140,23 @@ test('review assets are registered independently and reuse is checked against th
   const args = ['--source', sourcePath];
   assert.notEqual(cli(root, args).status, 0, 'missing review image');
   put(root, reviewPath, svg);
+  const missing = cli(root, args);
+  assert.match(missing.stderr, /Missing review-sync/);
+  recordReview(root, missing.stderr);
   const result = cli(root, [...args, '--write', '--out', 'build/candidate-site/review']);
   assert.equal(result.status, 0, result.stderr);
   const report = JSON.parse(result.stdout);
   assert.deepEqual(report.metadata.visuals.review, { ...review, width: 1280, height: 720 });
   const html = fs.readFileSync(path.join(root, 'build/candidate-site/review', report.previewPath), 'utf8');
+  const { collectDraftPreviewImagePaths } = require('./check-blog-images');
+  put(root, report.previewPath, html);
+  assert.ok(collectDraftPreviewImagePaths(root, [report.previewPath]).includes(reviewPath));
+  put(root, report.previewPath, html.replace('<div class="post-body">', '<div class="post-body"><p>新增推理</p>'));
+  assert.throws(() => collectDraftPreviewImagePaths(root, [report.previewPath]), /Stale review-sync page/);
+  put(root, report.previewPath, html);
+  put(root, sourcePath, withReview(review) + '\n下一轮的内部工作稿。\n');
+  assert.ok(collectDraftPreviewImagePaths(root, [report.previewPath]).includes(reviewPath));
+  assert.match(cli(root, args).stderr, /Stale review-sync source/);
   const $ = cheerio.load(html);
   assert.equal($('.top-bar .review-map-link').attr('href'), '../../../' + reviewPath);
   assert.equal($('img[src$="knowledge-review.svg"], meta[content$="knowledge-review.svg"]').length, 0);
@@ -145,6 +167,48 @@ test('review assets are registered independently and reuse is checked against th
   assert.equal(JSON.parse(cli(root, args).stdout).images.length, 1);
   put(root, sourcePath, withReview({ ...review, src: 'https://example.com/map.svg' }));
   assert.match(cli(root, args).stderr, /path must stay under/);
+});
+
+test('an unchanged conclusion does not carry review evidence over a new inference', t => {
+  const root = fixture(t);
+  const review = { src: imagePath, alt: '开篇对象与问题关系', caption: '开篇对象帮助读者理解本文的问题。' };
+  const packet = `tools/blog/visual-prompts/${slug}.md`;
+  const base = source().replace('relations: []', 'relations: []\nreview_map: ' + JSON.stringify(review));
+  const args = ['--source', sourcePath];
+  put(root, sourcePath, base);
+  const record = recordReview(root, cli(root, args).stderr);
+  const original = fs.readFileSync(path.join(root, packet), 'utf8');
+  put(root, sourcePath, base.replace('\n' + quote, '\n\n**' + quote + '**').replace(/\n/g, '\r\n'));
+  assert.equal(cli(root, args).status, 0, 'emphasis and whitespace alone preserve the evidence');
+  const changed = base.replace('\n' + quote, '\n先改参数，再改选参数的方法。\n\n' + quote);
+  put(root, sourcePath, changed);
+  const stale = cli(root, [...args, '--write', '--out', 'build/candidate-site/stale']);
+  assert.match(stale.stderr, /Stale review-sync.*source/);
+  assert.equal(fs.existsSync(path.join(root, 'build/candidate-site/stale')), false);
+  const updated = recordReview(root, stale.stderr);
+  updated.action = 'reuse';
+  updated.change = '新增参数与选择方法的区分，旧图已有这组对比。';
+  updated.links.push({ anchor: '再改选参数的方法', inference: '可选项与选法不同。', where: '下排两列', readback: '从候选值转到选法。' });
+  const save = value => put(root, packet, '```review-sync\n' + JSON.stringify(value) + '\n```\n');
+  save(updated);
+  const verified = cli(root, args);
+  assert.equal(verified.status, 0, verified.stderr);
+  assert.equal(JSON.parse(verified.stdout).reviewSync.action, 'reuse');
+  put(root, imagePath, svg.replace('Context', 'Changed'));
+  assert.match(cli(root, args).stderr, /Stale review-sync.*image/);
+  put(root, imagePath, svg);
+  put(root, sourcePath, base);
+  save({ ...record, links: [] });
+  assert.match(cli(root, args).stderr, /review-sync.*links/);
+  save({ ...record, links: [{ ...record.links[0], where: ' ' }] });
+  assert.match(cli(root, args).stderr, /review-sync.*where/);
+  save({ ...record, links: [{ ...record.links[0], anchor: '已经删除的论据' }] });
+  assert.match(cli(root, args).stderr, /review-sync.*anchor/);
+  put(root, packet, original + original);
+  assert.match(cli(root, args).stderr, /Duplicate review-sync/);
+  fs.unlinkSync(path.join(root, packet));
+  fs.symlinkSync(path.join(root, sourcePath), path.join(root, packet));
+  assert.match(cli(root, args).stderr, /Symbolic links/);
 });
 
 test('preview writes require an explicit bounded output and reject existing content without deleting it', (t) => {
