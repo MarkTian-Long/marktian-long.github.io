@@ -59,7 +59,7 @@ MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 20
 
 ## 页面复核
 
-候选构建后核对正文、预览阅读区与图片版本。浏览器验收待执行。
+[隔离候选与浏览器验证](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/52968916948)通过。源稿 SHA-256 `4c380334b63329e350cd6c41726bde347853c24af015996066c293e45f8292c3`，预览 HTML SHA-256 `e05fbb5261ff8e740b1cd8dcb4f419da11403669fa20d17c8a26ce015be5f0da`。原生检查和构建核对同一稿、七处图文对应、四张图及公开范围。桌面 1280 × 900、手机 390 × 844 均验浅色与深色。回看桌面及手机回顾图，手机开篇、对照表、参考资料和放大截图，首图与题目、未发布标志、正文连贯，表格未撑开页面，参考资料 12 条。回顾图适屏 864 × 648 与 364 × 273，可放大至 1280 × 960 并平移。页面首屏不请求回顾图，模拟首次请求失败时可打开原图，重开弹窗后重试成功，Esc 退出后焦点回到页头入口。确认本篇保留 noindex。同步至 `602a7d7dd8799472b159f84c6bd9edbf711205ed` 时另一篇的图片白名单与图幅设置有增量，逐项核对并以更新后的设置复建，本篇页面和图源字节未变。
 
 <details>
 <summary>可编辑图文层，使用生效图片中的五处插画与 Noto Sans／Serif CJK SC 字体</summary>
