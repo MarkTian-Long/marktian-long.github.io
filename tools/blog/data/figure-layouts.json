@@ -50,7 +50,13 @@
   "assets/images/blog/intelligence-milestones/steps.svg": {
     "fit": true
   },
-  "assets/images/blog/intelligence-milestones/matches.svg": {
+  "assets/images/blog/intelligence-milestones/real-games.svg": {
     "fit": true
+  },
+  "assets/images/blog/intelligence-milestones/r1-demo.webp": {
+    "inset": [
+      64,
+      96
+    ]
   }
 }

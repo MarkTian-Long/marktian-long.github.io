@@ -18,7 +18,7 @@ review_map: {"src":"assets/images/blog/intelligence-milestones/knowledge-review.
 
 还记得第一次点开 DeepSeek 的「深度思考」吗？
 
-[DeepSeek 当时的演示](https://api-docs.deepseek.com/zh-cn/news/news250120/)里有道配钥匙的题。桌上十把锁，手上十一把钥匙，最坏的情况下要试多少次，才能给每把锁配好钥匙？答案还没出来，屏幕上已经写了好几行。模型先琢磨「最多」是什么意思，接着提醒自己，有一把钥匙注定用不上。
+[DeepSeek 当时的演示动图](https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif)里有道配钥匙的题。桌上十把锁，手上十一把钥匙，最坏的情况下要试多少次，才能给每把锁配好钥匙？答案还没出来，屏幕上已经写了好几行。模型先琢磨「最多」是什么意思，接着提醒自己，有一把钥匙注定用不上。
 
 2025 年 1 月 20 日，[DeepSeek 发布 R1](https://api-docs.deepseek.com/zh-cn/news/news250120/)，开放模型权重，也让开发者能直接拿到模型输出的思维链。那时 OpenAI 的 o1 已经很强了，但 [OpenAI 选择不展示原始思维链](https://openai.com/index/learning-to-reason-with-llms/)。按 DeepSeek [当时公布的评测](https://github.com/deepseek-ai/DeepSeek-R1)，R1 在 2024 年美国数学邀请赛试题上的成绩略高于当时的 o1，在 Codeforces 编程竞赛的排名上略低。一个能跟当时最强的推理模型掰手腕的开源模型，连解题草稿也一起交了出来。
 
@@ -116,13 +116,13 @@ Manus 联合创始人张涛在北大分享时，[回忆过一次和马斯克的�
 
 [经过 300 轮迭代、3.6 万盘自我对弈](https://trinkle23897.github.io/beating-neural-nets/)，翁家翌选定版本，关掉了写程序的模型。再跟 Pachi 下 512 盘，这次赢了 384 盘。
 
-![翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%](../../assets/images/blog/intelligence-milestones/weng-pachi.webp "翁家翌《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。")
+![翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%](../../assets/images/blog/intelligence-milestones/weng-pachi.webp "翁家翌，2026 年 12 月 24 日《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。")
 
-看[原文这张图](https://trinkle23897.github.io/beating-neural-nets/#zh-go)，最容易看错的是蓝线的末尾。它中途几次往下掉，最后也没停在最高点。粗线算的是最近十轮的平均成绩。右边那颗单独的蓝色菱形才是 75%，是选好版本后重新下出来的。每轮只下 32 盘，运气好几盘，细线就能蹿高一截。只报最高的那一轮，很容易高估最后选出的棋手。
+看[原文这张图](https://trinkle23897.github.io/beating-neural-nets/#zh-go)，最容易看错的是蓝线的末尾。它中途几次往下掉，最后也没停在最高点。粗线算的是最近十轮的平均成绩。右边那颗单独的蓝色菱形才是 75%，是选好版本后重新下出来的。每轮只跟 Pachi 下 32 盘，多赢一盘，细线就能抬高约 3 个百分点。只报最高的那一轮，很容易高估最后选出的棋手。
 
 [实验附录](https://trinkle23897.github.io/beating-neural-nets/)里还有两件事值得带上。换成另一个固定对手 KataGo 的指定配置，选定版本只赢了 12.5%。而让模型直接报坐标，跟允许它先做这么多轮开发，可供试错的机会不一样。拿两组胜率去算「写程序比自己下棋聪明几倍」，没有意义。
 
-还可以走近一点，看看[他公开的逐盘记录](https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3)。两组测试各取对阵 Pachi 的第一盘，程序都执黑。首版输了 88.5 目，选定版赢了 3.5 目。对照两盘的上半边，就能看到右边那盘黑棋连成了片。单看这两盘，你猜不出第二组一共赢了四分之三。反过来，只看 75% 这个数字，也想不到第一盘赢得这么险。
+还可以走近一点，看看[他公开的逐盘记录](https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3)。两组测试各取对阵 Pachi 的第一盘，程序都执黑。首版输了 88.5 目，选定版赢了 3.5 目。只看棋盘最上面的五行，左边有 10 颗黑子，右边有 44 颗。单看这两盘，你猜不出第二组一共赢了四分之三。反过来，只看 75% 这个数字，也想不到第一盘赢得这么险。
 
 ![根据公开落子记录复原两盘终局，首版执黑负 88.5 目，选定版执黑胜 3.5 目](../../assets/images/blog/intelligence-milestones/real-games.svg "按翁家翌公开棋谱逐手复原。左右各取一盘电脑对局，两盘的白棋都是 Pachi 500。")
 
@@ -204,6 +204,7 @@ Manus 联合创始人张涛在北大分享时，[回忆过一次和马斯克的�
 
 ### 模型发布与实验室报告
 
+- [DeepSeek-R1 发布演示原图，锁与钥匙](https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif)
 - [DeepSeek-R1 发布公告](https://api-docs.deepseek.com/zh-cn/news/news250120/)
 - [DeepSeek-R1 与 R1-Zero 的训练与评测](https://github.com/deepseek-ai/DeepSeek-R1)
 - [OpenAI 对 o1 推理训练与展示策略的说明](https://openai.com/index/learning-to-reason-with-llms/)
