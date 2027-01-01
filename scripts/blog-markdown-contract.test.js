@@ -7,7 +7,7 @@ const path = require('node:path');
 const { parseSourceMarkdown } = require('../tools/blog/markdown-source.js');
 const { syncPostMetadata } = require('../tools/blog/sync-post-metadata.js');
 const { validateBlogMetadata } = require('./generate-search-assets.js');
-const { generatePost } = require('../tools/blog/generate-post.js');
+const { generatePost, renderMarkdown } = require('../tools/blog/generate-post.js');
 
 const validSource = [
   '---',
@@ -205,4 +205,23 @@ test('temporary new-article fixture flows from frontmatter through sync to gener
   assert.match(html, /新文章标题/);
   assert.match(html, /正式 summary。/);
   assert.doesNotMatch(html, /<div class="post-body">[\s\S]*?<p>category: 商业/);
+});
+
+test('local figure credits are optional, escaped and separate from the opening paragraph', () => {
+  const image = { src: 'assets/images/blog/example/chart.webp', alt: '纸', caption: '记录', width: 1280, height: 720 };
+  const markdown = '![纸](../../assets/images/blog/example/chart.webp "记录")';
+  const render = source => renderMarkdown(source, { slug: 'example', visuals: { inline: [image] } }, 'drafts/blog/example.md').bodyHtml;
+  const credit = '**图片来源与许可** [原图](https://example.org/chart) <原件> [许可](https://example.org/license)';
+  const plain = render(markdown);
+  assert.doesNotMatch(plain, /<details/);
+  assert.equal(render(markdown + '\n\n导语。'), plain + '\n<p>导语。</p>');
+  const html = render(markdown + '\n\n' + credit + '\n\n导语。');
+  assert.ok(html.startsWith(plain + '\n<details class="figure-credit"><summary>图片来源与许可</summary>'));
+  assert.match(html, /href="https:\/\/example.org\/chart"/);
+  assert.match(html, /&lt;原件&gt;/);
+  assert.match(html, /href="https:\/\/example.org\/license"/);
+  assert.ok(html.endsWith('</details>\n<p>导语。</p>'));
+  assert.doesNotMatch(render(credit), /<details/);
+  assert.doesNotMatch(render(markdown + '\n\n导语。\n\n' + credit), /<details/);
+  assert.doesNotMatch(render(markdown + '\n\n' + credit + '\n未另起段的文字'), /<details/);
 });

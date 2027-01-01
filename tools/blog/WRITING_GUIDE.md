@@ -420,6 +420,8 @@ div.page-outer（max-width: 1008px; padding: 40px 20px 80px）
 ![与论点相关的对象和关系](../../assets/images/blog/your-slug/context-feedback-loop.webp "这个回路会把本次任务的结果变成下次任务可复用的上下文。")
 ```
 
+本地图片的图注先说明读者要看什么。较长的摄影署名、拍摄时点、原图、许可与处理说明可在图下紧接一个独立的单行段落，以 `**图片来源与许可** ` 开头。正式页和预览页会将这段图注补充信息显示为可展开的「图片来源与许可」。链接仍用普通 Markdown，逐条列入参考资料。导语另起一段。未使用该写法的图片保持原样，固定外链例外仍按原契约。
+
 Markdown 中的本地图片路径、alt 和 caption 必须与 `visuals.inline` 完全一致。默认不接受远程图片、未登记图片、跨文章资产或嵌在段落中的图片语法。**当前唯一受限外链例外**：`fsd-optimus` 可使用 `https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/StockholmOptimus01.jpg/1280px-StockholmOptimus01.jpg`，尺寸固定为 1280×853；来源为 Wikimedia Commons 文件 `StockholmOptimus01.jpg`，摄影者 Ulf Klingström（Ulkl），许可为 Public Domain。生成器只对白名单中的这一精确 URL 输出 `sourced-photo`，并附原图/授权入口；其他 Wikimedia URL 或远程图片仍会被拒绝。该例外仅在原图字节当前无法取得时使用，图注必须保留作者与许可，浏览器须实际确认图片可加载，并在发布记录中注明外部依赖。取得原图字节后迁回本地 `visuals.inline`；不得把此例外推广成通用远程图片机制。
 
 ---

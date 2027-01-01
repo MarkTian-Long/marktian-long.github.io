@@ -217,7 +217,15 @@ function renderMarkdown(markdown, metadata, sourceRepoPath) {
     }
     const paragraph = [];
     while (index < lines.length && !isBlockStart(lines[index], lines[index + 1])) paragraph.push(lines[index++].trim());
-    if (paragraph.length) appendBlock('<p>' + inline(paragraph.join(' ')) + '</p>');
+    // Only a standalone credit directly after a local figure may be collapsed.
+    const credit = paragraph.length === 1 && blocks.at(-1)?.startsWith('<figure class="post-figure">')
+      && /^\*\*图片来源与许可\*\*\s+(.+)$/.exec(paragraph[0]);
+    if (credit) {
+      appendBlock('<details class="figure-credit"><summary>图片来源与许可</summary>'
+        + '<div>' + inline(credit[1]) + '</div></details>');
+    } else if (paragraph.length) {
+      appendBlock('<p>' + inline(paragraph.join(' ')) + '</p>');
+    }
   }
 
   return { bodyHtml: blocks.join('\n'), sections };
@@ -240,7 +248,7 @@ function renderReviewLink(slug, { src, alt, caption }) {
 
 // Article-specific sizing is opt-in. Inset is measured on the original canvas
 // in pixels [vertical, horizontal]. Never resample or alter a cited figure.
-function figureStyles(images) {
+function figureStyles(images, hasCredits) {
   const layouts = require('./data/figure-layouts.json');
   const rules = [];
   for (const { src, width, height } of images || []) {
@@ -270,6 +278,12 @@ function figureStyles(images) {
       + '; margin:' + pct(-y, visible) + ' ' + pct(-x, visible)
       + '; clip-path:inset(' + pct(y, height) + ' ' + pct(x, width) + '); }');
   }
+  if (hasCredits) {
+    rules.push('.post-body .post-figure:has(+ .figure-credit) { margin-bottom:0; }',
+      '.post-body .figure-credit { margin:0 0 20px; color:var(--text-2); font-size:13px; line-height:1.65; overflow-wrap:anywhere; }',
+      '.post-body .figure-credit > summary { width:fit-content; padding:5px 0; cursor:pointer; }',
+      '.post-body .figure-credit > div { padding:8px 12px; border-left:2px solid var(--border); }');
+  }
   if (!rules.length) return '';
   rules.push('.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }');
   return '<style>\n' + rules.join('\n') + '\n</style>\n';
@@ -277,7 +291,7 @@ function figureStyles(images) {
 
 function buildPage(template, markdown, metadata, sourceRepoPath, { preview = false } = {}) {
   const rendered = renderMarkdown(markdown, metadata, sourceRepoPath);
-  const extraStyles = figureStyles(metadata.visuals?.inline);
+  const extraStyles = figureStyles(metadata.visuals?.inline, rendered.bodyHtml.includes('<details class="figure-credit">'));
   let page = extraStyles ? template.replace('</head>', () => extraStyles + '</head>') : template;
   if (!/<script src="\.\.\/article-runtime\.js"><\/script>/.test(page)) {
     page = page.replace(/<body([^>]*)>/, '<body$1>\n  <script src="../article-runtime.js"></script>');

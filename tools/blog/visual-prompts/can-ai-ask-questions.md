@@ -2,12 +2,12 @@
 
 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [同址预览](../previews/can-ai-ask-questions.html) · 2027-01-01
 
-当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 943a722f1ed64a13e71a053c9212e70cde5653bc，SHA-256 3d4e66ac7457d10c71bdd92b0fcdcbdf5d779ed333a5235c88d1ef0a5f4d57ab。结尾顺句，回顾图补两组分支和日志时序，正文四图沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
+当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 35c6bea577c22d8f6efcd51c5be238e15afc4bc5，SHA-256 e191b50147b067f50fa028af994258c9cf37d9579026a85bd9a75f987a8268d7。重写观测纸的图注、导语和第一节，收尾回扣选取材料时的选择。更新回顾图的开头和收尾，正文四图沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
 
 ## 首图 pulsar-chart.webp
 
 - 左图来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Susan_Jocelyn_Bell_%28Burnell%29%2C_1967.jpg)（[JPEG](https://upload.wikimedia.org/wikipedia/commons/8/88/Susan_Jocelyn_Bell_%28Burnell%29%2C_1967.jpg)），Roger W Haworth 于 1967-06-15 拍摄，JMK 于 2018-09-11 裁边、调色与清理污点。[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)。1644 × 2584，SHA-256 36559381fe13f110770c24eb5f41966773e354afd8166b8f0d47d62d145a8abf。
-- [右图 Wikimedia Commons 原图页](https://commons.wikimedia.org/wiki/File:Chart_Showing_Radio_Signal_of_First_Identified_Pulsar,_crop_%26_rotate.jpg) · [JPEG](https://upload.wikimedia.org/wikipedia/commons/8/84/Chart_Showing_Radio_Signal_of_First_Identified_Pulsar%2C_crop_%26_rotate.jpg)。Billthom 于 2019-03-07 拍摄，JMK 于 2020-03-24 裁切旋转。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，本站局部继续采用相同许可。正文图后和文献均署名、链接并注明处理。
+- [右图 Wikimedia Commons 原图页](https://commons.wikimedia.org/wiki/File:Chart_Showing_Radio_Signal_of_First_Identified_Pulsar,_crop_%26_rotate.jpg) · [JPEG](https://upload.wikimedia.org/wikipedia/commons/8/84/Chart_Showing_Radio_Signal_of_First_Identified_Pulsar%2C_crop_%26_rotate.jpg)。Billthom 于 2019-03-07 拍摄，JMK 于 2020-03-24 裁切旋转。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，本站局部继续采用相同许可。首图紧跟可展开的「图片来源与许可」，列出作者、原图链接、处理及各自许可。文末参考资料保留原图与许可链接。
 - 右图原件 3535 × 2469，SHA-256 84731b58b8b83c59343caed2ec9acd01e190283a87814a5d66bdbbf58e27c9e5。取左 913、上 840、宽 1088、高 960 的区域，保留两支箭头。Sharp 等比排版，左侧 458 × 720，6 像素间隔，右侧 816 × 720。两份照片独立署名并各自沿用原许可，未生成或补写笔迹，未虚构同框。WebP Q85，1280 × 720，210760 B，SHA-256 24b6e55ce922a02e6f8ddc527b8f7bf29b0517fd9cb8d6e34e0cb50b046435ce。
 - [丘吉尔档案中心](https://archives.chu.cam.ac.uk/collections/research-guides/misc-109/)核对 1967-08-06 的记录，未复制其受限扫描件。11 月 28 日高速记录是另一件事，不能从照片读出 1.33 秒，也不声称知道手写标记的时间或作者。
 
@@ -21,11 +21,11 @@
 
 ## 页面图文
 
-- pulsar-chart.webp。替代文字「1967 年的乔斯琳·贝尔与同年 8 月 6 日观测记录局部。纸上两支箭头分别标着脉冲星和干扰。」图注「右边的纸上有两支箭头。假如请 AI 看这张图，我们已经替它做了哪一步？」
+- pulsar-chart.webp。替代文字「乔斯琳·贝尔和 1967 年 8 月 6 日的观测记录。红线有两处小小的起伏，左箭头标出脉冲星信号，右箭头标出干扰。」图注「左图是 1967 年的乔斯琳·贝尔。右图是射电望远镜的记录。红线上两处相似的起伏，左边是脉冲星发来的信号，右边是干扰。」
 - what-counts.svg。替代文字「同一段不像类星体的信号，假如只求找出类星体，可以跳过。若想弄懂每类信号，便值得回查。」图注「上面是另一种可能的选择。下面根据贝尔的自述整理。」
 - red-timing.svg。替代文字「推蓝球后 0.12 拍模型已写下对红球的疑问，1.552 拍首次记录红球静止，10.006 拍又在运动。」图注「从推蓝球算起，标出日志里第一次看到红球停下、再动的时刻。拍是模拟器的计时单位。问题据第 35 步笔记意译。」
 - two-judgments.svg。替代文字「同一种假想材料，同行后来没选它，计算却显示有潜力。按能否猜中同行和是否值得试验，得到不同评价。」图注「用假设的一种材料说明两种判法。论文比较的是整批候选。没找到论文，也不能断定没人想过。」
-- knowledge-review.webp。替代文字「同一场会议取消，两个人作出不同选择。贝尔决定追查陌生信号。AI 在红球停下前就提了问。猜中同行和选对材料，是两种判法。」图注「人交代了任务，具体问什么还得自己想。AI 能不能问到人总漏掉的地方？赶车和客服情境为假设，画面为示意。」
+- knowledge-review.webp。替代文字「画好箭头、提示找异常和只交代观测任务，分别给了 AI 多少线索？从人怎样定目标到 AI 自己发问，再看人的选择能否当标准答案。」图注「从整卷纸里挑出一小段，和只把客服对话交给 AI，我们分别替它选好了什么？赶车和客服情境为假设，画面为示意。」
 
 ## knowledge-review.webp
 
@@ -75,15 +75,23 @@
 - 按第 34 到 36 步模拟日志排出先后，第 40 步另作文字说明。箭头只表示时序，时间值从推蓝球算起，非等比例时间轴。推力归零是验证尝试，不能据此声称两球已证实有关。材料一处对照的是同一假设下两种不同问题，不能把计算当成实测或价值裁决。
 - 下栏保留预设规则和人接着追问的区别。没开口的人来自文章举例，不据此称模型已经独自发现人的盲点。
 
-### 本轮盲读与对照
+### 前版盲读与对照
 
 首轮试读提醒“拍”没有单位解释，看不出 AI 后来如何尝试验证。补入模拟器计时说明与推力设零的动作后，最终版另请两名未读原文的读者先看手机图，再看原图。首读看到七点、提问与红蓝球。原图能复述 0.12 拍、1.552 拍、零推力重试，以及时序不能证明因果、没测能否质疑任务。能迁移到客服记录遗漏的人群。最小字需点开放大。
 
 盲读后导出 364、700、1280 等宽对照和四区切片。与 [Astra](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp) 对看，保留纸色、实物场景和图旁局部对照，不引入其他专题。与上版比，第一次分叉解释目标，第二次分叉解释完成标准，球图恢复动作时序。底栏将哪一问仍没解决与举例隔开。逐项复核箭头、数字、主体和边界。1280 × 960 WebP Q92，244930 B，SHA-256 119de1ced1e2cb25a4bbc055f6ee530e33a84a43097528986a253e71fc98ea69。
 
+### 2027-01-01 · 观测纸和没开口的人
+
+保留原始照片上的两处标记。图注先解释两处红线各是什么，论证再依次拿走答案、选定的局部和找异常的提示。只请 AI 找类星体的情境是设想。图上没有证据显示手写箭头出自谁，也不能从照片单独判读两处波形的来源。署名紧跟图，正文直接进入读图。末段区分先问缺了谁和另取操作记录查证。
+
+沿用上文 847a336 的插图局部和排印方式，不另行生成插图。与[前一版](https://github.com/MarkTian-Long/marktian-long.github.io/blob/ac1c75bd0ffd9efdb533e1a05b049afa12df62b1/assets/images/blog/can-ai-ask-questions/knowledge-review.webp)相比，题下补出三种给线索的方式。闹钟仍解释预期。保留目标和完成标准两组分支、先问后见结果的时间关系、同一种假设材料的两套判法。结尾把剪下一段观测纸与只给客服对话并排读。另一次实验中由人追问，不能与假设材料混同。
+
+最终两名独立读者先看手机宽度，再看原图。均能复述模拟器中发问、停球、把推力归零的先后和不能据此推断因果的边界。一人读出选定客服对话时已漏掉沉默的用户，一人提出撤掉标记并扩大观察范围再试。小屏主张和分区清楚，实验限制和底栏细节需要放大。盲读后核对 364、700、1280 三档对照和局部，保留 Astra 的实物示意与动作注解，不拿插画当证据。1280 × 960 WebP Q90，241324 B，SHA-256 74847821a842183bc545efb50c2b6f7586890829e2ee8d584ea6a23be9984a4c。
+
 ### 复排依据
 
-原图从上述 847a336 提交取同名 WebP，SHA-256 b6c677570dc715701098010072998502bcaaf7cd59151345559e6e034b1871bd。下列代码保留插图位置和实际绘图参数，参数为这份上轮图的路径。工作区使用 @napi-rs/canvas 0.1.100、Sharp 0.35.6，字形取 Noto CJK 字库的简体中文面，分别为宋体粗、黑体粗和常规。中间文件只用于绘制与测试，不另发正文或图稿。
+原图从上述 847a336 提交取同名 WebP，SHA-256 b6c677570dc715701098010072998502bcaaf7cd59151345559e6e034b1871bd。下列代码保留插图位置和实际绘图参数，参数为这份插图源文件的路径。工作区使用 @napi-rs/canvas 0.1.100、Sharp 0.35.6，字形取 Noto CJK 字库的简体中文面，分别为宋体粗、黑体粗和常规。中间文件只用于绘制与测试，不另发正文或图稿。
 
 ```js
 const {GlobalFonts,createCanvas,loadImage}=require('@napi-rs/canvas'),sharp=require('sharp');
@@ -104,10 +112,16 @@ function mid(s,x,y,z=27,color=n,f='SansBold'){tx(s,x,y,z,color,f,0,'center')}
 function dot(x,y,col=n,r=5){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()}
 function fork(x,y,h,z=48){dot(x,y,n,5);c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+22,y,x+6,y-h,x+30,y-h);c.moveTo(x,y);c.bezierCurveTo(x+22,y,x+6,y+h,x+30,y+h);c.strokeStyle=m;c.lineWidth=3;c.stroke();arrow(x+30,y-h,x+z,y-h,m);arrow(x+30,y+h,x+z,y+h,r)}
 (async()=>{art=await loadImage(process.argv[2]);
-rect(0,0,1280,960,paper);pic(0,879,0,401,168,0);fade(875,1018,0,168,paper);rect(17,16,8,51,r);
-tx('AI 真的不会提问题吗？',42,64,58,n,'SerifBold');
-tx('有些 AI 已经会自己提问，也会想办法验证。',36,112,36,r);
-tx('同样的安静，为什么一到七点就觉得不对？',37,152,28,n);tx('昨晚定了闹钟。',565,152,29,r);
+rect(0,0,1280,960,paper);pic(0,923,0,357,134,0);fade(918,1026,0,134,paper);rect(17,12,7,48,r);
+tx('AI 真的不会提问题吗？',31,56,49,n,'SerifBold');
+tx('有些 AI 会自己提问，',568,31,29,r);tx('也会想办法验证。',568,66,29,r);
+line(22,76,942,76,hair,1.4);
+mid('在观测纸上画箭头',139,110,26,n);mid('我选好了看哪儿',139,149,25,m);
+arrow(256,117,295,117);
+mid('遮住标注，只给局部',436,110,26,n);mid('我仍提示它找异常',436,149,25,m);
+arrow(576,117,615,117);
+mid('给整卷纸，只请它找类星体',796,110,26,r);mid('它会自己停下来追问吗？',796,149,26,r);
+box(981,113,299,56,0,ink);mid('定了闹钟，七点的安静',1130,136,21,w);mid('才值得追问',1130,161,21,g);
 line(0,170,1280,170,hair);
 rect(0,171,1280,675,'#eee8dc');
 const border='#d8cdbd';
@@ -142,34 +156,40 @@ line(706,751,1247,751,hair);
 tx('看发电潜力',724,800,30,r);arrow(973,790,1022,790);tx('值得实测',1054,800,30,r);
 rect(0,846,1280,114,ink);
 tx('人总漏掉的事，AI 会多问一句吗？',30,893,35,w,'SerifBold');tx('还不知道。',570,893,34,g,'SerifBold');
-tx('红球的规律已预设。钢块实验里，机器找到线索，追问的是人。',30,936,23,w);line(793,866,793,943,'#7991a2',1.5);
-mid('只看客服对话，会漏掉谁？',1032,889,27,w);mid('那些没开口的人。',1032,937,34,g,'SerifBold');
+tx('红球的规律已预设。另一次实验里，机器找到线索，追问的是人。',30,936,22,w);line(793,866,793,943,'#7991a2',1.5);
+mid('剪一小段纸，我选好了看哪儿。',1036,880,24,w);mid('只给客服对话，我选好了看谁。',1036,912,24,w);mid('那些没开口的人呢？',1036,947,28,g,'SerifBold');
 const buf=await sharp(cv.toBuffer('image/png')).resize(1280,960).png().toBuffer();
-await sharp(buf).webp({quality:92,effort:6,smartSubsample:true}).toFile('build/knowledge-review.webp')
+await sharp(buf).webp({quality:90,effort:6,smartSubsample:true}).toFile('build/knowledge-review.webp')
 })()
 ```
 
 ## 候选网页验收
 
-本轮候选 HTML 41351 B，SHA-256 2cbb45eb6ccd6c0ca3a2781561691e2a8ba009ceb0c12f846e5c94b15c80fa2b。预览构建核对 6 条图文关系，106 项测试和公开目录检查通过。桌面及手机明暗主题，另测 320、390、1280 像素共六组，四幅正文图与独立回顾图均正常。21 项参考资料与正文互相对应。已抽看第七节收尾、适屏与放大。模拟回顾图失败后可关闭重开。未更改正式索引，预览保持 noindex、nofollow。 按本记录重排，成品 SHA-256 与登记值一致。
+候选 HTML 41817 B，SHA-256 90e5fd264603ffba65b5f6cd14ceb182bcd9ea0a7b76fe077858e5042aaaada8。核对 8 条正文与回顾图的对应关系，重绘结果与目标 WebP 哈希相同。首图与三幅图解沿用。107 项回归测试和公开目录检查通过。桌面、手机深浅主题检查，另测 320、390、1280 像素六组。默认收起署名，点击及键盘均可展开、收起，四个链接保留。正文与参考资料 21 个链接互相对应。抽看导语、署名、结尾、回顾图适屏和放大，模拟图像失败后可关闭重开。独立构建对照仅预览 HTML 和回顾图变化，预览保留 noindex、nofollow。
 
 ## 回顾图与当前正文复核
 
 ```review-sync
 {
   "versions": {
-    "image": "119de1ced1e2cb25a4bbc055f6ee530e33a84a43097528986a253e71fc98ea69",
-    "source": "c6cc3fa208ae5121ddaaab0cd8fe816616037e56eeaeadb4ba389fd32a803be9",
-    "page": "27b732361c360df52f35f45e6a58918207f93e1ac7e9a0b0f6a37e8b1716fe10"
+    "image": "74847821a842183bc545efb50c2b6f7586890829e2ee8d584ea6a23be9984a4c",
+    "source": "58c33fa630b03b20d68cb1e0355f9722d2bdc2876931900564c68201641acf18",
+    "page": "091e4ecac1ebfb050e71f9c98d279ba8b4d58e31587ba4286169907a3278ad2c"
   },
   "action": "revise",
-  "change": "末段分开说已有行为和待验证的盲点。题下先回答，补会议取消后的分叉、推蓝球后两个记录时刻和零推力尝试。并排核对错过同行选择与材料值得实测，留下哪些事还不知道。",
+  "change": "首图的两支箭头引出三种给线索的方式。右上角用七点的安静说明预期。底栏用剪取观测纸和只给客服对话，回扣提问前谁已经选了材料。",
   "links": [
+    {
+      "anchor": "我特意挑出这么一小块",
+      "inference": "遮住答案，仍可能通过挑选局部和提醒找异常替 AI 指定问题。",
+      "where": "题下横向对照，从箭头到给整卷纸只请它找类星体。",
+      "readback": "读者提出去掉标记、扩大观察范围再看 AI 会问什么。"
+    },
     {
       "anchor": "有些问题，得先知道本来该发生什么",
       "inference": "同一片安静在七点成了异常，区别在于前一晚的预期。",
-      "where": "闹钟与题下第一问。",
-      "readback": "两名读者都从七点的安静读出事先定了闹钟。"
+      "where": "右上角闹钟下方。",
+      "readback": "试读能记住七点的闹钟，预期让同样的安静值得追问。"
     },
     {
       "anchor": "想陪母亲过生日的心愿还在",
@@ -198,8 +218,14 @@ await sharp(buf).webp({quality:92,effort:6,smartSubsample:true}).toFile('build/k
     {
       "anchor": "我还不能把这两件事拼成一次发现",
       "inference": "现有研究没有同时证明独立追问、反复遗漏和验证。",
-      "where": "底栏保留红球的预设规律和钢块的追问者，转到没开口的人。",
-      "readback": "两位读者都能迁移到只查客服对话的遗漏，知道能否主动发现人的盲点仍需验证。"
+      "where": "底栏保留红球的预设规律和另一次实验由人追问的区别。",
+      "readback": "读者复述模拟器没测质疑任务，发现共同盲点仍待验证。"
+    },
+    {
+      "anchor": "我又替它选好了看谁",
+      "inference": "给 AI 的材料决定了它能直接看到谁，提出遗漏和查实遗漏还差一步。",
+      "where": "右下角把剪纸和只给对话放在一起，落到没开口的人。",
+      "readback": "盲读能说出只给对话已经把没开口的用户筛掉了，是否主动提出仍未知。"
     }
   ]
 }
