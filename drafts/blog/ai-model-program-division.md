@@ -5,7 +5,7 @@ topics: ["AI系统设计","Agent"]
 concepts: ["模型与程序分工","类型化输出","工单路由","动态选路","证据选择","规则沉淀"]
 share_quote: "模型能自己查到哪一步，和查到的结果能直接改变什么，是软件里两处可以分开设计的选择。"
 relations: [{"slug":"human-ai-boundary-shift","type":"builds_on"}]
-review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"工单送对了队列，退款诉求仍可能漏算。没拿到有效判断要记为待确认。模型读准整页后可以省去拆行，团队摸清重复计数的规律后可以让程序查重。派单与更正实验报告需要不同的证据和权限。","caption":"一个队列名就能触发派单。Meta 的实验助手用十分钟查明了重复计数的原因，改报告还要核实哪些记录受影响。账单拆行、自动查重和核准重算是设计示例。"}
+review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-recall.webp","alt":"模型识别意图、选择追查方向，程序核对状态和权限、按规则执行。客户既否认授权又要求退款，程序先派单调查，另记退款诉求。模型能读准整页时可省去拆行，团队能可靠识别重复且漏查代价高时可设为必查。","caption":"先看模型的回答会触发什么操作。一个队列名就能派单，查明原因还不等于能改报告。十分钟来自 Meta 的一次排查，账单拆行、自动查重和核准重算是设计示例。"}
 ---
 
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
