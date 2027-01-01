@@ -1,12 +1,12 @@
 # Blog 研究待办与聚合候选
 
-更新于 2026-12-31。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
+更新于 2027-01-01。查[新闻与素材](#news) · [当前研究卡](#research-cards) · [产业史 03](#series-org-03) · [决策记录](#research-decisions)。研究决策与四种状态沿用 [Blog SOP](governance/blog-sop.md)，记录、责任与安全回写见 [待办维护规范](governance/blog-research-backlog-spec.md)，系列规划见 [series/](series/)。
 
 <a id="research-overview"></a>
 
 ## 一、研究总览
 
-**[产业史 03 · 当 AI 开始按任务工作，公司还需要岗位和层级吗？](#series-org-03)**　已进入[图文审阅](previews/ai-tasks-and-jobs.html)，尚未正式发布。[系列地图](series/ai-industry-history-strategy-series-brief.md)保留原始问题与跨篇边界。04 的学习与成长和[专业判断力](#br-20261219-01)共享相关证据，分别看长期学习迁移与当下能否发现并纠正错误。两者均未预定成文。
+**[产业史 03 · 当 AI 开始按任务工作，公司还需要岗位和层级吗？](#series-org-03)**　2027-01-01 [正式发布](https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html)。[系列地图](series/ai-industry-history-strategy-series-brief.md)保留原始问题与跨篇边界。04 的学习与成长和[专业判断力](#br-20261219-01)共享相关证据，分别看长期学习迁移与当下能否发现并纠正错误。两者均未预定成文。
 
 **独立研究 17 项**，其中 7 项可进大纲，10 项待补证。另有 12 项已转入（11 篇已发布、1 篇[图文审阅中](#br-20261107-01)）和 6 项已归档，共 35 个 BR 编号。当前文章单列，新闻素材、系列和旧文补证均不占选题名额。组内按创建时间倒序，非排期。
 
@@ -69,7 +69,7 @@
 <details>
 <summary>系列、已发布主题的补证索引与历史复核说明</summary>
 
-**已发布文章与在途系列，不重复新建卡。** 产业史系列 02《[技术最领先的人，为什么不一定拿走最大的价值？](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)》已于 2026-11-08 正式发布，正式 Markdown 在 [`docs/blog/ai-innovation-value-capture.md`](../../docs/blog/ai-innovation-value-capture.md)；不再把旧 Brief 的“优先启动候选”或已失效 draft 路径当成当前状态。02 的 Multiply Labs 商业模式后续证据见[价值捕获补证](#series-value-capture-multiply-labs-20261209)；系列 03 研究已启动，04／05 保持研究分支，详见[系列分支补证](#series-evidence-20261107)，规划归属仍在原 Brief。多模态—视频—世界模型系列已结项，不自动补第六篇。
+**已发布文章与在途系列，不重复新建卡。** 产业史系列 02《[技术最领先的人，为什么不一定拿走最大的价值？](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)》已于 2026-11-08 正式发布，正式 Markdown 在 [`docs/blog/ai-innovation-value-capture.md`](../../docs/blog/ai-innovation-value-capture.md)；不再把旧 Brief 的“优先启动候选”或已失效 draft 路径当成当前状态。02 的 Multiply Labs 商业模式后续证据见[价值捕获补证](#series-value-capture-multiply-labs-20261209)；[系列 03](#series-org-03) 已正式发布，04／05 保持研究分支，详见[系列分支补证](#series-evidence-20261107)，规划归属仍在原 Brief。多模态—视频—世界模型系列已结项，不自动补第六篇。
 
 已发布主题的后续证据：[Harbor 评测工具、独立判断与收费](#blog-agent-evals-harbor-20261217)；[企业 Agent 基础设施与交付经济性](#blog-fde-infrastructure-20261215)；[多交互方式的参与、委托与状态](#br-20261113-02)；[金融 POC 的严格通过及重复验证](#blog-poc-strict-acceptance-20261215)；[行业本体产品化与效果验证：Databricks 金融上下文引擎](#blog-ontology-industry-context-20261211)；[技术消亡度与 AI 产品功能生命周期](#blog-tech-obsolescence-product-lifecycle-20261204)；[记忆与 Harness 优化：Dreaming、Harness²、AGL-SKILL／Amazon、RegretBench、MemCtrl](#blog-memory-dreaming-20261107)；[AI 编程采用与招聘结构：Raymond／Dillon 研究](#blog-ai-coding-labor-20261126)；[企业模型 API 数据安全：Together AI 已证泄露事件](#blog-api-data-security-together-20261122)；[企业 Agent 治理：Control Room、持久化 Agent、供应链与后台访问、AISI／DecepEval、用户指令与授权冲突](#blog-control-room-20261110)；[Skills 治理：Databricks Genie One](#blog-skill-governance-20261116)；[硬件验证与生产设计后续：BTTF、OpenAI × AMD](#blog-hardware-eda-20261116)。教育效果的反证归[产业史系列 04](#series-evidence-20261107)，不另立卡。
 
@@ -2354,7 +2354,7 @@ SCRM 提供的候选积累包括相关客户接触、授权业务上下文、任
 
 ### 产业史系列既有分支：本轮补证与实际推进边界
 
-本节保存开题记录、补证与去向，文章地图仍见[原 Series Brief](series/ai-industry-history-strategy-series-brief.md)，不为四个编号另建 BR 卡，不改变系列排期。02 已正式发布，正文以[正式文章](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)为准；[03](#series-org-03) 已于 12/21 启动研究，待确认大纲；04、05 保留为研究分支。
+本节保存开题记录、补证与去向，文章地图仍见[原 Series Brief](series/ai-industry-history-strategy-series-brief.md)，不为四个编号另建 BR 卡，不改变系列排期。02 已正式发布，正文以[正式文章](https://marktian-long.github.io/tools/blog/posts/ai-innovation-value-capture.html)为准；[03](#series-org-03) 已于 2027-01-01 [正式发布](https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html)；04、05 保留为研究分支。
 
 <a id="series-value-capture-multiply-labs-20261209"></a>
 
@@ -2375,9 +2375,9 @@ SCRM 提供的候选积累包括相关客户接触、授权业务上下文、任
 
 <a id="series-org-03"></a>
 
-**03｜当 AI 开始按任务工作，公司还需要岗位和层级吗？（12/31 图文审阅）**
+**03｜当 AI 开始按任务工作，公司还需要岗位和层级吗？（2027-01-01 已发布）**
 
-**当前阶段。** [同址图文审阅](previews/ai-tasks-and-jobs.html) · [唯一工作稿](../../drafts/blog/ai-tasks-and-jobs.md) · [同稿审查](../../drafts/blog/reviews/ai-tasks-and-jobs.md)。12/31 作者先确认四章稿写作与首次预览，再质疑设岗的成本判断在没有 AI 时也成立。回查九月原题与 12/21 首案后，作者认可五章与结语，明确要求补查新实践、图文同步和直接更新同篇预览，未授权正式发布。
+**当前阶段。** [正式文章](https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html) · [发布源稿](../../docs/blog/ai-tasks-and-jobs.md) · [同稿审查](../../drafts/blog/reviews/ai-tasks-and-jobs.md)。12/31 作者先确认四章稿写作与首次预览，再质疑设岗的成本判断在没有 AI 时也成立。回查九月原题与 12/21 首案后，作者认可五章与结语，要求补查新实践并更新图文预览。2027-01-01 作者授权复核通过后发布，已核验线上页面、目录、搜索、RSS 和原预览跳转。
 
 **本轮起点与现行大纲。** 作者做产品，已经提交过几次代码、发过版，借助 AI 做了公司内部比赛视频。他观察到内部边界正在消失。没有提供具体工具、审批权限、人员增减或原视频采购安排。行业·现象分析，普通读者从亲历进入，看交接、权限、职责和企业边界怎样分别变化。承接母篇的任务动态变化，修正职场篇对协调工作的判断，不列职业消亡名单。
 
@@ -2481,7 +2481,8 @@ SCRM 提供的候选积累包括相关客户接触、授权业务上下文、任
 
 | 日期 | 决策／变化 | 原因与去向 |
 |---|---|---|
-| 2026-12-31 | [产业史组织篇](#series-org-03)进入[图文审阅](previews/ai-tasks-and-jobs.html)并同稿修订 | 根据作者反馈，从四章改为五章与结语。补产品与研发跨岗实践、AI 分派任务及用工反例，撤下开关主例。研究卡状态不变，未正式发布。 |
+| 2027-01-01 | [产业史组织篇](#series-org-03)已[正式发布](https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html) | 产业史 01–03 均已发布，04、05 保留为研究分支。系列指针不另计 BR，未变更研究卡状态与顺序。 |
+| 2026-12-31 | [产业史组织篇](#series-org-03)进入图文审阅并同稿修订 | 根据作者反馈，从四章改为五章与结语。补产品与研发跨岗实践、AI 分派任务及用工反例，撤下开关主例。研究卡状态不变，未正式发布。 |
 | 2026-12-27 | 周复盘后确认推进[历史业务纠错](#br-20261227-01)、[纳管证据更正](#blog-control-room-20261110)和[在审稿补证](#br-20261107-01) | 新增 1 项待补证，另两项沿用原记录。共 35 个 ID，7 可进大纲、10 待补证、12 已转入、6 已归档。 |
 | 2026-12-25 | [新闻素材](#news)与选题分开，[组织篇](#series-org-03)重新收敛 | 迁出 20 组材料，去重保留来源。采购并入[分发](#br-20260930-02)，游戏工具并入[持续编辑](#br-20261101-01)，[招聘](#br-20261009-02)与[中美调查](#br-20261011-01)归档备查。34 个 ID，7 可进大纲、9 待补证、12 已转入、6 已归档。未重验全部旧来源。 |
 | 2026-12-22 | [多方个人 Agent 协调](#br-20261222-01)独立立项 | AIHOT-20261222-03（P0）已核按关系分享机制，利益冲突与共同承诺待补证。34 个 ID，8 可进大纲、12 待补证、12 已转入、2 已归档。 |

@@ -1,6 +1,6 @@
 # 当 AI 开始按任务工作，公司还需要岗位和层级吗？｜图像制作记录
 
-MarkTian-Long/marktian-long.github.io · main · ai-tasks-and-jobs · [预览](https://marktian-long.github.io/tools/blog/previews/ai-tasks-and-jobs.html) · [唯一工作稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/1b7c4a61ee5be79600aff642cecf03813e9c9916/drafts/blog/ai-tasks-and-jobs.md)。固定提交 1b7c4a61ee5be79600aff642cecf03813e9c9916，Markdown blob 3954c6adabc840f99cfff924fe517a646e5ba200。记录 tools/blog/visual-prompts/ai-tasks-and-jobs.md。所有图片在 assets/images/blog/ai-tasks-and-jobs/，同一稿的独立单图任务，互不带入上下文。
+MarkTian-Long/marktian-long.github.io · main · ai-tasks-and-jobs · [正式文章](https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html) · [正式源稿](../../../docs/blog/ai-tasks-and-jobs.md) · [制图时的工作稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/1b7c4a61ee5be79600aff642cecf03813e9c9916/drafts/blog/ai-tasks-and-jobs.md)。固定提交 1b7c4a61ee5be79600aff642cecf03813e9c9916，Markdown blob 3954c6adabc840f99cfff924fe517a646e5ba200。记录 tools/blog/visual-prompts/ai-tasks-and-jobs.md。所有图片在 assets/images/blog/ai-tasks-and-jobs/，同一稿的独立单图任务，互不带入上下文。
 
 ## one-desk.webp
 
