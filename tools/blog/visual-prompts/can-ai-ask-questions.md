@@ -2,7 +2,7 @@
 
 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [同址预览](../previews/can-ai-ask-questions.html) · 2027-01-01
 
-本次依据作者回到原始诉求的要求，同一工作稿全量重排。绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
+当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 943a722f1ed64a13e71a053c9212e70cde5653bc，SHA-256 3d4e66ac7457d10c71bdd92b0fcdcbdf5d779ed333a5235c88d1ef0a5f4d57ab。结尾顺句，回顾图补两组分支和日志时序，正文四图沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
 
 ## 首图 pulsar-chart.webp
 
@@ -25,7 +25,7 @@
 - what-counts.svg。替代文字「同一段不像类星体的信号，假如只求找出类星体，可以跳过。若想弄懂每类信号，便值得回查。」图注「上面是另一种可能的选择。下面根据贝尔的自述整理。」
 - red-timing.svg。替代文字「推蓝球后 0.12 拍模型已写下对红球的疑问，1.552 拍首次记录红球静止，10.006 拍又在运动。」图注「从推蓝球算起，标出日志里第一次看到红球停下、再动的时刻。拍是模拟器的计时单位。问题据第 35 步笔记意译。」
 - two-judgments.svg。替代文字「同一种假想材料，同行后来没选它，计算却显示有潜力。按能否猜中同行和是否值得试验，得到不同评价。」图注「用假设的一种材料说明两种判法。论文比较的是整批候选。没找到论文，也不能断定没人想过。」
-- knowledge-review.webp。替代文字「从没响的闹钟和贝尔的观测纸，看一个人怎样决定什么值得追问，再用同一标准判断 AI 与人的盲点。」图注「谁定了目标，谁提出了问题，又该凭什么判断这一问有没有价值？」
+- knowledge-review.webp。替代文字「同一场会议取消，两个人作出不同选择。贝尔决定追查陌生信号。AI 在红球停下前就提了问。猜中同行和选对材料，是两种判法。」图注「人交代了任务，具体问什么还得自己想。AI 能不能问到人总漏掉的地方？赶车和客服情境为假设，画面为示意。」
 
 ## knowledge-review.webp
 
@@ -61,57 +61,145 @@
 
 使用 Canvas、思源宋体及黑体的 Noto CJK SC 字体排印，Sharp 缩至 1280 × 960。人物和波形均不用生成版本。只截取四格插图内区，配合手工排印的时间关系和两种判法。先盲读再同宽比较。排印试读指出箭头可能暗示蓝球导致红球停止，故改作先后叙述，注明不能证明因果，写清推过蓝球，放大“没测”和末行。无额外模型轮次。最终 WebP Q90，242626 B，SHA-256 b6c677570dc715701098010072998502bcaaf7cd59151345559e6e034b1871bd。
 
-### 最终盲读与比较
+### 上次预览的盲读与比较
 
 两名独立读者按 364 像素、原图顺序读图。一人先看到目标决定什么异常值得追，人的选择也可能漏掉好问题。另一人从七点的预期，读到贝尔的完成标准、模型自己问了什么、材料两种判法和没开口的用户。两人都能分开事前发问、因果查证和更改原任务。能提出用行为记录核查客服之外的流失者。小屏两组对照的专名和部分动作仍适合放大阅读，不能声称适屏能辨每个字。
 
 在 364、700 和 1280 三档输出当轮与参照、上一版同宽对照及四区切片。保留纸色、实物插画、贴近对象的标注和局部比较。对比 Astra，减少分区和小字，让主判断沿三步顺序读。对比旧图，去掉并排研究和评分条，先给出愿意追问的原因，再用同一标准查看 AI 的动作。下半部同一种假想材料的两次判定直达结尾。没有将人类从未想过或机器独立发现盲点写成结果。材料和红球的详细研究边界回正文核对。
 
+### 2027-01-01 · 同一回顾图的图解修订
+
+[上次预览导出图](https://github.com/MarkTian-Long/marktian-long.github.io/blob/847a33624d21560d325d93c4b99e307aa388eed4/assets/images/blog/can-ai-ask-questions/knowledge-review.webp)是本轮排印的插画来源。已对照 Astra 的动作前后、《模型和程序，怎样分工？》的留言分叉、《当 AI 开始按任务工作》中的选择比较，以及《里程碑》的三步关系。上一版的球只能说明谈到什么，读者仍得从句子里自己还原先后。上次盲读能抓住提问，放大看不出具体怎样验证。本次不增加生成轮次，复用已经验收的同篇插图，在原图文案之外截取四个局部，以可复现图解承载本轮变更。
+
+- 闹钟和会议取消分别说明预期和目标。会议取消后，同一个“七点起床”能走向相反的选择。第二次分叉是贝尔在同一任务里自己定义做好。两次选择用相同的上下位置，正文中的“只交清单”是反事实。
+- 按第 34 到 36 步模拟日志排出先后，第 40 步另作文字说明。箭头只表示时序，时间值从推蓝球算起，非等比例时间轴。推力归零是验证尝试，不能据此声称两球已证实有关。材料一处对照的是同一假设下两种不同问题，不能把计算当成实测或价值裁决。
+- 下栏保留预设规则和人接着追问的区别。没开口的人来自文章举例，不据此称模型已经独自发现人的盲点。
+
+### 本轮盲读与对照
+
+首轮试读提醒“拍”没有单位解释，看不出 AI 后来如何尝试验证。补入模拟器计时说明与推力设零的动作后，最终版另请两名未读原文的读者先看手机图，再看原图。首读看到七点、提问与红蓝球。原图能复述 0.12 拍、1.552 拍、零推力重试，以及时序不能证明因果、没测能否质疑任务。能迁移到客服记录遗漏的人群。最小字需点开放大。
+
+盲读后导出 364、700、1280 等宽对照和四区切片。与 [Astra](../../../assets/images/blog/gpt-6-3-astra/knowledge-review.webp) 对看，保留纸色、实物场景和图旁局部对照，不引入其他专题。与上版比，第一次分叉解释目标，第二次分叉解释完成标准，球图恢复动作时序。底栏将哪一问仍没解决与举例隔开。逐项复核箭头、数字、主体和边界。1280 × 960 WebP Q92，244930 B，SHA-256 119de1ced1e2cb25a4bbc055f6ee530e33a84a43097528986a253e71fc98ea69。
+
+### 复排依据
+
+原图从上述 847a336 提交取同名 WebP，SHA-256 b6c677570dc715701098010072998502bcaaf7cd59151345559e6e034b1871bd。下列代码保留插图位置和实际绘图参数，参数为这份上轮图的路径。工作区使用 @napi-rs/canvas 0.1.100、Sharp 0.35.6，字形取 Noto CJK 字库的简体中文面，分别为宋体粗、黑体粗和常规。中间文件只用于绘制与测试，不另发正文或图稿。
+
+```js
+const {GlobalFonts,createCanvas,loadImage}=require('@napi-rs/canvas'),sharp=require('sharp');
+for(const k of ['Serif-Bold','Sans-Bold','Sans-Regular'])GlobalFonts.registerFromPath('build/'+k+'.otf',k.replace('-',''));
+const cv=createCanvas(2560,1920),c=cv.getContext('2d'); c.scale(2,2);
+const n='#102c40',r='#a03d11',m='#2e4453',g='#ffc48c',w='#fffdf6',paper='#fcf8ef',hair='#d1b69c',ink='#0b293b',bg='#f3e9d9';
+function rect(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
+function tx(s,x,y,z=30,color=n,f='SansBold',end=1250,al='left'){c.fillStyle=color;c.font=(f.includes("Bold")?'bold ':'')+z+'px "'+f+'"';c.textAlign=al;let a=c.measureText(s).width;if(al==='left'&&x+a>end)console.log(s,Math.round(a+x),end);c.fillText(s,x,y)}
+function line(x,y,a,b,col=hair,t=2){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=t;c.stroke()}
+function arrow(x,y,a,b,col=r){line(x,y,a,b,col,3);c.beginPath();c.moveTo(a+4,b);c.lineTo(a-12,b-8);c.lineTo(a-12,b+8);c.closePath();c.fillStyle=col;c.fill()}
+function fade(x,x2,y,h,tone,dir=false){let grad=c.createLinearGradient(x,y,x2,y);grad.addColorStop(dir?1:0,tone);grad.addColorStop(dir?0:1,tone+'00');rect(x-0.4,y,x2-x+1,h,grad)}
+let art;
+
+function box(x,y,width,height,radius,fill,stroke){c.beginPath();c.roundRect(x,y,width,height,radius);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1.6;c.strokeStyle=stroke;c.stroke()}}
+function pic(id,x,y,w,h,r=7){const [a,b,d,e]=[[863,0,417,174],[39,247,296,149],[1012,469,261,150],[37,702,254,119]][id]; c.save(); c.beginPath(); c.roundRect(x,y,w,h,r);c.clip();let k=Math.max(w/d,h/e);c.drawImage(art,a+(d-w/k)/2,b+(e-h/k)/2,w/k,h/k,x,y,w,h);c.restore()}
+function badge(x,y,i,title,z=34,end=1250){let grad=c.createLinearGradient(x,y-25,x+25,y+5);grad.addColorStop(0,'#ce7b36');grad.addColorStop(1,'#96330c');box(x,y-31,56,37,8,grad);tx(i,x+28,y-2,27,w,'SerifBold',999,'center');tx(title,x+68,y,z,ink,'SerifBold',end)}
+function mid(s,x,y,z=27,color=n,f='SansBold'){tx(s,x,y,z,color,f,0,'center')}
+function dot(x,y,col=n,r=5){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()}
+function fork(x,y,h,z=48){dot(x,y,n,5);c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+22,y,x+6,y-h,x+30,y-h);c.moveTo(x,y);c.bezierCurveTo(x+22,y,x+6,y+h,x+30,y+h);c.strokeStyle=m;c.lineWidth=3;c.stroke();arrow(x+30,y-h,x+z,y-h,m);arrow(x+30,y+h,x+z,y+h,r)}
+(async()=>{art=await loadImage(process.argv[2]);
+rect(0,0,1280,960,paper);pic(0,879,0,401,168,0);fade(875,1018,0,168,paper);rect(17,16,8,51,r);
+tx('AI 真的不会提问题吗？',42,64,58,n,'SerifBold');
+tx('有些 AI 已经会自己提问，也会想办法验证。',36,112,36,r);
+tx('同样的安静，为什么一到七点就觉得不对？',37,152,28,n);tx('昨晚定了闹钟。',565,152,29,r);
+line(0,170,1280,170,hair);
+rect(0,171,1280,675,'#eee8dc');
+const border='#d8cdbd';
+box(12,182,610,266,14,w,border);box(634,182,634,266,14,w,border);
+badge(30,226,'01','我们的目标从哪儿来？',36,614);
+tx('渴了想喝水。老师要求验算，后来自己也觉得有用。',32,268,24,m,'SansBold',615);
+box(30,287,154,94,8,ink);mid('会议取消',107,325,30,w);mid('还赶车吗？',107,362,24,g);
+fork(185,334,30,45);
+tx('只为开会',243,315,27,n);arrow(403,305,446,305,n);tx('关掉闹钟',463,315,28,n);
+tx('还想陪母亲',243,375,27,r);arrow(403,365,446,365);tx('照常出发',463,375,28,r);
+box(26,397,581,39,5,'#f4e8d6');mid('火车停运，可以改坐汽车。想回家的心没变。',316,425,24,r);
+badge(652,226,'02','别人给了任务，问题就定了吗？',34);
+tx('贝尔受命找类星体，却看到半厘米看不懂的乱线。',653,268,24,m);
+pic(1,652,282,176,103);fork(829,334,30,41);
+tx('只求交清单',882,315,26,n);arrow(1044,305,1092,305,n);tx('可以跳过',1110,315,27,n);
+tx('弄懂每类信号',882,375,26,r);arrow(1044,365,1092,365);tx('值得回查',1110,375,27,r);
+box(648,397,604,39,5,'#f4e8d6');mid('贝尔选了后者。换套设备，还能收到信号吗？',950,425,24,r);
+box(12,459,1256,197,14,w,border);
+badge(30,504,'03','只让 AI 自由探索，它自己问了什么？',33);
+tx('先后不能证明因果。会质疑原任务吗？没测。',709,501,24,m);
+pic(2,31,521,204,116);box(31,606,204,32,4,ink);mid('模拟器按拍计时',133,630,22,w);tx('推蓝球后',254,558,34,n);tx('红球还在动',254,608,28,m);
+arrow(419,579,464,579,m);
+box(480,518,386,123,10,ink);mid('0.12 拍  ·  记下疑问',673,558,29,g);mid('推蓝球会影响红球吗？',673,609,31,w);
+arrow(879,579,921,579,r);tx('1.552 拍',942,550,29,r);tx('首次记录红球停下',942,590,29,n);tx('后来又把推力设为零再试',942,631,23,m);
+box(12,667,1256,169,14,w,border);
+badge(30,711,'04','人能定目标，答案也由人说了算吗？',34);
+tx('想用温差发电。假设有一种材料，',32,759,26,m);tx('同行没选它，计算却显示有潜力。',32,804,26,n);
+pic(3,476,734,180,86);
+line(683,691,683,814,hair);
+tx('猜同行会选它',724,726,30,n);arrow(973,716,1022,716,n);tx('没猜中',1054,726,30,n);
+line(706,751,1247,751,hair);
+tx('看发电潜力',724,800,30,r);arrow(973,790,1022,790);tx('值得实测',1054,800,30,r);
+rect(0,846,1280,114,ink);
+tx('人总漏掉的事，AI 会多问一句吗？',30,893,35,w,'SerifBold');tx('还不知道。',570,893,34,g,'SerifBold');
+tx('红球的规律已预设。钢块实验里，机器找到线索，追问的是人。',30,936,23,w);line(793,866,793,943,'#7991a2',1.5);
+mid('只看客服对话，会漏掉谁？',1032,889,27,w);mid('那些没开口的人。',1032,937,34,g,'SerifBold');
+const buf=await sharp(cv.toBuffer('image/png')).resize(1280,960).png().toBuffer();
+await sharp(buf).webp({quality:92,effort:6,smartSubsample:true}).toFile('build/knowledge-review.webp')
+})()
+```
+
 ## 候选网页验收
 
-候选 HTML 41021 B，SHA-256 416093f35e13d747aea49d026029a2d4104d0122def9e6a79e09e3d1cf9158f4。脚本检查四个主题与视口组合；另测 320、390、1280 像素明暗六组。四图、回顾图的尺寸与摘要值一致。21 个来源无漏列或多列。目录和章节完整，未发现横向溢出。首屏、三幅局部图、适屏及放大状态、结尾已抽看。模拟回顾图失败后可关闭再开，适屏宽 294、364、1044 像素，可放大到原宽 1280 滚动查看。首图、预览、图源等 106 项测试通过，公开目录检查通过。仅未发布预览页带本篇链接，noindex、nofollow。线上部署和验证单独核实。
+本轮候选 HTML 41351 B，SHA-256 2cbb45eb6ccd6c0ca3a2781561691e2a8ba009ceb0c12f846e5c94b15c80fa2b。预览构建核对 6 条图文关系，106 项测试和公开目录检查通过。桌面及手机明暗主题，另测 320、390、1280 像素共六组，四幅正文图与独立回顾图均正常。21 项参考资料与正文互相对应。已抽看第七节收尾、适屏与放大。模拟回顾图失败后可关闭重开。未更改正式索引，预览保持 noindex、nofollow。 按本记录重排，成品 SHA-256 与登记值一致。
 
 ## 回顾图与当前正文复核
 
 ```review-sync
 {
   "versions": {
-    "image": "b6c677570dc715701098010072998502bcaaf7cd59151345559e6e034b1871bd",
-    "source": "a86e9bad463b1c5e06947e17acdafd9875977a73c09d06d65be753d3d906c1df",
-    "page": "7814c1b65155a8b4875c8b71fe93299c9df69a9d772923383d646b902bf5979f"
+    "image": "119de1ced1e2cb25a4bbc055f6ee530e33a84a43097528986a253e71fc98ea69",
+    "source": "c6cc3fa208ae5121ddaaab0cd8fe816616037e56eeaeadb4ba389fd32a803be9",
+    "page": "27b732361c360df52f35f45e6a58918207f93e1ac7e9a0b0f6a37e8b1716fe10"
   },
   "action": "revise",
-  "change": "从案例并列改为沿人的目标、AI 能否自己发问、人的选择能否当答案逐层推理。重做首图和两组对照，收紧红球时序和证据上限，结尾用从未发言的用户检验同一问题。",
+  "change": "末段分开说已有行为和待验证的盲点。题下先回答，补会议取消后的分叉、推蓝球后两个记录时刻和零推力尝试。并排核对错过同行选择与材料值得实测，留下哪些事还不知道。",
   "links": [
     {
       "anchor": "有些问题，得先知道本来该发生什么",
-      "inference": "同样的安静，只有七点的预期落空。",
-      "where": "左上六点五十九分和七点，右上七点钟面。",
-      "readback": "手机首读就能说出，设定闹钟才使安静成为问题。"
+      "inference": "同一片安静在七点成了异常，区别在于前一晚的预期。",
+      "where": "闹钟与题下第一问。",
+      "readback": "两名读者都从七点的安静读出事先定了闹钟。"
+    },
+    {
+      "anchor": "想陪母亲过生日的心愿还在",
+      "inference": "身体和外界能带来动机，保留什么目标还得看当事人在意什么。",
+      "where": "会议取消后只为开会的人关掉闹钟，想陪母亲的人照常走。火车停运可以换汽车。",
+      "readback": "两名读者复述出目标会影响在意什么。前轮试读还读出想陪母亲的人会继续出发。"
     },
     {
       "anchor": "她给“做好”下了一个自己的定义",
-      "inference": "目标会受到身体和他人的影响，观察者仍能选择什么叫做好。",
-      "where": "第一处用同一任务，分开交清单和弄懂每类信号，跳过与回查相反。",
-      "readback": "读者复述出，贝尔想弄懂每种信号，陌生的那一类才值得追查。"
+      "inference": "同一外来任务可以有不同的完成标准。",
+      "where": "第二处分叉。同样不认识的乱线，交清单可跳过，想弄懂各类信号就要回查。",
+      "readback": "读者认出贝尔会追查异常信号。"
     },
     {
       "anchor": "研究者叫它去探索，没叫它去查蓝球和红球的关系",
-      "inference": "接到总任务仍可以在结果出现前自己提出具体问题，不证明能质疑总任务。",
-      "where": "中间蓝底，推蓝球、红球还在动、模型提问、后来红球停下。另标因果还得另查、原任务没测。",
-      "readback": "两人均认出 AI 自己发问及没测的部分，能分开事件先后和因果。"
+      "inference": "给了目标仍有能在结果前形成的问题。时序不能证明因果，也没有测试质疑目标。",
+      "where": "第三部分。推蓝球后 0.12 拍记下疑问，1.552 拍首次记下停球。右下另写后来尝试归零。",
+      "readback": "放大后读者正确复述两个时刻和归零重试，知道不能据此推断因果和改任务。"
     },
     {
       "anchor": "人有理由决定愿意为什么付出代价",
-      "inference": "人能决定追求什么，猜中人的选择和实际有效仍要分开检验。",
-      "where": "第三处同一种假想材料。猜同行选错和计算看好可并存，标出实测。",
-      "readback": "两人都区分入选和发电，有人特别说明要实测。"
+      "inference": "猜中同行和实际材料是否有效是两种判断。",
+      "where": "第四部分。假想材料，猜入选失误，按计算潜力仍值得实测。",
+      "readback": "读者能区分材料有潜力和仍需实测。"
     },
     {
-      "anchor": "要是把经过授权、去掉身份信息的操作记录也放进来",
-      "inference": "只看已有问答会漏掉未发问者。这个例子是人想的，独立发现需要另做验证。",
-      "where": "底部点出只奖励与人相同的答案会漏掉什么，用客服对话做迁移，注明尚待验证。",
-      "readback": "读者想到可另查操作记录，也能说出是否会主动想到这些人仍未知。"
+      "anchor": "我还不能把这两件事拼成一次发现",
+      "inference": "现有研究没有同时证明独立追问、反复遗漏和验证。",
+      "where": "底栏保留红球的预设规律和钢块的追问者，转到没开口的人。",
+      "readback": "两位读者都能迁移到只查客服对话的遗漏，知道能否主动发现人的盲点仍需验证。"
     }
   ]
 }
