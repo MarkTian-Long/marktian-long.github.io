@@ -10,7 +10,7 @@ const { runPreviewSession } = require('./blog-preview-session');
 const { sha256 } = require('./check-blog-opening-image');
 const { createStaticServer, BLOCKED_BROWSER_PORTS } = require('./equivalence/servers');
 
-const mode = 'candidate';
+const mode = 'online';
 const slug = 'ai-model-program-division';
 const rootDir = path.resolve(__dirname, '..');
 const outputDir = 'build/candidate-site/blog-preview/' + slug + '-review';
