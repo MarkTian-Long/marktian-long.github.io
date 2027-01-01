@@ -59,7 +59,7 @@ MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 20
 
 ## 页面复核
 
-本篇以同一模板重新生成，阅读区未改。候选浏览器复核待执行。
+[隔离候选构建与浏览器验收](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53149012003)通过。源稿 SHA-256 `0417be0a5ce1325b6f2abc03ef0efc5a0a29e88ebcd8a527da84f596cdc37789`，HTML SHA-256 `3b5afa256db8d63b3a48199d2a31e3cf411ce0d6ca220c9ac2b0b9f85ead7934`。同模板生成，阅读区及三张正文图不变，原生检查核对八处图文关系。桌面 1280 × 900 和手机 390 × 844 均检查浅深主题。已核对六张实测截图，手机适屏 364 × 273 可读题下职责、两种分工调整与结论，细节放大至 1280 × 960 可平移核对。桌面适屏 864 × 648。首屏不提前加载，失败有原图入口，重开成功重试，Esc 关闭后焦点复位。原页面保留 noindex 和未发布标识。
 
 <details>
 <summary>可编辑 SVG 图文层及插画来源</summary>
