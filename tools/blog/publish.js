@@ -6,6 +6,8 @@ const { spawnSync } = require('node:child_process');
 const { assertReviewSync } = require('../../scripts/blog-review-sync.js');
 const { parseSourceMarkdown } = require('./markdown-source.js');
 const siteConfig = require('../../scripts/site-config.js');
+const { collectPostImagePaths } = require('../../scripts/blog-image-contract.js');
+const { parseStaticPublicFiles } = require('../../scripts/classify-public-changes.js');
 const { PUBLIC_FILES } = require('../../scripts/public-dist-manifest.js');
 const { safeRepositoryPath } = require('../../scripts/check-blog-opening-image.js');
 
@@ -168,6 +170,31 @@ function ensureEmptyBuildOutput(rootDir, slug) {
   return relative;
 }
 
+// The redirect stays public. Only transfer this post's image entries to metadata.
+function retirePreviewImages(source, post) {
+  const prefix = 'assets/images/blog/' + post.slug + '/';
+  const registered = new Set(collectPostImagePaths([post]));
+  const entries = parseStaticPublicFiles(source).filter(file => file.startsWith(prefix));
+  const missing = entries.filter(file => !registered.has(file));
+  if (missing.length) throw new Error('Review preview images missing from formal metadata: ' + missing.join(', '));
+  const next = source.replace(/const PUBLIC_FILES = \[[\s\S]*?\n\];/, block =>
+    block.replace(/^[ \t]*'([^'\r\n]+)',[ \t]*\r?\n/gm, (line, entry) => entry.startsWith(prefix) ? '' : line));
+  if (parseStaticPublicFiles(next).some(file => file.startsWith(prefix))) {
+    throw new Error('Unexpected preview image manifest format. Inspect before continuing.');
+  }
+  return next;
+}
+
+function transferPreviewImages(rootDir, slug) {
+  const file = safeRepositoryPath(rootDir, 'scripts/public-dist-manifest.js');
+  const source = fs.readFileSync(file, 'utf8');
+  const metadata = JSON.parse(fs.readFileSync(safeRepositoryPath(rootDir, 'tools/blog/data/posts-meta.json'), 'utf8'));
+  const post = metadata.posts.find(item => item.slug === slug);
+  if (!post) throw new Error('Missing formal metadata for ' + slug);
+  const next = retirePreviewImages(source, post);
+  if (source !== next) fs.writeFileSync(file, next, 'utf8');
+}
+
 function prepareRelease(options, rootDir = path.resolve(__dirname, '../..')) {
   const plan = assertApprovedDraft({ rootDir, ...options });
   const buildOutput = ensureEmptyBuildOutput(rootDir, options.slug);
@@ -215,6 +242,7 @@ function prepareRelease(options, rootDir = path.resolve(__dirname, '../..')) {
     '--slug',
     options.slug,
   ], 'Verify approved source and image equivalence');
+  if (plan.hasPreview) transferPreviewImages(rootDir, options.slug);
   // Let repository policy inspect these new paths without staging their contents.
   runGit(['add', '--intent-to-add', '--', plan.docRelative, plan.htmlRelative], rootDir);
   runNode(rootDir, ['scripts/check-blog-release.js', '--release'], 'Run focused blog release checks');
@@ -251,4 +279,5 @@ module.exports = {
   normalizeLineEndings,
   parseArgs,
   prepareRelease,
+  retirePreviewImages,
 };

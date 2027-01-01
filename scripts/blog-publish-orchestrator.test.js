@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { assertApprovedDraft, buildPreviewRedirect, ensureEmptyBuildOutput, normalizeLineEndings, parseArgs } = require('../tools/blog/publish');
+const { retirePreviewImages, assertApprovedDraft, buildPreviewRedirect, ensureEmptyBuildOutput, normalizeLineEndings, parseArgs } = require('../tools/blog/publish');
 
 test('formal publication requires an explicit prepare flag and complete approved commit', () => {
   const approvedRef = 'a'.repeat(40);
@@ -182,4 +182,19 @@ test('release preflight refuses source symlinks and build-output symlinks', () =
     fs.rmSync(rootDir, { recursive: true, force: true });
     fs.rmSync(outsideDir, { recursive: true, force: true });
   }
+});
+
+test('publication transfers only registered article images and keeps the preview redirect', () => {
+  const src = 'assets/images/blog/sample/photo.webp';
+  const review = 'assets/images/blog/sample/review.webp';
+  const post = { slug: 'sample', visuals: { inline: [{ src }], review: { src: review } } };
+  const kept = "const PUBLIC_FILES = [\n  'tools/blog/previews/sample.html',\n  'assets/images/blog/sample-more/photo.webp',\n];\n";
+  const preview = kept.replace('];', "  '" + src + "',\n  '" + review + "',\n];");
+  for (const eol of ['\n', '\r\n']) {
+    const expected = kept.replaceAll('\n', eol);
+    assert.equal(retirePreviewImages(preview.replaceAll('\n', eol), post), expected);
+    assert.equal(retirePreviewImages(expected, post), expected);
+  }
+  assert.throws(() => retirePreviewImages(preview, {slug: 'sample'}), /missing from formal metadata/);
+  assert.throws(() => retirePreviewImages(preview.replace("photo.webp',\n  '" + review, "photo.webp', // custom\n  '" + review), post), /manifest format/);
 });

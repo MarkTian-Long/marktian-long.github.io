@@ -1,6 +1,6 @@
 # 那些通往智能的里程碑，也许都是过渡产物
 MarkTian-Long/marktian-long.github.io · main · intelligence-milestones
-唯一稿 drafts/blog/intelligence-milestones.md，制作记录 tools/blog/visual-prompts/intelligence-milestones.md，预览 https://marktian-long.github.io/tools/blog/previews/intelligence-milestones.html
+唯一稿 [正式 Markdown](../../../docs/blog/intelligence-milestones.md) · [正式文章](https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html)。2027-01-01 正式发布，确认稿 8a826db0ec028171f1261d95cb2980c4dd8d11be，发布提交 fbe0290b0e3b9932fea4e4b0be128a46d59d834a。下列预览与制作过程保留为历史记录，原预览地址已跳转。
 资产根 assets/images/blog/intelligence-milestones/。每个生成任务隔离，无继承，首轮一次，最多定向修订一次。普通图使用米白纸面、深蓝和陶土橙、自然斜光。原始候选留在工作区，仅采用图入仓。
 ## 01 · paper-flight.webp
 Accepted。开篇，概念隐喻。用一条演算纸带和变成纸飞机的折端，提示写出的步骤和后来独立使用的能力之间的关系。不代表真实产品。独立 16:9，无字。图意及提示词见首轮文件，制作记录汇入时间晚于首图调用。
