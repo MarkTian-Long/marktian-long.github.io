@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#102c40">
+  <title>选温差发电材料，怎么算选对了？</title>
+  <desc>假设选中的一种材料，同行后来没选它，计算却显示它有潜力。按预测同行选择的标准，没猜中。按是否值得实测的标准，有理由试。潜力尚待验证。</desc>
+  <defs>
+    <radialGradient id="paper"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fcf8ef"/></radialGradient>
+    <radialGradient id="shade"><stop stop-color="#523b22" stop-opacity=".25"/><stop offset="1" stop-color="#523b22" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#fffefd"/><stop offset=".65" stop-color="#fff8e6"/><stop offset="1" stop-color="#dfd1ba"/></linearGradient>
+    <linearGradient id="wood" x2=".2" y2=".96"><stop stop-color="#bc9366"/><stop offset=".39" stop-color="#f1cd9e"/><stop offset="1" stop-color="#a27e5c"/></linearGradient>
+    <linearGradient id="brass" x2="1" y2=".1"><stop stop-color="#885329"/><stop offset=".3" stop-color="#f3ce96"/><stop offset=".62" stop-color="#9a5a32"/><stop offset=".88" stop-color="#ffe1ac"/><stop offset="1" stop-color="#b77746"/></linearGradient>
+    <linearGradient id="metal" x2=".87" y2=".54"><stop stop-color="#486073"/><stop offset=".19" stop-color="#b6c5cb"/><stop offset=".4" stop-color="#fbfbf6"/><stop offset=".65" stop-color="#92a9b4"/><stop offset=".94" stop-color="#587280"/><stop offset="1" stop-color="#bdc7c8"/></linearGradient>
+    <linearGradient id="dark" x2="1" y2=".14"><stop stop-color="#183345"/><stop offset=".4" stop-color="#637987"/><stop offset="1" stop-color="#173549"/></linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(17)"><path d="M0 0H7" stroke="#fff" stroke-width="2" opacity=".4"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#paper)"/>
+  <g font-weight="700" text-anchor="middle">
+    <text x="651" y="104" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif" font-size="63">选温差发电材料，怎么算选对了？</text>
+    <path d="M53 78H157M1123 78H1227" stroke="#cfb79e" stroke-width="3"/>
+    <g stroke-linejoin="round">
+      <ellipse cx="228" cy="403" rx="184" ry="37" fill="url(#shade)"/>
+      <g transform="translate(65 197) rotate(-8 160 109)" stroke-width="3">
+        <rect width="306" height="205" rx="13" fill="#815736" stroke="#76512c"/>
+        <rect y="-6" width="306" height="201" rx="13" fill="url(#wood)" stroke="#926b44"/>
+        <rect x="13" y="7" width="280" height="175" rx="6" fill="#72604b" stroke="#816a51"/>
+        <rect x="18" y="12" width="275" height="170" rx="5" fill="#dbc9a8"/>
+        <rect x="65" y="34" width="189" height="130" rx="5" fill="#55432b" opacity=".24"/>
+        <rect x="56" y="25" width="189" height="130" rx="5" fill="url(#dark)" stroke="#334c5b"/>
+        <rect x="56" y="13" width="189" height="130" rx="5" fill="url(#metal)" stroke="#63757b"/>
+        <rect x="56" y="13" width="189" height="130" rx="5" fill="url(#grain)"/>
+        <path d="M60 141H240M60 16H240" stroke="#f9faf6" stroke-width="2"/>
+        <path d="M33 8H271" stroke="#ede2cd" stroke-width="3"/>
+      </g>
+    </g>
+    <text x="228" y="489" font-size="48" fill="#445a68">假设有种材料</text>
+    <text x="228" y="559" font-size="52">同行没选它</text>
+    <text x="228" y="629" font-size="52">计算却显示潜力</text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+      <path d="M400 412H430Q463 412 463 379V301Q463 267 497 267H543M523 248L543 267 523 286" stroke="#466175"/>
+      <path d="M430 412Q463 412 463 445V523Q463 557 497 557H543M523 538L543 557 523 576" stroke="#a34317"/>
+    </g>
+    <circle cx="430" cy="412" r="12" fill="#102c40"/>
+    <path d="M569 412H1224" stroke="#d9c9b4" stroke-width="3"/>
+    <g text-anchor="start">
+      <text x="574" y="235" font-size="51" font-weight="600" fill="#445a68">猜中同行会选什么？</text>
+      <text x="571" y="333" font-size="76" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif">没猜中</text>
+      <text x="574" y="524" font-size="51" font-weight="600" fill="#445a68">值得做一次实测吗？</text>
+      <text x="571" y="622" font-size="76" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif" fill="#a34317">有理由试</text>
+    </g>
+    <g transform="translate(1061 174) rotate(7 74 95)" stroke-linejoin="round">
+      <rect x="18" y="19" width="127" height="163" rx="3" fill="#deceb5" stroke="#99866c" stroke-width="3"/>
+      <rect x="9" y="10" width="127" height="163" rx="3" fill="#f5e8d2" stroke="#ad9777" stroke-width="3"/>
+      <path d="M0 0H96L128 32V163H0Z" fill="url(#sheet)" stroke="#9b8666" stroke-width="3"/>
+      <path d="M96 0V32H128" fill="#eadac3" stroke="#9b8666" stroke-width="3"/>
+      <path d="M16 26H77" stroke="#2e495d" stroke-width="8"/>
+      <path d="M17 52H109M17 70H104M17 88H87M17 118H104M17 136H88" stroke="#aaad9e" stroke-width="5"/>
+      <path d="M110 92L159 141M159 92L110 141" stroke="#2a4358" fill="none" stroke-width="14" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1034 474)" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="94" cy="161" rx="118" ry="20" fill="url(#shade)"/>
+      <path d="M6 16Q46 17 48 54M188 16Q149 17 147 54" fill="none" stroke="#16384a" stroke-width="9"/>
+      <rect x="21" y="34" width="51" height="65" rx="20" fill="url(#dark)" stroke="#102c40" stroke-width="3"/>
+      <rect x="122" y="34" width="51" height="65" rx="20" fill="#b45124" stroke="#8a3612" stroke-width="3"/>
+      <path d="M136 45L136 76" stroke="#dc8556" stroke-width="6"/>
+      <path d="M35 45L35 76" stroke="#8495a0" stroke-width="6"/>
+      <path d="M47 94V115M147 94V115" stroke="#4a4542" stroke-width="8"/>
+      <rect x="20" y="117" width="154" height="28" rx="4" fill="url(#metal)" stroke="#50677a" stroke-width="3"/>
+      <rect x="4" y="144" width="186" height="16" rx="3" fill="url(#brass)" stroke="#97603d" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

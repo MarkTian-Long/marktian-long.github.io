@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#102c40">
+  <title>怎样才算把工作做好？</title>
+  <desc>同一段不像类星体的信号。假如只找类星体，可以跳过。贝尔要求自己尽量弄懂每类信号，因此值得回查。纸卷仅作示意。</desc>
+  <defs>
+    <radialGradient id="paper"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fcf8ef"/></radialGradient>
+    <linearGradient id="roll" x2="0" y2="1"><stop stop-color="#d4c4a8"/><stop offset=".21" stop-color="#fffcf1"/><stop offset=".73" stop-color="#e2d3b9"/><stop offset="1" stop-color="#a49277"/></linearGradient>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#b8aa90"/><stop offset=".37" stop-color="#f2e9d8"/><stop offset=".8" stop-color="#fffdf7"/><stop offset="1" stop-color="#f1e4cf"/></linearGradient>
+    <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#885329"/><stop offset=".3" stop-color="#f3ce96"/><stop offset=".68" stop-color="#9a5a32"/><stop offset=".89" stop-color="#ffe1ac"/><stop offset="1" stop-color="#b77746"/></linearGradient>
+    <linearGradient id="glass" x2=".74" y2=".81"><stop stop-color="#99b0bc"/><stop offset=".38" stop-color="#ebf9ff"/><stop offset="1" stop-color="#bfced6"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#523b22" stop-opacity=".22"/><stop offset="1" stop-color="#523b22" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="20" height="17" patternUnits="userSpaceOnUse"><path d="M20 0H0V17" fill="none" stroke="#859a9c" stroke-width="1.7" opacity=".65"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#paper)"/>
+  <g text-anchor="middle" font-weight="700">
+    <text x="652" y="105" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif" font-size="66">怎样才算把工作做好？</text>
+    <path d="M52 78H258M1022 78H1228" stroke="#cfb79e" stroke-width="3"/>
+    <g transform="rotate(-7 200 342)">
+      <ellipse cx="190" cy="427" rx="170" ry="26" fill="url(#shade)"/>
+      <path d="M151 216H317C383 216 384 358 317 358H151Z" fill="url(#roll)" stroke="#867354" stroke-width="3"/>
+      <path d="M151 216H317C383 216 384 358 317 358H151Z" fill="url(#grid)"/>
+      <ellipse cx="151" cy="287" rx="52" ry="71" fill="#efe4d0" stroke="#867354" stroke-width="3"/>
+      <g fill="none" stroke="#c5b598" stroke-width="2">
+        <ellipse cx="151" cy="287" rx="46" ry="63"/><ellipse cx="151" cy="287" rx="40" ry="56"/><ellipse cx="151" cy="287" rx="34" ry="48"/><ellipse cx="151" cy="287" rx="28" ry="40"/>
+      </g>
+      <ellipse cx="151" cy="287" rx="19" ry="27" fill="#3d3832" stroke="#b89974" stroke-width="5"/>
+      <path d="M151 358H317L263 427H53Q83 358 151 358Z" stroke="#867354" stroke-width="3" fill="url(#sheet)"/>
+      <path d="M151 358H317L263 427H53Q83 358 151 358Z" fill="url(#grid)"/>
+      <path d="M301 360L251 425" fill="none" stroke="#b87e57" stroke-width="2"/>
+      <path d="M51 427H263" stroke="#b4a184" stroke-width="4"/>
+    </g>
+    <g transform="translate(88 446) rotate(-14)" stroke-linejoin="round">
+      <path d="M0 13L45 0H246V26H45Z" fill="#edc38f" stroke="#724621" stroke-width="2"/>
+      <path d="M0 13L17 8V18Z" fill="#102c40"/>
+      <path d="M45 0H246V26H45Z" fill="#bb521f"/>
+      <path d="M45 0H246V7H45Z" fill="#faad5f"/><path d="M45 19H246V26H45Z" fill="#8c3614"/>
+      <rect x="226" width="22" height="26" fill="url(#brass)"/><rect x="248" width="22" height="26" rx="3" fill="#102c40"/>
+    </g>
+    <text x="210" y="543" font-size="56">这段信号</text>
+    <text x="210" y="615" font-size="56">不像类星体</text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+      <path d="M383 412H416Q449 412 449 379V301Q449 267 483 267H530M510 248L530 267 510 286" stroke="#466175"/>
+      <path d="M416 412Q449 412 449 445V523Q449 557 483 557H530M510 538L530 557 510 576" stroke="#a34317"/>
+    </g>
+    <circle cx="414" cy="412" r="12" fill="#102c40"/>
+    <path d="M565 412H1224" stroke="#d9c9b4" stroke-width="3"/>
+    <g text-anchor="start">
+      <text x="575" y="235" font-size="52" font-weight="600" fill="#445a68">假如只找类星体</text>
+      <text x="572" y="333" font-size="76" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif">可以跳过</text>
+      <text x="575" y="524" font-size="52" font-weight="600" fill="#445a68">尽量弄懂每类信号</text>
+      <text x="572" y="622" font-size="76" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif" fill="#a34317">值得回查</text>
+    </g>
+    <g transform="translate(1031 184) rotate(7 79 78)" stroke-linejoin="round">
+      <path d="M20 20H155V176H20Z" fill="#deceb5" stroke="#99866c" stroke-width="3"/>
+      <path d="M9 10H144V166H9Z" fill="#f5e8d2" stroke="#ad9777" stroke-width="3"/>
+      <path d="M0 0H134V98L78 155H0Z" fill="#fffdf6" stroke="#9b8666" stroke-width="3"/>
+      <path d="M134 98Q72 91 78 155Z" fill="url(#roll)" stroke="#9b8666" stroke-width="3"/>
+      <path d="M18 30H101M18 50H84M18 70H58" stroke="#b5b8af" stroke-width="5"/>
+      <path d="M52 76C85 43 135 44 171 72M170 42L175 77 140 81" fill="none" stroke="#304e62" stroke-width="11" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1047 472)">
+      <ellipse cx="98" cy="151" rx="102" ry="20" fill="url(#shade)"/>
+      <path d="M105 102L172 169" stroke="#102c40" stroke-width="31" stroke-linecap="round"/>
+      <path d="M105 102L126 123" stroke="url(#brass)" stroke-width="33"/>
+      <path d="M136 124L176 164" stroke="#536a74" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="65" cy="65" r="65" fill="url(#brass)" stroke="#814a24" stroke-width="3"/>
+      <circle cx="65" cy="65" r="53" fill="url(#glass)" stroke="#6a472f" stroke-width="4"/>
+      <path d="M26 59Q30 26 66 24" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
