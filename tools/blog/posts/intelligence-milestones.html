@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!--
+date:    2027.01
+title:   那些通往智能的里程碑，也许都是过渡产物
+tags:    []
+slug:    intelligence-milestones
+summary: DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。
+category: 技术
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>那些通往智能的里程碑，也许都是过渡产物 — Leo 的思考碎片</title>
+<!-- search-foundation:start -->
+<meta name="description" content="DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。" />
+<link rel="canonical" href="https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html" />
+<link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
+<meta property="og:title" content="那些通往智能的里程碑，也许都是过渡产物" />
+<meta property="og:description" content="DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。" />
+<meta property="og:url" content="https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html" />
+<meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Leo · AI Builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="那些通往智能的里程碑，也许都是过渡产物" />
+<meta name="twitter:description" content="DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。" />
+<meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
+<meta name="twitter:image:alt" content="Leo · AI Builder" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"那些通往智能的里程碑，也许都是过渡产物","description":"DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。","url":"https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html"},"image":["https://marktian-long.github.io/assets/images/og-cover.png"],"author":{"@type":"Person","name":"Leo Liu","url":"https://marktian-long.github.io/"}}</script>
+<!-- search-foundation:end -->
+<meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23f5f4ed'/&gt;&lt;text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c96442'&gt;✍&lt;/text&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080c18; --bg-card:rgba(255,255,255,.04); --bg-subtle:rgba(255,255,255,.07); --border:rgba(255,255,255,.08); --text-1:#f0f4ff; --text-2:#8a95b5; --text-3:#4a5270; --accent:#4f8fff; --clay:#d97757; --clay-soft:rgba(217,119,87,.12); --tag-bg:rgba(217,119,87,.12); --tag-text:#d97757; --code-bg:#0a0f1e; --font:'Source Sans 3',-apple-system,sans-serif; --font-serif:'Libre Baskerville',Georgia,serif; --radius:10px; --max-width:720px; }
+    [data-theme="light"] { --bg:#f5f4ed; --bg-card:#faf9f5; --bg-subtle:#f0eee6; --border:#e8e6dc; --text-1:#141413; --text-2:#5e5d59; --text-3:#87867f; --accent:#2563eb; --clay:#c96442; --clay-soft:rgba(201,100,66,.1); --tag-bg:rgba(201,100,66,.1); --tag-text:#c96442; --code-bg:#ece9e0; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text-1); font-family:var(--font); font-size:15px; line-height:1.75; transition:background .2s,color .2s; }
+    .page-outer { max-width:1008px; margin:0 auto; padding:40px 20px 80px; } .top-bar { margin-bottom:36px; } .back-link,.footer-nav a { color:var(--text-2); text-decoration:none; font-size:13px; } .back-link:hover,.footer-nav a:hover,a:hover { color:var(--clay); }
+    .two-col { display:grid; grid-template-columns:220px minmax(0, 1fr); gap:48px; align-items:start; } .toc-wrap { position:sticky; top:72px; } .toc-card { padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--bg-subtle); } .toc-card-label { display:block; margin-bottom:10px; color:var(--text-3); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+    .toc-list,.toc-sublist { margin:0; padding:0; list-style:none; } .toc-list li { margin:0; } .toc-list a { display:block; padding:5px 8px; border-left:2px solid transparent; border-radius:4px; color:var(--text-2); font-size:.85rem; line-height:1.4; text-decoration:none; transition:color .15s,border-color .15s,background .15s; } .toc-list > li:not(.toc-group) > a { padding-left:38px; } .toc-list a:hover,.toc-list a.toc-active { border-left-color:var(--clay); background:var(--clay-soft); color:var(--clay); } .toc-group-row { display:flex; align-items:stretch; } .toc-group-row > a { flex:1; min-width:0; } .toc-toggle { display:grid; place-items:center; width:28px; margin-right:2px; border:0; border-radius:4px; background:transparent; color:var(--text-3); cursor:pointer; } .toc-toggle:hover,.toc-toggle:focus-visible { background:var(--clay-soft); color:var(--clay); outline:none; } .toc-toggle-icon { display:block; font-size:11px; transition:transform .15s; } .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform:rotate(90deg); } .toc-sublist { padding:1px 0 3px; } .toc-sublist a { padding-left:52px; color:var(--text-3); font-size:.76rem; } .toc-sublist a:hover,.toc-sublist a.toc-active { border-left-color:var(--clay); background:transparent; color:var(--clay); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .post-header { margin-bottom:36px; } .post-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; } .post-date { color:var(--text-3); font-size:13px; } #post-tags { display:inline-flex; flex-wrap:wrap; gap:6px; } .tag { padding:3px 9px; border-radius:20px; background:var(--tag-bg); color:var(--tag-text); font-size:11px; font-weight:500; }
+    .post-title { margin:0 0 14px; color:var(--text-1); font-family:var(--font-serif); font-size:26px; line-height:1.35; } .post-summary { margin:0; padding-left:14px; border-left:3px solid var(--clay); color:var(--text-2); font-size:15px; line-height:1.65; } .divider { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .post-cover,.post-figure { margin:24px 0 32px; } .post-cover img,.post-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-subtle); } .post-figure figcaption { margin-top:8px; color:var(--text-3); font-size:12px; line-height:1.6; }
+    .post-body h2 { margin:40px 0 14px; padding-left:10px; border-left:3px solid var(--accent); color:var(--text-1); font-size:20px; line-height:1.35; scroll-margin-top:60px; } .post-body h2:first-child { margin-top:0; } .post-body h3 { margin:28px 0 10px; color:var(--text-1); font-size:16px; scroll-margin-top:60px; } .post-body p { margin:0 0 16px; color:var(--text-1); } .post-body ul,.post-body ol { margin:0 0 16px; padding-left:20px; } .post-body li { margin-bottom:8px; } .post-body a { color:var(--accent); text-underline-offset:2px; } .post-body strong { color:var(--text-1); font-weight:600; } .post-body code { padding:1px 4px; border-radius:4px; background:var(--code-bg); font-size:.9em; } .post-body pre { margin:0 0 18px; padding:14px 16px; overflow:auto; border-radius:8px; background:var(--code-bg); color:var(--text-1); font-size:13px; line-height:1.7; } .post-body pre code { padding:0; background:transparent; font-size:inherit; } .section-break { margin:32px 0; border:0; border-top:1px solid var(--border); }
+    .blog-table { margin:24px 0 8px; overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); } .blog-table table { width:100%; border-collapse:collapse; font-size:13px; } .blog-table th,.blog-table td { padding:11px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; } .blog-table th { background:var(--bg-subtle); color:var(--text-2); font-size:12px; font-weight:600; } .blog-table tr:last-child td { border-bottom:0; } .chart-note { margin-bottom:24px!important; color:var(--text-3)!important; font-size:12px; line-height:1.6; }
+    .callout { margin:24px 0; padding:16px 18px; border:1px solid rgba(201,100,66,.2); border-radius:var(--radius); background:var(--clay-soft); color:var(--text-2); font-size:14px; } .callout strong { color:var(--clay); }
+    .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); } .post-nav a { display:flex; flex-direction:column; gap:.25rem; max-width:45%; color:var(--text-1); text-decoration:none; } .post-nav-next { align-items:flex-end; margin-left:auto; } .nav-label { color:var(--text-2); font-size:.75rem; } .nav-title { font-size:.875rem; } .post-nav a:hover .nav-title { color:var(--clay); } .footer-nav { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); }
+    @media (max-width:800px) { .page-outer { padding:28px 18px 64px; } .two-col { grid-template-columns:1fr; } .toc-wrap { display:none; } .post-title { font-size:23px; } }
+    .top-bar { position: sticky; top: 16px; z-index: 10; padding: 8px 0; background: var(--bg); }
+    @media (max-width: 800px) { .top-bar { top: 8px; } }
+  </style>
+<style>
+.post-body figure.post-figure:has(> img[src$="/assets/images/blog/intelligence-milestones/r1-demo.webp"]) { display:flow-root; overflow:clip; }
+.post-body figure.post-figure:has(> img[src$="/assets/images/blog/intelligence-milestones/r1-demo.webp"]) > img { border:0; border-radius:0; max-width:none; width:117.647059%; margin:-5.882353% -8.823529%; clip-path:inset(8.888889% 7.500000%); }
+.post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/steps.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/real-games.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure > img[src$="/assets/images/blog/intelligence-milestones/paddle-strategy.svg"] { min-width:0; max-width:100%; }
+.post-body figure.post-figure figcaption { color:var(--text-2); font-size:13px; }
+</style>
+</head>
+<body data-theme="light">
+<script src="../article-runtime.js"></script>
+  <div class="page-outer">
+    <div class="top-bar"><a href="../index.html" class="back-link">← 返回列表</a><a class="review-map-link" href="../../../assets/images/blog/intelligence-milestones/knowledge-review.webp" data-review-alt="从解题草稿到独立下棋，再看调参数、改策略和改进搜索策略如何一步步接近自我改进" data-review-caption="这次改出来的本事，下一轮能不能用来改进自己？">认知回顾</a></div>
+    <div class="two-col">
+      <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、那几行草稿，到底帮了谁？</a></li><li><a href="#section-2">二、先教它写出每一步，再试着擦掉</a></li><li><a href="#section-3">三、眼睛看到的，和脑子里算的</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-4"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-4">四、关掉大模型，再下 512 盘</a></div><ul class="toc-sublist" id="toc-section-4" hidden><li><a href="#section-5">先让 AI 自己下，再让它写程序下</a></li><li><a href="#section-6">这 300 轮里，谁在学下棋？</a></li><li><a href="#section-7">认波斯猫，为什么要看兔子？</a></li></ul></li><li><a href="#section-8">五、第 513 盘，换个新对手</a></li><li><a href="#section-9">六、谁来改进试错的方法？</a></li><li><a href="#section-10">尾声｜那个不能等的人</a></li><li><a href="#section-11">参考资料</a></li></ul></nav></aside>
+      <main>
+        <header class="post-header"><div class="post-meta"><span class="post-date">2027.01</span><span id="post-tags"></span></div><h1 class="post-title">那些通往智能的里程碑，也许都是过渡产物</h1><p class="post-summary">DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。</p></header>
+        <hr class="divider" />
+        <div class="post-body"><figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/paper-flight.webp" alt="一台深蓝色机器吐出演算纸带，纸带在空中折成一架纸飞机" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>纸带飞起来以后，折痕还留在上面。本文开篇概念插画。</figcaption>
+</figure>
+<p>还记得第一次点开 DeepSeek 的「深度思考」吗？</p>
+<p><a href="https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif" target="_blank" rel="noopener noreferrer">DeepSeek 当时的演示</a>里有道配钥匙的题。桌上十把锁，手里十一把钥匙，最坏的情况下得试多少次，才能给每把锁配好钥匙？截下这张图时，模型还在「思考中」。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/r1-demo.webp" alt="DeepSeek 官方演示中，十把锁与十一把钥匙的问题下方正在展开思考过程" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>DeepSeek，2025 年 1 月 20 日 R1 发布演示截帧。界面还显示着「思考中」，模型已经写出了多余一把钥匙这个条件。</figcaption>
+</figure>
+<p>答案还没出来，你已经能检查一件事了。十一把钥匙配十把锁，总有一把用不上。模型注意到了。</p>
+<p>2025 年 1 月 20 日，<a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek 发布 R1</a>，开放模型权重，也让开发者能直接拿到模型输出的思维链。同一时期，<a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">OpenAI 选择不展示 o1 的原始思维链</a>。按 DeepSeek <a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">当时公布的评测</a>，R1 做 2024 年美国数学邀请赛的题，成绩略高于当时的 o1，在 Codeforces 编程竞赛的排名上略低。一个能跟当时最强的推理模型掰手腕的开源模型，连解题草稿也一起交了出来。</p>
+<p>我觉得这是大模型发展史上的一个里程碑。可看着那几页草稿，我又有个疑问。</p>
+<p><strong>如果有一天，AI 不用再写这么长的草稿就能答对，那我们回头看，思维链算不算一个过渡产物？</strong></p>
+<h2 id="section-1">一、那几行草稿，到底帮了谁？</h2>
+<p>比如你在给小朋友检查作业。题目是，买了三盒笔，每盒四支，送出去两支，剩下的平分给两个人。小朋友说，每人三支。</p>
+<p>哪一步错了？可能是乘法算错了，也可能是最后没分对。翻开他的草稿，第一行写着「每盒剩两支，三盒剩六支」。这下看出来了，他把两支笔送了三回。其实三盒一共十二支，送出去两支还剩十支，每人能分到五支。</p>
+<p>对家长来说，草稿帮忙定位错误。对早期的大语言模型来说，写下来的那几行还有个更直接的用处。模型写到「还剩十支」时，前面算出的十二支就摆在眼前，接下来可以用这个结果继续算。要求它直接报一个数，就少了这些中间落脚点。</p>
+<p><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">2022 年的思维链研究</a>做了一件朴素的事。给模型看例题时，连同中间步骤一起示范，再让它做新题。研究人员发现，对足够大的模型，这样做能明显改善一批数学和逻辑题的成绩。到了 <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">o1</a>，研究人员进一步用强化学习训练模型，让它练习怎样换思路、检查错误。在一定范围内，给它更多时间推理，成绩还能继续提高。</p>
+<p>要是把聊天窗口里的「思考过程」折叠起来，我们就看不到草稿了。模型呢？它仍然可以写完这几行再答题。<strong>看不见草稿，和模型没用草稿，是两回事。</strong> 当然，就算让我们读完了，也不能保证影响答案的每个因素都写在上面。</p>
+<p><a href="https://arxiv.org/html/2501.12948v1#S2.SS2.SSS3" target="_blank" rel="noopener noreferrer">DeepSeek 还做过一个实验</a>。研究人员让一个已经预训练过的模型反复做题，要求它先写过程，再报答案。他们没用标准解法给它做示范，也没规定它什么时候该回头检查。</p>
+<p>练着练着，这个叫 R1-Zero 的模型自己学会了回头检查，有时还会换条路再试。不过，它也会反复念叨，几种语言混在一起。正式的 R1 加入了示范数据，改善了这些问题。</p>
+<p>示范能帮它把草稿写清楚。可要是我连草稿都不想要呢？<strong>先教它写草稿，能不能让它最后学会心算？</strong></p>
+<h2 id="section-2">二、先教它写出每一步，再试着擦掉</h2>
+<p><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek 用 R1 的输出训练了六个更小的模型</a>。这件事叫蒸馏。刚才还是一道题的解题过程，转头就成了另一个模型的教材。可学生学会照着老师的办法写，离学会心算还有多远？</p>
+<p>在 R1 发布前一个月，Meta 等机构的研究人员就公开了一个叫 <a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 的实验</a>。他们用的是更早的 GPT-2。借用刚才那道分笔题，可以把它的训练办法想成慢慢擦掉黑板上的算式。</p>
+<p>最初，模型要写出完整解法。接下来，第一行「三乘四等于十二」不用写了。模型在内部算几步，把算出来的状态传下去，接着写剩下的解法。等它适应了，再撤掉下一行。最后，题目和答案之间的文字可以全撤掉，中间仍然留着计算的机会。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/steps.svg" alt="分笔题的三行算式逐步由内部计算接替，最后依然答出每人五支" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>用同一道分笔题示意 Coconut 的训练过程。这里的三步为讲解所设，实验没有规定每道题都这样算。</figcaption>
+</figure>
+<p>把还没写成字的中间结果传给下一步，研究者把这类做法叫作「潜空间推理」。说它像心算，只是为了说明纸面步骤可以省掉。模型内部有没有先算出一个能被我们读作「十二」的东西，光看答案判断不了。</p>
+<p>既然考试时可以省掉草稿，教的时候能不能也省掉？</p>
+<p><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">研究人员真试了</a>。他们给模型同样多的内部计算机会，直接拿题目和答案训练。在一套小学数学应用题上，这样教出来的模型答对了约 14%。先教它写，再一行一行擦掉，答对了约 34%。</p>
+<p><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">论文里还有一组</a>，从练习到考试，一直写全步骤。这组成绩最高，答对了约 43%。</p>
+<p>能说考试时发一张草稿纸，就能把 34% 提到 43% 吗？这两组连平时练的办法都不同。要单独算出那张草稿纸值多少分，得让同一个训练好的模型考两回，一回能写，一回不能写。</p>
+<p>换到一套需要提前想好几步的逻辑题上，Coconut 的成绩却超过了写全步骤的版本。还有几种同样逐步撤掉文字的办法也得了高分。单看这套题，很难说功劳有多少该归给潜空间计算。</p>
+<p>这几组数字让我想改一改以前写过的一句话。在<a href="https://marktian-long.github.io/tools/blog/posts/tech-obsolescence.html" target="_blank" rel="noopener noreferrer">《技术消亡度框架》</a>里，我用过一个小标题，叫「为什么 CoT 会消亡，但合规规则不会」。CoT 是思维链的英文缩写。当时举的例子是，模型已经会分步推理，用户也就不用每次在提示词末尾加一句「请一步一步思考」了。</p>
+<p>现在看，这个例子只够说明，用户可以少打几个字。模型做题时能不能也少写几行？得看题。单凭这几组实验，还看不出主流大模型是不是正在转向「心算」。</p>
+<p>至于教它做题时，草稿的用处甚至可能倒过来。你越想让它将来省掉草稿，今天就越有理由把好草稿留下来。</p>
+<p><strong>一项技术在使用时退了场，仍然可能在教会下一代系统的过程中发挥作用。</strong></p>
+<p>对开发 AI 产品的人，这还有个麻烦。<a href="https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/" target="_blank" rel="noopener noreferrer">OpenAI 对推理模型的研究</a>发现，在同样不让模型生成思维链、也不让它调用工具的条件下，一些新模型比早期模型答对了更多题。回到那个算错题的小朋友，要是纸上只剩一个错答案，你就没法一眼看出，他究竟把两支笔送了几遍。省掉步骤，也可能省掉了人发现问题的机会。</p>
+<h2 id="section-3">三、眼睛看到的，和脑子里算的</h2>
+<p>要是让 AI 陪你玩游戏，你还会盯着它写了几行字吗？</p>
+<p>Manus 联合创始人张涛在北大分享时，<a href="https://fomalhaut647.com/posts/lecture-zhang-tao/" target="_blank" rel="noopener noreferrer">回忆过一次和马斯克的谈话</a>。当时聊到游戏和软件将来会怎么生成。按张涛的转述，马斯克问，语言模型最后生成的字，人还是得用眼睛看，为什么不直接做视觉模型？</p>
+<p>这个问题放在游戏里很有说服力。你操纵角色推开一扇门，当然想直接看到门后的房间。让模型先写一段房间说明，再让你自己想象，游戏就变了。</p>
+<p>再试一次。这回先把房间里的一把椅子往门口挪半米。门还能完全推开吗？光看刚才门打开后的那幅画面，很难说。要提前知道答案，得弄清门往哪边转，椅子挡不挡路。至于椅子是什么花色，算这件事时倒可以省了。</p>
+<p><strong>人想看见什么，和模型需要算出什么，是两个问题。</strong></p>
+<p><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta 的研究人员</a>把机械臂的动作和对应的录像一起交给 V-JEPA 2 继续学，得到一个叫 V-JEPA 2-AC 的版本。机械臂伸手拿东西之前，可以先用它比较几种动作的后果。模型只预测画面里一些特征会怎么变，用不着把整幅画面重新画出来。我们在<a href="https://marktian-long.github.io/tools/blog/posts/video-world-model.html" target="_blank" rel="noopener noreferrer">讨论视频和世界模型的区别</a>时，讲过这种预测为什么能帮机器选动作。</p>
+<p>把机械臂和前面那道分笔题放在一起看。</p>
+<div class="blog-table"><table><thead><tr><th>例子</th><th>可以省掉什么</th><th>还得做什么</th></tr></thead><tbody><tr><td>分笔题</td><td>逐行写出算式</td><td>传递中间结果</td></tr><tr><td>机械臂</td><td>画出完整的下一帧</td><td>比较动作的后果</td></tr></tbody></table></div>
+<p>潜空间推理关心的是，算到一半，能不能不写成字就接着算？这里的 JEPA 要学的是预测。比如，机械臂再往前挪一点，眼前的积木会怎么动？</p>
+<p>算式可以不写，下一帧也可以不画。可这两个例子里，背后都还有个神经网络在干活。</p>
+<p>假如让 AI 写个下棋的程序，写完就把 AI 关了呢？写程序时用到了神经网络，往后每次落子还得再用它吗？</p>
+<h2 id="section-4">四、关掉大模型，再下 512 盘</h2>
+<p>翁家翌在 <a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">OpenAI 做强化学习系统</a>。他做了个<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">围棋实验</a>，拿同一个大模型、同一个对手，试了两种下法。</p>
+<h3 id="section-5">先让 AI 自己下，再让它写程序下</h3>
+<p>第一种，每走一步，翁家翌就把棋盘发给大模型 6.3 Astra，让它报个坐标。对手是围棋程序 Pachi 500。下了 32 盘，大模型赢了 6 盘。</p>
+<p>第二种，先别急着报坐标，给它时间写一个能替自己下棋的程序。这回成绩更惨。第一版程序对上同一个 Pachi，测了 512 盘，只赢了 1 盘。</p>
+<p>可写程序有个好处。棋盘每局都要清空，昨天写下的程序还在，今天能接着改。</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">开发过程持续了 300 轮，程序自己跟自己下了 3.6 万盘</a>。翁家翌选定版本，关掉大模型，又让程序跟 Pachi 下了 512 盘。看下面这张图，最后这 512 盘的成绩，落在蓝线的末尾了吗？</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/weng-pachi.webp" alt="翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>翁家翌，2026 年 12 月 24 日《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。</figcaption>
+</figure>
+<p>顺着蓝线走到头，再往右挪一点，才是那颗单独的蓝色菱形。<strong>关掉大模型以后，程序赢了 384 盘，胜率 75%。</strong></p>
+<p>左边那条忽高忽低的蓝线，记的是开发时的成绩。每轮只跟 Pachi 下 32 盘，多赢一盘，细线就能抬高约 3 个百分点。粗线取的是最近十轮的平均。要是挑细线最高的地方报成绩，胜率能超过九成。</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">实验附录</a>里还有个容易漏看的数字。开发期间，程序也一直在跟指定配置的 KataGo 下棋。定稿后再测，对它只赢了 12.5%。</p>
+<p>再看最初那 32 盘。直接报坐标和花上这么多轮去开发程序，试错的机会也完全不同。拿两组胜率去算「写程序比自己下棋聪明几倍」，没有意义。</p>
+<p>翻开<a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌公开的逐盘记录</a>，还有个挺有意思的对照。下面是首版和选定版各自对阵 Pachi 的第一盘。程序都执黑，先看两张棋盘的上沿。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/real-games.svg" alt="根据公开落子记录复原两盘终局，首版执黑负 88.5 目，选定版执黑胜 3.5 目" width="1280" height="1024" loading="lazy" decoding="async" />
+  <figcaption>按翁家翌公开棋谱逐手复原。左右各取一盘电脑对局，两盘的白棋都是 Pachi 500。</figcaption>
+</figure>
+<p>光看最上面五行，左边只有 10 颗黑子，右边有 44 颗。左边这盘，黑棋输了 88.5 目。右边上沿黑压压的一片，算完整盘却只赢了 3.5 目。只看 75% 这个数字，想不到第一盘赢得这么险。</p>
+<h3 id="section-6">这 300 轮里，谁在学下棋？</h3>
+<p>同样下 512 盘，从赢 1 盘到赢 384 盘。程序到底改了什么？</p>
+<p>我大学打数模的时候，用过模拟退火给神经网络调超参数。训练前有些数得先定下来，比如<a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">学习率</a>，它影响模型每次调整的步子有多大。几个数搭在一起，能试的组合就多了。跑完一组，看过成绩，下一组试什么？这件事我交给了模拟退火。</p>
+<p>可要是我一开始就让它调错了东西呢？</p>
+<p>借用翁家翌<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">打砖块的例子</a>。假设我给挡板写了条规则，球往哪边飞，挡板就跟着往哪边走。它老是接不住球，我就让算法帮我试，挡板移动的速度设成多少最合适。</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/paddle-strategy.svg" alt="同一颗球即将撞左墙。挡板从中间向左追会扑空，预判反弹后向右移才能接住" width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>两边的球路和挡板起点都一样。实心球是现在的位置，虚线是接下来的球路。按翁家翌的例子绘制。</figcaption>
+</figure>
+<p>可你看，球还在往左飞，马上就要撞墙弹到右边了。挡板往左追得越快，离落点反而越远。<strong>我只让它调快慢，它怎么试得出「现在该往右走」呢？</strong></p>
+<p>把「跟着球走」改成「算出落点，提前过去等」，挡板就能在球撞墙之前往右走了。根据反馈，直接改写决定下一步怎么走的那段代码，翁家翌把这个过程叫作「启发式学习」。</p>
+<p>当年我用模拟退火，挑的是下一组要试的数字。换到这里，连「挡板该追什么」都能改。</p>
+<p>回到<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">棋盘</a>，下棋的程序也会调数字。比如碰到某种棋形，它总给一个位置打低分，可每次往后多算几手，又发现下在那里有利。程序就从自己下过的棋里把这条经验记下来，给这一步多加点分。</p>
+<p>改下法这件事，交给了写程序的大模型。每一轮，大模型能看到程序跟三个固定对手各赢了多少。对手到底在哪一手赢了它，大模型看不到。它得拿着这三个胜率，再回去翻程序自己跟自己下的棋谱，想想代码还能怎么改。</p>
+<p>等翁家翌关掉大模型，留下来的有两样东西。约两千行代码，外加一份从自我对弈里攒下来的棋形、落子分数和判断规则。靠着这些，程序不用神经网络也能下棋了。</p>
+<h3 id="section-7">认波斯猫，为什么要看兔子？</h3>
+<p>围棋有明文写下来的规则。换成给程序看一张照片，让它认出里面是只波斯猫呢？</p>
+<p>2026 年 5 月，翁家翌在<a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">一篇谈学习方法的文章</a>里写过，他想不出怎么让 AI 光靠写代码、不靠神经网络，就做好 ImageNet 这套看图识物的测试。每张照片要从一千个类别里选出一个答案。</p>
+<p>七个月后，他<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">公布了大模型写出来的办法</a>。程序先给每个类别打分。假如波斯猫排进了前 25 名，程序还会再核对一次。翁家翌出了个小考题。把「波斯猫」自己的分数遮起来，光看其他类别的得分，还能认出这只猫吗？</p>
+<p>他把训练集里所有波斯猫的照片挑出来，看程序平均还给哪些类别打了高分。你猜，前四名里还有几种猫？</p>
+<figure class="post-figure">
+  <img src="../../../assets/images/blog/intelligence-milestones/persian-cat-check.webp" alt="给波斯猫照片打分时，其他类别按平均得分从高到低排，前四名是安哥拉兔、博美犬、京巴犬和仓鼠" width="1280" height="960" loading="lazy" decoding="async" />
+  <figcaption>排名来自翁家翌公布的训练集统计。动物为 AI 生成的示意图，名次不代表单张照片的识别结果。</figcaption>
+</figure>
+<p>第一名是安哥拉兔，后面跟着博美犬、京巴犬和仓鼠。到第五名，才终于又是猫。</p>
+<p>这可不等于程序最常把波斯猫认成兔子。打个比方，假如每张照片都是波斯猫排第一，兔子排第二，兔子在其他类别里稳居榜首，程序却一次也没认错。</p>
+<p>那兔子得分高，到底该给波斯猫加分，还是扣分？<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌举了个假设</a>。假如真是波斯猫时，兔子和博美犬往往一起得高分，误报时却往往只有兔子得分高。那下次两项都高，就给波斯猫加分。只有兔子高，反倒要扣分。</p>
+<p>实际复查时，程序会看刚才那份排名里的前 512 类。这张照片在这 512 项上的得分，合起来更像过去认对的时候，还是更像误报的时候？</p>
+<p>大模型写下了复查的办法。至于认波斯猫时值得看看兔子的分数，这条线索是程序从照片里学来的。</p>
+<p>所以「纯代码」也得从数据里学。这个不用神经网络的程序，带着约 62 MiB 的学习结果，在验证集上答对了 66%。按<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌列出的对照</a>，超过了早期神经网络 AlexNet 的 56.5%，还没赶上后来 ResNet-18 的 69.8%。换到另外四项视觉任务，这套方法也都落后于对照的神经网络。</p>
+<p><strong>过去觉得走不通的路，有多少是因为当时能试的办法太少？</strong></p>
+<p>多花算力、碰上适合这套办法的题，都可能让成绩变好。这几次试验还分不清各自的作用。</p>
+<p>翁家翌沿着这个方向，提出了一个大胆得多的猜想。等我们用神经网络做出了第一代通用人工智能，能不能请它也写一套不用神经网络的通用智能出来？</p>
+<p>他在<a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">文章末尾</a>写道，<strong>「用神经网络造 AGI 是今天的最优解，是因为我们手上还没有 AGI。」</strong></p>
+<p>我觉得这个猜想最难的地方，藏在第 513 盘棋里。</p>
+<h2 id="section-8">五、第 513 盘，换个新对手</h2>
+<p>回到棋盘。关掉大模型后，<a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">赢了 384 盘的那场测试</a>，对手一直是 Pachi。换个没陪它练过的对手呢？</p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-elo" target="_blank" rel="noopener noreferrer">翁家翌还真试过</a>。程序定稿后，又跟两档不同棋力的 Leela Zero 各下了 64 盘。对上弱一些的那档，赢了 21 盘。对上强的，赢了 10 盘。</p>
+<p>这 128 盘棋测出了程序面对新对手的棋力。我还想知道，<strong>输给新对手以后，程序能自己改掉输棋的毛病吗？</strong></p>
+<p>不妨回到跟 Pachi 下完 512 盘的那一刻。假设第 513 盘来了个新对手。它发现这个程序在某类局面下总会犯错，往后就逮着这个弱点打。已经关掉的大模型，要不要重新打开？</p>
+<p>如果只是让程序坐下来再下一盘，当然不用。要是希望它自己发现「我最近输的十盘棋，其实输在同一个地方」，想出一套新办法，改完以后还要检查原来能赢的棋有没有变差，这些活儿谁来做？</p>
+<p>围棋史上有过一次很容易和这里混在一起的突破。早期 AlphaGo 从人类棋谱起步。到了 <a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/" target="_blank" rel="noopener noreferrer">AlphaGo Zero</a>，研究团队省掉了这一步，让它从自己和自己下棋中学习。三天后，它以 100 比 0 战胜了曾击败李世石的那个版本。</p>
+<p>两次实验拿掉的东西恰好不同。AlphaGo Zero 在学棋时不用人类棋谱，仍然用神经网络。翁家翌的程序可以不用神经网络下棋，开发它的过程里却有个很强的神经网络在反复修改代码。两边都用了自我对弈，两边也都有人事先定好什么叫赢。</p>
+<p>所以我想把「还需不需要它」拆成三个更具体的问题。</p>
+<div class="blog-table"><table><thead><tr><th>问题</th><th>拿围棋程序来试</th></tr></thead><tbody><tr><td>当初怎么学会的？</td><td>拿掉写程序的大模型，谁来设计下法、根据战绩修正它？</td></tr><tr><td>今天能独立用吗？</td><td>关掉大模型，程序能否自己把这一盘下完？</td></tr><tr><td>明天还能怎么进步？</td><td>新对手找到了弱点，谁能定位原因、修改程序，确认它真的变强？</td></tr></tbody></table></div>
+<p>这三问用在日常做产品上也很管用。比如你让 AI 看过一批报销单，帮你写了个检查重复报销的脚本。脚本每天跑得很好，已经不用再付模型调用费。这时财务突然发现，同一张发票拍成照片、再扫描成文件，各报了一次，脚本没认出来。</p>
+<p>如果下次希望 AI 帮你修好脚本，今天该交接什么？除了脚本，还有当初判重的理由、漏掉的两张单据，以及看起来很像却应该分别报销的反例。下次无论交给原来的工程师，还是换个新模型改脚本，都可以拿这批单据考一遍。只交接那段代码，就丢掉了判断它有没有越改越差的依据。</p>
+<p>脚本能独立运行，你可以停掉每天的模型调用。<strong>要连改脚本的人也撤掉，得先看看下次出错时，谁能接手。</strong></p>
+<p>假如接手的又是一个 AI，改好了这一次，下一次遇到从没见过的错，它会更擅长找办法吗？</p>
+<h2 id="section-9">六、谁来改进试错的方法？</h2>
+<p>当年打数模，我把「下一组参数试什么」交给了模拟退火。现在倒过来想，挑参数的那段程序，谁来改？</p>
+<p>假设一共只够跑十次。前三次试下来，有一组成绩特别好。剩下七次，全部用来围着这组数字微调，还是留几次，去试试差得远的组合？怎么分配这十次机会，本身就是一种搜索策略。</p>
+<p>假如 AI 改了这段搜索程序，同样试十次，找出来的参数比以前好。我可以拿新版去给另一个神经网络调参。</p>
+<p>这次换个任务。要改的是搜索程序本身。手里有几十种改法，也只够试十种。</p>
+<p><strong>刚才靠新版搜索程序挑参数，现在能不能让它给自己挑出最值得试的十种改法？</strong></p>
+<p><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌谈到的递归式自我改进</a>，简称 RSI，指的是 AI 自己找出更好的结构和算法来改进自己。刚才的例子里，光挑出十种改法还不够。得有改法真管用，而且下一轮还能用上这次改出来的本事。</p>
+<p><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind 做过一件乍看很像的事</a>。他们用 Gemini 帮忙改进了训练 Gemini 所用的代码。</p>
+<p>训练时，机器要反复做大量相似的计算。工程师把其中一类计算叫作「算子」。写算子的人，得想办法让它在特定芯片上跑得快。由 Gemini 驱动的 AlphaEvolve 找到了更好的拆分办法，让一个关键算子快了 23%。</p>
+<p>整次训练省了多少时间？约 1%。就像工厂里一道工序快了，其他工序还得照常做。再问一句，下次让 Gemini 去研究怎么提速，它会因此更擅长做这项研究吗？这个数字回答不了。</p>
+<p>我想做个实验。让新旧两个版本的 AI 做同一批陌生题，给它们同样的时间和算力。新版一上来就赢，可能只是原本会做的题更多。<strong>我想看的是，两边各自碰过一次壁之后，谁能多想出几个管用的办法。</strong></p>
+<p>假如旧版错了十道，新版只错两道，光比谁能多改对几道，旧版占了便宜。不妨挑出两边都栽了跟头的地方，各自找原因、改一轮。再换一批容易栽同样跟头的新题，看谁的办法还管用。</p>
+<p>那新题和练习题差多少才合适？<a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">微软亚洲研究院等团队</a>让一个编程智能体看着练习题的得分，帮另一个智能体改工作指南、工具，甚至代码。改完以后，换上同类的新题，五项测试的成绩都涨了。</p>
+<p>要是连游戏规则也换了呢？<a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">另一组研究者</a>让模型在五个游戏上练习，给它两次机会改动整套辅助程序。另外藏起二十个游戏，每个版本都去考一次，考试结果不许拿回来指导修改。</p>
+<p>研究者做了 27 组实验。两轮修改后，二十个新游戏上的成绩平均涨了 2.8 分。考虑到各组结果的波动，研究者还不能排除没有改善、甚至略有退步的可能。</p>
+<p>两项研究的条件不同，成绩不能直接比。第一项里，动手改程序的和上考场的是两个智能体。第二项里，模型能动手改自己的程序，可一到那二十个新游戏，修改就停了。想知道到了新游戏谁更会改自己，还得让新旧版本在这里各试着改一轮。</p>
+<p>我在<a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">《AI 研发已经开始自我加速，但这还不是 RSI》</a>里讨论过，研究问题由谁选择、结果由谁解释、原来的评价标准还算不算数，这些判断会影响整个过程能走多远。</p>
+<p>拿那个查报销单的脚本来说，只奖励少漏报，把所有发票都拦下来就能得满分。财务可就忙坏了。所以我还会把原来能过的单据再跑一次，看它为了解决新问题，弄坏了哪些旧本事。</p>
+<p>至于翁家翌那个更大胆的猜想，我想沿用他在棋盘上做的那个动作，关掉帮忙写程序的大模型。连着换几批新问题，如果留下的程序还能一次次找到更管用的改法，又保住了原来的本事，我就愿意多信几分。</p>
+<h2 id="section-10">尾声｜那个不能等的人</h2>
+<p>读到翁家翌那句关于第一代通用智能的话，我想起了 DeepSeek 算子工程师刘胜与的<a href="https://tech.ifeng.com/c/8zDpYUeadDC" target="_blank" rel="noopener noreferrer">年终总结</a>。</p>
+<p>他在文末回忆 2026 年的夏天。那时做一个算子，设计可以花一天，写代码又是一天，调半天，接着再花两三天优化。</p>
+<p>到了年末，他还在看算子怎么写。只不过这回，他得去看模型写代码时试过哪些办法，给它准备数据，打磨工具，告诉它哪里还能改。</p>
+<p>当时有人开玩笑说，模型进步这么快，干脆先睡一觉，醒来等更好的模型替你干。他说自己还睡不了。</p>
+<p>他在<a href="https://tech.ifeng.com/c/8zDpYUeadDC" target="_blank" rel="noopener noreferrer">文中</a>写道，「如果现在不做，那『届时的模型』就不会到来。」</p>
+<p>这大概是做这份工作最别扭的地方。你得先亲手把一个算子调到足够好，才看得出模型选的办法慢在哪里。等你把这些教会了它，下一次碰到相似的问题，别人也许就不必再来找你了。</p>
+<p>再看开头 R1 配钥匙的那页草稿。刚才我们拿它检查模型有没有发现多了一把钥匙。假如另一个模型读过许多这样的解法，有一天它连这行字都不用写就能答对，那这页草稿算不算过渡产物？</p>
+<p>我想，算。可要是有人打算因此把教材里的解题过程全删掉，我会请他先等等。</p>
+<p><strong>只看最后交上来的答案，你很难知道它当初是靠什么学会的，也看不出下次答错了，谁还能教它。</strong></p>
+<h2 id="section-11">参考资料</h2>
+<h3 id="section-12">模型发布与实验室报告</h3>
+<ul><li><a href="https://cdn.deepseek.com/api-docs/deepseek_r1_example.gif" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布演示原图，锁与钥匙</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布公告</a></li><li><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">DeepSeek-R1 与 R1-Zero 的训练与评测</a></li><li><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">OpenAI 对 o1 推理训练与展示策略的说明</a></li><li><a href="https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/" target="_blank" rel="noopener noreferrer">OpenAI 对无思维链能力与可监控性的研究</a></li><li><a href="https://deepmind.google/blog/alphago-zero-starting-from-scratch/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaGo Zero 从零开始</a></li><li><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer">Google DeepMind，AlphaEvolve 优化训练计算</a></li></ul>
+<h3 id="section-13">研究论文与预印本</h3>
+<ul><li><a href="https://arxiv.org/html/2501.12948v1#S2.SS2.SSS3" target="_blank" rel="noopener noreferrer">DeepSeek-R1 技术报告，R1-Zero 的训练要求与示例</a></li><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Wei 等，思维链提示实验</a></li><li><a href="https://arxiv.org/html/2412.06769v1" target="_blank" rel="noopener noreferrer">Coconut 论文，第 3 节及表 1</a></li><li><a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener noreferrer">Meta，V-JEPA 2 与动作预测</a></li><li><a href="https://www.mdpi.com/2504-4990/7/2/50" target="_blank" rel="noopener noreferrer">El Amoury 等，用模拟退火搜索神经网络超参数</a></li><li><a href="https://arxiv.org/abs/2611.31794" target="_blank" rel="noopener noreferrer">AGL-SKILL，编程智能体改进技能的实验</a></li><li><a href="https://arxiv.org/abs/2610.30499" target="_blank" rel="noopener noreferrer">Lehmann 与 Vahdati，ARC-AGI-3 留出测试</a></li></ul>
+<h3 id="section-14">个人实验与履历</h3>
+<ul><li><a href="https://trinkle23897.github.io/learning-beyond-gradients/" target="_blank" rel="noopener noreferrer">翁家翌，Learning Beyond Gradients</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer">翁家翌，Beating Neural Nets with Code，含实验附录</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-go" target="_blank" rel="noopener noreferrer">翁家翌，300 轮围棋胜率曲线</a></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-elo" target="_blank" rel="noopener noreferrer">翁家翌，定稿后对两档 Leela Zero 的补测</a></li><li><a href="https://github.com/Trinkle23897/beating-neural-nets/tree/0a8b3111993b4d71584fcee4a73641dab42c0d54/go/6.3" target="_blank" rel="noopener noreferrer">翁家翌，围棋测试逐盘记录，首版与选定版</a></li><li><a href="https://trinkle23897.github.io/cv/" target="_blank" rel="noopener noreferrer">翁家翌个人履历</a></li></ul>
+<h3 id="section-15">演讲整理与年终总结转载</h3>
+<ul><li><a href="https://fomalhaut647.com/posts/lecture-zhang-tao/" target="_blank" rel="noopener noreferrer">张涛北大分享整理，游戏与软件交互部分</a></li><li><a href="https://tech.ifeng.com/c/8zDpYUeadDC" target="_blank" rel="noopener noreferrer">刘胜与年终总结节选，凤凰网转载</a></li></ul>
+<h3 id="section-16">站内延伸阅读</h3>
+<ul><li><a href="https://marktian-long.github.io/tools/blog/posts/tech-obsolescence.html" target="_blank" rel="noopener noreferrer">技术消亡度框架</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/video-world-model.html" target="_blank" rel="noopener noreferrer">视频已经能“生成未来”，为什么还不等于会预测世界？</a></li><li><a href="https://marktian-long.github.io/tools/blog/posts/ai-rd-self-acceleration-rsi.html" target="_blank" rel="noopener noreferrer">AI 研发已经开始自我加速，但这还不是 RSI</a></li></ul></div>
+        <section class="continue-reading" id="continueReading" hidden aria-labelledby="continueReadingHeading">
+  <h2 class="continue-reading-heading" id="continueReadingHeading">继续阅读</h2>
+  <div class="continue-reading-list" id="continueReadingList"></div>
+</section>
+        <nav class="post-nav" id="postNav"><a class="post-nav-prev" id="navPrev" style="display:none" href="#"><span class="nav-label">← 上一篇</span><span class="nav-title" id="navPrevTitle"></span></a><a class="post-nav-next" id="navNext" style="display:none" href="#"><span class="nav-label">下一篇 →</span><span class="nav-title" id="navNextTitle"></span></a></nav>
+        <nav class="footer-nav"><a href="../index.html">← 返回列表</a></nav>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.post-body h2[id], .post-body h3[id]');
+      var links = document.querySelectorAll('.toc-list a');
+      function setGroupExpanded(group, expanded) {
+        var toggle = group && group.querySelector('.toc-toggle');
+        var sublist = group && group.querySelector('.toc-sublist');
+        if (!toggle || !sublist) return;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        sublist.hidden = !expanded;
+      }
+      document.querySelectorAll('.toc-toggle').forEach(function(toggle){
+        toggle.addEventListener('click', function(){
+          setGroupExpanded(toggle.closest('.toc-group'), toggle.getAttribute('aria-expanded') !== 'true');
+        });
+      });
+      if (!sections.length || !links.length) return;
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var active = Array.prototype.find.call(links, function(link){ return link.getAttribute('href') === '#' + id; });
+          links.forEach(function(link){ link.classList.toggle('toc-active', link === active); });
+          if (active) setGroupExpanded(active.closest('.toc-group'), true);
+        });
+      }, { rootMargin:'-20% 0px -70% 0px' });
+      sections.forEach(function(section){ observer.observe(section); });
+    })();</script>
+<script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>

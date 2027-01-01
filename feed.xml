@@ -5,6 +5,12 @@
     <link>https://marktian-long.github.io/tools/blog/</link>
     <description>Leo Liu 关于 AI 技术、产品、商业、行业与实践的长期思考。</description>
     <item>
+      <title>那些通往智能的里程碑，也许都是过渡产物</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/intelligence-milestones.html</guid>
+      <description>DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。</description>
+    </item>
+    <item>
       <title>GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片</title>
       <link>https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/gpt-6-3-astra.html</guid>
@@ -117,12 +123,6 @@
       <link>https://marktian-long.github.io/tools/blog/posts/video-model-evolution.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/video-model-evolution.html</guid>
       <description>三年前，视频模型连人物的手和一盘意大利面都很难保持正确；今天，“画面像真的”反而越来越不够用了。真正拉开差距的，正在变成模型能否持续保持状态、可靠兑现创作意图，并在出错后保留已经正确的部分——最终让一个可用结果越来越少依赖运气。</description>
-    </item>
-    <item>
-      <title>多模态到底统一了什么？</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/multimodal-unification.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/multimodal-unification.html</guid>
-      <description>多模态不是一种固定架构，也不意味着文字、图片、声音和视频最终都要塞进一个万能模型。更有用的理解方式，是分别看模型能理解哪些模态、能生成哪些模态，不同信息怎样逐渐进入同一个理解过程，以及最终的能力由一个模型还是整个系统完成。</description>
     </item>
   </channel>
 </rss>

@@ -6,6 +6,97 @@
   },
   "posts": [
     {
+      "slug": "intelligence-milestones",
+      "date": "2027.01",
+      "title": "那些通往智能的里程碑，也许都是过渡产物",
+      "summary": "DeepSeek-R1 的解题草稿成了小模型的教材，翁家翌让大模型写的围棋程序也能独自下棋了。看一项技术能不能退场，得分开看当初靠谁学会，今天能否独立做，明天碰了壁又靠谁改。",
+      "category": "技术",
+      "tags": [],
+      "topics": [
+        "技术生命周期",
+        "模型能力"
+      ],
+      "concepts": [
+        "思维链",
+        "潜空间推理",
+        "启发式学习",
+        "自我对弈",
+        "递归式自我改进"
+      ],
+      "share_quote": "一项技术在使用时退了场，仍然可能在教会下一代系统的过程中发挥作用。",
+      "relations": [
+        {
+          "slug": "tech-obsolescence",
+          "type": "revises"
+        },
+        {
+          "slug": "ai-rd-self-acceleration-rsi",
+          "type": "companion"
+        }
+      ],
+      "url": "posts/intelligence-milestones.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/intelligence-milestones/paper-flight.webp",
+            "alt": "一台深蓝色机器吐出演算纸带，纸带在空中折成一架纸飞机",
+            "caption": "纸带飞起来以后，折痕还留在上面。本文开篇概念插画。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/r1-demo.webp",
+            "alt": "DeepSeek 官方演示中，十把锁与十一把钥匙的问题下方正在展开思考过程",
+            "caption": "DeepSeek，2025 年 1 月 20 日 R1 发布演示截帧。界面还显示着「思考中」，模型已经写出了多余一把钥匙这个条件。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/steps.svg",
+            "alt": "分笔题的三行算式逐步由内部计算接替，最后依然答出每人五支",
+            "caption": "用同一道分笔题示意 Coconut 的训练过程。这里的三步为讲解所设，实验没有规定每道题都这样算。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/weng-pachi.webp",
+            "alt": "翁家翌的原图中，蓝色胜率曲线上下起伏，右边的菱形标出另测的 75%",
+            "caption": "翁家翌，2026 年 12 月 24 日《Beating Neural Nets with Code》原图。蓝线跟踪 6.3 写的程序，橙线是 6.2 写的程序，紫红虚线是 6.3 自己下的成绩。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/real-games.svg",
+            "alt": "根据公开落子记录复原两盘终局，首版执黑负 88.5 目，选定版执黑胜 3.5 目",
+            "caption": "按翁家翌公开棋谱逐手复原。左右各取一盘电脑对局，两盘的白棋都是 Pachi 500。",
+            "width": 1280,
+            "height": 1024
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/paddle-strategy.svg",
+            "alt": "同一颗球即将撞左墙。挡板从中间向左追会扑空，预判反弹后向右移才能接住",
+            "caption": "两边的球路和挡板起点都一样。实心球是现在的位置，虚线是接下来的球路。按翁家翌的例子绘制。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/intelligence-milestones/persian-cat-check.webp",
+            "alt": "给波斯猫照片打分时，其他类别按平均得分从高到低排，前四名是安哥拉兔、博美犬、京巴犬和仓鼠",
+            "caption": "排名来自翁家翌公布的训练集统计。动物为 AI 生成的示意图，名次不代表单张照片的识别结果。",
+            "width": 1280,
+            "height": 960
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/intelligence-milestones/knowledge-review.webp",
+          "alt": "从解题草稿到独立下棋，再看调参数、改策略和改进搜索策略如何一步步接近自我改进",
+          "caption": "这次改出来的本事，下一轮能不能用来改进自己？",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "gpt-6-3-astra",
       "date": "2026.12",
       "title": "GPT-6.3 Astra 到底升级了什么？从看笔杆猜字到做一部三维短片",
