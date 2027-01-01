@@ -6,6 +6,65 @@
   },
   "posts": [
     {
+      "slug": "ai-tasks-and-jobs",
+      "date": "2027.01",
+      "title": "当 AI 开始按任务工作，公司还需要岗位和层级吗？",
+      "summary": "AI 让一个人能接连做完原本要过好几个人手的活。可当每个人都能拿出一套能跑的方案，谁来决定哪一套上线？顺着一次交接往下看，就能分清哪些岗位可以合并，哪些决定还需要上级。",
+      "category": "行业",
+      "tags": [],
+      "topics": [
+        "产业史",
+        "人机协作"
+      ],
+      "concepts": [
+        "任务分配",
+        "雇佣关系",
+        "决策权",
+        "企业边界",
+        "管理层级"
+      ],
+      "share_quote": "一个岗位能拆出多少件事交给 AI，和剩下的事还值不值得单独雇一个人做，得分开算。",
+      "relations": [
+        {
+          "slug": "llm-reshapes-software-roles",
+          "type": "revises"
+        }
+      ],
+      "url": "posts/ai-tasks-and-jobs.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/ai-tasks-and-jobs/one-desk.webp",
+            "alt": "一张工作桌上放着产品界面草图，电脑屏幕上并排显示代码和运行效果，旁边是一段视频的剪辑画面",
+            "caption": "产品设计、写代码和剪视频，三种工作出现在同一张桌上。AI 生成概念插画。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/ai-tasks-and-jobs/product-handoff.svg",
+            "alt": "过去产品经理等代码部署到测试环境再验收，现在可以和 AI 边改边试，提交后仍由开发者审阅",
+            "caption": "在 Korr 的项目里，产品经理能更早试到实际效果。开发者仍然要看代码。根据其项目复盘绘制。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/ai-tasks-and-jobs/truck-dispatch.svg",
+            "alt": "左侧车辆回场后读取行程记录，右侧调度员在车辆返程前为它匹配另一家货主的货物",
+            "caption": "记录行程方便货主管车，途中通信方便承运人调车。根据 Baker 与 Hubbard 的货运研究绘制，图示不表示作用大小。",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-tasks-and-jobs/knowledge-review.webp",
+          "alt": "从产品经理提交代码，到团队重新分工和企业选择自营或外包的推理对照",
+          "caption": "沿着一件工作往下看。哪一次交接省了，谁来处理新出现的分歧，剩下的职责还要不要放在同一个岗位上？",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "intelligence-milestones",
       "date": "2027.01",
       "title": "那些通往智能的里程碑，也许都是过渡产物",
