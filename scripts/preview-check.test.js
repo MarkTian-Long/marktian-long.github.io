@@ -80,9 +80,10 @@ test('Read each chapter conclusion, check review and mobile zoom for the model/p
       const texts = (await claims.allTextContents()).map(t=>t.trim());
       const sections = await page.locator('.post-body h2').allTextContents();
       assert.ok(sections.filter(t=>/^[一二三四]、/.test(t.trim())).length===4);
-      for (const snippet of ['分开回答','先办什么','订单状态','旧模型','下一步','查重','按原计划','分开决定']) {
-        assert.ok(texts.some(t=>t.includes(snippet)), 'Missing answer: '+snippet);
-      }
+      const draft = read('drafts','blog', slug+'.md').toString('utf8').split('## 参考资料')[0];
+      const expected = [...draft.matchAll(/\*\*([^*\n]+)\*\*/g)].map(m=>m[1].trim());
+      assert.equal(expected.length,8);
+      assert.deepEqual(texts,expected);
       assert.equal(await page.locator('.post-body table tbody tr').count(),3);
       assert.ok(texts.at(-1).includes('分开决定'));
       assert.ok(await claims.last().evaluate(node=>parseInt(getComputedStyle(node).fontWeight,10)>=600));
