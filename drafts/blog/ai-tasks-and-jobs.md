@@ -4,7 +4,7 @@ tags: []
 topics: ["产业史","人机协作"]
 concepts: ["任务分配","雇佣关系","决策权","企业边界","管理层级"]
 share_quote: "一个岗位能拆出多少件事交给 AI，和剩下的事还值不值得单独雇一个人做，得分开算。"
-relations: [{"slug":"ai-industry-history-mechanisms","type":"builds_on"},{"slug":"llm-reshapes-software-roles","type":"revises"}]
+relations: [{"slug":"llm-reshapes-software-roles","type":"revises"}]
 review_map: {"src":"assets/images/blog/ai-tasks-and-jobs/knowledge-review.webp","alt":"从产品经理提交代码，到团队重新分工和企业选择自营或外包的推理对照","caption":"沿着一件工作往下看。哪一次交接省了，谁来处理新出现的分歧，剩下的职责还要不要放在同一个岗位上？"}
 ---
 
