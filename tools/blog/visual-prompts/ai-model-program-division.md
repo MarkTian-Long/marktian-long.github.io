@@ -75,7 +75,7 @@ MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 20
 
 ## 页面复核
 
-候选浏览器验收待执行。
+[候选构建与浏览器实测](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53151922215)通过。源稿 SHA-256 `3e8d7b6b5493f1a2c31d5f0eb692e7acab79f39942055df9cbf7f331e4e27bdd`，预览 HTML SHA-256 `1330b2815797ff2a6a94ad4ab1d32d74631e5b9958a1aedf56f9f00c6b6a66cf`。桌面与手机各测明暗主题。手机适屏与原尺寸查看分开核对，复查首图、表格、参考资料，回顾图按需加载、首次失败提示、再次打开、放大、平移、Esc 和焦点返回。仅原预览，无正式发布。
 
 <details>
 <summary>回顾图可编辑图源 · 场景与文字分层</summary>
