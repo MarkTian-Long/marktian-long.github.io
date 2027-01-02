@@ -5,12 +5,7 @@ const { collectPostImagePaths, validateImageContract } = require('./blog-image-c
 const PUBLIC_FILES = [
   'tools/blog/previews/ai-tasks-and-jobs.html',
   'tools/blog/previews/intelligence-milestones.html',
-  'assets/images/blog/can-ai-ask-questions/pulsar-chart.webp',
-  'assets/images/blog/can-ai-ask-questions/what-counts.svg',
-  'assets/images/blog/can-ai-ask-questions/red-timing.svg',
-  'assets/images/blog/can-ai-ask-questions/two-judgments.svg',
   'tools/blog/previews/can-ai-ask-questions.html',
-  'assets/images/blog/can-ai-ask-questions/knowledge-review.webp',
   'tools/blog/previews/gpt-6-3-astra.html',
   'tools/blog/previews/ai-model-program-division.html',
   'assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp',
