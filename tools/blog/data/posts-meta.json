@@ -6,6 +6,68 @@
   },
   "posts": [
     {
+      "slug": "ai-model-program-division",
+      "date": "2027.01",
+      "title": "当 AI 成为软件的一部分，模型与程序应该怎样分工？",
+      "summary": "模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。",
+      "category": "技术",
+      "tags": [
+        "决策框架"
+      ],
+      "topics": [
+        "AI系统设计",
+        "Agent"
+      ],
+      "concepts": [
+        "模型与程序分工",
+        "类型化输出",
+        "工单路由",
+        "动态选路",
+        "证据选择",
+        "规则沉淀"
+      ],
+      "share_quote": "让模型查到哪一步，允许它直接改什么，要分开决定。",
+      "relations": [
+        {
+          "slug": "human-ai-boundary-shift",
+          "type": "builds_on"
+        }
+      ],
+      "url": "posts/ai-model-program-division.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp",
+            "alt": "客服模型返回队列名后程序直接派单，实验助手多步排查后提交线索等待核实。",
+            "caption": "模型走了多少步，不能告诉你它能决定多少事。两种使用方式的对照，AI 生成概念示意。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/ai-model-program-division/ticket-replay.webp",
+            "alt": "同一工单先送调查，补统计退款时，只存队列要重读消息，保留两项判断可以直接计数。",
+            "caption": "假设退款定义不变、原判断仍可用，两种分单方式的差别要到改报表时才显出来。AI 生成概念示意。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/ai-model-program-division/same-week.webp",
+            "alt": "排查时按日期追查重复计数，汇报时不能把事后选中的七天自动当成原定周期。",
+            "caption": "两个情境都能按天查数。区别在于选出的日期是排查线索，还是要写进上线依据。AI 生成概念示意。",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/ai-model-program-division/model-program-recall.webp",
+          "alt": "模型识别意图、按线索选路，程序核对业务事实与权限。只存调查队列会漏算退款，分别保留两项判断就能按不同规则使用。模型读准整页可试撤拆行，查重可靠且漏查代价高时可设为必查。能查明原因不等于能改报告。",
+          "caption": "插画为示意。0.99 和 0.94 来自 TypeSafe 的工单示例，十分钟来自 Meta 的一次排查。挑选七天是另一种情境。账单对照、自动查重和核准重算为设计示例。",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "can-ai-ask-questions",
       "date": "2027.01",
       "title": "AI 真的不会提问题吗？",
