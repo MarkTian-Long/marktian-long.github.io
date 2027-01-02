@@ -1,6 +1,6 @@
 # AI 真的不会提问题吗？｜同稿审查
 
-[唯一工作稿](../can-ai-ask-questions.md) · 2027-01-02 · 当前稿 blob e02b7e1ea1d44a0d95b63cab011673bbccbdc90d · [图像制作记录](../../../tools/blog/visual-prompts/can-ai-ask-questions.md)
+[正式源稿](../../../docs/blog/can-ai-ask-questions.md) · [正式文章](https://marktian-long.github.io/tools/blog/posts/can-ai-ask-questions.html) · 2027-01-02 · 正式稿 blob e02b7e1ea1d44a0d95b63cab011673bbccbdc90d · [图像制作记录](../../../tools/blog/visual-prompts/can-ai-ask-questions.md)
 
 ## 原始诉求与本轮约定
 
@@ -44,7 +44,16 @@
 - 已核对 posts-meta 与原待办后续证据，自动化科研后续材料中关于任务优先级的观点没有替代本题。其他工作价值或产品文章只存在词语重合，不追加链接。技术、概念解析、模型能力和评测体系暂留，概念改为目标形成等，终稿时重新核定。
 - 同稿审校读取 e78f70a7、22198cd2，依据 v104 及本次 SOP 补充、认知规范和 Checklist 各类适用项回归。收紧口语假说、内外动机、图中箭头、提问与日志时序；未把未经证实的动机或思想实验转作经历。单一摘要框，正文与文末各 21 个唯一来源，未更改任何已发布文章。正文反馈、独立试读、图文复核均依各自证据，正式发布项未执行。
 
-## 同稿页面
+## 发布前的同稿预览
 
-- 文章关系与[前次验收](https://github.com/MarkTian-Long/marktian-long.github.io/blob/cc21d31afa3a3a60cc87f8064b9273d637155368/drafts/blog/reviews/can-ai-ask-questions.md)一致。沿用原预览授权，未确认终稿或正式发布。
+- 文章关系与[前次验收](https://github.com/MarkTian-Long/marktian-long.github.io/blob/cc21d31afa3a3a60cc87f8064b9273d637155368/drafts/blog/reviews/can-ai-ask-questions.md)一致。此阶段仅获同稿预览授权。
 - 本轮候选 HTML 42559 B，SHA-256 c2de886a829672b2634d26c161c854138d313dc423025cda06b6b0aca386bf07。核对 9 条推断与图中位置。首图检查、107 项回归和公开目录检查通过。桌面及手机明暗主题检查包含回顾图与 21 项参考资料。另测 320、390、1280 像素明暗六组，摘要 64 字符，导语 220 字符、4 段，页面无横向溢出，图源折叠交互正常。抽看首屏、导语至第一节、回顾图。公开目录变化只有同址预览页。未改正式索引或旧文。
+
+## 2027 年 1 月 2 日正式发布与复盘
+
+作者要求检查无误后正式发布并更新相关文档。[确认预览](https://github.com/MarkTian-Long/marktian-long.github.io/blob/57ebc86efbf6900717f61faf73a91cc530a37fd2/drafts/blog/can-ai-ask-questions.md)与[发布提交](https://github.com/MarkTian-Long/marktian-long.github.io/commit/2358f569353b5c02b305db694a2bb041274196d5)中的唯一正式源稿逐字一致，四张正文图与独立回顾图字节一致。旧预览改为静态跳转页，实测能保留第六节锚点。
+
+- 复核贝尔自述、访谈与图源许可，保留当年巡天和假设交给 AI 两个不同场景。红球日志第 34、35、36、40 步支持先记录疑问再观察结果和归零重试。实验没有检验改变总任务。钢块实验的两处 Wiley 链接在本次直接请求时返回 403，已用出版方全文和作者预印本核对内容。不能把机器识别信号和研究者接着提问合成机器独立发现人类盲点的证据。
+- 按当期词典核对技术、概念解析、模型能力、评测体系和五个概念。第六节收回旧文依据专家选择分歧推出能力上限的判断，保留对 automated-research 的 revises 关系，未修改旧文。分享句逐字出自第三节。
+- 219 项发布测试通过，公开目录构建与检查通过。正式页 SHA-256 为 9a56ae7a09097f0c9566b65a38f45fac344051a0d4fc33a92a5349fdcdff9cd1。核对[部署记录](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53236926875)与线上正文、五张图、元数据、共享资源、搜索资产、站点地图和 RSS 前 20 条。新文位于 2027 年 1 月普通归档首位，搜“真的不会提问题”可打开正式页。桌面和手机深浅主题均已检查，目录、图片许可、21 条资料、回顾图放大和旧文关系正常。本地另测了首图和回顾图加载失败。
+- 上轮压缩开头后，摘要丢了能给出的回答，导语让试读者期待一次并未进行的照片实测。本轮把两种问题分别写入[写作流程](../../../tools/blog/governance/blog-sop.md#发布文章的固定开头格式)和[终审检查](../../../tools/blog/governance/blog-review-checklist.md)。前者说明如何分配内容，后者要求检验读者预期与后文证据是否一致。未增字数门槛、篇幅配额或作者审批。图源说明与许可的折叠方式已有写作指南和生成器支持。未发现需修改分类词典、图表规则、系列规划或发布契约的事项。

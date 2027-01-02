@@ -2,9 +2,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),test=require('node:test'),cp=require('node:child_process'),z=require('node:zlib'),crypto=require('node:crypto');
 const {chromium}=require('@playwright/test'),sharp=require('sharp');
 const {createStaticServer}=require('./equivalence/servers');
-const APPROVED='91ceb47992982427ae8ef95f237488024ec9a130', slugs=['ai-model-program-division'];
+const APPROVED='a3f94c88cfe3bd94a0705e6a45264a2d63c015ce', slugs=['ai-model-program-division'];
 const root=path.resolve(__dirname,'..'),site='https://marktian-long.github.io';
-const online=false;
+const online=true;
 const env={...process.env};delete env.NODE_TEST_CONTEXT;
 function run(cwd,cmd,args){
  const result=cp.spawnSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:32*1024*1024,env});
@@ -13,51 +13,9 @@ function run(cwd,cmd,args){
  return result.stdout.trim();
 }
 function emit(name,b){const arr=b.toString('base64').match(/.{1,1600}/g);arr.forEach((v,i)=>console.log('MLDATA_'+name+'_'+i+'_'+arr.length+'_'+v+'|'))}
-async function prepare(){
- const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'blog-candidate-'));
- const git=(...args)=>run(tmp,'git',args);
- git('init','-q');
- const local=cp.spawnSync('git',['cat-file','-e',APPROVED+'^{commit}'],{cwd:root}).status===0;
- git('fetch','--no-tags','--depth=1',local?root:'https://github.com/MarkTian-Long/marktian-long.github.io.git',APPROVED);
- git('checkout','--detach','-q',APPROVED);
- fs.cpSync(path.join(root,'scripts/node_modules'),path.join(tmp,'scripts/node_modules'),{recursive:true,verbatimSymlinks:true});
- console.log('MLBASE',git('rev-parse','HEAD'),git('status','--short','--branch'));
-
- const slug=slugs[0],src='drafts/blog/'+slug+'.md';
- assert.equal(git('rev-parse','HEAD'),APPROVED);
- git('diff','--name-only');git('diff','--cached','--name-only');
- const preview=await require('./blog-preview-session.js').runPreviewSession({rootDir:tmp,mode:'candidate',sourcePath:src,outputDir:'build/candidate-site/blog-preview/model-check',evidenceDir:'build/blog-preview-evidence/model-check',emitApproved:false});
- assert.equal(preview.sourceSha256,'ffe1b1015a3ef5dc8325bb91c71932a8321f55531b869bba1a5fb179f9eeefbe');
- assert.equal(preview.previewSha256,'ace54a2fa34d5df1b543b06e361cf34b582710612f4f50823c948c65bbd60582');
- assert.equal(digest(fs.readFileSync(path.join(tmp,preview.previewPath))),preview.previewSha256);
- assert.ok(preview.automationPassed && preview.views.length===4);
- console.log('MLPREVIEW',preview.sourceSha256,preview.previewSha256,preview.reviewSync.relations,preview.images.length);
- const args=['tools/blog/publish.js','--slug',slug,'--approved-ref',APPROVED,'--date','2027.01','--prepare'];
- run(tmp,process.execPath,[...args,'--dry-run']);
- const report=run(tmp,process.execPath,args);
- console.log('MLREPORT',report.slice(-760));
- const manifest='scripts/public-dist-manifest.js';
- const paths=[src,'docs/blog/'+slug+'.md','tools/blog/posts/'+slug+'.html','tools/blog/previews/'+slug+'.html','tools/blog/data/posts-meta.json','sitemap.xml','feed.xml','llms.txt',manifest];
- git('add','-A','--',...paths);
- git('diff','--cached','--check');
- console.log('MLSTAT',git('diff','--cached','--stat'));
- assert.equal(git('diff','--name-only'),'');
- const files=git('diff','--cached','--no-renames','--name-only').split('\n');
- const pack={};
- for(const name of files){
-  assert.ok(paths.includes(name),name);
-  const file=path.join(tmp,name);
-  pack[name]=fs.existsSync(file)?fs.readFileSync(file,'utf8'):null;
- }
- assert.equal(pack[src],null);
- assert.equal(pack['docs/blog/'+slug+'.md'],fs.readFileSync(path.join(root,src),'utf8'));
- const data=z.gzipSync(JSON.stringify(pack));console.log('MLPACK',data.length,digest(data));
- emit('ARTIFACTS',data);
- return {tmp,folder:path.join(tmp,'build/public-dist-'+slug)};
-}
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 test('Verify authorized release for model/program article in isolated browser sessions',{timeout:550000},async()=>{
- const {tmp,folder}=online?{tmp:root,folder:root}:await prepare();
+ const tmp=root,folder=root;
  const server=online?null:createStaticServer({rootDir:folder,label:'article-check'});
  if(server)await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const origin=online?site:'http://127.0.0.1:'+server.address().port;
@@ -71,6 +29,14 @@ test('Verify authorized release for model/program article in isolated browser se
    assert.equal(digest(bytes),digest(fs.readFileSync(path.join(tmp,p))),p);
    return bytes.toString('utf8');
  };
+ const articlePath='tools/blog/posts/'+slugs[0]+'.html';
+ const latest=digest(fs.readFileSync(path.join(tmp,articlePath)));
+ for(let i=0;i<19;i++){
+   const check=await page.request.get(origin+'/'+articlePath+'?release='+APPROVED.slice(0,12)+'&check='+i,{timeout:16000});
+   if(check.status()===200 && digest(await check.body())===latest)break;
+   if(i===18)throw Error('Release is not yet live');
+   await new Promise(res=>setTimeout(res,11000));
+ }
  const meta=JSON.parse(await get('tools/blog/data/posts-meta.json')).posts;
  assert.ok(meta.some(p=>p.slug===slugs[0]));
  const rss=await get('feed.xml'),map=await get('sitemap.xml');
@@ -101,6 +67,7 @@ test('Verify authorized release for model/program article in isolated browser se
  for(const [i,slug] of slugs.entries()){
    const p=meta.find(it=>it.slug===slug),url=origin+'/tools/blog/'+p.url;
    const body=await get('tools/blog/'+p.url);
+   console.log('MLBASE',APPROVED,'public article SHA256',latest);
    assert.ok(body.includes('application/ld+json')&&!body.includes('unpublished-preview'));
    const before=await get('tools/blog/previews/'+slug+'.html');assert.ok(before.includes('noindex,follow'));
    await page.goto(origin+'/tools/blog/previews/'+slug+'.html#test');await page.waitForURL(url+'#test');
