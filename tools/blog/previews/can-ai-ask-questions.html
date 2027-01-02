@@ -4,7 +4,7 @@ status:  unpublished-preview
 title:   AI 真的不会提问题吗？
 tags:    [概念解析]
 slug:    can-ai-ask-questions
-summary: 我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？
+summary: 人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？
 category: 技术
 -->
 <html lang="zh-CN">
@@ -13,17 +13,17 @@ category: 技术
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 真的不会提问题吗？ — Leo 的思考碎片</title>
 <!-- search-foundation:start -->
-<meta name="description" content="我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？" />
+<meta name="description" content="人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？" />
 <link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
 <meta property="og:title" content="AI 真的不会提问题吗？" />
-<meta property="og:description" content="我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？" />
+<meta property="og:description" content="人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AI 真的不会提问题吗？" />
-<meta name="twitter:description" content="我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？" />
+<meta name="twitter:description" content="人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
 <!-- search-foundation:end -->
@@ -69,15 +69,17 @@ category: 技术
     <div class="two-col">
       <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、把箭头遮住，就能试出来吗？</a></li><li><a href="#section-2">二、一个问题是从哪儿冒出来的？</a></li><li><a href="#section-3">三、谁给人定的目标？</a></li><li><a href="#section-4">四、再往前推，会不会是自然在向人提问？</a></li><li><a href="#section-5">五、把同一卷纸交给 AI</a></li><li><a href="#section-6">六、为什么要拿人来衡量智能？</a></li><li><a href="#section-7">七、有没有一些问题，恰恰因为我们是人，才一直没想过？</a></li><li><a href="#section-8">参考资料</a></li></ul></nav></aside>
       <main>
-        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">概念解析</span><span class="tag">模型能力</span><span class="tag">评测体系</span></span></div><h1 class="post-title">AI 真的不会提问题吗？</h1><p class="post-summary">我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？</p></header>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">概念解析</span><span class="tag">模型能力</span><span class="tag">评测体系</span></span></div><h1 class="post-title">AI 真的不会提问题吗？</h1><p class="post-summary">人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？</p></header>
         <hr class="divider" />
         <div class="post-body"><figure class="post-figure">
   <img src="../../../assets/images/blog/can-ai-ask-questions/pulsar-chart.webp" alt="乔斯琳·贝尔和 1967 年 8 月 6 日的观测记录。红线有两处小小的起伏，左箭头标出脉冲星信号，右箭头标出干扰。" width="1280" height="720" loading="lazy" decoding="async" />
   <figcaption>左图是 1967 年的乔斯琳·贝尔。右图是射电望远镜的记录。红线上两处相似的起伏，左边是脉冲星发来的信号，右边是干扰。</figcaption>
 </figure>
 <details class="figure-credit"><summary>图片来源与许可</summary><div><a href="https://commons.wikimedia.org/wiki/File:Susan_Jocelyn_Bell_%28Burnell%29%2C_1967.jpg" target="_blank" rel="noopener noreferrer">左图 · 贝尔肖像</a>由 Roger W Haworth 于 1967 年 6 月拍摄（<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>）。<a href="https://commons.wikimedia.org/wiki/File:Chart_Showing_Radio_Signal_of_First_Identified_Pulsar,_crop_%26_rotate.jpg" target="_blank" rel="noopener noreferrer">右图 · 观测纸照片</a>由 Billthom 于 2019 年 3 月拍摄（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）。JMK 整理了两张照片。本站缩放肖像，裁取观测纸局部，两图并排展示，各沿用原许可。</div></details>
-<p>假如我把这张图发进聊天框，问 AI“左边那支箭头指的是什么”，它连天文学都不用懂。答案就写在箭头上方。</p>
-<p>我想知道的是，<strong>要是没人画箭头，AI 会不会自己在这里停下来？</strong></p>
+<p>有人说，AI 只会回答，提问题还得靠人。我不太认同。</p>
+<p>平时打开聊天框，确实多半是我问，AI 答。可在敲下第一个字之前，我已经从一堆事里挑出了一件，觉得它值得追问。光看 AI 怎么答，我看不出这一步它会不会做。</p>
+<p>拿上面这张图做个思想实验。假如我问 AI“左边那支箭头指的是什么”，它连天文学都不用懂。答案就写在箭头上方。</p>
+<p>我想把时间往前倒一倒，回到纸上还没有箭头的时候。假如 AI 自己找到了这段起伏，说了句“这里有点怪”，我还想听听它的下一句。<strong>它会接着问什么？</strong></p>
 <h2 id="section-1">一、把箭头遮住，就能试出来吗？</h2>
 <p>把箭头连同上面的字一起遮住，再问 AI“这张纸上有什么不寻常”，这回总得靠它自己找了吧？</p>
 <p>想想还是不对。整整一卷记录纸，我特意挑出这么一小块，又提醒它找异常。它得自己挑出那段红线，可“这里有件怪事值得查”这个念头，还是我给的。</p>

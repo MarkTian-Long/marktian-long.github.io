@@ -1,8 +1,8 @@
 # AI 真的不会提问题吗？｜图像制作记录
 
-[唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [同址预览](../previews/can-ai-ask-questions.html) · 2027-01-01
+[唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [同址预览](../previews/can-ai-ask-questions.html) · 2027-01-02
 
-当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 35c6bea577c22d8f6efcd51c5be238e15afc4bc5，SHA-256 e191b50147b067f50fa028af994258c9cf37d9579026a85bd9a75f987a8268d7。重写观测纸的图注、导语和第一节，收尾回扣选取材料时的选择。更新回顾图的开头和收尾，正文四图沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
+当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 e02b7e1ea1d44a0d95b63cab011673bbccbdc90d，SHA-256 a5418f7fc449a53ba6b876a8df44314d7fafd88df4ccaa19acbbe7b064c5fc34。本轮仅改摘要和首图下的无编号导语，正文四图、独立回顾图和图注均沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
 
 ## 首图 pulsar-chart.webp
 
@@ -163,9 +163,15 @@ await sharp(buf).webp({quality:90,effort:6,smartSubsample:true}).toFile('build/k
 })()
 ```
 
+### 2027-01-02 · 摘要和无编号导语复核
+
+对照[上轮稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/cc21d31afa3a3a60cc87f8064b9273d637155368/drafts/blog/can-ai-ask-questions.md)，题下明确文章的回答，导语区分看出异常和想出下一问。首图仍承担读者已知答案的情境，下文把画箭头、只给局部和整卷观测纸三种情况逐一拆开。思想实验与实际模拟日志有别。题下提示、第二栏的选择和第三栏发问先后已能唤起这段推理。第四栏与底栏分别保留人的评价能判断什么、模型能否主动发现人的盲点尚未证实。无新增图意。
+
+本轮独立读者先看 364 像素，再看原图。小图能复述有些 AI 提问并尝试验证，人的盲点仍未解决。放大能复述贝尔为何回查、推球后发问的先后和归零重试，并指出自由探索不等于自主定目标、值得实测不代表已经验证。逐项对照原图，没有改动图像字节。
+
 ## 候选网页验收
 
-候选 HTML 41817 B，SHA-256 90e5fd264603ffba65b5f6cd14ceb182bcd9ea0a7b76fe077858e5042aaaada8。核对 8 条正文与回顾图的对应关系，重绘结果与目标 WebP 哈希相同。首图与三幅图解沿用。107 项回归测试和公开目录检查通过。桌面、手机深浅主题检查，另测 320、390、1280 像素六组。默认收起署名，点击及键盘均可展开、收起，四个链接保留。正文与参考资料 21 个链接互相对应。抽看导语、署名、结尾、回顾图适屏和放大，模拟图像失败后可关闭重开。独立构建对照仅预览 HTML 和回顾图变化，预览保留 noindex、nofollow。
+本轮候选 HTML 42559 B，SHA-256 c2de886a829672b2634d26c161c854138d313dc423025cda06b6b0aca386bf07。核对 9 条推断与图中位置。首图检查、107 项回归和公开目录检查通过。桌面及手机明暗主题检查包含回顾图与 21 项参考资料。另测 320、390、1280 像素明暗六组，摘要 64 字符，导语 220 字符、4 段，页面无横向溢出，图源折叠交互正常。抽看首屏、导语至第一节、回顾图。公开目录变化只有同址预览页。未改正式索引或旧文。
 
 ## 回顾图与当前正文复核
 
@@ -173,12 +179,18 @@ await sharp(buf).webp({quality:90,effort:6,smartSubsample:true}).toFile('build/k
 {
   "versions": {
     "image": "74847821a842183bc545efb50c2b6f7586890829e2ee8d584ea6a23be9984a4c",
-    "source": "58c33fa630b03b20d68cb1e0355f9722d2bdc2876931900564c68201641acf18",
-    "page": "091e4ecac1ebfb050e71f9c98d279ba8b4d58e31587ba4286169907a3278ad2c"
+    "source": "0738e82cc0ebbc874a9302c2166462907bb5dd1447bc704c2ce5be72b248b822",
+    "page": "9ee072453f13379873fa96ac1957cdc5455c98e7fc5cbd66fbb09770467d805e"
   },
-  "action": "revise",
-  "change": "首图的两支箭头引出三种给线索的方式。右上角用七点的安静说明预期。底栏用剪取观测纸和只给客服对话，回扣提问前谁已经选了材料。",
+  "action": "reuse",
+  "change": "摘要明说有些 AI 能在别人交代的任务中自己提问，留下人类评价标准的限制。导语由聊天分工转到观测纸，分开指出异常和提出下一问。前版图中题下的三种提示、贝尔的回查、模拟器中先提出具体疑问及底栏的未知仍对应这些关系。正文各节与证据不变，沿用原图。",
   "links": [
+    {
+      "anchor": "它会接着问什么",
+      "inference": "说出异常后，还要看能否自己提出一个可以查证的问题。",
+      "where": "题下第三处问会不会追问。第二栏由回查转到换设备，第三栏从看到红球在动到记下具体疑问。",
+      "readback": "本轮独立读者能说出贝尔为何回查和模型在红球停下前就写下的具体问题，分得清先后和因果。"
+    },
     {
       "anchor": "我特意挑出这么一小块",
       "inference": "遮住答案，仍可能通过挑选局部和提醒找异常替 AI 指定问题。",

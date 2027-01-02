@@ -10,7 +10,7 @@ review_map: {"src":"assets/images/blog/can-ai-ask-questions/knowledge-review.web
 
 # AI 真的不会提问题吗？
 
-> 我们总把问题挑出来交给 AI，再看它答得好不好。可这样用 AI，能看出它会不会自己提问题吗？
+> 人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？
 
 ---
 
@@ -18,9 +18,13 @@ review_map: {"src":"assets/images/blog/can-ai-ask-questions/knowledge-review.web
 
 **图片来源与许可** [左图 · 贝尔肖像](https://commons.wikimedia.org/wiki/File:Susan_Jocelyn_Bell_%28Burnell%29%2C_1967.jpg)由 Roger W Haworth 于 1967 年 6 月拍摄（[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)）。[右图 · 观测纸照片](https://commons.wikimedia.org/wiki/File:Chart_Showing_Radio_Signal_of_First_Identified_Pulsar,_crop_%26_rotate.jpg)由 Billthom 于 2019 年 3 月拍摄（[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）。JMK 整理了两张照片。本站缩放肖像，裁取观测纸局部，两图并排展示，各沿用原许可。
 
-假如我把这张图发进聊天框，问 AI“左边那支箭头指的是什么”，它连天文学都不用懂。答案就写在箭头上方。
+有人说，AI 只会回答，提问题还得靠人。我不太认同。
 
-我想知道的是，**要是没人画箭头，AI 会不会自己在这里停下来？**
+平时打开聊天框，确实多半是我问，AI 答。可在敲下第一个字之前，我已经从一堆事里挑出了一件，觉得它值得追问。光看 AI 怎么答，我看不出这一步它会不会做。
+
+拿上面这张图做个思想实验。假如我问 AI“左边那支箭头指的是什么”，它连天文学都不用懂。答案就写在箭头上方。
+
+我想把时间往前倒一倒，回到纸上还没有箭头的时候。假如 AI 自己找到了这段起伏，说了句“这里有点怪”，我还想听听它的下一句。**它会接着问什么？**
 
 ## 一、把箭头遮住，就能试出来吗？
 
