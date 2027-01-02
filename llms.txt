@@ -14,7 +14,7 @@
 - Focus: AI 技术、产品设计、工程实践、商业与行业观察。
 
 ## Content areas
-- Categories: 行业、技术、商业、产品、实践
+- Categories: 技术、行业、商业、产品、实践
 - Topics: Agent、企业AI、模型能力、人机协作、产品设计、技术生命周期、AI系统设计、算力基础设施、RAG、产业史
 
 ## Featured writing

@@ -6,6 +6,74 @@
   },
   "posts": [
     {
+      "slug": "can-ai-ask-questions",
+      "date": "2027.01",
+      "title": "AI 真的不会提问题吗？",
+      "summary": "人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？",
+      "category": "技术",
+      "tags": [
+        "概念解析"
+      ],
+      "topics": [
+        "模型能力",
+        "评测体系"
+      ],
+      "concepts": [
+        "问题发现",
+        "目标形成",
+        "内在动机",
+        "主动探索",
+        "人类中心主义"
+      ],
+      "share_quote": "一个目标有来处，和这个目标已经被别人替你定好了，是两回事。",
+      "relations": [
+        {
+          "slug": "automated-research",
+          "type": "revises"
+        }
+      ],
+      "url": "posts/can-ai-ask-questions.html",
+      "visuals": {
+        "inline": [
+          {
+            "src": "assets/images/blog/can-ai-ask-questions/pulsar-chart.webp",
+            "alt": "乔斯琳·贝尔和 1967 年 8 月 6 日的观测记录。红线有两处小小的起伏，左箭头标出脉冲星信号，右箭头标出干扰。",
+            "caption": "左图是 1967 年的乔斯琳·贝尔。右图是射电望远镜的记录。红线上两处相似的起伏，左边是脉冲星发来的信号，右边是干扰。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/can-ai-ask-questions/what-counts.svg",
+            "alt": "同一段不像类星体的信号，假如只求找出类星体，可以跳过。若想弄懂每类信号，便值得回查。",
+            "caption": "上面是另一种可能的选择。下面根据贝尔的自述整理。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/can-ai-ask-questions/red-timing.svg",
+            "alt": "推蓝球后 0.12 拍模型已写下对红球的疑问，1.552 拍首次记录红球静止，10.006 拍又在运动。",
+            "caption": "从推蓝球算起，标出日志里第一次看到红球停下、再动的时刻。拍是模拟器的计时单位。问题据第 35 步笔记意译。",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "assets/images/blog/can-ai-ask-questions/two-judgments.svg",
+            "alt": "同一种假想材料，同行后来没选它，计算却显示有潜力。按能否猜中同行和是否值得试验，得到不同评价。",
+            "caption": "用假设的一种材料说明两种判法。论文比较的是整批候选。没找到论文，也不能断定没人想过。",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "review": {
+          "src": "assets/images/blog/can-ai-ask-questions/knowledge-review.webp",
+          "alt": "画好箭头、提示找异常和只交代观测任务，分别给了 AI 多少线索？从人怎样定目标到 AI 自己发问，再看人的选择能否当标准答案。",
+          "caption": "从整卷纸里挑出一小段，和只把客服对话交给 AI，我们分别替它选好了什么？赶车和客服情境为假设，画面为示意。",
+          "width": 1280,
+          "height": 960
+        }
+      }
+    },
+    {
       "slug": "ai-tasks-and-jobs",
       "date": "2027.01",
       "title": "当 AI 开始按任务工作，公司还需要岗位和层级吗？",

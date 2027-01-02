@@ -5,6 +5,12 @@
     <link>https://marktian-long.github.io/tools/blog/</link>
     <description>Leo Liu 关于 AI 技术、产品、商业、行业与实践的长期思考。</description>
     <item>
+      <title>AI 真的不会提问题吗？</title>
+      <link>https://marktian-long.github.io/tools/blog/posts/can-ai-ask-questions.html</link>
+      <guid>https://marktian-long.github.io/tools/blog/posts/can-ai-ask-questions.html</guid>
+      <description>人能在别人交代的任务里提出自己的问题，有些 AI 也能。可要是只拿人问过的问题给 AI 打分，我们怎么知道它能不能问到人一再漏掉的地方？</description>
+    </item>
+    <item>
       <title>当 AI 开始按任务工作，公司还需要岗位和层级吗？</title>
       <link>https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/ai-tasks-and-jobs.html</guid>
@@ -117,12 +123,6 @@
       <link>https://marktian-long.github.io/tools/blog/posts/ai-software-operator-shift.html</link>
       <guid>https://marktian-long.github.io/tools/blog/posts/ai-software-operator-shift.html</guid>
       <description>在创作和专业工作软件里，智能体（Agent）正在把“使用一个软件”和“亲自操作一个软件”拆开。判断一个产品会不会被 AI 吃掉，与其看用户以后还会不会打开它，不如看：当 Agent 已经能替用户完成操作，把这个软件从完整任务里删掉以后，还有什么必须重新建回来。</description>
-    </item>
-    <item>
-      <title>当 AI 让拍电影变快、变便宜，电影工业会先改变什么？</title>
-      <link>https://marktian-long.github.io/tools/blog/posts/ai-film-industry.html</link>
-      <guid>https://marktian-long.github.io/tools/blog/posts/ai-film-industry.html</guid>
-      <description>AI 对影视产业更深的改变，可能不是先用“AI 电影”替代“真人电影”，而是同时压低成本、周期和协调摩擦，把过去因为物理生产而捆在一起的演员、角色、场景、判断和制作能力逐渐拆开。真正的产业变化发生在后面：谁重新组合这些能力，哪些资产还能独立创造价值，又有哪些看似低效的真实过程，其实一直在为创作提供新的信息。</description>
     </item>
   </channel>
 </rss>

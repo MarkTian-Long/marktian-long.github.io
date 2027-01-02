@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),test=require('node:test'),cp=require('node:child_process'),z=require('node:zlib'),crypto=require('node:crypto');
 const {chromium}=require('@playwright/test'),sharp=require('sharp');
 const {createStaticServer}=require('./equivalence/servers');
-const APPROVED='ce9ed0f07a78436e1172a536b124a204270c14ce', slugs=['ai-model-program-division'];
+const APPROVED='91ceb47992982427ae8ef95f237488024ec9a130', slugs=['ai-model-program-division'];
 const root=path.resolve(__dirname,'..'),site='https://marktian-long.github.io';
 const online=false;
 const env={...process.env};delete env.NODE_TEST_CONTEXT;
@@ -26,7 +26,7 @@ async function prepare(){
  const slug=slugs[0],src='drafts/blog/'+slug+'.md';
  assert.equal(git('rev-parse','HEAD'),APPROVED);
  git('diff','--name-only');git('diff','--cached','--name-only');
- const preview=await require(path.join(tmp,'scripts/blog-preview-session.js')).runPreviewSession({rootDir:tmp,mode:'candidate',sourcePath:src,outputDir:'build/candidate-site/blog-preview/model-check',evidenceDir:'build/blog-preview-evidence/model-check',emitApproved:false});
+ const preview=await require('./blog-preview-session.js').runPreviewSession({rootDir:tmp,mode:'candidate',sourcePath:src,outputDir:'build/candidate-site/blog-preview/model-check',evidenceDir:'build/blog-preview-evidence/model-check',emitApproved:false});
  assert.equal(preview.sourceSha256,'ffe1b1015a3ef5dc8325bb91c71932a8321f55531b869bba1a5fb179f9eeefbe');
  assert.equal(preview.previewSha256,'ace54a2fa34d5df1b543b06e361cf34b582710612f4f50823c948c65bbd60582');
  assert.equal(digest(fs.readFileSync(path.join(tmp,preview.previewPath))),preview.previewSha256);
