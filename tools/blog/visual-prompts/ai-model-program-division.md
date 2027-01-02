@@ -1,7 +1,18 @@
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
 
-MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 2027-01-01
-- 唯一工作稿 `drafts/blog/ai-model-program-division.md`，正文三图修订固定 commit 4140da6b29d7a32392ca24b8d0884d111549f3e0，blob 53bfc3e014737f48a7ab18685cf43e0e6496e76b。记录 `tools/blog/visual-prompts/ai-model-program-division.md`。预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
+MarkTian-Long/marktian-long.github.io · main · ai-model-program-division · 2027-01-02
+
+## 正式发布与验收
+
+[正式文章](https://marktian-long.github.io/tools/blog/posts/ai-model-program-division.html) · [唯一正文](../../../docs/blog/ai-model-program-division.md) · [发布提交 a3f94c88](https://github.com/MarkTian-Long/marktian-long.github.io/commit/a3f94c88cfe3bd94a0705e6a45264a2d63c015ce)。原预览入口跳转至正式页面。正文 blob `0a9097360ecbfda3de4ccf216283bd0cdd26ba98`，正式 HTML 的 SHA-256 为 `5dc0a726d1b33a818862aa7e15e5536ddf1ca0ef95746093cda6b360fd8db029`。
+
+沿用[开篇图](https://marktian-long.github.io/assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp)、[工单回放](https://marktian-long.github.io/assets/images/blog/ai-model-program-division/ticket-replay.webp)、[七天对照](https://marktian-long.github.io/assets/images/blog/ai-model-program-division/same-week.webp)和[认知回顾图](https://marktian-long.github.io/assets/images/blog/ai-model-program-division/model-program-recall.webp)。本次未重绘。三张正文图的提示词、回顾图的原始输入和文字排版源稿保留在下方。文末的版本对应记录以终审时的正文和预览为准。
+
+[候选构建](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53237406163)核对 10 处正文与回顾图的对应关系。[部署](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53237765027)后，从[线上目录进入文章](https://github.com/MarkTian-Long/marktian-long.github.io/actions/runs/53237868016)，核对四张图的文件与尺寸、图文顺序、结尾加粗、参考资料和回顾图放大与关闭。桌面 1280 px、手机 390 px 的明暗主题均通过。另模拟手机首图加载失败，替代文字可见，页面没有横向溢出。
+
+## 原图制作与预览记录（截至 2027-01-01）
+
+- 当时的工作稿 `drafts/blog/ai-model-program-division.md`，正文三图修订固定 commit 4140da6b29d7a32392ca24b8d0884d111549f3e0，blob 53bfc3e014737f48a7ab18685cf43e0e6496e76b。记录 `tools/blog/visual-prompts/ai-model-program-division.md`。预览 https://marktian-long.github.io/tools/blog/previews/ai-model-program-division.html
 - 正文三图沿用 12/18 验收版。无历史独立会话，正文图只传本块指令，不传旧候选。暖白纸、深青线、橙色强调、丝网印刷。每图一次初始，按需一次定向修订。概念示意，不作实测或截图。
 - 上轮 two-intents.webp、ticket.svg、selected-window.webp 依次替换。旧图脱离文字后无法独立说明权力差异、改规则的后果和挑日期的风险。旧记录及资产可从 cf30337af8b51b09ae219439fad501c869809f0e 回溯。
 
