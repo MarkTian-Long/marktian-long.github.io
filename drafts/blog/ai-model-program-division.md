@@ -10,7 +10,7 @@ review_map: {"src":"assets/images/blog/ai-model-program-division/model-program-r
 
 # 当 AI 成为软件的一部分，模型与程序应该怎样分工？
 
-> 工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。
+> 模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。
 
 ---
 
@@ -36,7 +36,7 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 
 **程序要分别用到的判断，就让模型分开回答。** 首次派单只选一个去处，客户却可以同时有几项诉求。
 
-[TypeSafe 的 Jev](https://docs.typesafe.ai/concepts/how-to-build-with-system-one) 放弃了自由文本生成，允许开发者一次问几个答案类型明确的问题。传统的多标签分类器也能分别给出几项判断。[通用模型的结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。
+[TypeSafe 的 Jev](https://docs.typesafe.ai/introduction) 放弃了自由文本生成，允许开发者一次问几个答案类型明确的问题。传统的多标签分类器也能分别给出几项判断。[通用模型的结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。
 
 把两项拆开，报表还是可能少算一笔。假设程序没拿到这张工单的有效判断，却把“要求退款”默认填成了“否”。运营看到的结果，跟客户从没提过退款一模一样。没拿到判断，和判断为“否”，得分开记。这张单可以先送人工，报表里单列为“待确认”。
 
@@ -46,7 +46,7 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 
 再看一眼 [TypeSafe 示例里的判断日志](https://typesafe.ai/blog/dont-call-it-a-decision-model)。客户想拿回钱，模型给了 0.99。客户报告未经授权的扣款，模型给了 0.94。最后先接到工单的，却是调查团队。
 
-两个分数分别表示模型有多确信客户表达了对应的意思。即便模型百分之百确定客户想退款，也推不出退款应该排在调查前面。示例里的程序先检查客户是否报告未授权扣款，这项判断达到规则要求，就把工单送去调查。
+两个数表示模型对相应问题给出“是”的概率。[示例程序](https://typesafe.ai/blog/dont-call-it-a-decision-model)先检查客户是否报告了未经授权的扣款。0.94 超过了规则设定的门槛 0.6，工单就送去调查。同一份日志还单独记录了这笔交易不符合退款条件。模型再确信客户想退款，也推不出这笔钱能退，更推不出应该先退。
 
 **程序照着模型给的队列名派单，先办什么就由模型选了。要让办理顺序能单独调整，就让模型分别识别诉求，由程序按规则派单。** 假如明天公司只调整办理顺序，两项判断的含义没变，程序就能把已保存的判断按新规则再用一遍。要是只存了队列名，连哪些工单同时满足两个条件都看不出来。
 
@@ -140,7 +140,7 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 
 ![排查时按日期追查重复计数，汇报时不能把事后选中的七天自动当成原定周期。](../../assets/images/blog/ai-model-program-division/same-week.webp "两个情境都能按天查数。区别在于选出的日期是排查线索，还是要写进上线依据。AI 生成概念示意。")
 
-即使把其他结果都列出来，报告也得选一个作为主要依据。[一项计量研究](https://arxiv.org/html/2612.16805v1)给模型提供了方法说明和长版报告模板。有 83 次，Opus 4.6 试了两种估计方法，选了其中一种（双向固定效应法）作为主要估计。这里面有 76 份报告也列出了另一种估计。两种方法可能回答不同的问题，不能据此断定模型选错了或有意隐瞒。读报告时，除了看它给了哪些数字，还得看它拿哪个数字回答了你的问题。
+即使报告列出了两种结果，读者还得看哪一种被用来支持主结论。[一项计量研究](https://arxiv.org/html/2612.16805v1)给模型提供了方法说明和长版报告模板。有 83 次，Opus 4.6 试了两种估计方法，选了其中一种（双向固定效应法）作为主要估计。这里面有 76 份报告也列出了另一种估计。两种方法可能回答不同的问题，不能据此断定模型选错了或有意隐瞒。
 
 [Meta 团队把上线决定留给实验人员](https://arxiv.org/html/2611.04515v2)。回到那七天。假如助手拿事后挑出的七天来回答“新版本整体表现如何”，即使最后由人按下上线按钮，助手也已经替他选过一次依据。
 
@@ -160,9 +160,9 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 | 从哪天开始对不上？ | 看完差异再选下一张表 | 限定查询范围，留下可复查的记录 |
 | 去掉哪天就显著了？ | 展示结果随日期怎么变 | 原定结果照列，探索窗口另列 |
 
-回头看那张工单。如果程序照着队列名派单，模型只回一个词，就决定了谁先接这张单。实验助手自己追查了十分钟，找到了重复计数的原因。按上面的设计，改报告还得等负责人核准。
+回头看那张工单。如果程序照着队列名派单，模型只回一个词，就决定了谁先接这张单。实验助手[自己追查了十分钟](https://arxiv.org/html/2611.04515v2)，找到了重复计数的原因。按上面的设计，改报告还得等负责人核准。
 
-所以，先看程序拿到答案后要做什么，再决定让模型回答什么。下次评审一个 AI 功能，不妨从模型返回答案的地方往后多看一行。如果模型只回答了“客户想退款吗”，下一行代码就把钱退了，程序便跳过了“这笔钱现在能退吗”这道检查。
+先看程序拿到答案后要做什么，再决定让模型回答什么。下次评审一个 AI 功能，不妨顺着模型的回答往下看。模型说“客户想退款”，在钱退回去之前，哪一步会核对订单状态和退款权限？
 
 **模型可以识别诉求，遇到事先难以预料的异常，还可以顺着线索决定下一步查什么。程序核对业务事实和权限，按约定的规则执行。让模型查到哪一步，允许它直接改什么，要分开决定。**
 
@@ -172,7 +172,7 @@ TypeSafe 的 Diogo Almeida 在[一次访谈](https://unsupervised-learning.simpl
 
 - [Unsupervised Learning 第 97 期，Diogo Almeida 访谈](https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX)
 - [TypeSafe，Don’t Call It a Decision Model](https://typesafe.ai/blog/dont-call-it-a-decision-model)
-- [TypeSafe，How to Build with System One](https://docs.typesafe.ai/concepts/how-to-build-with-system-one)
+- [TypeSafe，Introduction](https://docs.typesafe.ai/introduction)
 - [Anthropic，Claude Opus 5.6 与 Sonnet 5.6 的结构化输出变更（2026-12-21）](https://claude.com/changelog/structured-outputs-v2)
 - [Google，Gemini 结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)
 - [Anthropic，Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
