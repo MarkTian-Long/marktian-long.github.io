@@ -1,8 +1,16 @@
 # AI 真的不会提问题吗？｜图像制作记录
 
-[唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [同址预览](../previews/can-ai-ask-questions.html) · 2027-01-02
+[正式源稿](../../../docs/blog/can-ai-ask-questions.md) · [审校记录](../../../drafts/blog/reviews/can-ai-ask-questions.md) · [正式文章](https://marktian-long.github.io/tools/blog/posts/can-ai-ask-questions.html) · 2027-01-02
 
-当前稿 [唯一源稿](../../../drafts/blog/can-ai-ask-questions.md) 的 Git blob 为 e02b7e1ea1d44a0d95b63cab011673bbccbdc90d，SHA-256 a5418f7fc449a53ba6b876a8df44314d7fafd88df4ccaa19acbbe7b064c5fc34。本轮仅改摘要和首图下的无编号导语，正文四图、独立回顾图和图注均沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
+[正式源稿](../../../docs/blog/can-ai-ask-questions.md) 的 Git blob 为 e02b7e1ea1d44a0d95b63cab011673bbccbdc90d，SHA-256 a5418f7fc449a53ba6b876a8df44314d7fafd88df4ccaa19acbbe7b064c5fc34。最后一轮预览仅改摘要和首图下的无编号导语，正文四图、独立回顾图和图注均沿用。下列首轮模型输入绑定[已审校的正文](https://github.com/MarkTian-Long/marktian-long.github.io/blob/7b1d5f23fb2b19db2f028cee64d138bfd79d973b/drafts/blog/can-ai-ask-questions.md)，Markdown SHA-256 6aa12d44aeb85de1f0097ea74df46da84c059ac0ad279fda6bdb0d25ad306d9d。图源均在 assets/images/blog/can-ai-ask-questions/。撤下装置近景和四张支线图。旧图与旧验收依据只留在 Git 历史，同址只保留四幅正文图和一幅独立回顾图。
+
+## 正式页面与图源
+
+2027-01-02 · [确认稿](https://github.com/MarkTian-Long/marktian-long.github.io/blob/57ebc86efbf6900717f61faf73a91cc530a37fd2/drafts/blog/can-ai-ask-questions.md)与[正式发布](https://github.com/MarkTian-Long/marktian-long.github.io/commit/2358f569353b5c02b305db694a2bb041274196d5)的五张图逐一核对，线上文件与验收稿一致。正式文章的 visuals 已接管这五个路径。下文保留制作时的参考、提示词和复核记录。
+
+- [贝尔肖像与观测纸](https://marktian-long.github.io/assets/images/blog/can-ai-ask-questions/pulsar-chart.webp)由两张真实照片并排展示。图下可展开作者、来源、许可与裁取说明。
+- [同一任务的两种标准](https://marktian-long.github.io/assets/images/blog/can-ai-ask-questions/what-counts.svg)、[红球日志时序](https://marktian-long.github.io/assets/images/blog/can-ai-ask-questions/red-timing.svg)、[同一材料的两种判断](https://marktian-long.github.io/assets/images/blog/can-ai-ask-questions/two-judgments.svg)均为自绘 SVG。
+- [认知回顾图](https://marktian-long.github.io/assets/images/blog/can-ai-ask-questions/knowledge-review.webp)沿用本篇插画与精确排印，发布时未新增生成轮次。
 
 ## 首图 pulsar-chart.webp
 
