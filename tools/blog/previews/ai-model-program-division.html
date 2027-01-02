@@ -4,7 +4,7 @@ status:  unpublished-preview
 title:   当 AI 成为软件的一部分，模型与程序应该怎样分工？
 tags:    [决策框架]
 slug:    ai-model-program-division
-summary: 工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。
+summary: 模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。
 category: 技术
 -->
 <html lang="zh-CN">
@@ -13,17 +13,17 @@ category: 技术
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>当 AI 成为软件的一部分，模型与程序应该怎样分工？ — Leo 的思考碎片</title>
 <!-- search-foundation:start -->
-<meta name="description" content="工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。" />
+<meta name="description" content="模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。" />
 <link rel="alternate" type="application/rss+xml" title="思考碎片 — Leo Liu" href="https://marktian-long.github.io/feed.xml" />
 <meta property="og:title" content="当 AI 成为软件的一部分，模型与程序应该怎样分工？" />
-<meta property="og:description" content="工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。" />
+<meta property="og:description" content="模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。" />
 <meta property="og:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Leo · AI Builder" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="当 AI 成为软件的一部分，模型与程序应该怎样分工？" />
-<meta name="twitter:description" content="工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。" />
+<meta name="twitter:description" content="模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。" />
 <meta name="twitter:image" content="https://marktian-long.github.io/assets/images/og-cover.png" />
 <meta name="twitter:image:alt" content="Leo · AI Builder" />
 <!-- search-foundation:end -->
@@ -59,7 +59,7 @@ category: 技术
     <div class="two-col">
       <aside class="toc-wrap"><nav class="toc-card" aria-label="本文目录"><span class="toc-card-label">本文目录</span><ul class="toc-list"><li><a href="#section-1">一、只给一个队列名，程序丢了什么？</a></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-2"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-2">二、模型读懂了两项诉求，谁来决定先办哪件事？</a></div><ul class="toc-sublist" id="toc-section-2" hidden><li><a href="#section-3">先算改错的代价，再算省了几次调用</a></li><li><a href="#section-4">模型升级了，哪些代码可以试着删？</a></li></ul></li><li class="toc-group"><div class="toc-group-row"><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-section-5"><span class="toc-toggle-icon" aria-hidden="true">▸</span><span class="sr-only">展开子章节</span></button><a href="#section-5">三、什么时候让模型自己决定下一步查什么？</a></div><ul class="toc-sublist" id="toc-section-5" hidden><li><a href="#section-6">按原计划算结果，还是追查异常？</a></li><li><a href="#section-7">下一次，还要模型从头查吗？</a></li></ul></li><li><a href="#section-8">四、能让模型挑日期查数，也能让它挑日期写报告吗？</a></li><li><a href="#section-9">参考资料</a></li></ul></nav></aside>
       <main>
-        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">决策框架</span><span class="tag">AI系统设计</span><span class="tag">Agent</span></span></div><h1 class="post-title">当 AI 成为软件的一部分，模型与程序应该怎样分工？</h1><p class="post-summary">工单上写着“请把钱退给我”。用来派单，模型选个队列可能就够了。真要退款，程序还得查这笔钱退过没有、谁有权退。模型可以读懂客户的意思，也可以在调查时顺着线索自己选路。让它查到哪一步，允许它直接改什么，得分开决定。</p></header>
+        <header class="post-header"><div class="post-meta"><span class="post-date">未发布预览</span><span id="post-tags"><span class="tag">决策框架</span><span class="tag">AI系统设计</span><span class="tag">Agent</span></span></div><h1 class="post-title">当 AI 成为软件的一部分，模型与程序应该怎样分工？</h1><p class="post-summary">模型能从留言里读出客户想退款，真要退钱，程序还得查订单状态和操作权限。遇到异常，可以让模型顺着线索决定下一步查什么，至于哪些结果能写进正式报告，得另定规则。</p></header>
         <hr class="divider" />
         <div class="post-body"><figure class="post-figure">
   <img src="../../../assets/images/blog/ai-model-program-division/one-word-ten-minutes.webp" alt="客服模型返回队列名后程序直接派单，实验助手多步排查后提交线索等待核实。" width="1280" height="720" loading="lazy" decoding="async" />
@@ -75,12 +75,12 @@ category: 技术
 <p>队列名对分单程序已经够用，对运营同事却不够。只说“我没同意这笔扣款，帮我查查”的客户，和开头那位明确要求退款的客户，最后可能都进了调查队列。从同一个队列名，已经分不出哪位客户提过退款。即使每张工单都分对，统计照样会漏。</p>
 <p>如果分单和统计都要做，可以改问模型两个问题。客户要求退款了吗？客户否认授权扣款了吗？对开头那条留言，两个答案都是“是”。分单程序可以照旧把工单送去调查，报表也能把这张单记进退款诉求里。</p>
 <p><strong>程序要分别用到的判断，就让模型分开回答。</strong> 首次派单只选一个去处，客户却可以同时有几项诉求。</p>
-<p><a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one" target="_blank" rel="noopener noreferrer">TypeSafe 的 Jev</a> 放弃了自由文本生成，允许开发者一次问几个答案类型明确的问题。传统的多标签分类器也能分别给出几项判断。<a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">通用模型的结构化输出</a>同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。</p>
+<p><a href="https://docs.typesafe.ai/introduction" target="_blank" rel="noopener noreferrer">TypeSafe 的 Jev</a> 放弃了自由文本生成，允许开发者一次问几个答案类型明确的问题。传统的多标签分类器也能分别给出几项判断。<a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">通用模型的结构化输出</a>同样能按预先定义的字段返回结果。换成 JSON 并不会自动解决漏数。只要里面仍然只有一个“最终队列”字段，程序拿到的信息就和原来一样少。</p>
 <p>把两项拆开，报表还是可能少算一笔。假设程序没拿到这张工单的有效判断，却把“要求退款”默认填成了“否”。运营看到的结果，跟客户从没提过退款一模一样。没拿到判断，和判断为“否”，得分开记。这张单可以先送人工，报表里单列为“待确认”。</p>
 <p>程序怎么知道该把这张单留下来？按 <a href="https://claude.com/changelog/structured-outputs-v2" target="_blank" rel="noopener noreferrer">Anthropic 12 月 21 日的说明</a>，Claude Opus 5.6 和 Sonnet 5.6 在 Anthropic API 上无法满足指定的结构要求时，会返回专门的停止原因 <code>schema_enforcement_failed</code>。它告诉程序这次没拿到符合约定的结果。至于客户有没有要求退款，还得回到那条消息。</p>
 <h2 id="section-2">二、模型读懂了两项诉求，谁来决定先办哪件事？</h2>
 <p>再看一眼 <a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe 示例里的判断日志</a>。客户想拿回钱，模型给了 0.99。客户报告未经授权的扣款，模型给了 0.94。最后先接到工单的，却是调查团队。</p>
-<p>两个分数分别表示模型有多确信客户表达了对应的意思。即便模型百分之百确定客户想退款，也推不出退款应该排在调查前面。示例里的程序先检查客户是否报告未授权扣款，这项判断达到规则要求，就把工单送去调查。</p>
+<p>两个数表示模型对相应问题给出“是”的概率。<a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">示例程序</a>先检查客户是否报告了未经授权的扣款。0.94 超过了规则设定的门槛 0.6，工单就送去调查。同一份日志还单独记录了这笔交易不符合退款条件。模型再确信客户想退款，也推不出这笔钱能退，更推不出应该先退。</p>
 <p><strong>程序照着模型给的队列名派单，先办什么就由模型选了。要让办理顺序能单独调整，就让模型分别识别诉求，由程序按规则派单。</strong> 假如明天公司只调整办理顺序，两项判断的含义没变，程序就能把已保存的判断按新规则再用一遍。要是只存了队列名，连哪些工单同时满足两个条件都看不出来。</p>
 <p>那每次都要把所有可能的诉求问一遍吗？也要看代价。假如眼下只为分单，可以先留下队列名和原消息，省去单独定义、验证和保存退款判断的工作。几周后运营要数字，再让模型把消息重读一遍。</p>
 <p>如果当初就记下了退款判断，定义也没变，今天就能直接统计。可要是连“什么算退款诉求”都变了呢？</p>
@@ -133,7 +133,7 @@ category: 技术
   <img src="../../../assets/images/blog/ai-model-program-division/same-week.webp" alt="排查时按日期追查重复计数，汇报时不能把事后选中的七天自动当成原定周期。" width="1280" height="720" loading="lazy" decoding="async" />
   <figcaption>两个情境都能按天查数。区别在于选出的日期是排查线索，还是要写进上线依据。AI 生成概念示意。</figcaption>
 </figure>
-<p>即使把其他结果都列出来，报告也得选一个作为主要依据。<a href="https://arxiv.org/html/2612.16805v1" target="_blank" rel="noopener noreferrer">一项计量研究</a>给模型提供了方法说明和长版报告模板。有 83 次，Opus 4.6 试了两种估计方法，选了其中一种（双向固定效应法）作为主要估计。这里面有 76 份报告也列出了另一种估计。两种方法可能回答不同的问题，不能据此断定模型选错了或有意隐瞒。读报告时，除了看它给了哪些数字，还得看它拿哪个数字回答了你的问题。</p>
+<p>即使报告列出了两种结果，读者还得看哪一种被用来支持主结论。<a href="https://arxiv.org/html/2612.16805v1" target="_blank" rel="noopener noreferrer">一项计量研究</a>给模型提供了方法说明和长版报告模板。有 83 次，Opus 4.6 试了两种估计方法，选了其中一种（双向固定效应法）作为主要估计。这里面有 76 份报告也列出了另一种估计。两种方法可能回答不同的问题，不能据此断定模型选错了或有意隐瞒。</p>
 <p><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta 团队把上线决定留给实验人员</a>。回到那七天。假如助手拿事后挑出的七天来回答“新版本整体表现如何”，即使最后由人按下上线按钮，助手也已经替他选过一次依据。</p>
 <p>这也解释了前面那道报告检查的局限。每张表都能追溯到一次真实计算，依然挡不住有人专挑有利的七天。只给程序一周数据，它能算出差异。再给它实验开始前登记的周期，它才有条件核对报告里用的是不是原定周期。</p>
 <p><strong>排查异常，可以让模型挑日期。判断新功能有没有效果，程序要保留原定周期的结果，把事后挑出的七天另列。</strong> 比如，报告可以分成两栏。程序从实验登记记录中读取原定指标、日期和成功标准，按原计划计算，填在第一栏。助手挑出来的七天放在旁边，标明它看过哪些窗口、为何选中这一段。探索时可以随时换日期，第一栏不会跟着改。</p>
@@ -141,12 +141,12 @@ category: 技术
 <p>可以反过来想。如果去掉这一天会让新版本表现更差，我们还会按同一条规则去掉它吗？这个问题能帮人察觉自己是不是在追着结果找理由。要证明数据真的坏了，还得回到源表。</p>
 <p>把同一个助手放回产品经理的屏幕上。下面三问来自不同使用情境，后两列是根据这些情境提出的设计建议。</p>
 <div class="blog-table"><table><thead><tr><th>你问助手</th><th>模型可以做什么</th><th>程序负责</th></tr></thead><tbody><tr><td>按原计划，结果怎么样？</td><td>选对实验和工具</td><td>按约定的指标和周期计算</td></tr><tr><td>从哪天开始对不上？</td><td>看完差异再选下一张表</td><td>限定查询范围，留下可复查的记录</td></tr><tr><td>去掉哪天就显著了？</td><td>展示结果随日期怎么变</td><td>原定结果照列，探索窗口另列</td></tr></tbody></table></div>
-<p>回头看那张工单。如果程序照着队列名派单，模型只回一个词，就决定了谁先接这张单。实验助手自己追查了十分钟，找到了重复计数的原因。按上面的设计，改报告还得等负责人核准。</p>
-<p>所以，先看程序拿到答案后要做什么，再决定让模型回答什么。下次评审一个 AI 功能，不妨从模型返回答案的地方往后多看一行。如果模型只回答了“客户想退款吗”，下一行代码就把钱退了，程序便跳过了“这笔钱现在能退吗”这道检查。</p>
+<p>回头看那张工单。如果程序照着队列名派单，模型只回一个词，就决定了谁先接这张单。实验助手<a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">自己追查了十分钟</a>，找到了重复计数的原因。按上面的设计，改报告还得等负责人核准。</p>
+<p>先看程序拿到答案后要做什么，再决定让模型回答什么。下次评审一个 AI 功能，不妨顺着模型的回答往下看。模型说“客户想退款”，在钱退回去之前，哪一步会核对订单状态和退款权限？</p>
 <p><strong>模型可以识别诉求，遇到事先难以预料的异常，还可以顺着线索决定下一步查什么。程序核对业务事实和权限，按约定的规则执行。让模型查到哪一步，允许它直接改什么，要分开决定。</strong></p>
 <h2 id="section-9">参考资料</h2>
 <h3 id="section-10">访谈、产品文档与工程实践</h3>
-<ul><li><a href="https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX" target="_blank" rel="noopener noreferrer">Unsupervised Learning 第 97 期，Diogo Almeida 访谈</a></li><li><a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe，Don’t Call It a Decision Model</a></li><li><a href="https://docs.typesafe.ai/concepts/how-to-build-with-system-one" target="_blank" rel="noopener noreferrer">TypeSafe，How to Build with System One</a></li><li><a href="https://claude.com/changelog/structured-outputs-v2" target="_blank" rel="noopener noreferrer">Anthropic，Claude Opus 5.6 与 Sonnet 5.6 的结构化输出变更（2026-12-21）</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">Google，Gemini 结构化输出</a></li><li><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic，Harness design for long-running apps</a></li><li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google，Gemini 函数调用</a></li></ul>
+<ul><li><a href="https://unsupervised-learning.simplecast.com/episodes/ep-97-jev-creator-on-decision-models-benchmark-fatigue-why-the-labs-missed-it-lw9nHzNX" target="_blank" rel="noopener noreferrer">Unsupervised Learning 第 97 期，Diogo Almeida 访谈</a></li><li><a href="https://typesafe.ai/blog/dont-call-it-a-decision-model" target="_blank" rel="noopener noreferrer">TypeSafe，Don’t Call It a Decision Model</a></li><li><a href="https://docs.typesafe.ai/introduction" target="_blank" rel="noopener noreferrer">TypeSafe，Introduction</a></li><li><a href="https://claude.com/changelog/structured-outputs-v2" target="_blank" rel="noopener noreferrer">Anthropic，Claude Opus 5.6 与 Sonnet 5.6 的结构化输出变更（2026-12-21）</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">Google，Gemini 结构化输出</a></li><li><a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic，Harness design for long-running apps</a></li><li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google，Gemini 函数调用</a></li></ul>
 <h3 id="section-11">对照研究与实验分析（预印本）</h3>
 <ul><li><a href="https://arxiv.org/html/2606.08529v1" target="_blank" rel="noopener noreferrer">Scaffold Effects on GAIA，编排方式对照研究</a></li><li><a href="https://arxiv.org/html/2611.04515v2" target="_blank" rel="noopener noreferrer">Meta，Learnings and Pitfalls from AI-Assisted A/B Experimentation at Scale</a></li><li><a href="https://arxiv.org/html/2612.16805v1" target="_blank" rel="noopener noreferrer">Cunningham 等，Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes</a></li></ul>
 <h3 id="section-12">相关旧文</h3>
